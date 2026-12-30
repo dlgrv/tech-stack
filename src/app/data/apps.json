@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Stripe",
+    "domain": "stripe.com",
+    "industry": "Fintech",
+    "sources": [
+      {
+        "title": "TypeScript in the Stripe Dashboard",
+        "url": "https://stripe.dev/blog/migrating-to-typescript",
+        "note": "Stripe migrated its Dashboard to TypeScript and added types for shared React components.",
+        "tech": ["TypeScript", "React"]
+      },
+      {
+        "title": "Type checking Stripe’s Ruby code",
+        "url": "https://stripe.dev/blog/sorbet-stripes-type-checker-for-ruby",
+        "note": "Stripe uses Sorbet to check Ruby code and builds new product backends in Java.",
+        "tech": ["Ruby", "Java", "Sorbet"]
+      },
+      {
+        "title": "Moving document data without downtime",
+        "url": "https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations",
+        "note": "Stripe replays changes from Kafka and Amazon S3 to keep MongoDB shards in sync during migrations.",
+        "tech": ["MongoDB", "Apache Kafka", "Amazon S3"]
+      }
+    ]
+  },
+  {
+    "name": "Figma",
+    "domain": "figma.com",
+    "industry": "Design",
+    "sources": [
+      {
+        "title": "How Figma builds the editor",
+        "url": "https://www.figma.com/blog/how-figma-draws-inspiration-from-the-gaming-world/",
+        "note": "Figma builds its interface in React and TypeScript and compiles its C++ canvas to WebAssembly.",
+        "tech": ["React", "TypeScript", "C++", "WebAssembly"]
+      },
+      {
+        "title": "Real-time collaboration and project data",
+        "url": "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/",
+        "note": "Rust servers sync edits over WebSockets, while PostgreSQL stores comments, teams and projects.",
+        "tech": ["Rust", "PostgreSQL", "WebSockets"]
+      },
+      {
+        "title": "Rendering the design canvas",
+        "url": "https://www.figma.com/blog/building-a-professional-design-tool-on-the-web/",
+        "note": "Figma built a tile-based WebGL renderer for effects such as masking and blurring.",
+        "tech": ["WebGL"]
+      }
+    ]
+  },
+  {
+    "name": "Discord",
+    "domain": "discord.com",
+    "industry": "Communication",
+    "sources": [
+      {
+        "title": "Running Discord’s API",
+        "url": "https://discord.com/blog/cost-attribution-in-discords-api",
+        "note": "Discord runs its Python API and background tasks in separate Kubernetes deployments.",
+        "tech": ["Python", "Kubernetes"]
+      },
+      {
+        "title": "Building the iOS client",
+        "url": "https://discord.com/blog/how-discord-achieves-native-ios-performance-with-react-native",
+        "note": "Discord built its iOS app with React Native using the core of its React app.",
+        "tech": ["React", "React Native"]
+      },
+      {
+        "title": "Storing trillions of messages",
+        "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+        "note": "Rust services handle message requests between Discord’s API and its ScyllaDB clusters.",
+        "tech": ["Rust", "ScyllaDB"]
+      },
+      {
+        "title": "Scaling live member lists",
+        "url": "https://discord.com/blog/using-rust-to-scale-elixir-for-11-million-concurrent-users",
+        "note": "Discord’s Elixir services call native Rust code to update sorted member lists.",
+        "tech": ["Elixir", "Rust"]
+      }
+    ]
+  },
+  {
+    "name": "Spotify",
+    "domain": "spotify.com",
+    "industry": "Music streaming",
+    "sources": [
+      {
+        "title": "Languages behind Spotify’s services",
+        "url": "https://engineering.atspotify.com/2013/03/how-we-use-python-at-spotify",
+        "note": "Spotify described using Python and Java for backend services and Python for data analysis.",
+        "tech": ["Python", "Java"]
+      },
+      {
+        "title": "Migrating user accounts to Cassandra",
+        "url": "https://engineering.atspotify.com/2015/06/23/user-database-switch",
+        "note": "Spotify moved user accounts from PostgreSQL to Cassandra without interrupting the live service.",
+        "tech": ["Apache Cassandra"]
+      },
+      {
+        "title": "Processing listening data for Wrapped",
+        "url": "https://engineering.atspotify.com/2021/02/how-spotify-optimized-the-largest-dataflow-job-ever-for-wrapped-2020",
+        "note": "Spotify optimized Wrapped’s Dataflow pipeline using Scio, its Scala API for Apache Beam.",
+        "tech": ["Scala", "Apache Beam", "Google Cloud Dataflow", "Scio"]
+      },
+      {
+        "title": "Running data workflows",
+        "url": "https://engineering.atspotify.com/2024/05/data-platform-explained-part-ii",
+        "note": "Spotify’s scheduler sends data workflows to BigQuery, Flink or Dataflow for execution.",
+        "tech": ["BigQuery", "Apache Flink", "Google Cloud Dataflow"]
+      }
+    ]
+  }
+]

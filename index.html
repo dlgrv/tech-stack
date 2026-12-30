@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore the technologies behind leading companies, with links to engineering articles and source code." />
+    <script>
+      // Set the palette before loading CSS and mounting the glass controls.
+      (() => {
+        let mode
+        try { mode = localStorage.getItem('techstack.theme') } catch {}
+        const root = document.documentElement
+        if (mode !== 'dark' && mode !== 'light') mode = 'system'
+        root.dataset.preference = mode
+        root.classList.toggle('dark', mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+      })()
+    </script>
+    <link rel="icon" href="/stack.svg" />
+    <title>TechStack — Explore company tech stacks</title>
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/app/main.tsx"></script></body>
+</html>

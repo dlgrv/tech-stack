@@ -1,0 +1,51 @@
+--- a/glass-popup.tsx
++++ b/glass-popup.tsx
+@@ -831,5 +831,19 @@
+       return
+     }
+-    if (!morphs) return set(list, '--glass-ride-y', `${s.ride.toFixed(2)}px`, '0.00px')
++    if (!morphs) {
++      const panel = s.c, blob = s.blob
++      // In quick mode the list follows the closing shape instead of replaying the opening.
++      if (quick() && !isOpen() && panel && blob && out > 0) {
++        const scale = Math.min(1, 2 * blob.hx / panel.width, 2 * blob.hy / panel.height)
++        set(list, '--glass-zoom', scale.toFixed(4), '1.0000')
++        set(list, '--glass-ride-x', `${s.body.cx + blob.x - panel.left - panel.width / 2}px`, '0px')
++        set(list, '--glass-ride-y', `${s.body.cy + blob.y - panel.top - panel.height / 2}px`, '0px')
++      } else {
++        set(list, '--glass-zoom', '', '')
++        set(list, '--glass-ride-x', '', '')
++        set(list, '--glass-ride-y', `${s.ride.toFixed(2)}px`, '0.00px')
++      }
++      return
++    }
+     // The control's label leaves as its glass does: softer, then gone.
+     const gone = smooth(0, MORPH.labelOut, s.t)
+@@ -951,5 +965,5 @@
+           page.scrolled = false
+           let same = false
+-          const again = !!page.ctx && (page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
++          const again = !!page.ctx && (recoloured || page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
+           clearTimeout(page.timer)
+           page.timer = 0
+@@ -1173,5 +1187,6 @@
+       // (MORPH.closeSoft: a morphing surface goes back in on a spring of its own instead, below.)
+       const soft = morphs && MORPH.closeSoft > 0.5
+-      if (!goal && rewind === null && rec.length > 1 && open.x > 0.004 && !soft) {
++      const replay = morphs || !quick()
++      if (replay && !goal && rewind === null && rec.length > 1 && open.x > 0.004 && !soft) {
+         // Skip the settled tail, where nothing visible is left to undo.
+         const shown = itemRevealEnd(Math.max(lastPlace, content?.querySelectorAll(ITEMS).length ?? 0))
+@@ -1311,5 +1326,5 @@
+       if (!goal && open.x < 0.004) release()
+       moving = m1 || m2 || m3 || m4
+-      if (goal && moving && rec.length < 1500) {
++      if (replay && goal && moving && rec.length < 1500) {
+         recT += dt
+         rec.push({ t: recT, open: open.x, bridge: bridge.x, rc: recoil.x, reveal, snapped, cross: 0, calm: 0, drop: 0 })
+@@ -1507,4 +1522,5 @@
+     // (When it is the page that scrolls, the glass and what is behind it go by together.)
+     const onScroll = (ev: Event) => {
++      if (ev.target instanceof Element && !isOpen() && !ev.target.contains(el) && ev.target.closest('[data-glass-skip]')) return
+       if (!(ev.target instanceof Element)) for (const p of [...pages, panelPage]) if (p) p.scrolled = true
+       if (triggerView) triggerView.repaint = true

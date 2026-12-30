@@ -1,0 +1,95 @@
+--- a/engine.ts
++++ b/engine.ts
+@@ -2412,7 +2412,7 @@
+   // Shared canvases for textured lenses: what lies beneath, and what rides on top.
+   // Each view keeps its own pair of textures, so a frame that only moves the light re-uses them.
+-  const layer = () => {
++  const layer = (readOften = false) => {
+     const canvas = document.createElement('canvas')
+-    return { canvas, ctx: canvas.getContext('2d') }
++    return { canvas, ctx: canvas.getContext('2d', readOften ? { willReadFrequently: true } : undefined) }
+   }
+   const filters = (mipmapped: boolean) => {
+@@ -2559,5 +2559,5 @@
+   // A third, small one for what surrounds a lens (its reflection), and each view's own texture of it:
+   // where the picture was taken (the canvas's box then, CSS px) and how far past it it reaches.
+-  let around = layer()
++  let around = layer(true)
+   if (!around.ctx) return null
+   /**
+@@ -3201,4 +3201,16 @@
+ 
+   const views = new Set<GlassView>()
++  // Keep the last frame under a modal and refresh once the view becomes interactive again.
++  const behindOverlay = (v: GlassView) => v.canvas.closest('[inert]:not([data-ending-style])')
++  const frozen = new Set<GlassView>()
++  const inertObserver = new MutationObserver(() => {
++    for (const v of frozen) {
++      if (behindOverlay(v)) continue
++      frozen.delete(v)
++      v.dirty = true
++      wake()
++    }
++  })
++  inertObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['inert', 'data-ending-style'], subtree: true })
+ 
+   /**
+@@ -3821,5 +3833,5 @@
+     const showing = new Set<GlassView>()
+     for (const v of views) {
+-      if (v.button !== true || !v.visible) continue
++      if (v.button !== true || !v.visible || frozen.has(v)) continue
+       showing.add(v)
+       let m = lensOf.get(v)
+@@ -3883,5 +3895,5 @@
+     // A button that has left the screen (or the page) melts into nothing any more.
+     for (const v of [...nears.keys()]) {
+-      if (melted.has(v)) continue
++      if (melted.has(v) || frozen.has(v)) continue
+       nears.delete(v)
+       changed.add(v)
+@@ -4276,6 +4288,7 @@
+         const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
+-        const glanced = over > 0 ? glanceOf(around.canvas) : null
+-        if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
++        const mounting = !same && hostOf(v)?.closest('[role="dialog"], [role="alertdialog"]')
++        const glanced = !mounting && over > 0 ? glanceOf(around.canvas) : null
++        if (same && glanced && (!a.glance || unlike(glanced, a.glance)) && mixerOf()) {
+           begun = true
+           a.since = now
+@@ -4615,5 +4628,5 @@
+       strips.clear = layer()
+       strips.face = layer()
+-      around = layer()
++      around = layer(true)
+       glance = document.createElement('canvas')
+       glanceCtx = glance.getContext('2d', { willReadFrequently: true })
+@@ -4707,9 +4720,13 @@
+       if (moving || glowing) running = busy = true
+       const melts = melting && v.button === true
+-      if (melts && v.visible !== shownButtons.has(v)) regroup = true
+       // Its picture of the surroundings is on its way to the next (MIRROR.fade): it is drawn on
+       // this frame too, and puts itself back for as long as that lasts. (Glass out of sight is
+       // not drawn: its fade is over by the time it is seen again.)
+       let fading = turning.delete(v)
++      if (v.visible && shown.get(v)?.sent.length && behindOverlay(v)) {
++        frozen.add(v)
++        continue
++      }
++      if (melts && v.visible !== shownButtons.has(v)) regroup = true
+       if (!v.visible) continue
+       const again = v.repaint === true
+@@ -5106,4 +5123,6 @@
+     if (dead) return
+     dead = true
++    inertObserver.disconnect()
++    frozen.clear()
+     canRead = null
+     for (const { v } of placed) delete (v.canvas as GlassCanvas).settle
+@@ -5146,4 +5165,5 @@
+       delete (v.canvas as GlassCanvas).shows
+       views.delete(v)
++      frozen.delete(v)
+       tidyLater()
+       if (early.delete(v)) follow()

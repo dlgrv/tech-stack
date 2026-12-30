@@ -1,0 +1,37 @@
+import { readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { applyPatch } from 'diff'
+import { defineConfig, normalizePath, type Plugin } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// Patch only in memory, before TS/JSX processing, in both dev and production.
+function liquidGlass(): Plugin {
+  const dir = resolve('patches/liquid-glass')
+  const patches = new Map(readdirSync(dir).filter(f => f.endsWith('.patch')).map(f => [
+    normalizePath(resolve('src/vendor/liquid-glass', f.slice(0, -6))), resolve(dir, f),
+  ]))
+  return {
+    name: 'techstack:liquid-glass',
+    enforce: 'pre',
+    load(id) {
+      const patch = patches.get(id)
+      if (!patch) return
+      this.addWatchFile(patch)
+      const code = applyPatch(readFileSync(id, 'utf8'), readFileSync(patch, 'utf8'))
+      if (code === false) this.error(`Liquid Glass patch no longer applies: ${patch}`)
+      return code
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'liquid-glass.LICENSE.txt', source: readFileSync('src/vendor/liquid-glass/LICENSE') })
+    },
+  }
+}
+
+export default defineConfig({
+  plugins: [liquidGlass(), react(), tailwindcss()],
+  build: { rollupOptions: { output: { manualChunks(id) {
+    if (id.includes('/@ui-sdk/')) return 'ui-sdk'
+    if (id.includes('/src/vendor/liquid-glass/')) return 'liquid-glass'
+  } } } }
+})

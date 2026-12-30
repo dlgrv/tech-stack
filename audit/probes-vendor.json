@@ -1,0 +1,110 @@
+[
+  {
+    "variant": "optimized",
+    "name": "scroll",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 0,
+    "drawDom": 8,
+    "draws": 5,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 32
+  },
+  {
+    "variant": "optimized",
+    "name": "scroll",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 0,
+    "drawDom": 8,
+    "draws": 5,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 34
+  },
+  {
+    "variant": "optimized",
+    "name": "open",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 1,
+    "drawDom": 5,
+    "draws": 116,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 115
+  },
+  {
+    "variant": "optimized",
+    "name": "sheet",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 0,
+    "drawDom": 38,
+    "draws": 93,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 46
+  },
+  {
+    "variant": "optimized",
+    "name": "sheet",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 0,
+    "drawDom": 39,
+    "draws": 55,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 52
+  },
+  {
+    "variant": "optimized",
+    "name": "list",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 1,
+    "drawDom": 11,
+    "draws": 159,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 67
+  },
+  {
+    "variant": "optimized",
+    "name": "grid",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 1,
+    "drawDom": 2,
+    "draws": 40,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 40
+  },
+  {
+    "variant": "optimized",
+    "name": "type4",
+    "Card": 0,
+    "TechTile": 0,
+    "App": 0,
+    "drawDom": 0,
+    "draws": 0,
+    "replaced": 0,
+    "animation": "ui-enter",
+    "taskMs": 29
+  },
+  {
+    "variant": "optimized",
+    "name": "search",
+    "Card": 1,
+    "TechTile": 0,
+    "App": 1,
+    "drawDom": 6,
+    "draws": 116,
+    "replaced": 12,
+    "animation": "ui-enter",
+    "taskMs": 39
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "name": "techstack",
+  "version": "1.0.0",
+  "description": "A source-backed directory of company technology stacks",
+  "scripts": {
+    "test": "node --test tests/catalog.mjs tests/ui-boundary.mjs tests/vendor.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/react": "^0.1.0-beta.13",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "3.13.0"
+  },
+  "devDependencies": {
+    "@iconify-json/devicon": "^1.2.96",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "diff": "10.0.1",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "name": "Microsoft",
+    "domain": "microsoft.com",
+    "industry": "Software",
+    "sources": [
+      {
+        "title": "Push notifications for Teams",
+        "url": "https://devblogs.microsoft.com/dotnet/modernizing-push-notification-api-for-teams/",
+        "note": "Microsoft migrated the Teams push notification service to ASP.NET Core 8 on .NET 8.",
+        "tech": [".NET", "ASP.NET Core"]
+      },
+      {
+        "title": "PowerToys Run desktop launcher",
+        "url": "https://github.com/microsoft/PowerToys/blob/main/src/modules/launcher/PowerLauncher/PowerLauncher.csproj",
+        "note": "Microsoft builds the PowerToys Run launcher in C# on .NET with a WPF interface.",
+        "tech": ["C#", ".NET", "WPF"]
+      },
+      {
+        "title": "Visual Studio Code desktop runtime",
+        "url": "https://github.com/microsoft/vscode/blob/main/package.json",
+        "note": "Visual Studio Code uses TypeScript for development and Electron for its desktop runtime.",
+        "tech": ["TypeScript", "Electron"]
+      },
+      {
+        "title": "Windows Terminal implementation",
+        "url": "https://github.com/microsoft/terminal",
+        "note": "Microsoft builds the Windows Terminal application in C++.",
+        "tech": ["C++"]
+      },
+      {
+        "title": "Visual Studio Code workspace storage",
+        "url": "https://github.com/microsoft/vscode/blob/main/src/vs/platform/storage/electron-main/storageMain.ts",
+        "note": "Visual Studio Code stores local workspace state in SQLite databases.",
+        "tech": ["SQLite"]
+      }
+    ]
+  },
+  {
+    "name": "Google",
+    "domain": "google.com",
+    "industry": "Internet Services",
+    "sources": [
+      {
+        "title": "BERT language model implementation",
+        "url": "https://github.com/google-research/bert",
+        "note": "Google Research implemented BERT in Python with TensorFlow for training and fine-tuning language models.",
+        "tech": ["Python", "TensorFlow"]
+      },
+      {
+        "title": "Go in Google Search",
+        "url": "https://go.dev/solutions/google/",
+        "note": "Google writes web indexing services for Search in Go.",
+        "tech": ["Go"]
+      },
+      {
+        "title": "Android platform languages",
+        "url": "https://security.googleblog.com/2021/04/rust-in-android-platform.html",
+        "note": "Android uses Java across the operating system and C++ in lower-level components.",
+        "tech": ["Java", "C++"]
+      },
+      {
+        "title": "Memory safety in Android 13",
+        "url": "https://security.googleblog.com/2022/12/memory-safe-languages-in-android-13.html",
+        "note": "Google used Rust to build new native components in Android 13.",
+        "tech": ["Rust"]
+      },
+      {
+        "title": "Bigtable at Google",
+        "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/",
+        "note": "Google used Bigtable to store structured data for web indexing, Google Earth and Google Finance.",
+        "tech": ["Bigtable"]
+      }
+    ]
+  },
+  {
+    "name": "Meta",
+    "domain": "meta.com",
+    "industry": "Social Media",
+    "sources": [
+      {
+        "title": "Rebuilding Facebook.com",
+        "url": "https://engineering.fb.com/2020/05/08/web/facebook-redesign/",
+        "note": "Facebook rebuilt its web interface in JavaScript with React and used Relay to fetch data through GraphQL.",
+        "tech": ["React", "JavaScript", "GraphQL", "Relay"]
+      },
+      {
+        "title": "Optimizing Python at Instagram",
+        "url": "https://engineering.fb.com/2022/05/02/open-source/cinder-jits-instagram/",
+        "note": "Instagram runs a large Django deployment on Python.",
+        "tech": ["Python", "Django"]
+      },
+      {
+        "title": "Facebook's MySQL migration",
+        "url": "https://engineering.fb.com/2021/07/22/data-infrastructure/mysql/",
+        "note": "Facebook migrated production database workloads to MySQL 8.0.",
+        "tech": ["MySQL"]
+      },
+      {
+        "title": "Rust in Facebook source control",
+        "url": "https://engineering.fb.com/2021/04/29/developer-tools/rust/",
+        "note": "Facebook built Mononoke, the source control backend for its monorepo, in Rust.",
+        "tech": ["Rust"]
+      },
+      {
+        "title": "Hack at Facebook",
+        "url": "https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/",
+        "note": "Facebook migrated much of its PHP codebase to Hack running on HHVM.",
+        "tech": ["Hack", "HHVM"]
+      }
+    ]
+  },
+  {
+    "name": "Netflix",
+    "domain": "netflix.com",
+    "industry": "Streaming",
+    "sources": [
+      {
+        "title": "Netflix DGS framework",
+        "url": "https://github.com/Netflix/dgs-framework",
+        "note": "Netflix built DGS to develop GraphQL servers in Java with Spring Boot.",
+        "tech": ["Java", "Spring Boot", "GraphQL"]
+      },
+      {
+        "title": "Maestro workflow orchestration",
+        "url": "https://github.com/Netflix/maestro",
+        "note": "Netflix's Maestro platform provides a Python SDK for defining and starting data workflows.",
+        "tech": ["Python"]
+      },
+      {
+        "title": "Cassandra backups with Priam",
+        "url": "https://github.com/Netflix/Priam",
+        "note": "Netflix uses Priam to manage Apache Cassandra clusters and back up their data to Amazon S3.",
+        "tech": ["Apache Cassandra", "Amazon S3"]
+      },
+      {
+        "title": "EVCache distributed caching",
+        "url": "https://github.com/Netflix/EVCache",
+        "note": "Netflix built its EVCache distributed caching system on Memcached.",
+        "tech": ["Memcached"]
+      }
+    ]
+  }
+]

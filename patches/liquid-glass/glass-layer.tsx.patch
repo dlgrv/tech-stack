@@ -1,0 +1,15 @@
+--- a/glass-layer.tsx
++++ b/glass-layer.tsx
+@@ -553,5 +553,5 @@
+   tint: ownTint,
+   blur: ownBlur,
+-  backdrop,
++  backdrop = '[data-glass-scope]',
+   live = false,
+   slack = 0,
+@@ -1501,4 +1501,5 @@
+       if (!box) page.scrolled = true
+       else if (box.contains(host)) page.stale = true
++      else if (host.contains(box) || box.closest('[data-glass-skip]')) return
+       else {
+         const a = box.getBoundingClientRect()

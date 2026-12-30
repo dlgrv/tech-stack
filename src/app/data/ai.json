@@ -1,0 +1,51 @@
+[
+  {
+    "name": "OpenAI",
+    "domain": "openai.com",
+    "industry": "Artificial intelligence",
+    "sources": [
+      {
+        "title": "Moving the Habitat storage service to Rust",
+        "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
+        "note": "OpenAI rewrote Habitat in Rust after scaling the service in Python. Its architecture includes Valkey caches.",
+        "tech": ["Python", "Rust", "Valkey"]
+      },
+      {
+        "title": "Scaling PostgreSQL for ChatGPT and the API",
+        "url": "https://openai.com/index/scaling-postgresql/",
+        "note": "PgBouncer pools connections to PostgreSQL. Each read replica has a dedicated Kubernetes deployment for the poolers.",
+        "tech": ["PostgreSQL", "Kubernetes", "PgBouncer"]
+      },
+      {
+        "title": "Inference for gpt-oss",
+        "url": "https://openai.com/index/introducing-gpt-oss/",
+        "note": "OpenAI released a PyTorch reference implementation for running its open-weight gpt-oss models.",
+        "tech": ["PyTorch"]
+      },
+      {
+        "title": "Low-latency voice infrastructure",
+        "url": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale/",
+        "note": "A Go relay routes WebRTC traffic for real-time voice sessions running on Kubernetes.",
+        "tech": ["Go", "WebRTC", "Kubernetes"]
+      },
+      {
+        "title": "Searching ChatGPT conversations",
+        "url": "https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug/",
+        "note": "Rockset powers conversation search. Its query execution layer is written in C++.",
+        "tech": ["C++", "Rockset"]
+      },
+      {
+        "title": "Scaling online storage across regions",
+        "url": "https://openai.com/index/scaling-storage-one-billion-users-part-two/",
+        "note": "Habitat uses Azure Cosmos DB to share storage across tenants while isolating workloads.",
+        "tech": ["Azure Cosmos DB"]
+      },
+      {
+        "title": "The Codex App Server",
+        "url": "https://openai.com/index/unlocking-the-codex-harness/",
+        "note": "The TypeScript SDK controls local Codex agents using a protocol defined in Rust.",
+        "tech": ["TypeScript", "Rust"]
+      }
+    ]
+  }
+]

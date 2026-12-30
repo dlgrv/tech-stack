@@ -1,0 +1,422 @@
+{
+  "chrome": "159.0.8154.113",
+  "data": [
+    {
+      "mode": "prod",
+      "rep": 1,
+      "steps": {
+        "idle": {
+          "frames": 41,
+          "gaps": 0,
+          "maxGap": 16.799999999999955,
+          "draws": 1,
+          "tasks": [],
+          "events": [],
+          "ms": 703.2999999970198,
+          "TaskDuration": 11.2,
+          "ScriptDuration": 1.5,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0
+        },
+        "scroll": {
+          "frames": 59,
+          "gaps": 0,
+          "maxGap": 16.800000000000182,
+          "draws": 40,
+          "tasks": [],
+          "events": [],
+          "ms": 993.2000000029802,
+          "TaskDuration": 51,
+          "ScriptDuration": 29,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0
+        },
+        "hover": {
+          "frames": 34,
+          "gaps": 1,
+          "maxGap": 33.29999999999973,
+          "draws": 162,
+          "tasks": [],
+          "events": [],
+          "ms": 599.5,
+          "TaskDuration": 94.2,
+          "ScriptDuration": 36,
+          "LayoutDuration": 1.4,
+          "RecalcStyleDuration": 5.3
+        },
+        "open": {
+          "frames": 34,
+          "gaps": 0,
+          "maxGap": 16.800000000000182,
+          "draws": 33,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              40
+            ],
+            [
+              "pointerup",
+              40
+            ],
+            [
+              "click",
+              40
+            ]
+          ],
+          "ms": 578.8999999910593,
+          "TaskDuration": 91.5,
+          "ScriptDuration": 46.6,
+          "LayoutDuration": 6.2,
+          "RecalcStyleDuration": 9.8
+        },
+        "pointer": {
+          "frames": 41,
+          "gaps": 0,
+          "maxGap": 16.800000000000182,
+          "draws": 98,
+          "tasks": [],
+          "events": [],
+          "ms": 711.2999999970198,
+          "TaskDuration": 43.2,
+          "ScriptDuration": 18.6,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0
+        },
+        "inDialog": {
+          "frames": 57,
+          "gaps": 0,
+          "maxGap": 16.800000000000182,
+          "draws": 40,
+          "tasks": [],
+          "events": [],
+          "ms": 980.8000000119209,
+          "TaskDuration": 57.2,
+          "ScriptDuration": 29.7,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0
+        },
+        "close": {
+          "frames": 23,
+          "gaps": 0,
+          "maxGap": 16.799999999999272,
+          "draws": 204,
+          "tasks": [],
+          "events": [
+            [
+              "keydown",
+              32
+            ],
+            [
+              "keyup",
+              24
+            ]
+          ],
+          "ms": 398.70000000298023,
+          "TaskDuration": 55.4,
+          "ScriptDuration": 32.5,
+          "LayoutDuration": 1.2,
+          "RecalcStyleDuration": 5.5
+        },
+        "reopen": {
+          "frames": 30,
+          "gaps": 0,
+          "maxGap": 16.699999999999818,
+          "draws": 35,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              24
+            ],
+            [
+              "pointerup",
+              24
+            ],
+            [
+              "click",
+              24
+            ]
+          ],
+          "ms": 520.2999999970198,
+          "TaskDuration": 42.6,
+          "ScriptDuration": 16.9,
+          "LayoutDuration": 1.1,
+          "RecalcStyleDuration": 6.8
+        },
+        "sort": {
+          "frames": 35,
+          "gaps": 0,
+          "maxGap": 16.800000000000182,
+          "draws": 164,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              24
+            ],
+            [
+              "pointerup",
+              24
+            ],
+            [
+              "click",
+              24
+            ]
+          ],
+          "ms": 606.0999999940395,
+          "TaskDuration": 80.8,
+          "ScriptDuration": 27.4,
+          "LayoutDuration": 6.5,
+          "RecalcStyleDuration": 13.8
+        },
+        "search": {
+          "frames": 70,
+          "gaps": 0,
+          "maxGap": 16.799999999999272,
+          "draws": 198,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              24
+            ],
+            [
+              "pointerup",
+              24
+            ],
+            [
+              "click",
+              24
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keyup",
+              24
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ]
+          ],
+          "ms": 1188,
+          "TaskDuration": 158.1,
+          "ScriptDuration": 55.8,
+          "LayoutDuration": 9.4,
+          "RecalcStyleDuration": 19.2
+        },
+        "list": {
+          "frames": 32,
+          "gaps": 0,
+          "maxGap": 16.80000000000109,
+          "draws": 119,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              32
+            ],
+            [
+              "pointerup",
+              32
+            ],
+            [
+              "click",
+              32
+            ]
+          ],
+          "ms": 546.8999999910593,
+          "TaskDuration": 53.4,
+          "ScriptDuration": 29.5,
+          "LayoutDuration": 0.6,
+          "RecalcStyleDuration": 3.3
+        },
+        "grid": {
+          "frames": 32,
+          "gaps": 0,
+          "maxGap": 16.799999999999272,
+          "draws": 75,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              24
+            ],
+            [
+              "pointerup",
+              24
+            ],
+            [
+              "click",
+              24
+            ]
+          ],
+          "ms": 561,
+          "TaskDuration": 49.4,
+          "ScriptDuration": 20.6,
+          "LayoutDuration": 0.4,
+          "RecalcStyleDuration": 2.7
+        },
+        "filterInput": {
+          "frames": 66,
+          "gaps": 0,
+          "maxGap": 16.799999999999272,
+          "draws": 11,
+          "tasks": [],
+          "events": [
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keypress",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ],
+            [
+              "keyup",
+              16
+            ],
+            [
+              "keydown",
+              16
+            ]
+          ],
+          "ms": 1123.699999988079,
+          "TaskDuration": 67.5,
+          "ScriptDuration": 23.9,
+          "LayoutDuration": 2.3,
+          "RecalcStyleDuration": 1.4
+        },
+        "save": {
+          "frames": 30,
+          "gaps": 0,
+          "maxGap": 16.80000000000109,
+          "draws": 162,
+          "tasks": [],
+          "events": [
+            [
+              "pointerdown",
+              32
+            ],
+            [
+              "pointerup",
+              32
+            ],
+            [
+              "click",
+              32
+            ]
+          ],
+          "ms": 519.6999999880791,
+          "TaskDuration": 69.4,
+          "ScriptDuration": 31.2,
+          "LayoutDuration": 0.8,
+          "RecalcStyleDuration": 9.5
+        }
+      },
+      "load": {
+        "fcp": 100,
+        "requests": 53,
+        "bytes": 1042864,
+        "nodes": 500,
+        "ready": 4,
+        "frames": 70,
+        "gaps": 2,
+        "maxGap": 50.00000000000001,
+        "draws": 242,
+        "tasks": [],
+        "events": [],
+        "ms": 1239.2999999970198
+      },
+      "panelReady": true,
+      "complete": true
+    }
+  ]
+}

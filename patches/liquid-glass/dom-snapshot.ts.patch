@@ -1,0 +1,9 @@
+--- a/dom-snapshot.ts
++++ b/dom-snapshot.ts
+@@ -1009,5 +1009,5 @@
+         const inline = (element as HTMLElement).style as CSSStyleDeclaration | undefined
+         found.loose =
+-          style.animationName !== 'none' ||
++          (style.animationName !== 'none' && element.getAnimations().some(a => a.playState !== 'finished' && a.playState !== 'idle')) ||
+           (image !== 'none' && style.backgroundAttachment.includes('fixed')) ||
+           (!!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale))

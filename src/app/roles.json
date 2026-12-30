@@ -1,0 +1,78 @@
+{
+  "OpenAI": {
+    "Backend": ["Python", "Rust", "Go", "C++", "WebRTC"],
+    "DB & storage": ["PostgreSQL", "Azure Cosmos DB", "Valkey", "Rockset"],
+    "Infrastructure": ["Kubernetes", "PgBouncer"],
+    "AI & ML": ["PyTorch"],
+    "Developer tools": ["TypeScript"]
+  },
+  "Google": {
+    "Backend": ["Go"],
+    "DB & storage": ["Bigtable"],
+    "AI & ML": ["Python", "TensorFlow"],
+    "Native apps & OS": ["Java", "C++", "Rust"]
+  },
+  "Microsoft": {
+    "Backend": [".NET", "ASP.NET Core"],
+    "DB & storage": ["SQLite"],
+    "Native apps & OS": ["C#", ".NET", "WPF", "TypeScript", "Electron", "C++"]
+  },
+  "Stripe": {
+    "Frontend": ["React", "TypeScript"],
+    "Backend": ["Ruby", "Java"],
+    "DB & storage": ["MongoDB", "Amazon S3"],
+    "Data pipelines": ["Apache Kafka"],
+    "Developer tools": ["Sorbet"]
+  },
+  "Netflix": {
+    "Backend": ["Java", "Spring Boot", "GraphQL"],
+    "DB & storage": ["Apache Cassandra", "Amazon S3", "Memcached"],
+    "Developer tools": ["Python"]
+  },
+  "Meta": {
+    "Frontend": ["React", "JavaScript", "Relay", "GraphQL"],
+    "Backend": ["Python", "Django", "Hack", "HHVM", "Rust"],
+    "DB & storage": ["MySQL"]
+  },
+  "Figma": {
+    "Frontend": ["React", "TypeScript", "C++", "WebAssembly", "WebGL"],
+    "Backend": ["Rust", "WebSockets"],
+    "DB & storage": ["PostgreSQL"]
+  },
+  "Spotify": {
+    "Backend": ["Python", "Java"],
+    "DB & storage": ["Apache Cassandra", "BigQuery"],
+    "Data pipelines": ["Scala", "Scio", "Apache Beam", "Google Cloud Dataflow", "Apache Flink"]
+  },
+  "GitHub": {
+    "Frontend": ["React"],
+    "Backend": ["Ruby", "Ruby on Rails", "Go"],
+    "DB & storage": ["MySQL", "Redis"],
+    "Developer tools": ["TypeScript"]
+  },
+  "Vercel": {
+    "Frontend": ["Next.js", "React", "TypeScript"],
+    "Backend": ["Rust", "Node.js", "Python"],
+    "DB & storage": ["DynamoDB"],
+    "Developer tools": ["Turborepo"]
+  },
+  "Discord": {
+    "Frontend": ["React"],
+    "Backend": ["Python", "Rust", "Elixir"],
+    "DB & storage": ["ScyllaDB"],
+    "Infrastructure": ["Kubernetes"],
+    "Native apps & OS": ["React Native"]
+  },
+  "Airbnb": {
+    "Frontend": ["React", "TypeScript"],
+    "Backend": ["GraphQL"],
+    "DB & storage": ["MySQL", "Elasticsearch"],
+    "Data pipelines": ["Apache Kafka"]
+  },
+  "Shopify": {
+    "Backend": ["Ruby", "Ruby on Rails", "GraphQL"],
+    "DB & storage": ["MySQL", "Vitess", "Redis", "Memcached", "Elasticsearch"],
+    "Native apps & OS": ["React Native"],
+    "Data pipelines": ["Apache Kafka"]
+  }
+}

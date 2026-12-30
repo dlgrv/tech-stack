@@ -1,0 +1,120 @@
+[
+  {
+    "name": "GitHub",
+    "domain": "github.com",
+    "industry": "Developer tools",
+    "sources": [
+      {
+        "title": "Building GitHub with Ruby and Rails",
+        "url": "https://github.blog/engineering/architecture-optimization/building-github-with-ruby-and-rails/",
+        "note": "GitHub builds its main web application in Ruby using Ruby on Rails.",
+        "tech": ["Ruby", "Ruby on Rails"]
+      },
+      {
+        "title": "Faster navigation in GitHub Issues",
+        "url": "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/",
+        "note": "React lets users navigate between issues without reloading the entire page.",
+        "tech": ["React"]
+      },
+      {
+        "title": "Animating the Copilot CLI banner",
+        "url": "https://github.blog/engineering/from-pixels-to-characters-the-engineering-behind-github-copilot-clis-animated-ascii-banner/",
+        "note": "GitHub wrote the terminal animation for Copilot CLI in TypeScript.",
+        "tech": ["TypeScript"]
+      },
+      {
+        "title": "The Go MySQL driver in production",
+        "url": "https://github.blog/engineering/infrastructure/three-bugs-in-the-go-mysql-driver/",
+        "note": "GitHub’s authorization service uses Go to read permissions from MySQL during web requests.",
+        "tech": ["Go", "MySQL"]
+      },
+      {
+        "title": "Scaling GitHub API rate limits",
+        "url": "https://github.blog/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/",
+        "note": "GitHub stores API rate-limit counters across multiple Redis shards.",
+        "tech": ["Redis"]
+      }
+    ]
+  },
+  {
+    "name": "Vercel",
+    "domain": "vercel.com",
+    "industry": "Developer tools",
+    "sources": [
+      {
+        "title": "Microfrontends at Vercel",
+        "url": "https://vercel.com/blog/how-vercel-adopted-microfrontends",
+        "note": "Vercel split its Next.js website and dashboard into smaller applications in a Turborepo monorepo.",
+        "tech": ["Next.js", "Turborepo"]
+      },
+      {
+        "title": "SWR data-fetching library",
+        "url": "https://github.com/vercel/swr",
+        "note": "Vercel implements SWR’s React hooks for fetching and caching data in TypeScript.",
+        "tech": ["React", "TypeScript"]
+      },
+      {
+        "title": "Inside Fluid compute",
+        "url": "https://vercel.com/blog/fluid-how-we-built-serverless-servers",
+        "note": "A Rust core connects Vercel’s function router to Node.js and Python processes.",
+        "tech": ["Rust", "Node.js", "Python"]
+      },
+      {
+        "title": "The database behind Vercel builds",
+        "url": "https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build",
+        "note": "Vercel tracks the state of standby build containers in DynamoDB.",
+        "tech": ["DynamoDB"]
+      }
+    ]
+  },
+  {
+    "name": "Airbnb",
+    "domain": "airbnb.com",
+    "industry": "Travel",
+    "sources": [
+      {
+        "title": "Upgrading Airbnb’s web frontend",
+        "url": "https://airbnb.tech/web/how-airbnb-smoothly-upgrades-react/",
+        "note": "Airbnb used TypeScript to manage React compatibility across guest pages, host pages and internal tools.",
+        "tech": ["React", "TypeScript"]
+      },
+      {
+        "title": "Metis data management platform",
+        "url": "https://airbnb.tech/data/metis-building-airbnbs-next-generation-data-management-platform/",
+        "note": "Metis exposes metadata through GraphQL, stores it in MySQL and powers search with Elasticsearch.",
+        "tech": ["GraphQL", "MySQL", "Elasticsearch"]
+      },
+      {
+        "title": "Data access with Riverbed",
+        "url": "https://airbnb.tech/data/riverbed-optimizing-data-access-at-airbnbs-scale/",
+        "note": "Riverbed consumes database change events through Kafka to update materialized views.",
+        "tech": ["Apache Kafka"]
+      }
+    ]
+  },
+  {
+    "name": "Shopify",
+    "domain": "shopify.com",
+    "industry": "E-commerce",
+    "sources": [
+      {
+        "title": "Scaling the Shop app backend",
+        "url": "https://shopify.engineering/horizontally-scaling-the-rails-backend-of-shop-app-with-vitess",
+        "note": "Shopify uses Vitess to scale MySQL for the Shop app’s Ruby on Rails backend.",
+        "tech": ["Ruby", "Ruby on Rails", "MySQL", "Vitess"]
+      },
+      {
+        "title": "Migrating Shopify Mobile to React Native",
+        "url": "https://shopify.engineering/migrating-our-largest-mobile-app-to-react-native",
+        "note": "Shopify moved its merchant app to React Native and aligned GraphQL queries across iOS and Android.",
+        "tech": ["React Native", "GraphQL"]
+      },
+      {
+        "title": "Data stores at Shopify",
+        "url": "https://shopify.engineering/five-common-data-stores-usage",
+        "note": "Shopify uses Redis and Memcached for key-value storage, Kafka for streaming and Elasticsearch for full-text search.",
+        "tech": ["Redis", "Memcached", "Apache Kafka", "Elasticsearch"]
+      }
+    ]
+  }
+]
