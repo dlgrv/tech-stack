@@ -1,0 +1,107 @@
+{
+  "company": "Figma",
+  "sources": [
+    {
+      "url": "https://www.figma.com/blog/figma-rendering-powered-by-webgpu/",
+      "title": "Figma rendering: Powered by WebGPU",
+      "date": "2025-09-18",
+      "uses": [
+        {"product":"Figma Design","component":"Холст","platform":"Web","tech":["WebGL"],"purpose":"Отрисовывать бесконечный двумерный холст в браузере при запуске Figma Design.","status":"documented","evidence":"That early bet on WebGL set the foundation for Figma’s performance"},
+        {"product":null,"component":"Графический движок","platform":"Web","tech":["WebGPU","WebGL"],"purpose":"Переключать рендеринг с WebGPU на WebGL при сбоях графического устройства во время сеанса.","status":"documented","evidence":"falling back from WebGPU to WebGL can cause a hitch"},
+        {"product":null,"component":"Сборка рендерера","platform":"Web","tech":["C++","Emscripten","WebAssembly"],"purpose":"Компилировать код рендерера на C++ в модуль WebAssembly для основного приложения.","status":"documented","evidence":"We compile this C++ code to WebAssembly (Wasm) using Emscripten"},
+        {"product":null,"component":"Обработка шейдеров","platform":null,"tech":["GLSL","Naga","WGSL"],"purpose":"Преобразовывать шейдеры GLSL после обновления их синтаксиса в WGSL для WebGPU.","status":"documented","evidence":"then running the open-source tool naga to convert them to WGSL"},
+        {"product":null,"component":"Нативная сборка рендерера","platform":"x64/arm64","tech":["Dawn","WebGPU"],"purpose":"Исполнять вызовы WebGPU в нативной сборке движка, используемой для серверного рендеринга.","status":"documented","evidence":"To support using WebGPU in native builds, we incorporated Dawn"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/how-figma-draws-inspiration-from-the-gaming-world/",
+      "title": "How Figma draws inspiration from the gaming world",
+      "date": "2023-05-03",
+      "uses": [
+        {"product":"Figma Design","component":"Общий слой интерфейса","platform":null,"tech":["React","TypeScript"],"purpose":"Строить интерфейс редактора макетов отдельно от кода холста на C++.","status":"documented","evidence":"we opted to write our UI layer in React and TypeScript instead"},
+        {"product":"FigJam","component":"Общий слой интерфейса","platform":null,"tech":["React","TypeScript"],"purpose":"Строить интерфейс доски отдельно от кода холста на C++.","status":"documented","evidence":"we opted to write our UI layer in React and TypeScript instead"},
+        {"product":"Figma Design","component":"Общий движок холста","platform":"Web","tech":["C++","WebAssembly"],"purpose":"Компилировать холст редактора макетов для работы в браузере с явным управлением памятью.","status":"documented","evidence":"We build the canvas in C++ (then compile it into WebAssembly"},
+        {"product":"FigJam","component":"Общий движок холста","platform":"Web","tech":["C++","WebAssembly"],"purpose":"Компилировать холст доски для работы в браузере с явным управлением памятью.","status":"documented","evidence":"We build the canvas in C++ (then compile it into WebAssembly"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/figmas-journey-to-typescript-compiling-away-our-custom-programming-language/",
+      "title": "The evolution of Figma’s mobile engine: Compiling away our custom programming language",
+      "date": "2024-05-01",
+      "uses": [
+        {"product":null,"component":"Просмотр прототипов","platform":"Mobile","tech":["Skew"],"purpose":"Реализовывать части мобильного движка воспроизведения прототипов до переноса кода на TypeScript.","status":"historical","evidence":"We’ve long written core parts of our mobile rendering architecture in Skew"},
+        {"product":null,"component":"Просмотр прототипов","platform":"Mobile","tech":["TypeScript"],"purpose":"Поддерживать логику проигрывателя прототипов, перенесённую со Skew.","status":"documented","evidence":"We recently finished migrating all Skew code at Figma to TypeScript"},
+        {"product":null,"component":"Загрузка файлов прототипов","platform":"Mobile","tech":["C++"],"purpose":"Заменить наиболее затратные участки загрузки файлов реализациями из основного движка.","status":"documented","evidence":"core components of our Skew engine with the corresponding components from our C++ engine"},
+        {"product":null,"component":"Сборка проигрывателя прототипов","platform":null,"tech":["esbuild"],"purpose":"При сборке JavaScript исключать ненужные ветви кода для разных конфигураций проигрывателя.","status":"documented","evidence":"using esbuild’s “defines” and dead code elimination features"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/supporting-faster-file-load-times-with-memory-optimizations-in-rust/",
+      "title": "Supporting faster file load times with memory optimizations in Rust",
+      "date": "2025-06-18",
+      "uses": [
+        {"product":null,"component":"Multiplayer: десериализация файлов","platform":"Server","tech":["Rust"],"purpose":"Хранить свойства узлов в векторе вместо BTreeMap, чтобы ускорить десериализацию и уменьшить расход памяти.","status":"documented","evidence":"Using a vector rather than a map to represent Figma files in Rust"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/give-ideas-more-space-with-jambot/",
+      "title": "Give ideas more space with Jambot",
+      "date": "2023-08-23",
+      "uses": [
+        {"product":"FigJam","component":"Виджет Jambot","platform":null,"tech":["ChatGPT"],"purpose":"Составлять краткую сводку идей прямо на общей доске.","status":"documented","evidence":"Jambot brings the generative power of ChatGPT to your FigJam files, letting you ideate, summarize"}
+      ]
+    },
+    {
+      "url": "https://developers.figma.com/docs/plugins/working-in-slides/",
+      "title": "Working in Slides",
+      "date": null,
+      "uses": [
+        {"product":"Figma Slides","component":"Модель документа для плагинов","platform":null,"tech":["Figma Plugin API"],"purpose":"Давать плагинам возможность изменять сетку презентации через вложенные ряды слайдов.","status":"documented","evidence":"manipulated through its children (instances of SLIDE_ROW) via the Plugin API"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/design-context-everywhere-you-build/",
+      "title": "Design context, everywhere you build",
+      "date": "2025-09-23",
+      "uses": [
+        {"product":"Dev Mode","component":"Локальный сервер контекста дизайна","platform":"Desktop","tech":["MCP"],"purpose":"Передавать актуальные данные макета в редактор кода через локальный сервер.","status":"documented","evidence":"Earlier this year we introduced the local MCP server"},
+        {"product":null,"component":"Удалённый сервер контекста дизайна","platform":"Server","tech":["MCP"],"purpose":"Предоставлять доступ к макетам из IDE без установки настольного приложения Figma.","status":"documented","evidence":"Now the Figma MCP server supports remote access"},
+        {"product":"Figma Make","component":"Индекс исходного кода","platform":null,"tech":["MCP"],"purpose":"Предоставлять агенту по запросу нужный фрагмент исходного кода файла Make вместо изображения прототипа.","status":"documented","evidence":"The Figma MCP server indexes the code in your Make file"}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/figma/code-connect/main/README.md",
+      "title": "Code Connect",
+      "date": null,
+      "uses": [
+        {"product":"Dev Mode","component":"Инспектор компонентов","platform":null,"tech":["Code Connect"],"purpose":"Показывать примеры кода из дизайн-системы команды вместо автоматически сгенерированных примеров.","status":"documented","evidence":"When using Code Connect, Figma's Dev Mode will display true-to-production code snippets"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/creativity-meets-precision-with-gemini-3-pro-with-nano-banana/",
+      "title": "Creativity meets precision with Google's Nano Banana Pro",
+      "date": "2025-11-20",
+      "uses": [
+        {"product":"Figma Design","component":"Работа с изображениями","platform":null,"tech":["Nano Banana Pro"],"purpose":"Создавать варианты продуктовых иллюстраций для прототипа в показанном Figma примере.","status":"documented","evidence":"prototyping unique details with product illustrations in Figma Design"},
+        {"product":"Figma Slides","component":"Работа с изображениями","platform":null,"tech":["Nano Banana Pro"],"purpose":"Встраивать иллюстрацию в новую сцену для презентации по визуальному образцу.","status":"documented","evidence":"riffing on brand imagery for storytelling in Figma Slides"},
+        {"product":"Figma Buzz","component":"Работа с изображениями","platform":null,"tech":["Nano Banana Pro"],"purpose":"Генерировать варианты графики для социальных сетей.","status":"documented","evidence":"generating a breadth of variations on social assets in Figma Buzz"}
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/config-2026-recap/",
+      "title": "Config 2026: New materials, new tools and a more expressive canvas",
+      "date": "2026-06-24",
+      "uses": [
+        {"product":"Dev Mode","component":"Инспектор Figma Motion","platform":null,"tech":["CSS","JSON","React"],"purpose":"Выдавать код анимации в выбранном формате для копирования разработчиком, а не исполнять его в инспекторе.","status":"documented","evidence":"You can copy animation code directly in CSS, JSON or framework-ready React"},
+        {"product":"Figma Design","component":"Экспорт Figma Motion","platform":null,"tech":["MP4","WebM","Animated SVG","GIF"],"purpose":"Экспортировать анимацию с временной шкалы в видео или анимированное изображение.","status":"documented","evidence":"You can also export as MP4, WebM, Animated SVG or GIF"},
+        {"product":"Figma Design","component":"Figma Motion","platform":null,"tech":["MCP"],"purpose":"Передавать анимированный фрейм агенту для реализации анимации в коде.","status":"documented","evidence":"Motion is also MCP-compatible, so you can pass any animated frame directly"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Источники о Slides подтверждают API плагинов и работу с изображениями, но не язык реализации редактора или его рендерер.",
+    "Общий графический движок, мобильный проигрыватель и сервер Multiplayer описаны без исчерпывающего списка продуктов, которые их используют.",
+    "Форматы экспорта Figma Motion (MP4, WebM, Animated SVG, GIF) и выдаваемый в Dev Mode код (CSS, JSON, React) — выходные данные, не стек реализации. Не импортировать их как стек редактора или инспектора.",
+    "В статье 2023 года об общей архитектуре прямо названы Figma и FigJam. Название Figma для редактора макетов нормализовано до Figma Design; на Slides эту привязку не распространяем."
+  ]
+}

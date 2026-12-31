@@ -1,0 +1,233 @@
+{
+  "company": "ByteDance",
+  "sources": [
+    {
+      "url": "https://seed.bytedance.com/zh/special/doubao_1_5_pro",
+      "title": "Doubao 1.5pro - Doubao Team",
+      "date": "2025-01-22",
+      "uses": [
+        {
+          "product": "Doubao",
+          "component": "Doubao-1.5-pro — обработка входной последовательности при инференсе",
+          "platform": null,
+          "tech": ["FlashAttention"],
+          "purpose": "Вычислять внимание на этапе prefill на GPU разных архитектур. Команда расширила открытую 8-битную реализацию FlashAttention инструкциями MMA и WGMMA.",
+          "status": "documented",
+          "evidence": "Prefill Attention: 使用 MMA/WGMMA 等指令扩展开源的 FlashAttention 8-bit 实现"
+        },
+        {
+          "product": "Doubao",
+          "component": "Doubao-1.5-pro — обучение с подкреплением",
+          "platform": null,
+          "tech": ["verl"],
+          "purpose": "Объединить обучение и генерацию ответов в одном параллельном процессе с поддержкой разных типов данных и способов расчёта награды.",
+          "status": "documented",
+          "evidence": "RL 阶段，基于 veRL 打造了高并行化的多角色训练推理一体框架"
+        }
+      ]
+    },
+    {
+      "url": "https://www.doubao.com/legal/third_parties",
+      "title": "第三方信息共享清单",
+      "date": null,
+      "uses": [
+        {
+          "product": "Doubao",
+          "component": "Навигация и поиск информации по местоположению",
+          "platform": "Mobile",
+          "tech": ["Baidu Maps SDK"],
+          "purpose": "Показывать навигацию и сведения, связанные с местоположением пользователя, в мобильном приложении Doubao.",
+          "status": "documented",
+          "evidence": "使用目的：为用户提供导航功能及展示与地理位置相关的内容或服务"
+        },
+        {
+          "product": "Doubao",
+          "component": "Доставка уведомлений на телефонах OPPO",
+          "platform": "Mobile",
+          "tech": ["OPPO PUSH SDK"],
+          "purpose": "Отправлять push-уведомления пользователям Doubao на устройствах OPPO через службу производителя.",
+          "status": "documented",
+          "evidence": "在OPPO手机终端推送消息时使用"
+        },
+        {
+          "product": "Doubao",
+          "component": "Доставка уведомлений на телефонах Huawei",
+          "platform": "Mobile",
+          "tech": ["Huawei Push SDK"],
+          "purpose": "Доставлять уведомления приложения на смартфоны Huawei через службу производителя.",
+          "status": "documented",
+          "evidence": "在华为手机终端推送消息时使用"
+        },
+        {
+          "product": "Doubao",
+          "component": "Доставка уведомлений на телефонах vivo",
+          "platform": "Mobile",
+          "tech": ["vivo Push SDK"],
+          "purpose": "Доставлять push-уведомления Doubao на телефоны vivo через SDK производителя.",
+          "status": "documented",
+          "evidence": "在vivo手机终端推送消息时使用"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.trae.ai/ide/troubleshoot-performance-issues",
+      "title": "Performance issues - Documentation - TRAE",
+      "date": null,
+      "uses": [
+        {
+          "product": "TRAE",
+          "component": "Отрисовка окна IDE",
+          "platform": "macOS",
+          "tech": ["Chromium", "Skia"],
+          "purpose": "Отрисовывать окно редактора с помощью графического модуля Skia Graphite в Chromium. В документации TRAE описан сбой модуля после разблокировки экрана.",
+          "status": "documented",
+          "evidence": "This issue is caused by an abnormality in the upstream Chromium Skia Graphite module"
+        }
+      ]
+    },
+    {
+      "url": "https://developer.volcengine.com/articles/7617679692593954859",
+      "title": "Vibe Coding 一键部署——火山引擎推出 Supabase，驱动 Agent 应用快速上线",
+      "date": "2026-03-16",
+      "uses": [
+        {
+          "product": "Coze",
+          "component": "Китайская платформа 扣子编程 — среды выполнения сгенерированных приложений и агентов",
+          "platform": null,
+          "tech": ["Volcengine Supabase"],
+          "purpose": "Автоматически создавать отдельный экземпляр управляемого сервиса для каждого проекта, который создаёт ИИ, и изолировать среды с помощью веток данных.",
+          "status": "documented",
+          "evidence": "都会同步创建和使用一个 Supabase 实例运行这些产物，并且使用火山 Supabase 的多分支能力（Branching）进行环境隔离。"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.vllm.ai/2025/02/21/aibrix-release.html",
+      "title": "Introducing AIBrix: A Scalable, Cost-Effective Control Plane for vLLM",
+      "date": "2025-02-21",
+      "uses": [
+        {
+          "product": null,
+          "component": "Управление развёртыванием сервисов инференса языковых моделей",
+          "platform": null,
+          "tech": ["AIBrix"],
+          "purpose": "Управлять развёртыванием и масштабированием инференса языковых моделей для нескольких производственных задач ByteDance с помощью открытой системы AIBrix.",
+          "status": "documented",
+          "evidence": "AIBrix has been successfully deployed to support multiple business use cases across ByteDance"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2504.13914v3",
+      "title": "Seed1.5-Thinking: Advancing Superb Reasoning Models with Reinforcement Learning",
+      "date": "2025-04-29",
+      "uses": [
+        {
+          "product": "Seed1.5-Thinking",
+          "component": "Потоковая генерация ответов для обучения с подкреплением",
+          "platform": null,
+          "tech": ["NVIDIA CUDA"],
+          "purpose": "Во время генерации обучающих примеров автоматически подбирать конфигурации ядер CUDA по текущей нагрузке на вычислительные ресурсы.",
+          "status": "documented",
+          "evidence": "Our kernel auto-tuner dynamically selects optimal CUDA kernel configurations based on real-time load monitoring."
+        }
+      ]
+    },
+    {
+      "url": "https://seed.bytedance.com/en/blog/bytedance-seed-open-sources-veomni-unlocking-any-modality-model-training",
+      "title": "ByteDance Seed Open-Sources VeOmni Unlocking Any Modality Model Training",
+      "date": "2025-08-14",
+      "uses": [
+        {
+          "product": "UI-TARS",
+          "component": "UI-TARS-1.5 — обучение на длинных мультимодальных последовательностях",
+          "platform": null,
+          "tech": ["VeOmni"],
+          "purpose": "Распараллелить обработку последовательностей длиной более 128 тысяч токенов при обучении мультимодального агента, чтобы преодолеть ограничение по памяти.",
+          "status": "documented",
+          "evidence": "Leveraging VeOmni's powerful sequence parallelism capabilities, the team overcame the memory bottleneck"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coze-dev/coze-loop/v1.5.1/backend/modules/observability/infra/repo/ck/spans.go",
+      "title": "Coze Loop v1.5.1 — backend/modules/observability/infra/repo/ck/spans.go",
+      "date": "2026-01-20",
+      "uses": [
+        {
+          "product": "Coze Loop",
+          "component": "Открытая версия — хранение трассировок выполнения агентов",
+          "platform": null,
+          "tech": ["ClickHouse", "GORM"],
+          "purpose": "Записывать в ClickHouse через GORM пакет данных об отдельных операциях в трассировке и повторять запись при ошибках.",
+          "status": "documented",
+          "evidence": "if err := db.Table(param.Table).Create(spans).Error; err != nil {"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coze-dev/coze-loop/v1.5.1/backend/modules/data/infra/repo/dataset/mysql/version_dao.go",
+      "title": "Coze Loop v1.5.1 — backend/modules/data/infra/repo/dataset/mysql/version_dao.go",
+      "date": "2026-01-20",
+      "uses": [
+        {
+          "product": "Coze Loop",
+          "component": "Открытая версия — согласованное чтение версий наборов данных",
+          "platform": null,
+          "tech": ["Redis", "MySQL"],
+          "purpose": "После создания версии набора данных в MySQL сохранять отметку о записи в Redis. Пока отметка действует, читать версию с основного узла, не дожидаясь обновления реплик.",
+          "status": "documented",
+          "evidence": "writeTracker: platestwrite.NewLatestWriteTracker(redisCli)"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "FlashAttention и verl подтверждены для Doubao-1.5-pro, а NVIDIA CUDA в Seed1.5-Thinking — для генерации обучающих примеров. Это не доказывает, что те же технологии обслуживают запросы текущего чат-бота или генерируют видео в Seedance.",
+    "В перечне Doubao указаны конкретные мобильные SDK, но не основной фреймворк интерфейса. Для Feishu Office SDK, отвечающего за документы и расшифровку аудио, не удалось подтвердить доступность сторонним разработчикам.",
+    "Диагностика TRAE указывает на Chromium и Skia Graphite в macOS, но не устанавливает версию графического движка во всех сборках. В списке лицензий есть Electron, что само по себе не определяет его роль.",
+    "Volcengine описывает автоматическое выделение экземпляров Supabase именно в 扣子编程. Для Doubao и TRAE нет столь же точного описания. Это не свидетельство хранения собственных данных аккаунтов или чатов в Supabase.",
+    "Команда AIBrix не называет внедрившие её продукты. Нет оснований приписывать всем кластерам Seed конкретный движок инференса. Хранилища Coze Loop подтверждены только для открытого релиза v1.5.1."
+  ],
+  "search": [
+    {"channel":"X","query":"site:x.com \"ByteDance\" \"AIBrix\" vLLM control plane official; site:twitter.com ByteDance Seed inference Doubao SGLang vLLM","result":"Спецпоиск Grok недоступен без входа; в индексе X нашёл анонс vLLM, проверил через oEmbed и прочёл статью команды AIBrix. В выдаче twitter.com содержательных результатов нет."},
+    {"channel":"Threads","query":"site:threads.com ByteDance \"TRAE\" Electron AI IDE OR Doubao Lynx; site:threads.net \"ByteDance\" \"Doubao\" Lynx OR React OR Flutter","result":"Сниппеты: анонс доклада TRAE SOLO и публикация о verl. Конкретное применение verl подтверждено отдельно на сайте Seed."},
+    {"channel":"Reddit","query":"site:reddit.com ByteDance TRAE IDE Electron VS Code fork","result":"API вернул 404; веб-поиск нашёл пользовательские гипотезы о движке и интерфейсе TRAE. Подтверждения авторства инженеров нет."},
+    {"channel":"Hacker News","query":"site:news.ycombinator.com ByteDance TRAE Electron IDE","result":"Обсуждение стороннего анализа телеметрии не доказывает устройство текущей версии IDE."},
+    {"channel":"Bluesky","query":"site:bsky.app ByteDance Doubao inference vLLM TRAE Electron","result":"Нашлись обсуждения стоимости инференса, но не данные команды о движке."},
+    {"channel":"LinkedIn","query":"site:linkedin.com ByteDance Seed serving SGLang vLLM production Doubao","result":"Резервный поиск дал профили и обзоры. Отдельный запрос про SGLang нашёл пересказ про внутреннюю обработку текстов, без надёжной привязки к Seed."},
+    {"channel":"YouTube","query":"site:youtube.com \"Gary Qi\" \"TRAE\" DeepLearning AI Dev 25 architecture agent","result":"Сниппет подтверждает доклад о дизайне TRAE SOLO, но не содержит названия библиотеки клиента. Также найден доклад Seed о verl на Ray Summit."},
+    {"channel":"Подкасты и лекции","query":"podcast ByteDance Seed inference SGLang production Doubao internal","result":"Вместо подкаста найдены слайды о системах обучения и вторичное сообщение о SGLang."},
+    {"channel":"Zhihu","query":"site:zhihu.com 字节跳动 豆包 客户端 跨端 技术分享 Lynx Flutter KMP","result":"Сторонние разборы телефона Doubao и кроссплатформенных фреймворков не доказывают выбор команды."},
+    {"channel":"WeChat","query":"site:mp.weixin.qq.com 豆包 客户端 跨端 架构 Lynx 字节跳动技术团队","result":"Нашлись обзоры Doubao Work и Coze Studio, но нет первичного подтверждения Lynx."},
+    {"channel":"Weibo","query":"site:weibo.com 字节跳动 豆包 APP 客户端 技术栈 Lynx","result":"Обсуждения мобильного помощника, без данных инженеров об интерфейсе."},
+    {"channel":"Bilibili","query":"site:bilibili.com 字节跳动 豆包 客户端 技术架构 跨端 KMP Lynx","result":"Описание выступления про Eino повторяет уже известную привязку к Doubao и Coze."},
+    {"channel":"V2EX","query":"site:v2ex.com 豆包 字节 桌面端 Electron 客户端","result":"Есть жалобы на производительность и обсуждение Feishu и неофициальных клиентов; стек Doubao из них не следует."},
+    {"channel":"掘金","query":"site:juejin.cn 字节跳动 豆包 客户端 跨端 KMP Lynx 实践","result":"Обзоры ReactLynx описывают другие продукты, не внедрение в Doubao."},
+    {"channel":"InfoQ / QCon","query":"site:infoq.cn 豆包 字节跳动 跨端 技术实践 豆包App 客户端","result":"Найден анонс доклада про Supabase и Doubao. Текст QCon недоступен: ошибка web_fetch и тайм-аут HTTPS. Подробности о Coze проверены в статье Volcengine."},
+    {"channel":"ByteDance Jobs","query":"site:jobs.bytedance.com \"豆包\" \"Electron\" 浏览器 团队 Chromium 桌面端","result":"Вакансия Seed Desktop OS называет несколько продуктов, но Electron, Qt и Tauri перечислены как желательный опыт."},
+    {"channel":"ByteDance Seed","query":"site:bytedance.com \"豆包\" 推理框架 verl 应用 训练 使用 豆包模型","result":"Проверены оригинальные публикации команды о prefill и RL в Doubao-1.5-pro, а также о применении VeOmni в UI-TARS-1.5."},
+    {"channel":"Doubao","query":"site:doubao.com \"SDK\" \"豆包\" 第三方 信息共享 移动 SDK 崩溃 推送","result":"В открытом перечне SDK для актуальной версии проверены сценарии навигации и доставки уведомлений. Страницы про AppFunctions вернули HTTP 400."},
+    {"channel":"TRAE Docs","query":"site:trae.ai Electron version electron chromium desktop issue","result":"Проверены разделы о проблемах с производительностью и лицензиях. Текст диагностики связывает зависание окна с графическим модулем Chromium."},
+    {"channel":"Форум TRAE CN","query":"site:trae.cn \"Electron\" \"TRAE\" 官方 团队 Electron 版本 渲染","result":"Отчёты пользователей содержат версии среды выполнения, но не являются заявлением команды."},
+    {"channel":"Volcengine","query":"site:volcengine.com \"豆包\" \"TRAE\" Supabase 数据库 PostgreSQL 内部 应用生成 实践","result":"Прочитано описание автоматического создания экземпляров для проектов 扣子编程; инструкции по ручному подключению не учитывались."},
+    {"channel":"Coze","query":"site:coze.cn \"扣子编程\" 自动 创建 数据库 Supabase 实例","result":"В выдаче есть пользовательское описание поставляемой среды, но название конкретного сервиса установлено по публикации Volcengine."},
+    {"channel":"Feishu","query":"site:feishu.cn \"飞书 Office SDK\" 开发者 第三方 接入 飞书Office SDK","result":"Страница раскрытия данных подтверждает интеграцию с Doubao, но не доступность самого Office SDK другим компаниям."},
+    {"channel":"Flutter 中国","query":"site:docs.flutter.cn/posts/flutter-bytedance-dev-story Coze 虚拟 办公","result":"Сниппет описывает одноимённый виртуальный офис, а не платформу ИИ. Прямой запрос вернул HTTP 403."},
+    {"channel":"GitHub","query":"coze-dev/coze-loop git/trees/v1.5.1?recursive=1; site:github.com/bytedance/UI-TARS-desktop \"Electron\" desktop architecture React Electron NutJS agent","result":"Проверены релиз и исходники Coze Loop, включая драйвер ClickHouse и запись трассировок. Для UI-TARS Desktop выдача указывает на архивирование. В issue KubeAI повторяется чужой пересказ про SGLang."},
+    {"channel":"vLLM Blog","query":"AIBrix deployments ByteDance production vLLM \"ByteDance\" blog site:aibrix.ai OR site:bytedance.com OR site:arxiv.org OR site:github.com","result":"По найденной публикации команды AIBrix проверено реальное внедрение в ByteDance."},
+    {"channel":"arXiv","query":"site:arxiv.org \"Seed-Thinking\" verl Ray ByteDance RL framework system training","result":"Проверен раздел 5.2 Seed1.5-Thinking о CUDA при обучении. В изученных публикациях о масштабировании не установлена связь SGLang с выдачей Doubao."}
+  ],
+  "leads": [
+    {"url":"https://x.com/vllm_project/status/1893087260519588127","claim":"Проект vLLM принял AIBrix, разработанный ByteDance.","reason":"Автор и текст проверены через oEmbed. О самом применении внутри компании сообщает не этот анонс, а статья команды AIBrix в блоге vLLM."},
+    {"url":"https://threads.com/@deeplearningai/post/DRhmhD4kRV-/at-ai-dev-gary-qi-gave-an-inside-look-at-trae-the-ai-ide-from-byte-dance-and","claim":"На AI Dev 25 команда TRAE рассказала о проектировании TRAE SOLO.","reason":"Только сниппет Threads. Поиск нашёл запись доклада https://youtube.com/watch?v=Grb1qIYnsi8, но не доказательство выбора клиентского фреймворка."},
+    {"url":"https://reddit.com/r/cursor/comments/1i7fibp/have_you_tried_trae_bytedances_new_vscodebased_ai","claim":"Пользователи предположили, что TRAE применяет Noria UI, как другой редактор.","reason":"Только сниппет и внешнее сходство. Журнал TRAE подтверждает ядро VS Code, документация — графический модуль Chromium, но не Noria UI."},
+    {"url":"https://forum.trae.cn/t/topic/180081","claim":"В сведениях о среде TRAE CN для macOS указаны Electron и Node.js.","reason":"Только сниппет пользовательского отчёта. Упоминание Electron в официальном перечне лицензий не устанавливает роль или версию во всех сборках."},
+    {"url":"https://bilibili.com/video/BV186Z7YQEhU","claim":"Доклад про Eino называет Doubao и Coze среди пользователей фреймворка.","reason":"Только сниппет; подтверждение CloudWeGo уже есть в первом раунде, конкретные сервисы не названы."},
+    {"url":"https://linkedin.com/posts/philipp-schmid-a6a2bb196_what-is-sglang-and-why-does-it-matter-sglang-activity-7296907885588959232-BylZ","claim":"SGLang обслуживает значительную часть внутренних задач обработки текста ByteDance.","reason":"Только сниппет стороннего пересказа. Повтор в https://github.com/kubeai-project/kubeai/issues/413 не независимое подтверждение; нет привязки к Doubao или Seed."},
+    {"url":"https://qcon.infoq.cn/2026/shanghai/presentation/7269","claim":"Supabase задействован при генерации приложений в Doubao и в сценариях TRAE.","reason":"Только сниппет программы QCon. Volcengine перечисляет обе платформы среди пользователей, но показывает автоматизацию по шагам лишь для 扣子编程."},
+    {"url":"https://o.doubao.com/APP_Docs/overview","claim":"Мобильный помощник Doubao вызывает локальные функции приложений Android через Google AppFunctions.","reason":"Только сниппеты официальной документации. HTML и Markdown вернули HTTP 400 при прямой проверке."},
+    {"url":"https://docs.flutter.cn/posts/flutter-bytedance-dev-story","claim":"Flutter используется в продукте ByteDance под названием Coze.","reason":"Только сниппет: речь о виртуальном рабочем пространстве для команд, а не о платформе создания ИИ-агентов. Переносить стек между ними нельзя."},
+    {"url":"https://www.feishu.cn/office-sdk-data-sharing","claim":"Мобильное приложение Doubao интегрирует Feishu Office SDK.","reason":"Подтверждено полными перечнями Feishu и Doubao. Не найдено документированного способа для стороннего разработчика получить именно этот SDK."}
+  ]
+}

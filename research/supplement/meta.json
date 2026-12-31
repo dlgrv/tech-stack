@@ -1,0 +1,168 @@
+{
+  "company": "Meta",
+  "sources": [
+    {
+      "url": "https://developer.android.com/static/events/dev-summit/talks/lessons-from-whatsapps-wear-os-journey.txt",
+      "title": "Lessons from WhatsApp's Wear OS journey",
+      "date": "2026-10-30",
+      "uses": [
+        {
+          "product": "WhatsApp",
+          "component": "Библиотека клиентской логики",
+          "platform": "Wear OS",
+          "tech": [
+            "Kotlin Flow"
+          ],
+          "purpose": "Предоставлять приложению для часов доступ к общей с Android-телефоном логике WhatsApp через потоки данных, не подключая телефонный интерфейс.",
+          "status": "documented",
+          "evidence": "uses Kotlin flows as its API"
+        },
+        {
+          "product": "WhatsApp",
+          "component": "Список сообщений",
+          "platform": "Wear OS",
+          "tech": [
+            "Jetpack Compose",
+            "Material 3",
+            "TransformingLazyColumn"
+          ],
+          "purpose": "Сужать карточки сообщений у краёв круглого экрана при прокрутке, не применяя преобразование повторно к текстовому блоку внутри карточки.",
+          "status": "documented",
+          "evidence": "Rows transform so the circular bezel doesn't cut them off."
+        },
+        {
+          "product": "WhatsApp",
+          "component": "Уведомления о сообщениях",
+          "platform": "Wear OS",
+          "tech": [
+            "BridgingManager"
+          ],
+          "purpose": "Отключать дублирование уведомлений телефона после входа в приложение на часах и включать его снова после выхода.",
+          "status": "documented",
+          "evidence": "So we set it at runtime using a `BridgingManager`."
+        }
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2025/10/01/android/accelerating-our-android-apps-with-baseline-profiles/",
+      "title": "Accelerating our Android apps with Baseline Profiles",
+      "date": "2025-10-01",
+      "uses": [
+        {
+          "product": "Facebook",
+          "component": "Прокрутка ленты",
+          "platform": "Android",
+          "tech": [
+            "Baseline Profiles"
+          ],
+          "purpose": "Заранее оптимизировать код, используемый при прокрутке ленты новостей Facebook.",
+          "status": "documented",
+          "evidence": "Interactions we have optimized with Baseline Profiles include newsfeed scrolling in Facebook and Instagram"
+        },
+        {
+          "product": "Messenger",
+          "component": "Переход к переписке",
+          "platform": "Android",
+          "tech": [
+            "Baseline Profiles"
+          ],
+          "purpose": "Ускорять открытие отдельного чата из списка переписок в Messenger.",
+          "status": "documented",
+          "evidence": "navigation from thread lists to thread views in Messenger"
+        },
+        {
+          "product": "Instagram",
+          "component": "Входящие сообщения Direct",
+          "platform": "Android",
+          "tech": [
+            "Baseline Profiles"
+          ],
+          "purpose": "Снижать задержку при переходе из списка входящих сообщений Direct к конкретному диалогу.",
+          "status": "documented",
+          "evidence": "navigation from thread lists to thread views in Messenger and Instagram’s direct messages inbox"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2512.05314v1",
+      "title": "WhatsCode: Large-Scale GenAI Deployment for Developer Efficiency at WhatsApp",
+      "date": "2025-12-04",
+      "uses": [
+        {
+          "product": "WhatsApp",
+          "component": "Код приложения",
+          "platform": "Android",
+          "tech": [
+            "Java",
+            "Kotlin"
+          ],
+          "purpose": "Разрабатывать Android-клиент в отдельной части монорепозитория.",
+          "status": "documented",
+          "evidence": "for Android (Java/Kotlin)"
+        },
+        {
+          "product": "WhatsApp",
+          "component": "Код приложения",
+          "platform": "iOS",
+          "tech": [
+            "Swift",
+            "Objective-C"
+          ],
+          "purpose": "Разрабатывать iOS-клиент на двух языках.",
+          "status": "documented",
+          "evidence": "iOS (Swift/Objective-C)"
+        },
+        {
+          "product": "WhatsApp",
+          "component": "Код веб-клиента",
+          "platform": "Web",
+          "tech": [
+            "JavaScript",
+            "Flow"
+          ],
+          "purpose": "Разрабатывать и типизировать код веб-клиента.",
+          "status": "documented",
+          "evidence": "Web (JavaScript/Flow)"
+        },
+        {
+          "product": "WhatsApp",
+          "component": "Серверная кодовая база",
+          "platform": "Backend",
+          "tech": [
+            "Erlang",
+            "Hack",
+            "C++"
+          ],
+          "purpose": "Реализовывать серверные компоненты. Разбивка языков по конкретным службам не приведена.",
+          "status": "documented",
+          "evidence": "server components (Erlang/Hack/C++)."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2612.21445v1",
+      "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+      "date": "2026-12-14",
+      "uses": [
+        {
+          "product": "WhatsApp",
+          "component": "Общее хранилище «ключ — значение»",
+          "platform": "Backend",
+          "tech": [
+            "Erlang",
+            "Raft",
+            "RocksDB"
+          ],
+          "purpose": "Хранить данные во внутренней системе, общей для ряда сервисов. Тип хранимых данных не уточняется.",
+          "status": "documented",
+          "evidence": "an internal Erlang key-value store built on Raft [3] and RocksDB [4]"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В докладе WhatsApp описан клиент для Wear OS, а не интерфейс приложения на телефоне. Движок локальной базы часов не назван. Dagger использован в примерах вместо собственной системы внедрения зависимостей.",
+    "Оптимизация прокрутки через Baseline Profiles не указывает, какой фреймворк отрисовывает ленту Facebook для Android.",
+    "В статье 2026 года сказано, что большинство сервисов написано на Erlang. Общее хранилище на Raft и RocksDB не идентифицировано как база переписки, а языки не распределены по службам доставки сообщений."
+  ]
+}

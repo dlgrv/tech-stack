@@ -1,0 +1,166 @@
+{
+  "company": "Meta",
+  "sources": [
+    {
+      "url": "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads/",
+      "title": "How Meta built the infrastructure for Threads",
+      "date": "2023-12-19",
+      "uses": [
+        {"product":"Threads","component":"Социальный граф","platform":"Backend","tech":["TAO","MySQL"],"purpose":"Хранить публикации и ответы как часть социального графа в TAO поверх MySQL.","status":"documented","evidence":"TAO, backed by MySQL, is used for our social graph storage"},
+        {"product":"Threads","component":"Лента","platform":"Backend","tech":["ZippyDB"],"purpose":"Хранить состояние ленты и данные для ранжирования в распределённой базе ключей и значений.","status":"documented","evidence":"is used for counters, feed ranking/state, and search"},
+        {"product":"Threads","component":"Подписки при регистрации","platform":"Backend","tech":["XFaaS"],"purpose":"В фоновом режиме оформлять выбранные пользователем подписки на те же аккаунты, что и в Instagram, не задерживая регистрацию.","status":"documented","evidence":"follow the same social graph in Threads is conducted via Async"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2024/10/02/android/react-at-meta-connect-2024/",
+      "title": "React at Meta Connect 2024",
+      "date": "2024-10-02",
+      "uses": [
+        {"product":"Instagram","component":"Просмотр публикаций","platform":"Meta Quest","tech":["React Native"],"purpose":"Анимировать переход из ленты к полноэкранному видео с комментариями и перелистывание фотографий жестами.","status":"documented","evidence":"On Instagram, React Native enabled our teams to build rich animations and novel interactions"},
+        {"product":"Facebook","component":"Интерфейс ленты","platform":"Meta Quest","tech":["React Native","StyleX","React Strict DOM"],"purpose":"Повторно использовать код ленты Facebook.com в приложении смешанной реальности.","status":"documented","evidence":"Some of these code sharing technologies include our Meta open source projects like StyleX"},
+        {"product":"Meta Horizon","component":"Навигация","platform":"Mobile","tech":["Relay","GraphQL"],"purpose":"Запрашивать данные следующего экрана при нажатии кнопки перехода, не дожидаясь отрисовки компонента.","status":"documented","evidence":"Relay, our GraphQL library, made it easy for our teams to move that network fetch"},
+        {"product":"Meta Horizon Store","component":"Spotlight","platform":"Web","tech":["StyleX","React Strict DOM"],"purpose":"Использовать общую реализацию блока Spotlight в веб-магазине и в смешанной реальности.","status":"documented","evidence":"using StyleX, which in combination with React Strict DOM, has enabled them to reuse"},
+        {"product":"Meta Spatial Editor","component":"Панели редактирования сцены","platform":"Desktop","tech":["React Native","C++"],"purpose":"Передавать изменения свойств из панелей редактора в трёхмерный рендерер через C++.","status":"documented","evidence":"which then communicate with the 3D renderer via C++"},
+        {"product":"Meta Spatial Editor","component":"Экспорт сцен","platform":"Desktop","tech":["glTF"],"purpose":"Экспортировать собранные в редакторе трёхмерные композиции в Meta Spatial SDK.","status":"documented","evidence":"export them, using the glTF standard, into Meta Spatial SDK"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2024/06/11/core-infra/mobileconfig-meta-mixed-reality-mr/",
+      "title": "Unlocking the power of mixed reality devices with MobileConfig",
+      "date": "2024-06-11",
+      "uses": [
+        {"product":"Meta Quest","component":"MobileConfigService","platform":"Android","tech":["MobileConfig"],"purpose":"Централизовать запросы настроек приложений в одной службе гарнитуры для согласованного проведения экспериментов.","status":"documented","evidence":"We centralized all configuration requests through a single Android service (MobileConfigService)"},
+        {"product":"Ray-Ban Meta","component":"Конфигурация микроконтроллеров","platform":"Embedded","tech":["IPC","SPI"],"purpose":"Синхронизировать значения параметров между аппаратными компонентами умных очков.","status":"documented","evidence":"such as IPC and SPI, to sync configuration values to the various components"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app/",
+      "title": "Threads: The inside story of Meta’s newest social app",
+      "date": "2023-09-07",
+      "uses": [
+        {"product":"Threads","component":"Серверная логика","platform":"Backend","tech":["Python","Django"],"purpose":"Использовать существующие модели данных и бизнес-логику Instagram при запуске Threads.","status":"documented","evidence":"Instagram uses Python (Django) for its backend. By using the same backend for Threads"},
+        {"product":"Threads","component":"Мобильный клиент","platform":"iOS","tech":["Swift"],"purpose":"Реализовать основную часть первой версии приложения Threads для iPhone.","status":"documented","evidence":"The Threads mobile apps themselves were built primarily with Swift on iOS"},
+        {"product":"Threads","component":"Мобильный интерфейс","platform":"Android","tech":["Jetpack Compose"],"purpose":"Построить основной интерфейс Android-приложения к запуску Threads.","status":"documented","evidence":"built primarily with Swift on iOS, and Jetpack Compose on Android"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2020/03/02/data-infrastructure/messenger/",
+      "title": "Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app",
+      "date": "2020-03-02",
+      "uses": [
+        {"product":"Messenger","component":"Список контактов","platform":"iOS","tech":["SQLite"],"purpose":"Определять через таблицы базы данных состав блоков единого шаблона вместо десятков разных экранов контактов.","status":"documented","evidence":"reusing the UI with dynamic templates powered by SQLite"},
+        {"product":"Messenger","component":"Локальные данные","platform":"iOS","tech":["SQLite"],"purpose":"Обрабатывать запросы и транзакции в общей клиентской базе вместо отдельных кешей для каждой функции.","status":"documented","evidence":"All the caching, filtering, transactions, and queries are all done in SQLite."},
+        {"product":"Messenger","component":"Синхронизация данных","platform":"iOS","tech":["MSYS"],"purpose":"Координировать доступ к базе при синхронизации, включая отложенные изменения и повторные попытки.","status":"documented","evidence":"we built a platform (MSYS) to orchestrate all access to the database"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2026/06/22/video-engineering/adopting-av1-for-real-time-communication-rtc-meta/",
+      "title": "Adopting AV1 for Real-Time Communication (RTC) at Scale",
+      "date": "2026-06-22",
+      "uses": [
+        {"product":"WhatsApp","component":"Видеозвонки","platform":"Mobile","tech":["AV1"],"purpose":"Кодировать или декодировать видео при звонках в зависимости от возможностей устройства; поддержка приёма AV1 не означает отправку в AV1.","status":"documented","evidence":"mobile devices in Meta Real-Time Communication (RTC) applications such as Messenger and WhatsApp"},
+        {"product":"Messenger","component":"Видеозвонки","platform":"Android","tech":["AV1"],"purpose":"Передавать более чёткое изображение при ограниченной пропускной способности канала видеозвонка.","status":"documented","evidence":"we enabled AV1 in the Messenger app and conducted a side-by-side comparison"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2024/06/13/web/mlow-metas-low-bitrate-audio-codec/",
+      "title": "MLow: Meta’s low bitrate audio codec",
+      "date": "2024-06-13",
+      "uses": [
+        {"product":"WhatsApp","component":"Звук в звонках","platform":null,"tech":["MLow"],"purpose":"Постепенно внедрять кодек для передачи речи при низком битрейте, в том числе на маломощных устройствах.","status":"documented","evidence":"and are actively rolling it out on WhatsApp"},
+        {"product":"Messenger","component":"Звук в звонках","platform":null,"tech":["MLow"],"purpose":"Кодировать звук звонков при ограниченной пропускной способности сети.","status":"documented","evidence":"We have already fully launched MLow to all Instagram and Messenger calls"},
+        {"product":"Instagram","component":"Звук в звонках","platform":null,"tech":["MLow"],"purpose":"Сохранять качество речи в звонках при низком битрейте.","status":"documented","evidence":"We have already fully launched MLow to all Instagram and Messenger calls"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2025/07/28/android/executorch-on-device-ml-meta-family-of-apps/",
+      "title": "Accelerating on-device ML on Meta’s family of apps with ExecuTorch",
+      "date": "2025-07-28",
+      "uses": [
+        {"product":"Instagram","component":"Cutouts","platform":"Mobile","tech":["ExecuTorch","SqueezeSAM"],"purpose":"Выделять объекты на фото и видео прямо на устройстве для создания стикеров в Reels и Stories.","status":"documented","evidence":"We migrated the Cutouts feature in Instagram to run with ExecuTorch by enabling SqueezeSAM"},
+        {"product":"WhatsApp","component":"Видеозвонки","platform":"Mobile","tech":["ExecuTorch"],"purpose":"Оценивать доступную пропускную способность сети на устройстве, чтобы подстраивать качество видео во время звонка.","status":"documented","evidence":"By leveraging ExecuTorch, we have observed improvements for the bandwidth estimation models"},
+        {"product":"Messenger","component":"Определение языка","platform":"Mobile","tech":["ExecuTorch"],"purpose":"Определять язык текста сообщения на устройстве, например для последующего перевода.","status":"documented","evidence":"With ExecuTorch, on-device LID is significantly faster and conserves server and network capacity."},
+        {"product":"Facebook","component":"Stories","platform":"Mobile","tech":["ExecuTorch","SceneX"],"purpose":"Предлагать фоновую музыку для истории на основе анализа изображения на устройстве.","status":"documented","evidence":"Shifting SceneX to ExecuTorch now allows it to enhance people’s Facebook Stories by suggesting background"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/",
+      "title": "Scaling the Instagram Explore recommendations system",
+      "date": "2023-08-09",
+      "uses": [
+        {"product":"Instagram","component":"Explore: отбор кандидатов","platform":"Backend","tech":["Two-tower network"],"purpose":"Независимо вычислять и кешировать векторные представления пользователя и публикаций для подбора рекомендаций.","status":"documented","evidence":"The Two Tower model consists of two separate neural networks"},
+        {"product":"Instagram","component":"Explore: второй этап ранжирования","platform":"Backend","tech":["MTML"],"purpose":"Предсказывать вероятность клика, отметки «Нравится» и других реакций для лучших кандидатов первого этапа.","status":"documented","evidence":"predicts the probability of different engagement events (click, like, etc.) using the multi-task multi label"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2024/08/14/production-engineering/how-meta-animates-ai-generated-images-at-scale/",
+      "title": "How Meta animates AI-generated images at scale",
+      "date": "2024-08-14",
+      "uses": [
+        {"product":"Meta AI","component":"Animate","platform":"Backend","tech":["TorchScript"],"purpose":"Выполнять инференс для анимации изображений до перехода на решение на базе PyTorch 2.0.","status":"historical","evidence":"migrated all of our media inference from TorchScript to use a PyTorch 2.0-based solution"},
+        {"product":"Meta AI","component":"Animate","platform":"Backend","tech":["PyTorch"],"purpose":"Оптимизировать отдельные компоненты модели генерации анимаций с помощью компиляции в PyTorch 2.0.","status":"documented","evidence":"optimize model components at a more granular level with pytorch.compile at the component level"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2024/05/22/data-infrastructure/composable-data-management-at-meta/",
+      "title": "Composable data management at Meta",
+      "date": "2024-05-22",
+      "uses": [
+        {"product":null,"component":"Prestissimo","platform":"Backend","tech":["Presto","Velox"],"purpose":"Ускорять выполнение производственных запросов Presto за счёт векторизованной обработки данных в движке Velox.","status":"documented","evidence":"in our Velox integration with Presto (a project cleverly named “Prestissimo”)"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2018/01/31/android/improving-android-video-on-news-feed-with-litho/",
+      "title": "Improving Android video on News Feed with Litho",
+      "date": "2018-01-31",
+      "uses": [
+        {"product":"Facebook","component":"News Feed: видео","platform":"Android","tech":["Litho"],"purpose":"Асинхронно рассчитывать разметку и повторно использовать компоненты видеоплеера для плавной прокрутки ленты.","status":"documented","evidence":"We recently finished migrating News Feed on Android to be powered by Litho"}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2023/08/15/developer-tools/immortal-objects-for-python-instagram-meta/",
+      "title": "Introducing Immortal Objects for Python",
+      "date": "2023-08-15",
+      "uses": [
+        {"product":"Instagram","component":"Обработка запросов","platform":"Backend","tech":["Python","Django","asyncio"],"purpose":"Обрабатывать запросы в нескольких серверных процессах Django, используя asyncio для конкурентной работы внутри каждого процесса.","status":"documented","evidence":"we rely on a multi-process architecture along with asyncio for per-process concurrency"},
+        {"product":"Instagram","component":"Управление памятью серверных процессов","platform":"Backend","tech":["Python"],"purpose":"Сократить копирование общих страниц памяти при записи с помощью объектов Python, счётчики ссылок которых не изменяются.","status":"documented","evidence":"Through immortal objects, we managed to greatly reduce private memory by increasing shared memory usage."}
+      ]
+    },
+    {
+      "url": "https://engineering.fb.com/2021/08/06/core-infra/zippydb/",
+      "title": "How we built a general purpose key value store for Facebook with ZippyDB",
+      "date": "2021-08-06",
+      "uses": [
+        {"product":null,"component":"ZippyDB: локальное хранение","platform":"Backend","tech":["RocksDB"],"purpose":"Хранить пары ключ–значение в базовом движке распределённой базы ZippyDB.","status":"documented","evidence":"ZippyDB uses RocksDB as the underlying storage engine."},
+        {"product":null,"component":"ZippyDB: репликация","platform":"Backend","tech":["Data Shuttle","Multi-Paxos"],"purpose":"Синхронно реплицировать данные шарда между участниками кворума.","status":"documented","evidence":"Data Shuttle uses Multi-Paxos to synchronously replicate data to all replicas in the global scope"},
+        {"product":null,"component":"ZippyDB: конфигурация","platform":"Backend","tech":["ZooKeeper"],"purpose":"Поддерживать распределённую службу конфигурации хранилища ZippyDB.","status":"documented","evidence":"distributed configuration service (built on ZooKeeper)"},
+        {"product":null,"component":"ZippyDB: размещение данных","platform":"Backend","tech":["Shard Manager"],"purpose":"Управлять размещением шардов ZippyDB по серверам.","status":"documented","evidence":"our existing shard management (Shard Manager)"}
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2407.21783v2",
+      "title": "The Llama 3 Herd of Models",
+      "date": "2024-08-15",
+      "uses": [
+        {"product":"Llama 3","component":"Предобучение 405B","platform":"GPU","tech":["NVIDIA H100","Grand Teton"],"purpose":"Распределять обучение модели с 405 млрд параметров между серверами Grand Teton с суммарным числом ускорителей до 16 тысяч.","status":"documented","evidence":"405B is trained on up to 16K H100 GPUs"},
+        {"product":"Llama 3","component":"Параллелизм по данным","platform":"GPU","tech":["FSDP"],"purpose":"Распределять состояния оптимизатора и градиенты между ускорителями при обучении.","status":"documented","evidence":"Our use of FSDP for Llama 3 shards optimizer states and gradients"},
+        {"product":"Llama 3","component":"Коллективные операции","platform":"GPU","tech":["NCCLX"],"purpose":"Выполнять коллективный обмен данными между ускорителями при обучении через собственную версию библиотеки NVIDIA NCCL.","status":"documented","evidence":"based on a fork of Nvidia’s NCCL library, called NCCLX"},
+        {"product":"Llama 3","component":"Диагностика обучения","platform":"GPU","tech":["PyTorch","NCCL Flight Recorder"],"purpose":"Записывать метаданные коллективных операций и стеки вызовов для поиска причин зависаний при распределённом обучении.","status":"documented","evidence":"We extensively use PyTorch’s built-in NCCL flight recorder"}
+      ]
+    },
+    {
+      "url": "https://atscaleconference.com/calling-relay-infrastructure-at-whatsapp-scale/",
+      "title": "Calling Relay Infrastructure at WhatsApp scale",
+      "date": "2024-02-26",
+      "uses": [
+        {"product":"WhatsApp","component":"Ретрансляция звонков","platform":"Backend","tech":["WASP"],"purpose":"Обеспечивать обмен клиента с ретранслятором звонков через один порт, оставляя отслеживание состояния соединения на устройстве.","status":"documented","evidence":"WASP uses just one port for all network communication"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Для WhatsApp подтверждены технологии звонков, но не язык и базы данных серверов доставки сообщений. Репозитории инструментов Erlang сами по себе не доказывают его применение в этих серверах.",
+    "В статье об Instagram Explore FAISS и HNSW названы примерами для поиска ближайших соседей, а не подтверждённой реализацией сервиса.",
+    "Реализация ленты Facebook на Android и архитектура Messenger для iOS описаны на 2018 и 2020 годы соответственно; сохранение этих решений в последних версиях не проверено.",
+    "Состав общей инфраструктуры ZippyDB и Presto не переносился автоматически на отдельные продукты. Для Quest подтверждены управление конфигурацией и отдельные приложения, но не весь стек ОС."
+  ]
+}

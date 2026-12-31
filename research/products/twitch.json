@@ -1,0 +1,285 @@
+{
+  "company": "Twitch",
+  "sources": [
+    {
+      "url": "https://blog.twitch.tv/en/2022/04/26/ingesting-live-video-streams-at-global-scale/",
+      "title": "Ingesting Live Video Streams at Global Scale",
+      "date": "2022-04-26",
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Приём видеопотоков в точках присутствия",
+          "platform": null,
+          "tech": ["HAProxy"],
+          "purpose": "Принимать потоки стримеров и пересылать их в заранее заданный центр обработки до перехода на Intelligest.",
+          "status": "historical",
+          "evidence": "we decided to revamp software architecture in our PoPs and completely retire HAProxy"
+        },
+        {
+          "product": "Twitch",
+          "component": "Intelligest Routing Service",
+          "platform": null,
+          "tech": ["AWS"],
+          "purpose": "Выбирать центр обработки для входящего потока с учётом доступных вычислительных ресурсов и загрузки магистральной сети.",
+          "status": "documented",
+          "evidence": "Intelligest Routing Service (IRS) running in AWS"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2023/09/28/twitch-state-of-engineering-2023/",
+      "title": "Twitch State of Engineering 2023",
+      "date": "2023-09-28",
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Транскодирование прямых трансляций",
+          "platform": null,
+          "tech": ["RTMP", "HLS"],
+          "purpose": "Преобразовывать входящий поток стримера в варианты с разным разрешением и битрейтом для воспроизведения при разной скорости соединения.",
+          "status": "documented",
+          "evidence": "(RTMP) stream from the creator, and turns it into an HLS-compliant stream"
+        },
+        {
+          "product": "Twitch",
+          "component": "Поиск трансляций, каналов, категорий и видео",
+          "platform": "Backend",
+          "tech": ["Amazon OpenSearch Service"],
+          "purpose": "Отбирать совпадения по словам запроса перед повторным ранжированием моделью.",
+          "status": "documented",
+          "evidence": "The retrieval system is built using Amazon OpenSearch service"
+        },
+        {
+          "product": "Twitch",
+          "component": "Персональные рекомендации каналов",
+          "platform": "Backend",
+          "tech": ["Apache Airflow"],
+          "purpose": "Управлять обучением и развёртыванием моделей через внутренний фреймворк на основе Airflow.",
+          "status": "documented",
+          "evidence": "we utilize our own framework which leverages Apache Airflow"
+        },
+        {
+          "product": "Twitch",
+          "component": "Веб-клиент Twilight",
+          "platform": "Web",
+          "tech": ["TypeScript", "React"],
+          "purpose": "Строить интерфейс настольной веб-версии Twitch, включая страницы каналов.",
+          "status": "documented",
+          "evidence": "Similar to Twilight, these applications are based on TypeScript and React"
+        },
+        {
+          "product": "Twitch",
+          "component": "Приложения Tachyon",
+          "platform": "Web",
+          "tech": ["TypeScript", "React"],
+          "purpose": "Разрабатывать веб-приложения Twitch, включая мобильную версию сайта, на основе общих пакетов монорепозитория.",
+          "status": "documented",
+          "evidence": "these applications are based on TypeScript and React"
+        },
+        {
+          "product": "Twitch",
+          "component": "Starshot",
+          "platform": "Smart TV и консоли",
+          "tech": ["React Native"],
+          "purpose": "Разрабатывать единый набор приложений для телевизоров Samsung и LG и консоли Nintendo Switch.",
+          "status": "documented",
+          "evidence": "Starshot living room platform, which adds React Native into the mix"
+        },
+        {
+          "product": "Twitch",
+          "component": "Нативное приложение",
+          "platform": "Android",
+          "tech": ["Kotlin"],
+          "purpose": "Реализовать основную часть клиентского кода приложения Twitch для Android.",
+          "status": "documented",
+          "evidence": "Our Android codebase is mostly written in Kotlin"
+        },
+        {
+          "product": "Twitch",
+          "component": "Нативное приложение",
+          "platform": "iOS",
+          "tech": ["Swift"],
+          "purpose": "Реализовать почти весь клиентский код приложения Twitch для iOS.",
+          "status": "documented",
+          "evidence": "our iOS codebase is written almost entirely in Swift"
+        },
+        {
+          "product": "Twitch EventSub",
+          "component": "Хранилище подписок",
+          "platform": null,
+          "tech": ["Amazon DynamoDB"],
+          "purpose": "Хранить адреса доставки уведомлений и другие метаданные подписок сторонних приложений.",
+          "status": "documented",
+          "evidence": "this information, along with other metadata, is stored in Amazon DynamoDB"
+        },
+        {
+          "product": "Twitch EventSub",
+          "component": "Очередь уведомлений",
+          "platform": null,
+          "tech": ["Amazon SQS"],
+          "purpose": "Асинхронно передавать уведомления диспетчеру, который рассылает их подписчикам.",
+          "status": "documented",
+          "evidence": "sent asynchronously to a Dispatcher via an Amazon SQS queue"
+        },
+        {
+          "product": null,
+          "component": "Tahoe",
+          "platform": null,
+          "tech": ["Amazon S3"],
+          "purpose": "Хранить аналитические данные после преобразования в центральном сервисе пакетной загрузки.",
+          "status": "documented",
+          "evidence": "a central batch-ingestion API, which transforms and stores data in Amazon S3"
+        },
+        {
+          "product": null,
+          "component": "Tahoe",
+          "platform": null,
+          "tech": ["Amazon Redshift", "AWS Glue Data Catalog", "Amazon Redshift Spectrum"],
+          "purpose": "Дать командам отдельные кластеры для запросов к общему хранилищу аналитических данных.",
+          "status": "documented",
+          "evidence": "query this data via AWS Glue Data Catalog and Amazon Redshift Spectrum"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2024/01/08/introducing-the-enhanced-broadcasting-beta/",
+      "title": "Introducing the Enhanced Broadcasting Beta",
+      "date": "2024-01-08",
+      "uses": [
+        {
+          "product": "Twitch Enhanced Broadcasting",
+          "component": "Локальное кодирование в бета-версии",
+          "platform": "Desktop",
+          "tech": ["NVIDIA GeForce RTX"],
+          "purpose": "Кодировать трансляцию сразу в нескольких разрешениях на видеокарте стримера.",
+          "status": "documented",
+          "evidence": "dedicated encoders on NVIDIA GeForce RTX GPUs"
+        },
+        {
+          "product": "Twitch Enhanced Broadcasting",
+          "component": "Автонастройка трансляции в бета-версии",
+          "platform": "Desktop",
+          "tech": ["OBS Studio"],
+          "purpose": "Автоматически подбирать настройки трансляции по производительности компьютера и скорости исходящего соединения.",
+          "status": "documented",
+          "evidence": "an automatic configuration option for OBS that will optimize your settings"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2026/06/17/introducing-dual-format-and-2k-streaming-on-twitch/",
+      "title": "Introducing Dual Format and 2k Streaming on Twitch",
+      "date": "2026-06-17",
+      "uses": [
+        {
+          "product": "Twitch Dual Format",
+          "component": "Кодирование на устройстве стримера",
+          "platform": null,
+          "tech": ["Enhanced Broadcasting"],
+          "purpose": "Передавать одновременно вертикальную и горизонтальную версии эфира для просмотра на телефоне и компьютере.",
+          "status": "documented",
+          "evidence": "Dual Format uses Enhanced Broadcasting technology, which uses the client to encode multiple variants"
+        },
+        {
+          "product": "Twitch",
+          "component": "Трансляции 2K",
+          "platform": null,
+          "tech": ["HEVC"],
+          "purpose": "Кодировать трансляции партнёров и компаньонов в разрешении 1440p с битрейтом до 9 Мбит/с.",
+          "status": "documented",
+          "evidence": "2k streaming uses HEVC"
+        },
+        {
+          "product": "Twitch",
+          "component": "Трансляции до 1080p",
+          "platform": null,
+          "tech": ["AVC"],
+          "purpose": "Кодировать видео для трансляций с разрешением 1080p и ниже.",
+          "status": "documented",
+          "evidence": "AVC (used for 1080p streams and lower)"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2016/07/05/gos-march-to-low-latency-gc-a6fa96f06eb7/",
+      "title": "Go’s march to low-latency GC",
+      "date": "2016-07-05",
+      "uses": [
+        {
+          "product": "Twitch Chat",
+          "component": "Сервер IRC",
+          "platform": null,
+          "tech": ["Python"],
+          "purpose": "Обслуживать соединения чата до перехода на Go в конце 2013 года.",
+          "status": "historical",
+          "evidence": "replacing the previous Python implementation"
+        },
+        {
+          "product": "Twitch Chat",
+          "component": "Сервер IRC",
+          "platform": null,
+          "tech": ["Go", "IRC"],
+          "purpose": "Обслуживать параллельные подключения к чату, выделяя по три горутины на каждое соединение.",
+          "status": "documented",
+          "evidence": "Our IRC-based chat system was first written in Go in late 2013"
+        }
+      ]
+    },
+    {
+      "url": "https://dev.twitch.tv/docs/chat/send-receive-messages/",
+      "title": "Sending and Receiving Chat Messages",
+      "date": null,
+      "uses": [
+        {
+          "product": "Twitch Chat",
+          "component": "Channel Chat Message",
+          "platform": null,
+          "tech": ["EventSub"],
+          "purpose": "Передавать боту сообщения выбранного канала по подписке.",
+          "status": "documented",
+          "evidence": "Chat messages are received using EventSub’s Channel Chat Message."
+        },
+        {
+          "product": "Twitch Chat",
+          "component": "Send Chat Message",
+          "platform": null,
+          "tech": ["Twitch API"],
+          "purpose": "Отправлять сообщения от имени бота в чат канала и отвечать на конкретное сообщение по его идентификатору.",
+          "status": "documented",
+          "evidence": "Sending chat messages is performed using the Send Chat Message API."
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2022/01/10/automated-chaos-testing-on-the-front-end/",
+      "title": "Automated Chaos Testing on the Front-end",
+      "date": "2022-01-10",
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Единый API клиентских приложений",
+          "platform": null,
+          "tech": ["GraphQL"],
+          "purpose": "Предоставлять сайту, мобильным, консольным и настольным клиентам единый интерфейс к данным микросервисов.",
+          "status": "documented",
+          "evidence": "(website, mobile apps, console apps, desktop) via a single GraphQL API"
+        },
+        {
+          "product": "Twitch",
+          "component": "Chaos Mode",
+          "platform": null,
+          "tech": ["GraphQL"],
+          "purpose": "На тестовом стенде имитировать недоступность отдельных сервисов, чтобы проверить поведение интерфейса при неполных данных.",
+          "status": "documented",
+          "evidence": "Chaos Mode adds the ability to pass an extra header to our staging GraphQL calls."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Статья о сервере IRC описывает реализацию 2016 года. Документация для ботов подтверждает интерфейсы чата, но не современный состав серверов.",
+    "Данные о нативных клиентах и Starshot относятся к 2023 году. Планы переноса остальных приложений на Starshot не подтверждают завершение миграции.",
+    "Поддержка видеокарт GeForce RTX описана для бета-версии Enhanced Broadcasting. Это не полный перечень совместимых устройств.",
+    "Источники не раскрывают конкретные библиотеки серверного транскодирования и реализацию видеоплеера на каждой платформе."
+  ]
+}

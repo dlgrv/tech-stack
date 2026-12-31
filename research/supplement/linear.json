@@ -1,0 +1,112 @@
+{
+  "company": "Linear",
+  "sources": [
+    {
+      "url": "https://linear.app/mobile",
+      "title": "Linear Mobile – Available for iOS and Android",
+      "date": null,
+      "uses": [
+        {
+          "product": "Linear Mobile",
+          "component": "Нативные мобильные клиенты",
+          "platform": "iOS, Android",
+          "tech": [
+            "Swift",
+            "Kotlin"
+          ],
+          "purpose": "Реализовать нативные приложения для работы с задачами, уведомлениями и проектами на телефоне.",
+          "status": "documented",
+          "evidence": "Linear Mobile is built with native Swift and Kotlin code"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/docs/get-the-app",
+      "title": "Download Linear – Linear Docs",
+      "date": null,
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Доступ с телефона и планшета",
+          "platform": "Web",
+          "tech": [
+            "Progressive Web App (PWA)"
+          ],
+          "purpose": "Давать доступ к Linear через мобильный браузер без установки нативного приложения.",
+          "status": "documented",
+          "evidence": "use Linear on your mobile or tablet devices through your browser with our PWA."
+        },
+        {
+          "product": "Linear Desktop",
+          "component": "Открытие ссылок из браузера",
+          "platform": "Desktop",
+          "tech": [
+            "Universal links"
+          ],
+          "purpose": "Открывать ссылки Linear в установленном настольном приложении, если пользователь включил эту настройку в веб-версии.",
+          "status": "documented",
+          "evidence": "Universal links can be configured from the browser version"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/changelog/2026-08-20-coding-environments",
+      "title": "Coding sessions: environments, browser use, and updated pricing – Changelog",
+      "date": "2026-08-20",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Diffs: кэш рецензирования изменений",
+          "platform": null,
+          "tech": [
+            "IndexedDB"
+          ],
+          "purpose": "Кэшировать данные рецензирования изменений кода. Команда исправила повторные ошибки кэша при недоступности IndexedDB.",
+          "status": "documented",
+          "evidence": "Fixed repeated review cache errors when IndexedDB is unavailable"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/changelog/2026-03-24-introducing-linear-agent",
+      "title": "Introducing Linear Agent – Changelog",
+      "date": "2026-03-24",
+      "uses": [
+        {
+          "product": "Linear API",
+          "component": "Проверка описания шаблона",
+          "platform": null,
+          "tech": [
+            "ProseMirror"
+          ],
+          "purpose": "Сверять поле descriptionData шаблона со схемой ProseMirror и отклонять узлы недопустимых типов.",
+          "status": "documented",
+          "evidence": "against the ProseMirror schema to reject invalid node types"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+      "title": "How we redesigned the Linear UI (part Ⅱ)",
+      "date": "2024-03-28",
+      "uses": [
+        {
+          "product": "Linear Desktop",
+          "component": "Оболочка приложения",
+          "platform": "macOS, Windows",
+          "tech": [
+            "Electron"
+          ],
+          "purpose": "Запускать настольный интерфейс с собственной навигацией. В статье о редизайне названы Windows и macOS.",
+          "status": "documented",
+          "evidence": "Our app runs on Electron, so our navigation needed to work"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Страница Linear Mobile называет Swift и Kotlin вместе, но не уточняет, есть ли общий код, и не называет фреймворк интерфейса Android.",
+    "В 2024 году команда назвала Electron и описала навигацию для macOS и Windows. Это расширяет сведения о выпуске для Mac в 2019 году, но не устанавливает версию оболочки в последней сборке.",
+    "Запись об IndexedDB относится к кэшу рецензирования в Diffs, а не ко всей локальной базе синхронизации. Проверка шаблонов по схеме ProseMirror не раскрывает устройство всех редакторов Linear."
+  ]
+}

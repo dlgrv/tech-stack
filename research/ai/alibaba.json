@@ -1,0 +1,184 @@
+{
+  "company": "Alibaba",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2511.21631v2",
+      "title": "Qwen3-VL Technical Report",
+      "date": "2025-11-27",
+      "uses": [
+        {
+          "product": "Qwen",
+          "component": "Qwen3-VL — распределённое предобучение",
+          "platform": null,
+          "tech": ["Megatron-LM"],
+          "purpose": "Распределять предобучение между GPU, сочетая параллелизм по тензорам, стадиям вычислений, контексту, экспертам и данным.",
+          "status": "documented",
+          "evidence": "the system employs a hybrid parallelism strategy built upon the Megatron-LM framework"
+        },
+        {
+          "product": "Qwen",
+          "component": "Qwen3-VL — локальный запуск и оценка производительности",
+          "platform": null,
+          "tech": ["vLLM", "SGLang"],
+          "purpose": "Запускать модель локально и оценивать её производительность, выбирая один из двух движков инференса.",
+          "status": "documented",
+          "evidence": "we adopt deployment strategies based on either vLLM or SGLang."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2508.02324v1",
+      "title": "Qwen-Image Technical Report",
+      "date": "2025-08-04",
+      "uses": [
+        {
+          "product": "Qwen",
+          "component": "Qwen-Image — распределённое обучение",
+          "platform": null,
+          "tech": ["Megatron-LM"],
+          "purpose": "Обучать модель генерации изображений на кластере GPU, разделяя между устройствами как данные, так и вычисления над тензорами.",
+          "status": "documented",
+          "evidence": "we leverage Megatron-LM"
+        },
+        {
+          "product": "Qwen",
+          "component": "Qwen-Image — мультимодальный диффузионный трансформер",
+          "platform": null,
+          "tech": ["NVIDIA Transformer Engine"],
+          "purpose": "Реализовать тензорный параллелизм в MMDiT и менять число GPU, между которыми разделяются операции над тензорами.",
+          "status": "documented",
+          "evidence": "to implement tensor parallelism, we built the MMDiT model using the Transformer-Engine library"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/packages/harness/cli/src/ink/components/App.tsx",
+      "title": "Qwen Code v0.35.1 — packages/harness/cli/src/ink/components/App.tsx",
+      "date": "2026-12-31",
+      "uses": [
+        {
+          "product": "Qwen Code",
+          "component": "Терминальный интерфейс — корневой компонент",
+          "platform": "CLI",
+          "tech": ["TypeScript", "React"],
+          "purpose": "Передавать дочерним компонентам размеры терминала и потоки ввода и вывода, управлять видимостью курсора при запуске и закрытии интерфейса.",
+          "status": "documented",
+          "evidence": "export default class App extends PureComponent<Props, State> {"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/QwenLM/qwen-code/desktop-v0.35.0/packages/desktop/src-tauri/src/main.rs",
+      "title": "Qwen Code Desktop v0.35.0 — packages/desktop/src-tauri/src/main.rs",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Qwen Code",
+          "component": "Настольный клиент — запуск и управление главным окном",
+          "platform": "Desktop",
+          "tech": ["Rust", "Tauri"],
+          "purpose": "Запускать настольную оболочку, обрабатывать события главного окна и переводить на него фокус при повторном запуске приложения.",
+          "status": "documented",
+          "evidence": "let builder = tauri::Builder::default()"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2503.20314v2",
+      "title": "Wan: Open and Advanced Large-Scale Video Generative Models",
+      "date": "2025-04-19",
+      "uses": [
+        {
+          "product": "Wan",
+          "component": "Wan 2.1 — кодировщик положения камеры",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "Уменьшать пространственное разрешение представления движения камеры за счёт увеличения числа каналов перед свёрточными слоями кодировщика.",
+          "status": "documented",
+          "evidence": "we apply the PixelUnshuffle operation in Pytorch"
+        },
+        {
+          "product": "Wan",
+          "component": "Wan 2.1 — экспериментальная генерация видео в реальном времени",
+          "platform": null,
+          "tech": ["NVIDIA TensorRT"],
+          "purpose": "Квантовать модель целиком, чтобы ускорить генерацию видео на одном графическом процессоре RTX 4090.",
+          "status": "documented",
+          "evidence": "TensorRT quantization (NVIDIA, 2023) for the overall model."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/wan/text2video.py",
+      "title": "Wan2.2 — wan/text2video.py (WanT2V.generate)",
+      "date": null,
+      "uses": [
+        {
+          "product": "Wan",
+          "component": "Wan 2.2 — открытая реализация генерации видео по тексту",
+          "platform": null,
+          "tech": ["Python", "PyTorch", "NVIDIA CUDA"],
+          "purpose": "Выполнять шаги удаления шума на GPU в режиме смешанной точности без расчёта градиентов.",
+          "status": "documented",
+          "evidence": "torch.amp.autocast('cuda', dtype=self.param_dtype),"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.qoder.com/zh/qoder-cloud-agents-serverless-harness",
+      "title": "Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁",
+      "date": "2026-12-01",
+      "uses": [
+        {
+          "product": "Qoder",
+          "component": "Cloud Agents — очереди задач",
+          "platform": null,
+          "tech": ["RocketMQ"],
+          "purpose": "Создавать отдельные очереди LiteTopic для сохранения порядка команд в сеансе и распределять обработку задач между пользователями с учётом квот.",
+          "status": "documented",
+          "evidence": "我们引入 RocketMQ LiteTopic 动态轻量队列"
+        },
+        {
+          "product": "Qoder",
+          "component": "Cloud Agents — защита от повторного выполнения команд",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "При повторной доставке команды проверять, кто её выполняет, когда истекает срок записи и завершено ли выполнение, не сохраняя полный результат.",
+          "status": "documented",
+          "evidence": "我们将记账逻辑迁到 Redis，每条指令只占一个极小的 Hash"
+        },
+        {
+          "product": "Qoder",
+          "component": "Cloud Agents — резервный пул песочниц",
+          "platform": null,
+          "tech": ["Kubernetes"],
+          "purpose": "Перенаправлять нагрузку в резервный пул из нескольких кластеров, только когда основной пул песочниц достиг порога загрузки.",
+          "status": "documented",
+          "evidence": "容量较大的多集群 Kubernetes 兜底池"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.qoder.com/zh/qoder-v1-mega-rewrite",
+      "title": "400 万行 + 50 万行，3 周完成巨型应用大重写",
+      "date": "2026-06-16",
+      "uses": [
+        {
+          "product": "Qoder",
+          "component": "Qoder 1.0 — серверная часть среды разработки",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Координировать работу агентов, обрабатывать знания о проекте и вызывать разные модели из серверной части Qoder.",
+          "status": "documented",
+          "evidence": "后端是 Go 编写的 Agent 调度、知识引擎和多模型调用系统"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Отчёты Qwen описывают конкретные модели. Локальная оценка Qwen3-VL на vLLM или SGLang не подтверждает использование этих движков в Qwen Chat или облачном API. Для вычислительных ресурсов PAI Lingjun требуется отдельный допуск.",
+    "В Qwen Code проверены открытые клиенты разных релизов. Терминальный компонент входит в изменённую командой копию Ink; это не подтверждает использование неизменённого пакета Ink или того же интерфейса в Desktop.",
+    "Эффекты движения камеры и генерация в реальном времени — отдельные разработки из отчёта Wan 2.1. Их стек нельзя переносить на базовую модель или Wan 2.2. Для Wan 2.2 проверен только открытый код, а не облачный сервис; дата публикации файла не установлена.",
+    "Для Qoder Cloud Agents команда описывает перенос учёта повторных команд из PostgreSQL в Redis. Текущая СУБД для остальных данных не названа. Упоминание Go в описании Qoder 1.0 не устанавливает язык всех сервисов Cloud Agents."
+  ]
+}

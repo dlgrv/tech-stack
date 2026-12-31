@@ -1,0 +1,407 @@
+{
+  "company": "MiniMax",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "date": "2026-12-03",
+      "uses": [
+        {
+          "product": "MiniMax M4",
+          "component": "Диагностика зависаний при распределённом обучении",
+          "platform": null,
+          "tech": [
+            "py-spy",
+            "PyTorch Flight Recorder"
+          ],
+          "purpose": "Фиксировать состояние процессов и коллективных операций при зависании, чтобы разбирать причины сбоя после завершения задания.",
+          "status": "documented",
+          "evidence": "py-spy (Frederickson, 2026), a GPU kernel debugger, and the PyTorch Flight Recorder"
+        },
+        {
+          "product": "MiniMax M4",
+          "component": "Перезапуск обучения после сбоя",
+          "platform": null,
+          "tech": [
+            "C++",
+            "Triton"
+          ],
+          "purpose": "Заранее собирать расширения C++ в образе контейнера и загружать скомпилированные ядра Triton из общего кэша, чтобы сократить время перезапуска.",
+          "status": "documented",
+          "evidence": "we prebuild C++ extensions into the container image, load compiled Triton"
+        },
+        {
+          "product": "MiniMax M4",
+          "component": "Сервисы с состоянием в среде обучения агентов AFlow",
+          "platform": null,
+          "tech": [
+            "Redis"
+          ],
+          "purpose": "Предоставлять агентам хранилища пар ключ — значение как отдельные сервисы в среде обучения и оценки.",
+          "status": "documented",
+          "evidence": "Redis-backed key-value stores to composite reward evaluators, are encapsulated as pluggable Services."
+        },
+        {
+          "product": "MiniMax M4",
+          "component": "Обучение работе в разных средах программирования",
+          "platform": null,
+          "tech": [
+            "Claude Code",
+            "OpenAI Codex",
+            "OpenCode"
+          ],
+          "purpose": "Обучать модель работе с разными интерфейсами инструментов в агентских средах, а не только в MiniMax Code.",
+          "status": "documented",
+          "evidence": "Claude Code (Anthropic, 2026a), Codex (OpenAI, 2026a), OpenCode (OpenCode, 2026)"
+        }
+      ]
+    },
+    {
+      "url": "https://www.alibabacloud.com/blog/602784",
+      "title": "MiniMax Builds a Cloud-Native Data + AI Platform with Alibaba Cloud: A Case Study in Scaling Data Infrastructure for the LLM Era",
+      "date": "2026-01-08",
+      "uses": [
+        {
+          "product": null,
+          "component": "Загрузка данных в единое аналитическое хранилище",
+          "platform": null,
+          "tech": [
+            "Alibaba Cloud DataWorks",
+            "Hologres"
+          ],
+          "purpose": "Синхронизировать данные исходных систем с аналитическим хранилищем в реальном времени, передавая полные снимки и изменения.",
+          "status": "documented",
+          "evidence": "MiniMax achieved real-time full and incremental data synchronization from source systems directly into Hologres."
+        },
+        {
+          "product": null,
+          "component": "Потоковая обработка данных для аналитики",
+          "platform": null,
+          "tech": [
+            "Apache Kafka",
+            "Apache Flink"
+          ],
+          "purpose": "Обрабатывать потоки событий Kafka с низкой задержкой в управляемом сервисе Alibaba Cloud Realtime Compute for Apache Flink.",
+          "status": "documented",
+          "evidence": "Leverages Alibaba Cloud’s Realtime Compute for Apache Flink to process Kafka streaming data"
+        },
+        {
+          "product": null,
+          "component": "Поиск по оперативным данным",
+          "platform": null,
+          "tech": [
+            "Elasticsearch"
+          ],
+          "purpose": "Индексировать обработанные данные для полнотекстового поиска и разовых аналитических запросов.",
+          "status": "documented",
+          "evidence": "Elasticsearch stores near-real-time data processed by Fling, fulfilling full-text search and ad-hoc query requirements."
+        },
+        {
+          "product": null,
+          "component": "Холодный слой аналитического хранилища",
+          "platform": null,
+          "tech": [
+            "Alibaba Cloud Object Storage Service",
+            "MaxCompute"
+          ],
+          "purpose": "Переносить редко используемые большие таблицы в более дешёвое объектное хранилище средствами MaxCompute.",
+          "status": "documented",
+          "evidence": "Object Storage Service (OSS) serves as the cold data tier, seamlessly integrated with MaxCompute"
+        },
+        {
+          "product": null,
+          "component": "Распределённая подготовка данных для обучения моделей",
+          "platform": null,
+          "tech": [
+            "MaxCompute",
+            "MaxFrame"
+          ],
+          "purpose": "Распределять предварительную обработку больших мультимодальных наборов данных между вычислительными ресурсами MaxCompute.",
+          "status": "documented",
+          "evidence": "on Alibaba Cloud’s MaxCompute, powered by the MaxFrame distributed computing framework."
+        },
+        {
+          "product": null,
+          "component": "Пакетная классификация текстов",
+          "platform": null,
+          "tech": [
+            "fastText",
+            "MaxCompute"
+          ],
+          "purpose": "Классифицировать тексты большими пакетами на масштабируемых процессорных ресурсах MaxCompute.",
+          "status": "documented",
+          "evidence": "For text classification tasks using the FastText model, batch inference executed on MaxCompute’s elastic CPU"
+        }
+      ]
+    },
+    {
+      "url": "https://code.minimax.io/docs/changelog.md",
+      "title": "MiniMax Code — Changelog",
+      "date": null,
+      "uses": [
+        {
+          "product": "MiniMax Agent",
+          "component": "MaxHermes — облачный помощник",
+          "platform": "Web",
+          "tech": [
+            "Hermes Agent"
+          ],
+          "purpose": "Извлекать повторно используемые навыки из выполненных задач и учитывать обратную связь между сеансами.",
+          "status": "documented",
+          "evidence": "A cloud-based AI assistant built on Hermes Agent with self-evolution capabilities"
+        }
+      ]
+    },
+    {
+      "url": "https://code.minimax.io/docs/miniapp/learn/architecture.md",
+      "title": "MiniMax Code — Mini Apps: Architecture overview",
+      "date": null,
+      "uses": [
+        {
+          "product": "MiniMax Code",
+          "component": "Управление локальными процессами Mini Apps",
+          "platform": "Desktop",
+          "tech": [
+            "Node.js"
+          ],
+          "purpose": "Запускать для каждого мини-приложения собственный процесс, выделять локальный порт и подключать к нему страницы из разных сеансов.",
+          "status": "documented",
+          "evidence": "It validates and publishes the package, starts the Node process, assigns the port"
+        }
+      ]
+    },
+    {
+      "url": "https://code.minimax.io/docs/code/desktop/chrome-extension.md",
+      "title": "MiniMax Code — Chrome Browser Extension",
+      "date": null,
+      "uses": [
+        {
+          "product": "MiniMax Code",
+          "component": "Управление вкладками через расширение браузера",
+          "platform": "Desktop",
+          "tech": [
+            "Google Chrome"
+          ],
+          "purpose": "Открывать страницы, заполнять формы и загружать файлы в браузере с активным сеансом пользователя на macOS и Windows.",
+          "status": "documented",
+          "evidence": "The Chrome Browser Extension lets the Agent work directly in your own signed-in Google Chrome"
+        }
+      ]
+    },
+    {
+      "url": "https://hailuoai.video/tools/nano-banana-2",
+      "title": "Hailuo AI — Nano Banana 2: Faster, Stronger, Cheaper AI Image Generation",
+      "date": null,
+      "uses": [
+        {
+          "product": "Hailuo AI",
+          "component": "Создание изображений в режиме Nano Banana 2",
+          "platform": "Web",
+          "tech": [
+            "Gemini 3.1 Flash Image"
+          ],
+          "purpose": "Генерировать изображения по текстовым описаниям в редакторе Hailuo AI, в том числе с разрешением до 4K.",
+          "status": "documented",
+          "evidence": "get results powered by Gemini 3.1 Flash Image, right inside Hailuo AI."
+        }
+      ]
+    },
+    {
+      "url": "https://hailuoai.video/llms.txt",
+      "title": "Hailuo AI Video Platform - LLM Index",
+      "date": null,
+      "uses": [
+        {
+          "product": "Hailuo AI",
+          "component": "Создание видео по тексту в режиме Hailuo 2.3",
+          "platform": "Web",
+          "tech": [
+            "MiniMax Hailuo 2.3"
+          ],
+          "purpose": "Создавать по текстовому описанию видеоклипы в разрешениях 720p и 1080p.",
+          "status": "documented",
+          "evidence": "Powered by the **Hailuo 2.3 model**, it excels in complex physics simulation"
+        }
+      ]
+    },
+    {
+      "url": "https://x.com/MiniMax__AI/status/2132779897022206190",
+      "title": "MiniMax (official) on X — Our infrastructure. More choice for developers.",
+      "date": "2026-12-15",
+      "uses": [
+        {
+          "product": null,
+          "component": "Обслуживание запросов подписчиков к сторонней модели",
+          "platform": null,
+          "tech": [
+            "DeepSeek-V4.1-Flash-1214"
+          ],
+          "purpose": "Запускать модель DeepSeek на собственных кластерах MiniMax для пользователей всех планов подписки.",
+          "status": "documented",
+          "evidence": "We deployed DeepSeek V4.1 Flash 1214 on our own clusters on day one."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Технический отчёт M4 описывает диагностику и перезапуск на стр. 19, обучение в сторонних агентских средах на стр. 28 и хранилища AFlow на стр. 54. Это не доказательство того, что Redis или сторонние агенты нужны для обслуживания запросов к M4. На стр. 20 прямо описаны развёртывания для инференса на суперузлах Zhenwu M890 и Ascend 950DT, но не распределение клиентской нагрузки между ними.",
+    "В отчёте Alibaba Cloud за январь 2026 года описано общее хранилище данных и их подготовка. Упоминание роста Talkie и Hailuo AI не означает, что они используют эти базы в своих чатах или генераторах. Слово Fling в цитате о поиске оставлено как в оригинале; Flink подтверждён отдельно.",
+    "Запись от 16 апреля в разделе Web журнала обновлений подтверждает Hermes Agent именно для MaxHermes. Переименование настольного приложения в MiniMax Code не доказывает переход всех облачных режимов. Управление браузером через расширение отличается от запуска Chrome без интерфейса в CLI.",
+    "Для Talkie и Xingye подтверждены исследования ролевых моделей, но не текущая версия модели для конкретного режима диалога. Открытой спецификации мобильных клиентов не найдено. Режимы генерации Hailuo AI не определяют стек всего сервиса.",
+    "Публикация о DeepSeek проверена через публичный X oEmbed; ссылка на аккаунт @MiniMax__AI есть на официальном сайте MiniMax. В публикации не указан движок инференса."
+  ],
+  "search": [
+    {
+      "channel": "X",
+      "query": "site:x.com/MiniMax_AI MiniMax infrastructure RL training model GPUs hardware; site:twitter.com/MiniMax_AI MiniMax Agent launched powered by model",
+      "result": "Спецпоиск Grok без авторизации недоступен. Через веб-поиск и X oEmbed подтверждены официальный аккаунт и публикация о собственных кластерах DeepSeek."
+    },
+    {
+      "channel": "Threads",
+      "query": "site:threads.com MiniMax Agent powered by model M3 Hailuo; site:threads.net MiniMax Talkie AI model engine 海螺",
+      "result": "Стороннее сообщение о запуске агента на Hermes сверено с журналом обновлений. Материалы о Talkie не раскрывают реализацию."
+    },
+    {
+      "channel": "Reddit",
+      "query": "site:reddit.com MiniMax Hermes Agent MaxHermes release; site:reddit.com/r/LocalLLaMA/comments/1p1b550 MiniMax inference framework we use vLLM SGLang GPUs training stack",
+      "result": "API вернул HTTP 404. В выдаче есть отзывы и AMA по M2 и H3; при открытии AMA получена заглушка Reddit. Авторство и ответы инженеров не подтверждены."
+    },
+    {
+      "channel": "Hacker News",
+      "query": "site:news.ycombinator.com MiniMax M4 training stack",
+      "result": "Обсуждение с прямой ссылкой на технический отчёт M4. Проверен сам PDF на GitHub."
+    },
+    {
+      "channel": "Bluesky",
+      "query": "site:bsky.app MiniMax training Hailuo framework architecture",
+      "result": "Найдены сторонние разборы уже известной выгрузки KV-кэша на диск."
+    },
+    {
+      "channel": "LinkedIn",
+      "query": "site:linkedin.com/posts/minimax-ai MiniMax Hailuo training infrastructure",
+      "result": "Основной поисковик потребовал ключ; резервный нашёл объявления о моделях без подробностей обучения."
+    },
+    {
+      "channel": "YouTube",
+      "query": "site:youtube.com MiniMax engineers interview large scale training inference framework M4 podcast",
+      "result": "Найдено интервью на AI Engineer World’s Fair; в описании нет конкретного стека, расшифровка не проверена."
+    },
+    {
+      "channel": "Apple Podcasts",
+      "query": "site:podcasts.apple.com MiniMax reinforcement learning infrastructure Olive Song",
+      "result": "В описании эпизода 433 упомянуты обучение и оценка, но нет конкретных инструментов."
+    },
+    {
+      "channel": "Zhihu",
+      "query": "site:zhihu.com MiniMax 稀宇科技 训练框架 推理 集群",
+      "result": "В выдаче есть обзоры обучения и отчётности. Актуальные инструменты проверены по отчёту M4."
+    },
+    {
+      "channel": "WeChat",
+      "query": "site:mp.weixin.qq.com MiniMax 稀宇 大模型 训练框架 集群 技术分享",
+      "result": "Материалы о встречах vLLM не подтверждают применение движка самой MiniMax."
+    },
+    {
+      "channel": "Weibo",
+      "query": "site:weibo.com MiniMax 海螺 稀宇 技术 训练 架构",
+      "result": "Посты об ускорителях M4 сопоставлены со стр. 20 технического отчёта."
+    },
+    {
+      "channel": "Bilibili",
+      "query": "site:bilibili.com MiniMax 推理 训练 框架 技术分享",
+      "result": "Преобладают демонстрации стороннего запуска H3 и разборы архитектуры."
+    },
+    {
+      "channel": "V2EX",
+      "query": "site:v2ex.com 大模型 MiniMax 海螺 技术栈 招聘",
+      "result": "Объявление о найме в MiniMax не описывает стек работающих сервисов."
+    },
+    {
+      "channel": "掘金",
+      "query": "site:juejin.cn MiniMax 稀宇科技 训练 框架 技术分享",
+      "result": "Нашлись старая модель abab6 и вторичный разбор M4."
+    },
+    {
+      "channel": "InfoQ",
+      "query": "site:infoq.cn MiniMax 推理 优化 训练 访谈",
+      "result": "Найдены интервью и пересказ AMA команды H3, но не подтверждения внешних инструментов для текущего сервиса."
+    },
+    {
+      "channel": "GitHub",
+      "query": "site:github.com/MiniMax-AI/H3/issues training framework inference used",
+      "result": "Поиск по issues не дал релевантных ответов. Через API репозитория MiniMax-M4 найден коммит с техническим отчётом и прочитан PDF."
+    },
+    {
+      "channel": "MiniMax Research",
+      "query": "site:minimax.io M4 technical report training deployment hardware clusters; site:minimax.io \"Talkie\" model powered voice characters Talkie AI MiniMax",
+      "result": "Изучены материалы по Forge V2, M4 и M2-her. Закрытая система Forge не включена как доступная технология."
+    },
+    {
+      "channel": "MiniMax Docs",
+      "query": "site:code.minimax.io/docs MiniMax Code Desktop Electron runtime miniapp Node webview framework",
+      "result": "Прочитаны документы по Mini Apps, расширению Chrome и изменениям настольного и веб-приложений."
+    },
+    {
+      "channel": "Hailuo AI",
+      "query": "site:hailuoai.video \"Powered by\" generator video AI Hailuo image model other H3 Image",
+      "result": "Страницы функций подтверждают Nano Banana 2 и режим Hailuo 2.3."
+    },
+    {
+      "channel": "Talkie",
+      "query": "site:talkie-ai.com \"we use\" Google Firebase privacy analytics app Talkie",
+      "result": "На сайте Talkie доступ к политике конфиденциальности и cookies отклонён. Сниппеты не подтверждают стек."
+    },
+    {
+      "channel": "阿里云开发者社区",
+      "query": "site:developer.aliyun.com MiniMax 稀宇科技 2026 训练 存储 数据湖 GPU OSS 推理",
+      "result": "Китайские кейсы SelectDB и PolarDB доступны лишь в сниппетах; web_fetch блокирует адрес, на части страниц произошла ошибка TLS."
+    },
+    {
+      "channel": "Alibaba Cloud",
+      "query": "site:alibabacloud.com MiniMax Xingye PolarDB or SelectDB AI observability MiniMax use database",
+      "result": "В английском кейсе 2026 года подтверждены конвейеры данных MiniMax. Для более раннего кейса Lindorm не найдено свежего уточнения."
+    }
+  ],
+  "leads": [
+    {
+      "url": "https://threads.com/@testingcatalog/post/DXMZpoBDWXs/mini-max-added-a-new-always-on-managed-agent-powered-by-hermes-to-its-mini-max",
+      "claim": "MiniMax запустила облачного агента на Hermes Agent.",
+      "reason": "Только сниппет стороннего наблюдателя; подтверждено в разделе Web официального журнала обновлений за 16 апреля."
+    },
+    {
+      "url": "https://reddit.com/r/hermesagent/comments/1tghjv8/i_spent_three_weeks_evaluating_maxhermes",
+      "claim": "MaxHermes представляет собой облачный вариант Hermes Agent.",
+      "reason": "Только сниппет пользовательского отзыва. Основа агента подтверждена документацией MiniMax, а не отзывом."
+    },
+    {
+      "url": "https://x.com/MiniMax__AI/status/2108793182968504771",
+      "claim": "MiniMax M3 запущена с vLLM на NVIDIA Vera Rubin NVL72.",
+      "reason": "Полный текст проверен через X oEmbed. MiniMax благодарит партнёров за перенос; собственная эксплуатация такой конфигурации не установлена."
+    },
+    {
+      "url": "https://weibo.com/2/detail/5375772724040081",
+      "claim": "Для M4 описаны развёртывания на Ascend 950DT и Zhenwu M890.",
+      "reason": "Только сниппет сторонней публикации. Развёртывания подтверждены отчётом M4, но доля пользовательского трафика не раскрыта."
+    },
+    {
+      "url": "https://www.minimax.io/blog/minimax-m2-her",
+      "claim": "Разработка M2-her связана с оптимизацией ролевых диалогов в Talkie и Xingye.",
+      "reason": "Прочитана статья исследователей. Она описывает обучение и оценку, но не называет конкретные действующие режимы продуктов на этой версии."
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1747825",
+      "claim": "Для хранения истории диалогов китайского приложения Xingye используется PolarDB Limitless.",
+      "reason": "Только сниппет Alibaba Cloud; полная страница недоступна. Не переносить на международный Talkie."
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1708767",
+      "claim": "MiniMax хранит и анализирует журналы обучения и инференса в Alibaba Cloud SelectDB.",
+      "reason": "Только сниппет кейса поставщика. В прочитанной англоязычной статье о хранилище аналитических данных этот контур не описан."
+    },
+    {
+      "url": "https://www.alibabacloud.com/blog/601957",
+      "claim": "Alibaba Cloud называет Lindorm базой хранения и поиска для Hailuo AI и MiniMax API Platform.",
+      "reason": "Полный текст от 23 января 2025 года подтверждает первоначальное внедрение. Актуальность для нынешних версий продуктов отдельно не подтверждена."
+    }
+  ]
+}

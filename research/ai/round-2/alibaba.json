@@ -1,0 +1,233 @@
+{
+  "company": "Alibaba",
+  "sources": [
+    {
+      "url": "https://www.cncf.io/case-studies/qwen/",
+      "title": "How Qwen App improved Spot GPU utilization by 30% with Karmada",
+      "date": "2026-12-11",
+      "uses": [
+        {
+          "product": "Qwen",
+          "component": "Qwen App — распределение нагрузки между кластерами",
+          "platform": null,
+          "tech": ["Kubernetes", "Karmada"],
+          "purpose": "Распределять задачи онлайн-инференса, поиска и рекомендаций между десятками кластеров. При переносе сервиса запускать его части по очереди и дожидаться их готовности перед остановкой старых экземпляров.",
+          "status": "documented",
+          "evidence": "the Qwen team built a multi-cluster scheduling layer on Karmada."
+        },
+        {
+          "product": "Qwen",
+          "component": "Qwen App — пакетный инференс на прерываемых GPU",
+          "platform": null,
+          "tech": ["Karmada"],
+          "purpose": "При отзыве GPU искать свободные ресурсы в других кластерах только для ожидающих подов, чтобы не прерывать работающие задачи и не загружать для них модели заново.",
+          "status": "documented",
+          "evidence": "The Karmada scheduler keeps the Pods that already run and recalculates placement"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2609.33848v2",
+      "title": "QwenGyre: An Elastic Reinforcement Learning Framework for Training xLong-Horizon Agents",
+      "date": "2026-10-20",
+      "uses": [
+        {
+          "product": "Qwen",
+          "component": "QwenGyre — обучение агентов Qwen 3.6 122B и Qwen 3.8 2.4T",
+          "platform": null,
+          "tech": ["Megatron-LM", "SGLang"],
+          "purpose": "Обучать модели с подкреплением в Megatron-LM и генерировать последовательности действий агентов в SGLang, перераспределяя свободные GPU между этими задачами без остановки текущих сеансов.",
+          "status": "documented",
+          "evidence": "QwenGyre uses Megatron (Shoeybi et al., 2019) for training and SGLang (Zheng et al., 2024)"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2606.12370v1",
+      "title": "Breaking Entropy Bounds: Accelerating RL Training via MTP with Rejection Sampling",
+      "date": "2026-06-10",
+      "uses": [
+        {
+          "product": "Qwen",
+          "component": "Bebop — эксперименты с ускорением обучения с подкреплением",
+          "platform": null,
+          "tech": ["verl", "SGLang"],
+          "purpose": "Организовать асинхронное обучение на базе verl и генерировать в SGLang ответы модели для задач на рассуждение и многошаговое редактирование кода.",
+          "status": "documented",
+          "evidence": "as the rollout engine within an asynchronous RL framework built on top of veRL"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.qoder.com/zh/qoder-cloud-agents-serverless-sandbox",
+      "title": "把电脑做成 Serverless：支撑千万级会话的 Qoder Cloud Agents 沙箱域架构实践",
+      "date": "2026-12-15",
+      "uses": [
+        {
+          "product": "Qoder",
+          "component": "Cloud Agents — среды исполнения облачных агентов",
+          "platform": null,
+          "tech": ["Alibaba Cloud Agent Sandbox"],
+          "purpose": "Запускать изолированные рабочие среды на контейнерах или функциях через единый слой управления, освобождать вычислительные ресурсы при простое и восстанавливать сеансы из снимков.",
+          "status": "documented",
+          "evidence": "底层同时接入 Agent Sandbox 容器版（容器计算）与极速版（函数计算）。"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.qoder.com/zh/qoder-desktop-sandbox",
+      "title": "终端沙箱：Agent Harness 的基础设施",
+      "date": "2026-06-11",
+      "uses": [
+        {
+          "product": "Qoder",
+          "component": "IDE — изоляция терминальных команд агента",
+          "platform": "Linux",
+          "tech": ["bubblewrap"],
+          "purpose": "При включённой песочнице монтировать корневую файловую систему только для чтения, разрешать запись в выбранные каталоги и ограничивать сетевой доступ команд.",
+          "status": "documented",
+          "evidence": "Linux 用 bubblewrap，基于内核的 user namespace 构建轻量隔离环境。"
+        },
+        {
+          "product": "Qoder",
+          "component": "IDE — изоляция терминальных команд агента",
+          "platform": "Windows",
+          "tech": ["Rust"],
+          "purpose": "Реализовать поставляемую с IDE программу sandbox.exe, которая ограничивает права дочерних процессов на запись и контролирует время их работы.",
+          "status": "documented",
+          "evidence": "用 Rust 实现、随 IDE 分发"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2606.25041v3",
+      "title": "Wan-Streamer v0.1: End-to-end Real-time Interactive Foundation Models",
+      "date": "2026-06-29",
+      "uses": [
+        {
+          "product": "Wan",
+          "component": "Wan-Streamer v0.1 — потоковый аудиовизуальный инференс",
+          "platform": null,
+          "tech": ["NVIDIA CUDA"],
+          "purpose": "Записывать вычисления в графы CUDA, чтобы повысить пропускную способность конвейера, который параллельно обрабатывает входящие кадры и генерирует аудио и видео для ответа.",
+          "status": "documented",
+          "evidence": "In practice, we further use CUDA graph capture, compilation, optimized kernels, and KV-cache exchange"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/wan/modules/animate/preprocess/pose2d.py",
+      "title": "Wan2.2-Animate — wan/modules/animate/preprocess/pose2d.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "Wan",
+          "component": "Wan 2.2 Animate — определение позы в открытой реализации",
+          "platform": null,
+          "tech": ["ONNX Runtime"],
+          "purpose": "Запускать ViTPose для построения карт вероятностей ключевых точек тела и, если задан отдельный детектор, YOLO для поиска людей в кадре.",
+          "status": "documented",
+          "evidence": "self.session = onnxruntime.InferenceSession(checkpoint,"
+        },
+        {
+          "product": "Wan",
+          "component": "Wan 2.2 Animate — подготовка изображений для детектора людей",
+          "platform": null,
+          "tech": ["OpenCV"],
+          "purpose": "Масштабировать кадры до входного разрешения детектора YOLO перед распознаванием людей в открытой реализации Animate.",
+          "status": "documented",
+          "evidence": "img = cv2.resize(img, (self.input_resolution[1], self.input_resolution[0]))"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/wan/modules/s2v/audio_encoder.py",
+      "title": "Wan2.2 Speech-to-Video — wan/modules/s2v/audio_encoder.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "Wan",
+          "component": "Wan 2.2 Speech-to-Video — загрузка аудио в открытой реализации",
+          "platform": null,
+          "tech": ["librosa"],
+          "purpose": "Загружать звуковую дорожку с частотой дискретизации 16 кГц перед извлечением речевых признаков.",
+          "status": "documented",
+          "evidence": "audio_input, sample_rate = librosa.load(audio_path, sr=16000)"
+        },
+        {
+          "product": "Wan",
+          "component": "Wan 2.2 Speech-to-Video — кодировщик речи в открытой реализации",
+          "platform": null,
+          "tech": ["Hugging Face Transformers"],
+          "purpose": "Загружать процессор и модель Wav2Vec2 и извлекать скрытые представления речи, по которым строится движение в видео.",
+          "status": "documented",
+          "evidence": "self.model = Wav2Vec2ForCTC.from_pretrained(model_id)"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Кейс CNCF с руководителем инфраструктуры Qwen App подтверждает оркестрацию, но не движок инференса. SGLang в двух работах Alibaba используется при обучении; это не доказательство его работы в Qwen Chat или API.",
+    "Публикации о Tablestore и PolarDB-X не удалось прочитать целиком. Нельзя определить границу между хранением контекста заказа и долговременной памятью Qwen App или утверждать, что одно решение заменило другое.",
+    "Qoder прямо называет две редакции Agent Sandbox. Их открытая тарификация проверена по https://www.alibabacloud.com/help/en/agent-sandbox/product-overview/billing-overview. Совместимость с E2B не доказывает применение сервиса E2B. СУБД Cloud Agents для прочих данных остаётся неизвестной.",
+    "В Wan проверены конкретный потоковый конвейер из отчёта и два модуля открытого Wan 2.2, а не серверная реализация облачного сервиса. Дата публикации файлов не установлена."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com Qoder IDE architecture Alibaba Rust TypeScript; site:twitter.com Qwen Chat production inference Alibaba vLLM SGLang", "result": "Grok без авторизации недоступен. Через веб-поиск и X oEmbed проверены стороннее сообщение о Qwen Code и начало AMA команды Qwen; подтверждения движка чата нет."},
+    {"channel": "Threads", "query": "site:threads.com \"Qwen Chat\" backend inference Alibaba SGLang; site:threads.net Alibaba Qwen chat inference vLLM", "result": "Нашлись объявления о доступности моделей и рецепты локального запуска, но не сведения команды об инфраструктуре чата."},
+    {"channel": "Reddit", "query": "site:reddit.com Alibaba Qwen chat inference backend SGLang vLLM", "result": "API вернул HTTP 404. В веб-выдаче — сторонние измерения; дополнительно проверена ссылка из пересказа AMA на исходный пост X."},
+    {"channel": "Hacker News", "query": "Qwen Chat Alibaba infrastructure", "result": "Платформенный поиск не нашёл результатов."},
+    {"channel": "Bluesky", "query": "site:bsky.app \"Qwen Chat\" Alibaba vLLM infrastructure", "result": "Обсуждают релизы и качество генерации, а не стек сервиса."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com Alibaba \"Qwen Chat\" inference infrastructure powered by SGLang", "result": "Основной поисковик потребовал ключ, в резервной выдаче нет подтверждения SGLang в чате."},
+    {"channel": "YouTube", "query": "site:youtube.com Alibaba Qwen Chat engineering team inference engine talk Wan infrastructure", "result": "Описание доклада Alibaba на KubeCon China вывело на Karmada. Сверено по полному кейсу CNCF, не по видеозаписи."},
+    {"channel": "CNCF / Karmada", "query": "\"Qwen\" \"Karmada\" Alibaba case study KubeCon 千问 Karmada 多集群", "result": "Проверены кейс CNCF и китайская публикация проекта о распределении нагрузки Qwen App. Использован один источник без дублирования."},
+    {"channel": "Zhihu", "query": "site:zhihu.com 千问APP 推理架构 优化 SGLang Tair KVCache", "result": "В выдаче учебные статьи по движкам инференса, не описание инфраструктуры Alibaba."},
+    {"channel": "WeChat", "query": "site:mp.weixin.qq.com 千问 APP 推理缓存 Tair 线上 实践 SGLang", "result": "Внешний поиск не вернул релевантных страниц на домене WeChat."},
+    {"channel": "Weibo", "query": "site:weibo.com 千问APP 大模型推理 架构 SGLang", "result": "Нашлись страницы аккаунтов, а не технические публикации."},
+    {"channel": "Bilibili", "query": "千问 APP 大模型 推理 SGLang", "result": "Найдены материалы о развёртывании открытого Qwen4, а не об эксплуатации Qwen App."},
+    {"channel": "V2EX", "query": "Qoder 技术 架构", "result": "Платформенный поиск не нашёл результатов."},
+    {"channel": "掘金", "query": "site:juejin.cn 千问APP 推理缓存 Tair 实践 SGLang", "result": "Статьи про устройство Tair не устанавливают, что именно применяет Qwen App."},
+    {"channel": "InfoQ / QCon", "query": "site:infoq.cn 千问APP 线上 架构 阿里云 推理 QCon", "result": "Обзоры 云栖大会 и программа QCon без подтверждённой связки продукта с движком инференса."},
+    {"channel": "小宇宙", "query": "site:xiaoyuzhoufm.com Qoder 阿里 技术 架构 IDE 开发者", "result": "Описание интервью с основателем Qoder не указывает стек отдельных сервисов."},
+    {"channel": "阿里云开发者社区", "query": "\"千问App\" 生产环境 团队 使用 数据库 存储 PolarDB Lindorm 阿里云 春节 实践", "result": "Найдены статьи о памяти и отчёт о встрече SGLang в Шанхае. Полный текст недоступен: web_fetch заблокировал запрос, при прямом чтении возникли ошибки соединения."},
+    {"channel": "SegmentFault", "query": "\"揭秘千问 APP 千万级 AI 订单背后的记忆存储实践\" -site:developer.aliyun.com", "result": "Нашлась копия статьи Tablestore. При чтении страницы истекло время ожидания."},
+    {"channel": "墨天轮 / ITPUB", "query": "\"千问背后的记忆引擎\" PolarDB-X -site:developer.aliyun.com", "result": "Перепечатки не удалось прочитать полностью из-за тайм-аутов."},
+    {"channel": "Qoder Blog", "query": "site:blog.qoder.com/zh Qoder 我们 架构 TypeScript Rust Agent 终端 代码索引", "result": "Проверены китайские статьи об облачных и настольных песочницах. Описаны отдельные реализации для Linux и Windows."},
+    {"channel": "Alibaba Cloud Documentation", "query": "site:alibabacloud.com \"Agent Sandbox\" container edition speed edition public pricing", "result": "Открытая документация по оплате подтверждает доступность редакций Flash и Container сторонним командам."},
+    {"channel": "Alibaba Careers", "query": "site:careers.alibaba.com 千问 APP 基础架构 团队 K8s 推理 SGLang", "result": "Упоминания движков в найме не подтверждают их применение в конкретном работающем сервисе."},
+    {"channel": "GitHub", "query": "site:github.com alibaba Qwen App inference production deployed SGLang issue Tair", "result": "Issues касаются внешних развёртываний. Отдельно прочитаны модули Animate и Speech-to-Video по SHA Wan2.2 и README предварительного релиза Qwen Code."},
+    {"channel": "arXiv", "query": "site:arxiv.org \"Qwen team\" Qwen training infrastructure \"QwenGyre\" SGLang rollout Qwen Megatron; \"Wan\" \"Alibaba\" production serving video generation inference deployed Wanxiang site:arxiv.org Alibaba", "result": "Проверены разделы об обучении Qwen и оптимизации инференса Wan-Streamer, включая версии и авторство отчётов."}
+  ],
+  "leads": [
+    {
+      "url": "https://www.youtube.com/watch?v=bRiX0Wx2O2g",
+      "claim": "Команда Qwen представила на KubeCon China применение Karmada для управления несколькими кластерами.",
+      "reason": "По видео доступен только поисковый сниппет. Применение в Qwen App независимо проверено по кейсу CNCF с участием руководителя команды."
+    },
+    {
+      "url": "https://x.com/stretchcloud/status/2121148307921608726",
+      "claim": "В предварительном релизе Qwen Code 1.0 объединили возможности агентов Qoder и Qwen Code.",
+      "reason": "Стороннее сообщение прочитано через oEmbed. Объединение возможностей подтверждает https://raw.githubusercontent.com/QwenLM/qwen-code/v1.0.0-preview/README.md, но отсюда не следует перенос серверного стека Qoder в стабильный Qwen Code."
+    },
+    {
+      "url": "https://reddit.com/r/LocalLLaMA/comments/1vg569y/qwen_developers_responses_from_their_recent",
+      "claim": "Подборка ответов с AMA разработчиков Qwen указывает на ветку команды в X.",
+      "reason": "Reddit доступен только в сниппете. Через oEmbed проверен исходный анонс https://x.com/QwenDevs/status/2084102417885585597, но не ответы о реализации сервисов."
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1731409",
+      "claim": "Tablestore поддерживала память Qwen App при обработке заказов во время новогодней акции.",
+      "reason": "Только сниппеты оригинала и перепечатки на SegmentFault. Требуется проверить авторство и точное назначение хранилища."
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1748285",
+      "claim": "Для долговременной памяти Qwen App также описана распределённая база PolarDB-X.",
+      "reason": "Только сниппет. Не определено, где проходит граница с Tablestore и использует ли сама команда Mem0, упомянутый в заголовке."
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1717041",
+      "claim": "На встрече с SGLang и Tair команда Qwen App рассказала о разделении обработки запроса и генерации ответа.",
+      "reason": "Только сниппет. Совместное выступление не доказывает использование SGLang или Tair KVCache для обработки запросов приложения."
+    }
+  ]
+}

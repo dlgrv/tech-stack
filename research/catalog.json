@@ -1,0 +1,465 @@
+{
+  "companies": {
+    "Canva": {
+      "slug": "canva",
+      "domain": "canva.com",
+      "industry": "Design"
+    },
+    "Cloudflare": {
+      "slug": "cloudflare",
+      "domain": "cloudflare.com",
+      "industry": "Cloud infrastructure"
+    },
+    "Datadog": {
+      "slug": "datadog",
+      "domain": "datadoghq.com",
+      "industry": "Observability"
+    },
+    "Dropbox": {
+      "slug": "dropbox",
+      "domain": "dropbox.com",
+      "industry": "Cloud storage"
+    },
+    "Linear": {
+      "slug": "linear",
+      "domain": "linear.app",
+      "industry": "Developer tools"
+    },
+    "LinkedIn": {
+      "slug": "linkedin",
+      "domain": "linkedin.com",
+      "industry": "Social Media"
+    },
+    "Notion": {
+      "slug": "notion",
+      "domain": "notion.com",
+      "industry": "Productivity"
+    },
+    "Pinterest": {
+      "slug": "pinterest",
+      "domain": "pinterest.com",
+      "industry": "Social Media"
+    },
+    "Reddit": {
+      "slug": "reddit",
+      "domain": "reddit.com",
+      "industry": "Social Media"
+    },
+    "Slack": {
+      "slug": "slack",
+      "domain": "slack.com",
+      "industry": "Communication"
+    },
+    "Twitch": {
+      "slug": "twitch",
+      "domain": "twitch.tv",
+      "industry": "Streaming"
+    },
+    "Uber": {
+      "slug": "uber",
+      "domain": "uber.com",
+      "industry": "Transportation"
+    }
+  },
+  "aliases": {
+    "Amazon DynamoDB": "DynamoDB",
+    "Amazon Web Services": "AWS",
+    "aom": "libaom",
+    "PubSub": "Google Cloud Pub/Sub",
+    "Reanimated": "React Native Reanimated",
+    "TensorRT": "NVIDIA TensorRT"
+  },
+  "categories": {
+    "Frontend": [
+      "@fluentui-contrib/react-chat",
+      "Apollo Client",
+      "Fluent UI",
+      "JavaScript",
+      "Liquid",
+      "MobX",
+      "Polaris Web Components",
+      "Preact",
+      "ProseMirror",
+      "React",
+      "Remix",
+      "remote-dom",
+      "rrweb",
+      "StyleX",
+      "TypeScript",
+      "WebGL",
+      "WebGPU"
+    ],
+    "Backend": [
+      ".NET",
+      "Amazon Chime SDK",
+      "C++",
+      "DashMap",
+      "Erlang",
+      "Go",
+      "GraphQL",
+      "gRPC",
+      "Hack",
+      "Java",
+      "Microsoft Graph",
+      "Node.js",
+      "Python",
+      "Rust",
+      "Spring Boot",
+      "Stripe",
+      "Temporal",
+      "Tokio",
+      "V8"
+    ],
+    "DB & storage": [
+      "Amazon S3",
+      "Apache Cassandra",
+      "Apache Druid",
+      "Apache Hive",
+      "Apache Pinot",
+      "Azure Blob Storage",
+      "Azure Cosmos DB",
+      "Azure Table Storage",
+      "BigQuery",
+      "Cloudflare Durable Objects",
+      "DynamoDB",
+      "Elasticsearch",
+      "IndexedDB",
+      "Memcached",
+      "MySQL",
+      "OpenSearch",
+      "PostgreSQL",
+      "Redis",
+      "RocksDB",
+      "Spanner",
+      "SQL",
+      "SQLite",
+      "turbopuffer",
+      "Valkey",
+      "Venice",
+      "Vitess"
+    ],
+    "Infrastructure": [
+      "Amazon CloudWatch",
+      "Amazon EC2",
+      "Amazon EventBridge",
+      "AWS",
+      "AWS Lambda",
+      "Azure Service Fabric",
+      "Azure Virtual Machines",
+      "BIRD",
+      "Cloudflare Workers",
+      "Docker",
+      "Elastic Cloud on Kubernetes (ECK)",
+      "Envoy",
+      "Firecracker",
+      "Google Cloud",
+      "gopsutil",
+      "gVisor",
+      "Hyper-V",
+      "Istio",
+      "Karpenter",
+      "Kubernetes",
+      "Kueue",
+      "Microsoft Azure",
+      "NGINX",
+      "PgBouncer",
+      "Skipper",
+      "SkyPilot",
+      "Teletraan",
+      "Vercel Sandbox"
+    ],
+    "AI & ML": [
+      "Amazon Transcribe",
+      "Anyscale",
+      "CLIP",
+      "DSPy",
+      "ExecuTorch",
+      "Feast",
+      "Gemini",
+      "GEPA",
+      "Google Payment Card Recognition",
+      "gpt-oss-120b",
+      "LFM2-2.6B",
+      "LiteRT",
+      "NVIDIA TensorRT",
+      "PyTorch",
+      "Ray",
+      "Ray Serve",
+      "SGLang",
+      "Triton",
+      "XGBoost"
+    ],
+    "Native apps & OS": [
+      "Android",
+      "Android Runtime (ART)",
+      "AppKit",
+      "Apple File Provider API",
+      "Blink",
+      "C#",
+      "Chromium",
+      "Circuit",
+      "Compose Runtime",
+      "Electron",
+      "Expo",
+      "FreeBSD",
+      "HorizonCalendar",
+      "Jetpack Compose",
+      "Kotlin",
+      "Kotlin Coroutines",
+      "Kotlin Multiplatform",
+      "Linux",
+      "Linux kernel",
+      "Material 3",
+      "Microsoft Edge WebView2",
+      "Objective-C",
+      "PINRemoteImage",
+      "PipeWire",
+      "React Native",
+      "React Native Keyboard Controller",
+      "React Native Reanimated",
+      "react-native-ios-context-menu",
+      "SDWebImageWebPCoder",
+      "Swift",
+      "SwiftUI",
+      "UIKit",
+      "WinUI 3",
+      "WPF",
+      "xdg-desktop-portal",
+      "XPC",
+      "Zeego"
+    ],
+    "Data pipelines": [
+      "Amazon Kinesis",
+      "Apache Airflow",
+      "Apache Beam",
+      "Apache Flink",
+      "Apache Kafka",
+      "Apache Spark",
+      "Azure Queue Storage",
+      "Cloudflare Queues",
+      "dbt",
+      "Google Cloud Pub/Sub",
+      "pandas",
+      "Pinterest Singer",
+      "Scala",
+      "Scio"
+    ],
+    "Developer tools": [
+      "AWS SDK for Go",
+      "bsdiff",
+      "Cobra",
+      "Commander.js",
+      "dex2oat",
+      "Emscripten",
+      "esbuild",
+      "Flow",
+      "Git",
+      "GitHub Actions",
+      "gix-index",
+      "Jupyter",
+      "Lightning CSS",
+      "mise",
+      "OpenTelemetry Rust SDK",
+      "Ratatui",
+      "semver",
+      "SWC",
+      "Swift Package Manager",
+      "SwiftLint",
+      "SwiftSyntax",
+      "Turbopack",
+      "Turborepo",
+      "Vite"
+    ],
+    "Media & graphics": [
+      "Dawn",
+      "GLSL",
+      "libaom",
+      "libavif",
+      "libwebp",
+      "libyuv",
+      "Lilliput",
+      "Metal",
+      "Naga",
+      "Skia",
+      "VA-API",
+      "WGSL"
+    ]
+  },
+  "featured": {
+    "airbnb": [
+      "Kubernetes",
+      "Apache Kafka",
+      "Apache Airflow",
+      "Amazon S3",
+      "Apache Flink"
+    ],
+    "canva": [
+      "React",
+      "TypeScript",
+      "Electron",
+      "MySQL",
+      "Amazon S3"
+    ],
+    "cloudflare": [
+      "Cloudflare Workers",
+      "SQLite",
+      "V8",
+      "Cloudflare Queues",
+      "Cloudflare Durable Objects"
+    ],
+    "datadog": [
+      "Go",
+      "Rust",
+      "Apache Kafka",
+      "Kubernetes",
+      "Tokio"
+    ],
+    "discord": [
+      "Rust",
+      "React",
+      "Elasticsearch",
+      "Kubernetes",
+      "Elastic Cloud on Kubernetes (ECK)"
+    ],
+    "dropbox": [
+      "Go",
+      "React",
+      "Apache Spark",
+      "Electron",
+      "Feast"
+    ],
+    "figma": [
+      "C++",
+      "Rust",
+      "WebGL",
+      "Git",
+      "WebGPU"
+    ],
+    "github": [
+      "Go",
+      "React",
+      "TypeScript",
+      "Redis",
+      "Electron"
+    ],
+    "google": [
+      "Go",
+      "Gemini",
+      "V8",
+      "Kotlin",
+      "Kotlin Coroutines"
+    ],
+    "linear": [
+      "TypeScript",
+      "React",
+      "GraphQL",
+      "PostgreSQL",
+      "SwiftUI"
+    ],
+    "linkedin": [
+      "Python",
+      "gRPC",
+      "Rust",
+      "SGLang",
+      "UIKit"
+    ],
+    "meta": [
+      "Python",
+      "JavaScript",
+      "Jetpack Compose",
+      "Java",
+      "Kotlin"
+    ],
+    "microsoft": [
+      "C#",
+      ".NET",
+      "TypeScript",
+      "C++",
+      "Electron"
+    ],
+    "netflix": [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "GraphQL",
+      "Amazon S3"
+    ],
+    "notion": [
+      "SQLite",
+      "SwiftUI",
+      "Elasticsearch",
+      "Apache Spark",
+      "DynamoDB"
+    ],
+    "openai": [
+      "Python",
+      "PyTorch",
+      "Rust",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "pinterest": [
+      "Apache Kafka",
+      "Triton",
+      "PINRemoteImage",
+      "Teletraan",
+      "Pinterest Singer"
+    ],
+    "reddit": [
+      "Go",
+      "Python",
+      "PostgreSQL",
+      "Apache Kafka",
+      "React"
+    ],
+    "shopify": [
+      "Swift",
+      "SwiftUI",
+      "Kotlin",
+      "Jetpack Compose",
+      "React Native"
+    ],
+    "slack": [
+      "React",
+      "Kotlin",
+      "Kubernetes",
+      "Apache Airflow",
+      "Apache Spark"
+    ],
+    "spotify": [
+      "Scala",
+      "Kotlin",
+      "Kotlin Coroutines",
+      "Apache Beam",
+      "Scio"
+    ],
+    "stripe": [
+      "TypeScript",
+      "React",
+      "Apache Flink",
+      "Apache Spark",
+      "Swift"
+    ],
+    "twitch": [
+      "Go",
+      "TypeScript",
+      "React",
+      "AWS Lambda",
+      "Amazon Kinesis"
+    ],
+    "uber": [
+      "Java",
+      "Apache Kafka",
+      "Apache Flink",
+      "Apache Spark",
+      "PyTorch"
+    ],
+    "vercel": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Rust",
+      "Amazon S3"
+    ]
+  }
+}

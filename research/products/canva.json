@@ -1,0 +1,281 @@
+{
+  "company": "Canva",
+  "sources": [
+    {
+      "url": "https://www.canva.dev/blog/engineering/why-well-always-be-exploring-new-programming-languages-at-canva/",
+      "title": "Why we'll always be exploring new programming languages at Canva",
+      "date": "2018-10-05",
+      "uses": [
+        {
+          "product": "Canva Editor",
+          "component": "Первая версия редактора",
+          "platform": "Web",
+          "tech": ["JavaScript"],
+          "purpose": "Быстро собрать ядро первого редактора небольшой командой до перехода на React и TypeScript в Canva 2.0.",
+          "status": "historical",
+          "evidence": "When Canva's editor was first built it was pure Javascript"
+        },
+        {
+          "product": "Canva Editor",
+          "component": "Интерфейс редактора Canva 2.0",
+          "platform": "Web",
+          "tech": ["React", "TypeScript"],
+          "purpose": "Разрабатывать интерфейс новой версии редактора, чтобы больше инженеров могли одновременно добавлять функции и исправлять ошибки.",
+          "status": "documented",
+          "evidence": "Now built with React in Typescript it allows more developers to be more productive"
+        },
+        {
+          "product": "Canva",
+          "component": "Мобильные приложения",
+          "platform": "Mobile",
+          "tech": ["Kotlin", "Swift"],
+          "purpose": "Разрабатывать мобильные клиенты Canva на двух дополнительных языках наряду с технологиями веб-интерфейса.",
+          "status": "documented",
+          "evidence": "introduced Kotlin and Swift for our mobile apps"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/picking-color-via-eyedropper-on-web-app/",
+      "title": "Picking Color via Eyedropper on Web App",
+      "date": "2022-01-27",
+      "uses": [
+        {
+          "product": "Canva Editor",
+          "component": "Отрисовка дизайна",
+          "platform": "Web",
+          "tech": ["CSS", "HTML", "SVG"],
+          "purpose": "Отрисовывать большую часть дизайна средствами браузера, в том числе использовать встроенную поддержку текста и видео.",
+          "status": "documented",
+          "evidence": "In Canva, designs are rendered mostly with native CSS, HTML, and SVG."
+        },
+        {
+          "product": "Canva Editor",
+          "component": "Пипетка",
+          "platform": "Web",
+          "tech": ["EyeDropper API"],
+          "purpose": "Позволять пользователю выбрать цвет пикселя на экране в браузерах с поддержкой пипетки.",
+          "status": "documented",
+          "evidence": "const hasEyedropper = \"EyeDropper\" in window;"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/behind-the-draw/",
+      "title": "Behind the draw - How Canva's drawing tool works",
+      "date": "2024-03-14",
+      "uses": [
+        {
+          "product": "Canva Draw",
+          "component": "Слой ввода",
+          "platform": "Web",
+          "tech": ["React", "Pointer Events"],
+          "purpose": "Принимать события указателя поверх дизайна и сохранять захват указателя во время рисования.",
+          "status": "documented",
+          "evidence": "drawing overlay React component and where we add all event listeners for pointer events"
+        },
+        {
+          "product": "Canva Draw",
+          "component": "Построение векторного штриха",
+          "platform": null,
+          "tech": ["perfect-freehand", "SVG"],
+          "purpose": "Преобразовывать последовательность точек в контур штриха и сохранять его как векторный путь с округлёнными координатами.",
+          "status": "documented",
+          "evidence": "Using perfect-freehand led us to the situation where we had to recompute the entire stroke"
+        },
+        {
+          "product": "Canva Draw",
+          "component": "Буфер ввода в мобильном клиенте",
+          "platform": "Mobile",
+          "tech": ["Apache Cordova"],
+          "purpose": "В приложениях на Cordova собирать точки штриха в нативном слое, даже когда JavaScript занят обработкой предыдущих точек.",
+          "status": "documented",
+          "evidence": "Because Canva mobile apps are Cordova-based, we guarantee that input points are always captured"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/realtime-mouse-pointers/",
+      "title": "Real-time mouse pointers",
+      "date": "2024-08-15",
+      "uses": [
+        {
+          "product": "Canva Editor",
+          "component": "Совместное редактирование дизайна",
+          "platform": null,
+          "tech": ["WebSockets", "Redis"],
+          "purpose": "Сохранять изменения дизайна и в реальном времени передавать их другим участникам редактирования.",
+          "status": "documented",
+          "evidence": "The Canva Editor uses websockets and the Redis database to store and propagate"
+        },
+        {
+          "product": "Canva Whiteboards",
+          "component": "Курсоры участников",
+          "platform": "Web",
+          "tech": ["WebRTC"],
+          "purpose": "Передавать координаты курсоров напрямую между клиентами, чтобы сократить задержку при совместной работе на доске.",
+          "status": "documented",
+          "evidence": "WebRTC channel, all the received messages are taken from there"
+        },
+        {
+          "product": "Canva Whiteboards",
+          "component": "Резервный канал передачи координат",
+          "platform": "Web",
+          "tech": ["WebSockets"],
+          "purpose": "Передавать обновления положения курсора через сервер участникам, с которыми не удалось установить прямое соединение.",
+          "status": "documented",
+          "evidence": "we’re activating a fallback WebSocket channel to share updates with those clients."
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/a-journey-through-colour-space-with-ffmpeg/",
+      "title": "A journey through color space with FFmpeg",
+      "date": "2023-04-17",
+      "uses": [
+        {
+          "product": "Canva Video",
+          "component": "Цветопередача при экспорте слайдов в видео",
+          "platform": null,
+          "tech": ["FFmpeg", "Rec. 709"],
+          "purpose": "Преобразовывать кадры PNG из sRGB в стандартное для видео Canva цветовое пространство Rec. 709, чтобы при экспорте не терялась насыщенность.",
+          "status": "documented",
+          "evidence": "Our use case is to convert an sRGB PNG file into a Rec. 709 video."
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/docs/apps/positioning-elements/",
+      "title": "Positioning elements",
+      "date": null,
+      "uses": [
+        {
+          "product": "Canva Docs",
+          "component": "Вставка элементов из встроенных приложений",
+          "platform": null,
+          "tech": ["Canva Developers SDK", "addElementAtCursor"],
+          "purpose": "Вставлять элемент из приложения в текстовый поток документа в позиции курсора, а не задавать абсолютные координаты на странице.",
+          "status": "documented",
+          "evidence": "addElementAtCursor only works in responsive design types, such as Canva docs."
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/how-we-see-groups-in-design/",
+      "title": "How we see groups in design",
+      "date": "2024-06-21",
+      "uses": [
+        {
+          "product": "Canva Magic Layouts",
+          "component": "Распознавание неявных групп",
+          "platform": null,
+          "tech": ["Vision Transformer"],
+          "purpose": "Находить таблицы и диаграммы, собранные из отдельных фигур и линий, чтобы при смене макета их части оставались вместе.",
+          "status": "documented",
+          "evidence": "For the computer vision model, we chose a straightforward open-sourced Vision Transformer"
+        },
+        {
+          "product": "Canva Magic Switch",
+          "component": "Распознавание неявных групп при преобразовании дизайна",
+          "platform": null,
+          "tech": ["Vision Transformer"],
+          "purpose": "Распознавать составные объекты на странице, чтобы переносить их целиком при преобразовании дизайна в документ.",
+          "status": "documented",
+          "evidence": "Magic Switch transforms designs from one type to another, preserving the key message and components."
+        },
+        {
+          "product": null,
+          "component": "Подготовка запроса к модели распознавания групп",
+          "platform": "Client",
+          "tech": ["JPEG"],
+          "purpose": "Сжимать растровое представление страницы перед отправкой модели, уменьшая размер запроса по сравнению с PNG.",
+          "status": "documented",
+          "evidence": "We converted the design raster to JPEG format"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/developers/image-gen-with-craft/",
+      "title": "Build AI image generation into your app with Canva Craft",
+      "date": "2026-10-28",
+      "uses": [
+        {
+          "product": "Canva Craft",
+          "component": "Image generation API (preview)",
+          "platform": null,
+          "tech": ["CRAFT-1 2K"],
+          "purpose": "Генерировать изображение по текстовому запросу приложения в два этапа: сначала спланировать композицию, затем отрисовать её.",
+          "status": "documented",
+          "evidence": "The current Craft model is CRAFT-1 2K (craft_v1_2k)."
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/product-analytics-event-collection/",
+      "title": "How Canva collects 25 billion events per day",
+      "date": "2024-07-10",
+      "uses": [
+        {
+          "product": null,
+          "component": "Общая клиентская библиотека продуктовой аналитики",
+          "platform": "Client",
+          "tech": ["TypeScript", "WebView"],
+          "purpose": "Собирать события на разных платформах общей библиотекой, обращаясь к нативному приложению только за сведениями об устройстве.",
+          "status": "documented",
+          "evidence": "written using TypeScript and running inside a WebView environment"
+        },
+        {
+          "product": null,
+          "component": "Приём событий продуктовой аналитики",
+          "platform": "Backend",
+          "tech": ["Amazon Kinesis Data Streams"],
+          "purpose": "Асинхронно передавать события от сервера приёма обработчику после проверки соответствия схеме.",
+          "status": "documented",
+          "evidence": "sending them to the ingest-worker asynchronously through a Kinesis Data Stream"
+        },
+        {
+          "product": null,
+          "component": "Хранилище продуктовой аналитики",
+          "platform": "Backend",
+          "tech": ["Snowflake", "Snowpipe Streaming"],
+          "purpose": "Загружать все типы событий в хранилище для аналитических моделей, отчётов и панелей показателей.",
+          "status": "documented",
+          "evidence": "We deliver all event types into Snowflake using Snowpipe Streaming"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/from-zero-to-50-million-uploads-per-day-scaling-media-at-canva/",
+      "title": "From Zero to 50 Million Uploads per Day: Scaling Media at Canva",
+      "date": "2022-11-29",
+      "uses": [
+        {
+          "product": null,
+          "component": "Хранилище метаданных медиасервиса",
+          "platform": "Backend",
+          "tech": ["MySQL"],
+          "purpose": "Хранить сведения о медиаресурсах до миграции и служить источником данных для сверки записей при переносе.",
+          "status": "historical",
+          "evidence": "compared results from MySQL with the new DynamoDB media service implementation"
+        },
+        {
+          "product": null,
+          "component": "Хранилище метаданных медиасервиса",
+          "platform": "Backend",
+          "tech": ["Amazon DynamoDB"],
+          "purpose": "Хранить метаданные загруженных медиаресурсов и автоматически масштабировать базу по мере роста числа пользователей.",
+          "status": "documented",
+          "evidence": "DynamoDB has been rock solid, autoscaling as we've grown"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Для Canva Docs подтверждён способ вставки элементов из приложений, но не внутреннее устройство текстового редактора или его хранилища.",
+    "Для Canva Video описано преобразование цвета при экспорте слайдов. Это не подтверждает использование FFmpeg для предпросмотра или монтажа на временной шкале.",
+    "Для Whiteboards подтверждены каналы передачи координат курсоров. Передача правок в Canva Editor описана отдельно и не раскрывает способ хранения досок.",
+    "Публикации о мобильных приложениях не раскрывают распределение кода между Kotlin, Swift и Cordova. Стек настольных клиентов для macOS и Windows не подтверждён.",
+    "Модель распознавания групп относится к Magic Layouts и Magic Switch, а CRAFT-1 2K — к предварительной версии API генерации изображений. Эти сведения не определяют модели остальных функций Canva AI.",
+    "Медиасервис и аналитика описаны как общие системы Canva. Их хранилища нельзя считать базами данных каждого продукта."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "company": "xAI",
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2120088070443655190",
+      "title": "Elon Musk — о переработке стека обучения с подкреплением и инференса Grok 4.8",
+      "date": "2026-11-10",
+      "uses": [
+        {
+          "product": "Grok 4.8",
+          "component": "Обучение с подкреплением и инференс",
+          "platform": null,
+          "tech": ["C", "C++"],
+          "purpose": "Реализовать заново стек обучения с подкреплением и инференса при разработке Grok 4.8 вместо прежней реализации на JAX и SGLang.",
+          "status": "documented",
+          "evidence": "rewritten the entire RL and inference stack from scratch in C/C++"
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/spacex/jobs/8946307002",
+      "title": "Model Engineer, Voice",
+      "date": "2026-11-30",
+      "uses": [
+        {
+          "product": "Grok Voice",
+          "component": "Распределённое обучение речевых моделей",
+          "platform": null,
+          "tech": ["JAX", "PyTorch"],
+          "purpose": "Разрабатывать и оптимизировать систему распределённого обучения речевых моделей, включая дообучение с учителем и обучение с подкреплением.",
+          "status": "documented",
+          "evidence": "distributed training infrastructure and software for speech-language models in JAX and PyTorch"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/developers/tools/code-execution",
+      "title": "Code execution tool",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok API",
+          "component": "Выполнение кода — изолированная среда",
+          "platform": null,
+          "tech": ["Python"],
+          "purpose": "Выполнять написанный моделью код в изолированной среде для точных расчётов и анализа данных.",
+          "status": "documented",
+          "evidence": "Code runs in a sandboxed Python environment with common libraries pre-installed"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/grok-bot/security/bot-computers",
+      "title": "Bot computers",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok Bot",
+          "component": "Облачный компьютер пользователя",
+          "platform": null,
+          "tech": ["Firecracker", "Debian", "Linux"],
+          "purpose": "Выделять каждому пользователю отдельную микровиртуальную машину с системой на базе Debian. Боты одного пользователя работают с общими файлами и сеансами браузера на этой машине.",
+          "status": "documented",
+          "evidence": "A Firecracker microVM running Debian-based Linux, in the US."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/grok-bot/single-tenant.md",
+      "title": "Single tenant deployment",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok Bot",
+          "component": "Выделенное окружение организации",
+          "platform": null,
+          "tech": ["AWS", "Amazon VPC"],
+          "purpose": "Размещать сервисы Grok Bot, данные организации и прокси для запросов к моделям в отдельном аккаунте и виртуальной сети под управлением SpaceXSI.",
+          "status": "documented",
+          "evidence": "a dedicated AWS account and VPC that holds the Grok Bot"
+        }
+      ]
+    },
+    {
+      "url": "https://x.ai/news/anthropic-compute-partnership",
+      "title": "New Compute Partnership with Anthropic",
+      "date": "2026-05-06",
+      "uses": [
+        {
+          "product": "Colossus I",
+          "component": "Вычислительные узлы кластера",
+          "platform": null,
+          "tech": ["NVIDIA H100", "NVIDIA H200", "NVIDIA GB200"],
+          "purpose": "Обеспечивать параллельные вычисления в кластере Colossus I для обучения, дообучения и инференса моделей.",
+          "status": "documented",
+          "evidence": "including dense deployments of H100, H200, and next-generation GB200 accelerators"
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/spacex/jobs/8966030002",
+      "title": "Software Engineer, Linux Kernel",
+      "date": "2026-11-30",
+      "uses": [
+        {
+          "product": "Colossus",
+          "component": "Операционная система сетевой инфраструктуры",
+          "platform": null,
+          "tech": ["Linux"],
+          "purpose": "Использовать ядро Linux как основу операционной системы, которую команда Platform Core разрабатывает и поддерживает для сети суперкомпьютеров.",
+          "status": "documented",
+          "evidence": "Linux-based operating system that underpins our supercomputer network fabric"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/xai-sdk-ts/v0.2.17/src/client.ts",
+      "title": "@grok/sdk v0.2.17 — src/client.ts",
+      "date": "2026-12-18",
+      "uses": [
+        {
+          "product": "Grok API",
+          "component": "TypeScript SDK — инициализация клиента",
+          "platform": null,
+          "tech": ["TypeScript"],
+          "purpose": "Реализовать конструктор клиента, который проверяет настройки, задаёт тайм-ауты и создаёт объекты для работы с ответами, изображениями и другими ресурсами API.",
+          "status": "documented",
+          "evidence": "constructor(opts: ClientOptions = {}) {"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В актуальной документации xAI обозначена как SpaceXSI. Вакансии опубликованы на странице SpaceX; даты взяты из поля first_published в Greenhouse. Учтены задачи команд SpaceXSI, а не перечни желательных навыков.",
+    "На дату заявления о Grok 4.8 модель проходила обучение с подкреплением. Переработка стека не подтверждает перевод на C и C++ всех публичных сервисов Grok, предобучения или Grok Voice. Стек Grok-1 не перенесён на новые модели.",
+    "Состав ускорителей указан только для Colossus I. Из него нельзя определить, где обслуживаются конкретные запросы Grok или какие ускорители использует Anthropic. Linux подтверждён для сети суперкомпьютеров, а не для всех вычислительных узлов.",
+    "Выделенная сеть AWS относится только к варианту Grok Bot для одной организации. В ней размещён прокси, а вычислительные мощности для инференса остаются общими для нескольких клиентов.",
+    "TypeScript подтверждён для клиентской библиотеки, Python — для среды исполнения кода. Языки серверной реализации API, веб-интерфейса Grok и приложений Grok для iOS и Android эти источники не устанавливают."
+  ]
+}

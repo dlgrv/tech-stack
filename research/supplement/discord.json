@@ -1,0 +1,93 @@
+{
+  "company": "Discord",
+  "sources": [
+    {
+      "url": "https://discord.com/blog/discord-patch-notes-december-14-2026",
+      "title": "Discord Patch Notes: December 14, 2026",
+      "date": "2026-12-14",
+      "uses": [
+        {
+          "product": "Discord Desktop",
+          "component": "Phoenix — ранний доступ Nitro",
+          "platform": "Desktop",
+          "tech": ["Rust"],
+          "purpose": "Повысить производительность настольного клиента в экспериментальной версии Phoenix, которую участники Nitro могут включить в настройках.",
+          "status": "documented",
+          "evidence": "Phoenix is our Rust rewrite of the clients"
+        },
+        {
+          "product": "Discord Mobile",
+          "component": "Phoenix — ранний доступ Nitro",
+          "platform": "iOS",
+          "tech": ["Rust"],
+          "purpose": "Предоставить участникам Nitro на iOS переписанный клиент Phoenix для раннего тестирования улучшений производительности.",
+          "status": "documented",
+          "evidence": "Phoenix is our Rust rewrite of the clients"
+        },
+        {
+          "product": "Discord Mobile",
+          "component": "Phoenix — ранний доступ Nitro",
+          "platform": "Android",
+          "tech": ["Rust"],
+          "purpose": "Предоставить участникам Nitro на Android переписанный клиент Phoenix для раннего тестирования улучшений производительности.",
+          "status": "documented",
+          "evidence": "Phoenix is our Rust rewrite of the clients"
+        }
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/discord-linux-a-year-of-upgrades",
+      "title": "Discord <3 Linux: A Year of Upgrades",
+      "date": "2026-11-12",
+      "uses": [
+        {
+          "product": "Discord Desktop",
+          "component": "Автоматическое обновление клиента",
+          "platform": "Linux",
+          "tech": ["Rust", "bsdiff"],
+          "purpose": "Устанавливать клиент в домашний каталог и при обновлении загружать только двоичные различия между версиями файлов.",
+          "status": "documented",
+          "evidence": "we settled on a new Rust-based updater that installs like a normal package"
+        },
+        {
+          "product": "Go Live",
+          "component": "Захват окна или экрана",
+          "platform": "Linux",
+          "tech": ["Wayland", "PipeWire", "xdg-desktop-portal"],
+          "purpose": "Получать через PipeWire кадры экрана или отдельного окна, выбранного пользователем в системном диалоге Wayland.",
+          "status": "documented",
+          "evidence": "a PipeWire stream that carries video frames of the selected screen or window"
+        },
+        {
+          "product": "Go Live",
+          "component": "Аппаратное кодирование трансляции",
+          "platform": "Linux",
+          "tech": ["VA-API", "NVENC"],
+          "purpose": "Кодировать кадры на поддерживаемых графических процессорах Intel и AMD через VA-API, а на NVIDIA — через NVENC.",
+          "status": "documented",
+          "evidence": "through VA-API on supported Intel and AMD GPUs, or NVENC on supported Nvidia GPUs."
+        }
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/discord-update-february-20-2023-changelog",
+      "title": "Discord Update: February 20, 2023 Changelog",
+      "date": "2023-02-21",
+      "uses": [
+        {
+          "product": "Go Live",
+          "component": "Трансляции UHD на GeForce RTX 40",
+          "platform": "Desktop",
+          "tech": ["AV1", "NVIDIA GeForce RTX 40 Series"],
+          "purpose": "Кодировать и декодировать трансляции AV1 на настольных компьютерах с видеокартами GeForce RTX 40, чтобы передавать видео 4K при меньшем битрейте.",
+          "status": "documented",
+          "evidence": "AV1 encoding and decoding so if you have an NVIDIA GeForce RTX 40 Series"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В декабре 2026 года Phoenix можно было включить в рамках раннего доступа Nitro. Это не подтверждает замену Electron или React Native у всех пользователей и не описывает стек отдельных экранов.",
+    "Для AV1 подтверждена серия GeForce RTX 40 без указания ОС. Поддержка VA-API и NVENC в Linux сама по себе не устанавливает доступность AV1 или HEVC на конкретной видеокарте."
+  ]
+}

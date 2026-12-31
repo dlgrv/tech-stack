@@ -1,0 +1,101 @@
+{
+  "company": "Vercel",
+  "sources": [
+    {
+      "url": "https://vercel.com/blog/a-deep-dive-into-hive-vercels-builds-infrastructure",
+      "title": "A deep dive into Vercel’s build infrastructure",
+      "date": "2024-10-30",
+      "uses": [
+        {"product":"Vercel","component":"Сборка проектов","platform":null,"tech":["Hive"],"purpose":"Распределять сборки размещаемых приложений по региональным кластерам вычислительных машин.","status":"documented","evidence":"this compute platform, internally codenamed \"Hive\", has powered Vercel’s builds"},
+        {"product":"Vercel","component":"Виртуальные машины Hive","platform":null,"tech":["KVM","Firecracker"],"purpose":"Запускать виртуальные машины для сборочных контейнеров, выделяя каждой машине отдельный процесс Firecracker.","status":"documented","evidence":"On top of this KVM layer, we run multiple Firecracker processes."}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/how-we-cut-cdn-metadata-lookup-latency-by-91-percent",
+      "title": "How we cut CDN metadata lookup latency by 91%",
+      "date": "2026-09-10",
+      "uses": [
+        {"product":"Vercel CDN","component":"Глобальная маршрутизация","platform":null,"tech":["Bloom filter"],"purpose":"Отсеивать заведомо отсутствующие пути до загрузки метаданных приложения.","status":"documented","evidence":"The Bloom filters we added to global routing rule out paths that definitely don’t exist."},
+        {"product":"Vercel CDN","component":"Поиск метаданных маршрута","platform":null,"tech":["Binary search"],"purpose":"Находить метаданные пути внутри загруженного фрагмента по встроенному индексу, не разбирая остальные записи.","status":"documented","evidence":"the routing process uses the index pointers to binary-search the encoded paths"}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/optimizing-vercel-sandbox-snapshots",
+      "title": "Optimizing Vercel Sandbox snapshots",
+      "date": "2026-04-02",
+      "uses": [
+        {"product":"Vercel Sandbox","component":"Среда выполнения","platform":null,"tech":["Firecracker"],"purpose":"Запускать контейнер каждой песочницы внутри микровиртуальной машины.","status":"documented","evidence":"Each sandbox is an isolated container inside a Firecracker microVM."},
+        {"product":"Vercel Sandbox","component":"Хранение снимков диска","platform":null,"tech":["Amazon S3","Vercel Hive Snapshot (VHS)"],"purpose":"Сохранять сжатые образы дисков песочниц как объекты формата VHS.","status":"documented","evidence":"we compress the .img into a .vhs and upload it to S3"},
+        {"product":"Vercel Sandbox","component":"Восстановление снимков","platform":null,"tech":["AWS SDK for Go","HTTP Range"],"purpose":"При промахе кэша параллельно скачивать диапазоны байтов снимка для потоковой распаковки.","status":"documented","evidence":"download chunks in parallel instead, with the AWS Go SDK's transfermanager API"}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/introducing-the-new-v0-api",
+      "title": "Introducing the new v0 API",
+      "date": "2026-08-05",
+      "uses": [
+        {"product":"v0","component":"Предпросмотр через v0 API","platform":null,"tech":["Vercel Sandbox"],"purpose":"Запускать сервер разработки сгенерированного приложения и выдавать URL работающего предпросмотра.","status":"documented","evidence":"v0 generates an app, starts a dev server in a Vercel Sandbox"}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/how-we-made-v0-an-effective-coding-agent",
+      "title": "How we made v0 an effective coding agent",
+      "date": "2026-01-07",
+      "uses": [
+        {"product":"v0","component":"Потоковая коррекция кода","platform":null,"tech":["LLM Suspense"],"purpose":"Исправлять текст кода по мере генерации, например подставлять существующую иконку вместо вымышленной.","status":"documented","evidence":"LLM Suspense is a framework that manipulates text as it streams to the user."},
+        {"product":"v0","component":"Генерация интерфейсов","platform":null,"tech":["lucide-react"],"purpose":"Подставлять иконки из библиотеки по умолчанию в генерируемый интерфейс.","status":"documented","evidence":"By default, v0 uses the lucide-react icon library."}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/how-we-built-the-v0-ios-app",
+      "title": "How we built the v0 iOS app",
+      "date": "2025-11-24",
+      "uses": [
+        {"product":"v0","component":"Мобильный клиент","platform":"iOS","tech":["React Native","Expo"],"purpose":"Реализовать мобильный клиент для создания приложений через чат с агентом.","status":"documented","evidence":"we landed on React Native with Expo"},
+        {"product":"v0","component":"Чат","platform":"iOS","tech":["React Native Reanimated"],"purpose":"Анимировать появление первого сообщения в диалоге.","status":"documented","evidence":"Our first message fades in using Reanimated."},
+        {"product":"v0","component":"Клавиатура чата","platform":"iOS","tech":["React Native Keyboard Controller"],"purpose":"Управлять поведением экранной клавиатуры при взаимодействии с чатом.","status":"documented","evidence":"We used many of the hooks provided by React Native Keyboard Controller"},
+        {"product":"v0","component":"Контекстные меню","platform":"iOS","tech":["Zeego","react-native-ios-context-menu"],"purpose":"Отображать системные меню UIMenu из компонентов React Native.","status":"documented","evidence":"we used Zeego, which relies on react-native-ios-context-menu to render the native UIMenu"}
+      ]
+    },
+    {
+      "url": "https://nextjs.org/docs/architecture/nextjs-compiler",
+      "title": "Next.js Compiler",
+      "date": "2025-05-19",
+      "uses": [
+        {"product":"Next.js","component":"Компилятор","platform":null,"tech":["Rust","SWC"],"purpose":"Преобразовывать и минимизировать JavaScript при подготовке приложения к выпуску.","status":"documented","evidence":"The Next.js Compiler, written in Rust using SWC"}
+      ]
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/turbopack",
+      "title": "Turbopack",
+      "date": "2026-11-25",
+      "uses": [
+        {"product":"Next.js","component":"Сборка модулей","platform":null,"tech":["Turbopack","Rust"],"purpose":"Инкрементально собирать модули JavaScript и TypeScript с повторным использованием ранее вычисленных результатов.","status":"documented","evidence":"bundler optimized for JavaScript and TypeScript, written in Rust, and built into Next.js"},
+        {"product":"Next.js","component":"Стили в Turbopack","platform":null,"tech":["Lightning CSS"],"purpose":"Компилировать стили CSS при сборке приложения в Turbopack.","status":"documented","evidence":"Turbopack uses Lightning CSS to compile CSS."}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/finishing-turborepos-migration-from-go-to-rust",
+      "title": "Finishing Turborepo's migration from Go to Rust",
+      "date": "2024-02-12",
+      "uses": [
+        {"product":"Turborepo","component":"Граф пакетов","platform":null,"tech":["Rust"],"purpose":"Представлять корень рабочей области и именованные пакеты разными вариантами перечисления при построении графа.","status":"documented","evidence":"In Rust, we were able to model this as an enum."},
+        {"product":"Turborepo","component":"Граф пакетов","platform":null,"tech":["Go"],"purpose":"Отличать корень рабочей области от обычных пакетов специальной строкой в прежней реализации до переноса на Rust.","status":"historical","evidence":"in Go, we designated the workspace root (where your lockfile lives) with a magic string"}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans",
+      "title": "Making Turborepo 96% faster with agents, sandboxes, and humans",
+      "date": "2026-03-30",
+      "uses": [
+        {"product":"Turborepo","component":"Анализ репозитория перед запуском задач","platform":null,"tech":["gix-index"],"purpose":"Читать индекс Git для всего репозитория при подготовке запуска задач без отдельных вызовов Git для каждого пакета.","status":"documented","evidence":"replaced libgit2 with the faster gix-index altogether"},
+        {"product":"Turborepo","component":"Анализ репозитория перед запуском задач","platform":null,"tech":["libgit2"],"purpose":"Читать данные Git через библиотеку вместо отдельных процессов до перехода на gix-index.","status":"historical","evidence":"replaced git subprocesses with libgit2 library calls"}
+      ]
+    }
+  ],
+  "gaps": [
+    "В источнике о CDN описаны алгоритмы чтения метаданных, но не назван поставщик их хранилища.",
+    "Мобильный стек v0 подтвержден для iOS; выводов об Android нет. Библиотека иконок относится к генерируемому коду, а не к сайту v0.",
+    "Технологии Next.js и Turborepo относятся к реализации самих инструментов, а не к обязательному стеку всех размещаемых на Vercel приложений. Даты документации Next.js — даты обновления."
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "company": "Linear",
+  "sources": [
+    {
+      "url": "https://linear.app/now/rebuilding-delta-sync-read-path",
+      "title": "Rebuilding Linear’s delta sync read path",
+      "date": "2026-08-18",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Дельта-синхронизация: журнал изменений",
+          "platform": "Backend",
+          "tech": [
+            "PostgreSQL"
+          ],
+          "purpose": "Хранить исходные изменения и отдавать полное содержимое отобранных записей клиенту после фильтрации.",
+          "status": "documented",
+          "evidence": "Postgres remains the authoritative source of the underlying data"
+        },
+        {
+          "product": "Linear",
+          "component": "Дельта-синхронизация: вторичный индекс",
+          "platform": "Backend",
+          "tech": [
+            "turbopuffer"
+          ],
+          "purpose": "Отбирать старые изменения по метаданным, скопированным из PostgreSQL. При неполном покрытии индекса запрос обслуживает PostgreSQL.",
+          "status": "documented",
+          "evidence": "reads committed sync actions from a Postgres publication and writes their metadata to turbopuffer"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/how-we-built-multi-region-support-for-linear",
+      "title": "How we built multi-region support for Linear",
+      "date": "2024-05-23",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Синхронизация в реальном времени",
+          "platform": "Backend",
+          "tech": [
+            "WebSockets"
+          ],
+          "purpose": "Передавать изменения по постоянному соединению с клиентом.",
+          "status": "documented",
+          "evidence": "Linear uses WebSockets for our realtime sync"
+        },
+        {
+          "product": null,
+          "component": "Региональный прокси",
+          "platform": "Backend",
+          "tech": [
+            "Cloudflare Workers"
+          ],
+          "purpose": "Направлять запросы в регион, где размещены данные рабочего пространства.",
+          "status": "documented",
+          "evidence": "use Cloudflare Workers for the proxy that routes requests"
+        },
+        {
+          "product": null,
+          "component": "Связь сервисов API и аутентификации",
+          "platform": "Backend",
+          "tech": [
+            "GraphQL",
+            "Zeus"
+          ],
+          "purpose": "Генерировать типизированный клиент для запросов между двумя сервисами.",
+          "status": "documented",
+          "evidence": "we used Zeus to generate a type-safe client for the API service"
+        },
+        {
+          "product": null,
+          "component": "Развёртывание второго региона",
+          "platform": null,
+          "tech": [
+            "Terraform",
+            "Google Cloud"
+          ],
+          "purpose": "Описать существующие ресурсы в виде кода для развёртывания второго региона.",
+          "status": "documented",
+          "evidence": "We used Google Cloud’s Terraform export tooling to create an initial set of Terraform resources"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/linear-liquid-glass",
+      "title": "A Linear spin on Liquid Glass",
+      "date": "2025-10-21",
+      "uses": [
+        {
+          "product": "Linear Mobile",
+          "component": "Панель вкладок: эффект стекла",
+          "platform": "iOS",
+          "tech": [
+            "SwiftUI"
+          ],
+          "purpose": "Рассчитать блик в шейдере для собственной версии эффекта Liquid Glass.",
+          "status": "documented",
+          "evidence": "a specular highlight calculated in a SwiftUI shader"
+        },
+        {
+          "product": "Linear Mobile",
+          "component": "Панель вкладок: размытие фона",
+          "platform": "iOS",
+          "tech": [
+            "UIVisualEffectView"
+          ],
+          "purpose": "Размывать фон под элементами навигации.",
+          "status": "documented",
+          "evidence": "a Gaussian blur sets the base layer using a UIVisualEffectView"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/using-ai-to-detect-similar-issues",
+      "title": "Using AI to detect similar issues",
+      "date": "2023-11-29",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Similar Issues",
+          "platform": "Backend",
+          "tech": [
+            "PostgreSQL",
+            "pgvector",
+            "Google Cloud"
+          ],
+          "purpose": "Сопоставлять векторные представления задач по косинусному сходству и находить возможные дубликаты.",
+          "status": "documented",
+          "evidence": "we ended up choosing PostgreSQL with the pgvector hosted on Google Cloud"
+        },
+        {
+          "product": "Linear",
+          "component": "Основной поиск",
+          "platform": "Backend",
+          "tech": [
+            "Elasticsearch"
+          ],
+          "purpose": "Обслуживать основной поиск в Linear на момент запуска отдельного поиска похожих задач.",
+          "status": "documented",
+          "evidence": "our main search functionality, which is currently powered by ElasticSearch"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/how-we-built-triage-intelligence",
+      "title": "How we built Triage Intelligence",
+      "date": "2025-09-03",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Triage Intelligence: первая версия",
+          "platform": "Backend",
+          "tech": [
+            "GPT-4o mini",
+            "Gemini 2.0 Flash"
+          ],
+          "purpose": "Выявлять дубликаты входящих задач по заранее заданному сценарию до смены моделей.",
+          "status": "historical",
+          "evidence": "Our first version used small models like GPT-4o mini and Gemini 2.0 Flash."
+        },
+        {
+          "product": "Linear",
+          "component": "Triage Intelligence: предварительная версия",
+          "platform": "Backend",
+          "tech": [
+            "GPT-5",
+            "Gemini 2.5 Pro"
+          ],
+          "purpose": "Подбирать дополнительный контекст и предлагать варианты обработки входящих задач в версии для Business и Enterprise.",
+          "status": "documented",
+          "evidence": "we switched to larger models like GPT-5 and Gemini 2.5 Pro"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/now/how-we-built-linear-agent",
+      "title": "How we built Linear Agent",
+      "date": "2026-08-10",
+      "uses": [
+        {
+          "product": "Linear Agent",
+          "component": "Управление выполнением агента",
+          "platform": "Backend",
+          "tech": [
+            "Durable workflow engine"
+          ],
+          "purpose": "Приостанавливать основной цикл на время работы вспомогательного агента и возобновлять выполнение после получения результата. Конкретный движок не назван.",
+          "status": "documented",
+          "evidence": "An agent loop built on a durable workflow engine"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/developers/graphql",
+      "title": "Getting started — GraphQL API",
+      "date": null,
+      "uses": [
+        {
+          "product": "Linear API",
+          "component": "Доступ к данным",
+          "platform": null,
+          "tech": [
+            "GraphQL"
+          ],
+          "purpose": "Предоставлять внешним разработчикам тот же API, который используется в собственных приложениях Linear.",
+          "status": "documented",
+          "evidence": "Linear’s public API is built using GraphQL."
+        },
+        {
+          "product": "Linear SDK",
+          "component": "Типизированный клиент",
+          "platform": null,
+          "tech": [
+            "TypeScript",
+            "GraphQL"
+          ],
+          "purpose": "Предоставлять типизированные операции чтения и изменения данных через схему Linear.",
+          "status": "documented",
+          "evidence": "It is written in TypeScript, allowing all operations to be strongly typed."
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/docs/mcp",
+      "title": "MCP server — Linear Docs",
+      "date": null,
+      "uses": [
+        {
+          "product": "Linear MCP Server",
+          "component": "Основной транспорт",
+          "platform": "Backend",
+          "tech": [
+            "Streamable HTTP"
+          ],
+          "purpose": "Обмениваться сообщениями с удалёнными MCP-клиентами по основному каналу сервера.",
+          "status": "documented",
+          "evidence": "Our MCP server uses Streamable HTTP as the primary transport"
+        },
+        {
+          "product": "Linear MCP Server",
+          "component": "Прежняя точка подключения /sse",
+          "platform": "Backend",
+          "tech": [
+            "Server-Sent Events"
+          ],
+          "purpose": "Поддерживать старый выделенный канал /sse до его отключения.",
+          "status": "historical",
+          "evidence": "The legacy /sse endpoint is no longer available."
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/changelog/2019-04-25-linear-desktop-app",
+      "title": "Linear desktop app",
+      "date": "2019-04-26",
+      "uses": [
+        {
+          "product": "Linear",
+          "component": "Веб-клиент при выпуске приложения для Mac",
+          "platform": "Web",
+          "tech": [
+            "JavaScript",
+            "React"
+          ],
+          "purpose": "Отображать интерфейс, общий для веб-версии и первого клиента macOS.",
+          "status": "documented",
+          "evidence": "the same Javascript/React application we build for the web"
+        },
+        {
+          "product": "Linear Desktop",
+          "component": "Оболочка первого выпуска",
+          "platform": "macOS",
+          "tech": [
+            "Electron"
+          ],
+          "purpose": "Разместить веб-приложение в настольной оболочке с уведомлениями и счётчиком на значке в Dock.",
+          "status": "documented",
+          "evidence": "with the Electron wrapper you get nicer notifications, dock badge for unread messages"
+        }
+      ]
+    },
+    {
+      "url": "https://linear.app/careers/0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+      "title": "Product Engineer — Linear Careers",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "Общий стек разработки",
+          "platform": null,
+          "tech": ["TypeScript"],
+          "purpose": "Разрабатывать клиентскую и серверную части систем продуктовой команды на одном языке.",
+          "status": "documented",
+          "evidence": "work across the full stack (built in TypeScript end-to-end)"
+        },
+        {
+          "product": null,
+          "component": "Общий фронтенд",
+          "platform": "Web",
+          "tech": [
+            "React",
+            "MobX",
+            "StyleX"
+          ],
+          "purpose": "Строить интерфейс, управлять состоянием и стилями. Стек указан командой в описании вакансии.",
+          "status": "documented",
+          "evidence": "React, MobX, StyleX on the frontend"
+        },
+        {
+          "product": null,
+          "component": "Общий бэкенд",
+          "platform": "Backend",
+          "tech": [
+            "Node.js",
+            "PostgreSQL",
+            "Temporal",
+            "Redis"
+          ],
+          "purpose": "Обеспечивать серверную часть систем Linear; конкретные сервисы в перечне стека не указаны.",
+          "status": "documented",
+          "evidence": "Node, PostgreSQL, Temporal, and Redis on the backend"
+        },
+        {
+          "product": null,
+          "component": "Размещение сервисов",
+          "platform": null,
+          "tech": [
+            "Google Cloud",
+            "Kubernetes"
+          ],
+          "purpose": "Размещать сервисы в облаке с оркестрацией контейнеров.",
+          "status": "documented",
+          "evidence": "Hosted on Google Cloud with k8s"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Указанная дата первого выпуска для Mac взята из видимого заголовка публикации (26 апреля 2019 года); в URL стоит 25 апреля. Этот источник не описывает современные версии для Windows или macOS.",
+    "Вакансия Product Engineer прямо описывает используемые системы, но не распределяет их по продуктам. Нельзя установить по ней, что движок именно Linear Agent — Temporal.",
+    "Данные о SwiftUI касаются навигации на iOS, а не всего приложения или Android. Модели Triage Intelligence указаны для предварительной версии 2025 года, а не для Linear Agent.",
+    "Источники о поиске и синхронизации описывают разные задачи и периоды. Нет подтверждения замены pgvector или Elasticsearch на turbopuffer."
+  ]
+}

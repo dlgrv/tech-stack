@@ -1,0 +1,114 @@
+{
+  "company": "Notion",
+  "sources": [
+    {
+      "url": "https://www.notion.com/blog/notion-on-android-is-now-more-than-twice-as-fast-to-launch",
+      "title": "Notion on Android is now more than twice as fast to launch",
+      "date": "2024-05-01",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Главная вкладка",
+          "platform": "Android",
+          "tech": [
+            "Jetpack Compose"
+          ],
+          "purpose": "Строить нативный интерфейс главной вкладки и других частей приложения.",
+          "status": "documented",
+          "evidence": "including the Home Tab, is built with Jetpack Compose."
+        },
+        {
+          "product": "Notion",
+          "component": "Обмен данными между веб-приложением и нативным кодом",
+          "platform": "Android",
+          "tech": [
+            "WebView",
+            "Message Ports",
+            "JSON"
+          ],
+          "purpose": "Передавать сообщения в формате JSON между веб-приложением в WebView и нативной частью клиента.",
+          "status": "documented",
+          "evidence": "Messages sent and received through Message Ports are JSON strings"
+        },
+        {
+          "product": "Notion",
+          "component": "Ускорение запуска",
+          "platform": "Android",
+          "tech": [
+            "Baseline Profiles",
+            "UIAutomator",
+            "JUnit"
+          ],
+          "purpose": "Воспроизводить запуск приложения в тесте и создавать профиль для предварительной компиляции кода, необходимого при старте.",
+          "status": "documented",
+          "evidence": "We generated Baseline Profiles for the Notion Android App"
+        },
+        {
+          "product": "Notion",
+          "component": "Данные главной вкладки и результатов поиска",
+          "platform": "Android",
+          "tech": [
+            "SQLite"
+          ],
+          "purpose": "Загружать содержимое главной вкладки и результаты поиска из локально сохранённых данных блоков.",
+          "status": "documented",
+          "evidence": "Notion mobile apps use SQLite to store the Block data"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/a-brief-history-of-notions-data-catalog",
+      "title": "A brief history of Notion’s data catalog",
+      "date": "2024-10-09",
+      "uses": [
+        {
+          "product": null,
+          "component": "Языки мобильной разработки",
+          "platform": "iOS, Android",
+          "tech": [
+            "Swift",
+            "Kotlin"
+          ],
+          "purpose": "Разрабатывать мобильные клиенты на Swift для iOS и Kotlin для Android. Команда учитывала эти языки при выборе способа генерации типов данных.",
+          "status": "documented",
+          "evidence": "Swift, Kotlin, and Python, which we use across our iOS, Android, and data codebases."
+        },
+        {
+          "product": null,
+          "component": "Описание моделей в каталоге данных",
+          "platform": null,
+          "tech": [
+            "TypeScript",
+            "JSON Schema"
+          ],
+          "purpose": "Описывать модели данных типами TypeScript и преобразовывать их в JSON Schema для импорта в каталог.",
+          "status": "documented",
+          "evidence": "transforming TypeScript types to JSON Schema and importing JSON Schema into our data catalog"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/faster-page-load-navigation",
+      "title": "Notion's page load and navigation times just got faster",
+      "date": "2021-04-21",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Локальное хранилище до перехода на SQLite",
+          "platform": "macOS, Windows",
+          "tech": [
+            "IndexedDB"
+          ],
+          "purpose": "Хранить данные настольного клиента в браузерной базе до перехода на SQLite из-за квот, ошибок и проблем с производительностью на Windows.",
+          "status": "historical",
+          "evidence": "Before SQLite, we relied on IndexedDB for client-side storage."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Нативная главная вкладка на Android не означает, что всё приложение отказалось от WebView. Статья не описывает устройство редактора на iOS.",
+    "История хранилища настольной версии не устанавливает, где сейчас хранится очередь TransactionQueue.",
+    "Обзор языков мобильной разработки не распределяет код между Notion, Notion Calendar и Notion Mail и не подтверждает генерацию типов для каждого клиента."
+  ]
+}

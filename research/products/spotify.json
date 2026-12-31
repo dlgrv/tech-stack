@@ -1,0 +1,101 @@
+{
+  "company": "Spotify",
+  "sources": [
+    {
+      "url": "https://engineering.atspotify.com/2021/04/building-the-future-of-our-desktop-apps",
+      "title": "Building the Future of Our Desktop Apps",
+      "date": "2021-04-07",
+      "uses": [
+        {"product":"Spotify","component":"Web Player","platform":"Web","tech":["React"],"purpose":"Отрисовывать интерфейс браузерного плеера на общей с настольным клиентом кодовой базе.","status":"documented","evidence":"the Web Player was implemented with a modern React app architecture"},
+        {"product":"Spotify","component":"Web Player","platform":"Web","tech":["GraphQL"],"purpose":"Запрашивать данные серверных сервисов для интерфейса веб-плеера.","status":"documented","evidence":"reaches the backend through our GraphQL and Web API services"},
+        {"product":"Spotify","component":"Desktop client","platform":"Desktop","tech":["Chromium Embedded Framework"],"purpose":"Показывать веб-интерфейс внутри нативного приложения Windows и macOS.","status":"documented","evidence":"uses CEF (Chromium Embedded Framework) to display a web-based user interface"},
+        {"product":"Spotify","component":"Desktop client","platform":"Desktop","tech":["React"],"purpose":"Подключать платформенные функции настольного контейнера к общему интерфейсу через React Hooks.","status":"documented","evidence":"with a React-based user interface and the Platform APIs exposed via React Hooks"},
+        {"product":"Spotify","component":"Platform APIs","platform":"Desktop","tech":["TypeScript"],"purpose":"Скрывать от общего интерфейса особенности настольного механизма воспроизведения.","status":"documented","evidence":"we built TypeScript Platform APIs that would abstract the different sources of data"},
+        {"product":"Spotify","component":"Platform APIs","platform":"Web","tech":["TypeScript"],"purpose":"Изолировать интерфейс веб-плеера от конкретных источников данных.","status":"documented","evidence":"we built TypeScript Platform APIs that would abstract the different sources of data"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2023/5/tv-spatial-navigation",
+      "title": "TV Spatial Navigation",
+      "date": "2023-05-10",
+      "uses": [
+        {"product":"Spotify","component":"Spatial navigation","platform":"TV","tech":["React"],"purpose":"Управлять перемещением фокуса с пульта в веб-интерфейсе телевизора через React Hooks.","status":"documented","evidence":"Thanks to the introduction of Hooks in React 16.8, it was possible to encapsulate"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2024/02/applying-the-facade-pattern-on-spotify-for-artists",
+      "title": "Applying the Facade Pattern on Spotify for Artists",
+      "date": "2024-02-07",
+      "uses": [
+        {"product":"Spotify for Artists","component":"S4X-Masthead","platform":"Web","tech":["React"],"purpose":"Переиспользовать шапку и подвал сайта на главной странице и в разделе поддержки артистов.","status":"documented","evidence":"The S4X-Masthead exports three React components: MastheadHeader, MastheadFooter, and MastheadProvider."}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2023/10/switching-build-systems-seamlessly",
+      "title": "Switching Build Systems, Seamlessly",
+      "date": "2023-10-17",
+      "uses": [
+        {"product":"Spotify","component":"Сборка приложения","platform":"iOS","tech":["Bazel"],"purpose":"Собирать всё приложение Spotify для еженедельных выпусков iOS-клиента.","status":"documented","evidence":"we transitioned the iOS Spotify app to build completely with Bazel"},
+        {"product":"Spotify","component":"Сборка приложения","platform":"iOS","tech":["Xcode build system"],"purpose":"Собирать и упаковывать версии iOS-клиента для разработки и выпуска до перехода на Bazel.","status":"historical","evidence":"we had relied on the Xcode build system to build and package our app"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2020/7/my-beat-erick-camacho",
+      "title": "Erick Camacho: iOS Engineer",
+      "date": "2020-07-24",
+      "uses": [
+        {"product":"Spotify","component":"Мобильный клиент","platform":"iOS","tech":["Swift","Objective-C"],"purpose":"Разрабатывать музыкальное приложение на Swift в дополнение к существующему коду на Objective-C.","status":"documented","evidence":"Previously, we only used Objective-C, but the adoption of Swift is making everyone very happy"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2022/2/introducing-ruler-our-tool-for-measuring-android-app-size",
+      "title": "Introducing Ruler: Our Tool for Measuring Android App Size",
+      "date": "2022-02-14",
+      "uses": [
+        {"product":"Spotify","component":"Сборка приложения","platform":"Android","tech":["Gradle"],"purpose":"Объединять свыше тысячи модулей основного клиента и сторонние зависимости в одно приложение.","status":"documented","evidence":"The codebase of the main Android Spotify app consists of over 1,000 Gradle modules"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2021/11/the-rise-and-lessons-learned-of-ml-models-to-personalize-content-on-home-part-ii",
+      "title": "The Rise (and Lessons Learned) of ML Models to Personalize Content on Home (Part II)",
+      "date": "2021-11-18",
+      "uses": [
+        {"product":"Spotify","component":"Home — рекомендации","platform":null,"tech":["Kubeflow","Python"],"purpose":"Сравнивать модели рекомендаций главной страницы в экспериментах с собственными метриками на Python.","status":"documented","evidence":"We have been using this and running our experiments via Kubeflow pipelines since October 2020."},
+        {"product":"Spotify","component":"Home — рекомендации","platform":null,"tech":["Google Cloud Bigtable"],"purpose":"Хранить рассчитанные рекомендации контента для слушателей.","status":"documented","evidence":"our Bigtable instance that holds all of our content recommendations"},
+        {"product":"Spotify","component":"Home — рекомендации подкастов","platform":null,"tech":["Zoltar"],"purpose":"Получать прогнозы в собственном сервисе рекомендаций до переноса расчётов на общую платформу моделей.","status":"historical","evidence":"instead of using Zoltar to make predictions in our own service"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2023/05/fleet-management-at-spotify-part-2-the-path-to-declarative-infrastructure",
+      "title": "Fleet Management at Spotify (Part 2): The Path to Declarative Infrastructure",
+      "date": "2023-05-03",
+      "uses": [
+        {"product":null,"component":"Declarative Infrastructure","platform":null,"tech":["Kubernetes"],"purpose":"Описывать инфраструктурные ресурсы через CRD и приводить их состояние к описанию с помощью операторов.","status":"documented","evidence":"We applied support for declarative infrastructure resources in Kubernetes by leveraging custom resources."},
+        {"product":null,"component":"Locus","platform":null,"tech":["Memcached"],"purpose":"Разворачивать экземпляры управляемого кеша по декларативным описаниям.","status":"documented","evidence":"our managed cache system, Locus, which declaratively deploys a Memcached instance"},
+        {"product":null,"component":"Declarative Infrastructure — CI/CD","platform":null,"tech":["Docker","kpt"],"purpose":"Преобразовывать и проверять манифесты перед применением в кластере.","status":"documented","evidence":"a Docker image that performs some light transformations and validation on the manifests using kpt"}
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2019/11/spotifys-event-delivery-life-in-the-cloud",
+      "title": "Spotify’s Event Delivery – Life in the Cloud",
+      "date": "2019-11-12",
+      "uses": [
+        {"product":null,"component":"Event Delivery","platform":null,"tech":["Google Cloud Pub/Sub"],"purpose":"Изолировать потоки событий, публикуя каждый тип в отдельный топик.","status":"documented","evidence":"every Event Type has its own Pub/Sub topic"},
+        {"product":null,"component":"Event Delivery","platform":null,"tech":["Apache Kafka"],"purpose":"Доставлять события в прежней системе до её отключения в феврале 2017 года.","status":"historical","evidence":"In February 2017, we killed the existing Kafka-based system"}
+      ]
+    },
+    {
+      "url": "https://portal.spotify.com/blog/agents-broke-our-rules",
+      "title": "Our AI agents broke our rules 83% of the time. This is the reason why.",
+      "date": "2026-12-10",
+      "uses": [
+        {"product":null,"component":"Общая кодовая база Android","platform":"Android","tech":["Kotlin","Kotlin Coroutines","RxJava"],"purpose":"Переносить асинхронную обработку с RxJava на корутины Kotlin по модулям; на дату публикации миграция ещё шла.","status":"documented","evidence":"our Android codebase is in the middle of moving from RxJava to Kotlin coroutines"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Описание миграции Android на корутины не называет конкретное приложение или экран.",
+    "Для Spotify for Artists подтверждены общие веб-компоненты, но не стек мобильного приложения или аналитики артистов.",
+    "Система рекомендаций Home не описывает алгоритмы Discover Weekly или других плейлистов."
+  ]
+}

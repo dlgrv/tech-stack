@@ -1,0 +1,249 @@
+{
+  "company": "Moonshot AI",
+  "sources": [
+    {
+      "url": "https://www.alibabacloud.com/blog/deep-dive-how-kimis-ai-agent-runs-on-alibaba-cloud_602942",
+      "title": "Deep Dive: How Kimi's AI Agent Runs on Alibaba Cloud",
+      "date": "2026-03-12",
+      "uses": [
+        {
+          "product": "Kimi",
+          "component": "Облачные агенты — масштабирование кластера",
+          "platform": null,
+          "tech": ["Kubernetes", "Alibaba Cloud Container Service for Kubernetes"],
+          "purpose": "Увеличивать число узлов кластера при всплесках запросов к агентам и распределять задания между зарезервированными и дополнительными ресурсами.",
+          "status": "documented",
+          "evidence": "Alibaba Cloud adopted ACK’s instant node elasticity"
+        },
+        {
+          "product": "Kimi",
+          "component": "Deep Research и OK Computer — изоляция заданий",
+          "platform": null,
+          "tech": ["Alibaba Cloud Agent Sandbox"],
+          "purpose": "Выделять агентам изолированные среды в ACS Agent Sandbox для выполнения кода и работы в браузере, приостанавливать длительные задания и возобновлять их с сохранённым состоянием.",
+          "status": "documented",
+          "evidence": "Kimi utilized the ACS Agent Sandbox"
+        },
+        {
+          "product": "Kimi",
+          "component": "Поиск и память облачных агентов",
+          "platform": null,
+          "tech": ["Alibaba Cloud Lindorm"],
+          "purpose": "Хранить данные памяти агентов и находить нужную информацию в мультимодельной базе данных.",
+          "status": "documented",
+          "evidence": "Kimi built these using Alibaba Cloud's Lindorm multi-model database"
+        }
+      ]
+    },
+    {
+      "url": "https://www.aliyun.com/customer-stories/internet-and-info-tech-2025-moonshot",
+      "title": "月之暗面 Kimi 大模型基于阿里云 ACK 实现海量数据预处理",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "Подготовка обучающих данных — распределённая обработка",
+          "platform": null,
+          "tech": ["Ray", "Apache Spark", "Alibaba Cloud Container Service for Kubernetes"],
+          "purpose": "Очищать тексты, изображения, аудио и видео для обучения моделей в распределённых заданиях Ray и Spark на управляемом кластере ACK.",
+          "status": "documented",
+          "evidence": "基于 ACK 全托管的 Ray/Spark 组件"
+        },
+        {
+          "product": null,
+          "component": "Подготовка обучающих данных — вычислительные ресурсы Spark",
+          "platform": null,
+          "tech": ["Alibaba Cloud Elastic Compute Service", "Alibaba Cloud Container Compute Service"],
+          "purpose": "Дополнять постоянные вычислительные инстансы ECS ресурсами ACS для кратковременных заданий Spark и пиковых нагрузок.",
+          "status": "documented",
+          "evidence": "计算资源涵盖了 ECS 固定实例、ACS 弹性资源以及 ACS BestEffort 算力"
+        },
+        {
+          "product": null,
+          "component": "Подготовка обучающих данных — объектное хранилище",
+          "platform": null,
+          "tech": ["Alibaba Cloud Object Storage Service"],
+          "purpose": "Хранить исходные данные с историей версий файлов и распределять пропускную способность между бакетами с учётом приоритета заданий.",
+          "status": "documented",
+          "evidence": "月之暗面团队使用阿里云 OSS 的资源池流控组能力，实现了 Bucket 级别带宽调整"
+        },
+        {
+          "product": null,
+          "component": "Подготовка обучающих данных — метрики и журналы заданий",
+          "platform": null,
+          "tech": ["Prometheus", "Alibaba Cloud Simple Log Service"],
+          "purpose": "Отслеживать метрики заданий в управляемом сервисе Prometheus и собирать журналы Spark из контейнеров на ECS и ACS в SLS для анализа сбоев.",
+          "status": "documented",
+          "evidence": "Prometheus+SLS 的云原生监控体系，实现全链路指标可视化"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/en/resources/kimi-work-introduction",
+      "title": "Kimi Work: The Local AI Agent for Your Desktop",
+      "date": "2026-06-17",
+      "uses": [
+        {
+          "product": "Kimi Work",
+          "component": "Локальный анализ данных",
+          "platform": "Desktop",
+          "tech": ["Python"],
+          "purpose": "Выполнять код на компьютере пользователя для очистки, преобразования и анализа локальных наборов данных и сохранять результаты в исходную папку.",
+          "status": "documented",
+          "evidence": "Direct folder access and on-device Python execution"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/en/help/membership/membership-pricing",
+      "title": "Kimi Membership Plan Pricing and Benefits Comparison",
+      "date": null,
+      "uses": [
+        {
+          "product": "Kimi Claw",
+          "component": "Облачное выполнение заданий",
+          "platform": null,
+          "tech": ["OpenClaw"],
+          "purpose": "Запускать персонального агента в облачной песочнице для выполнения кода, управления браузером и обращения к инструментам.",
+          "status": "documented",
+          "evidence": "Kimi Claw is an OpenClaw deployment in the cloud"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/en/help/kimi-claw/android-user-guide",
+      "title": "Kimi Claw Android User Guide",
+      "date": null,
+      "uses": [
+        {
+          "product": "Kimi Claw",
+          "component": "Локальный агент для автоматизации приложений",
+          "platform": "Android",
+          "tech": ["OpenClaw"],
+          "purpose": "Разворачивать адаптированную версию агента непосредственно на телефоне, чтобы по удалённым поручениям пользователя работать с мобильными приложениями.",
+          "status": "documented",
+          "evidence": "Kimi Claw Android is an app that deploys OpenClaw on an Android phone."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/main/window/main-window.ts",
+      "title": "Kimi Code Desktop 1.9.0 — main-window.ts",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code Desktop",
+          "component": "Главное окно приложения",
+          "platform": "Desktop",
+          "tech": ["Electron", "TypeScript"],
+          "purpose": "Создавать главное окно приложения и загружать его интерфейс в представление WebContentsView внутри окна Electron.",
+          "status": "documented",
+          "evidence": "const hostView = new WebContentsView({ webPreferences });"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/renderer/main.ts",
+      "title": "Kimi Code Desktop 1.9.0 — renderer/main.ts",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code Desktop",
+          "component": "Графический интерфейс клиента",
+          "platform": "Desktop",
+          "tech": ["Vue.js"],
+          "purpose": "Создавать приложение из корневого компонента Vue, подключать локализацию и выводить интерфейс в окне клиента.",
+          "status": "documented",
+          "evidence": "const app = createApp(App).use(i18n);"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/renderer/client/stores/pinia.ts",
+      "title": "Kimi Code Desktop 1.9.0 — client/stores/pinia.ts",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code Desktop",
+          "component": "Управление состоянием интерфейса",
+          "platform": "Desktop",
+          "tech": ["Pinia"],
+          "purpose": "Создавать общий контейнер хранилищ состояния клиента, который подключается к приложению Vue при запуске.",
+          "status": "documented",
+          "evidence": "export const clientPinia = createPinia();"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/renderer/composables/terminalStartup.ts",
+      "title": "Kimi Code Desktop 1.9.0 — terminalStartup.ts",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code Desktop",
+          "component": "Встроенный терминал — отображение",
+          "platform": "Desktop",
+          "tech": ["xterm.js"],
+          "purpose": "Отрисовывать терминал в интерфейсе клиента, подгонять сетку символов под размер панели и обрабатывать веб-ссылки в выводе команд.",
+          "status": "documented",
+          "evidence": "import('@xterm/xterm'),"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/main/terminal/manager.ts",
+      "title": "Kimi Code Desktop 1.9.0 — terminal/manager.ts",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code Desktop",
+          "component": "Встроенный терминал — запуск процессов",
+          "platform": "Desktop",
+          "tech": ["node-pty"],
+          "purpose": "Запускать командную оболочку в псевдотерминале и управлять процессами открытых терминальных сеансов.",
+          "status": "documented",
+          "evidence": "const mod = (await import('node-pty')) as typeof import('node-pty');"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Исходники проверены по тегу kimi-code-desktop@1.9.0. Он указывает на тот же коммит, что и релиз CLI 2.12.0, но использованы файлы отдельного приложения apps/desktop. Его стек нельзя переносить на Kimi Work или веб-чат.",
+    "Локальное выполнение Python в Kimi Work не доказывает, что сам клиент написан на Python. OpenClaw на Android относится к отдельному Kimi Claw, а не к основному приложению Kimi.",
+    "Alibaba Container Service описывает инфраструктуру облачных агентов, в том числе запуск Deep Research и OK Computer. Это не доказательство устройства всех запросов чата или замены AgentENV при обучении K3. Наличие Lindorm не устанавливает набор индексов, включённых у Kimi.",
+    "Кейс Alibaba Cloud о подготовке данных не привязан к версии модели. Дата в теле страницы не указана. Возможности интеграции с Grafana, Airflow и Argo не приняты за их использование командой.",
+    "Не удалось установить по первоисточникам фреймворк основного веб-чата, стек мобильного клиента Kimi, основной движок инференса и фреймворк обучения актуальных моделей."
+  ],
+  "search": [
+    {"channel":"X","query":"site:x.com Kimi MoonshotAI \"Electron\" Kimi desktop app browser; site:twitter.com MoonshotAI Kimi Mooncake serving production infrastructure","result":"Поисковый индекс показал анонс Kimi Work и профиль Kimi. Для x_search нужна авторизация Grok, запрос oEmbed отклонён web_fetch из-за адреса DNS."},
+    {"channel":"Threads","query":"site:threads.com Moonshot AI Kimi desktop Electron 技术栈; site:threads.net Moonshot AI Kimi web app stack","result":"В выдаче обоих доменов — чужие приложения, пользовательские настройки и обсуждение моделей. Первичных данных о клиенте нет."},
+    {"channel":"Reddit","query":"site:reddit.com \"Kimi\" desktop app electron moonshotAI Kimi Work; site:reddit.com/r/LocalLLaMA/comments/1oth5pw/ Kimi \"we use\" inference stack system training Answer K2 Thinking","result":"API вернул 404. В индексе есть анонсы и AMA; вместо треда AMA открылась проверка доступа. Сниппеты не устанавливают стек."},
+    {"channel":"Hacker News","query":"site:news.ycombinator.com \"Kimi\" \"Moonshot AI\" I'm engineer production stack","result":"Обсуждаются сторонние развёртывания моделей и их сравнение с API Moonshot."},
+    {"channel":"Bluesky","query":"site:bsky.app \"Kimi Work\" Electron Moonshot","result":"Найдено зеркало анонсов, не подтверждённый аккаунт разработчика."},
+    {"channel":"LinkedIn","query":"site:linkedin.com \"Kimi\" MoonshotAI serving architecture infrastructure kubernetes","result":"Основному поисковику нужен ключ; резервный выдал страницы вне LinkedIn."},
+    {"channel":"YouTube","query":"site:youtube.com Kimi Moonshot AI infrastructure engineer interview serving Kimi platform architecture","result":"Нашлись выступление FAST о ранее учтённой Mooncake и разговор с Together AI о K3. По описанию нельзя перенести стек Together на Moonshot."},
+    {"channel":"Подкасты и интервью","query":"Kimi Moonshot podcast transcript Kimi infrastructure founder interview training stack PyTorch","result":"Индекс нашёл Podwise и интервью основателя о K2; подтверждения актуального фреймворка обучения нет."},
+    {"channel":"Zhihu","query":"site:zhihu.com 月之暗面 Kimi 技术栈 前端 Vue 开发工程师","result":"Статьи о Mooncake и переходе CLI на TypeScript не раскрывают реализацию веб-чата."},
+    {"channel":"WeChat","query":"site:mp.weixin.qq.com 月之暗面 Kimi 技术团队 数据库 架构 Redis 服务","result":"В выдаче одна ссылка без описания и текста."},
+    {"channel":"Weibo","query":"site:weibo.com Kimi 月之暗面 桌面端 Electron 技术栈","result":"Обзоры настольной версии не называют оконный фреймворк."},
+    {"channel":"Bilibili","query":"site:bilibili.com 月之暗面 工程师 技术分享 Kimi 基础设施 训练","result":"Найдены сторонние разборы моделей и песочниц, без дополнительных подтверждений от команды."},
+    {"channel":"V2EX","query":"site:v2ex.com Kimi 前端 技术栈 月之暗面 招聘","result":"У Kimi найдена вакансия дизайнера без явного стека; React Native относится к другой компании."},
+    {"channel":"掘金","query":"site:juejin.cn 月之暗面 Kimi 技术 Vue 前端","result":"В основном примеры приложений на API Kimi и вопросы собеседований."},
+    {"channel":"InfoQ","query":"site:infoq.cn 月之暗面 Kimi 工程师 分享 Kubernetes 数据库","result":"Найден материал по выступлению инженера на QCon. Полный текст не получен: web_fetch отклонил адрес, публичная страница не ответила в срок."},
+    {"channel":"Вакансии Kimi","query":"site:kimi.com 前端开发工程师 Kimi Web 客户端 招聘 Vue Typescript 工作职责","result":"Нашлись общие объявления набора без конкретного стека клиентских команд."},
+    {"channel":"GitHub Issues","query":"site:github.com/MoonshotAI/Kimi-code/issues Kimi Desktop Electron windows Kimi Code Desktop webview","result":"Пользовательское сообщение про Electron в Kimi Work не принято за подтверждение. Отдельно проверен код Kimi Code Desktop."},
+    {"channel":"GitHub MoonshotAI","query":"site:github.com/MoonshotAI Kimi browser extension WebBridge extension source Kimi desktop browser automation","result":"Проверены тег, дерево и рабочий код Kimi Code Desktop 1.9.0, включая главное окно, инициализацию интерфейса и терминал."},
+    {"channel":"Kimi Help Center и ресурсы","query":"site:kimi.com/en/help \"Kimi Work\" \"Python\" environment bundled pre-installed node git; site:kimi.com/en/help/kimi-claw/ Android Termux ADB Kimi Claw deployment how it works","result":"Подтверждены локальная обработка данных в Kimi Work и два варианта запуска OpenClaw."},
+    {"channel":"Соглашения Kimi","query":"site:kimi.com \"SDK\" Kimi 第三方信息共享清单 Android iOS","result":"Перечень SDK виден в сниппетах, но публичный HTML без отрисовки не содержал текста документа."},
+    {"channel":"Alibaba Cloud","query":"月之暗面 Kimi 技术架构 客户案例 阿里云 ACK Kubernetes 训练 推理; site:alibabacloud.com Kimi agent ACS sandbox deep research Moonshot ACK","result":"Прочитаны китайский кейс об обработке данных и английская статья команды Alibaba Container Service с описанием внедрения у Kimi."},
+    {"channel":"arXiv","query":"site:arxiv.org Moonshot AI Kimi data preprocessing pipeline Ray Spark LLM Kubernetes Moonshot","result":"В выдаче старый отчёт Kimi k1.5 и работы других команд. Их решения не перенесены на текущие модели."}
+  ],
+  "leads": [
+    {"url":"https://x.com/Kimi_Moonshot/status/2063990409903112344","claim":"Kimi Work управляет браузером через WebBridge.","reason":"В X доступен только сниппет. В справке Kimi Work функция подтверждена, но WebBridge переименован в Kimi Browser Extension. Это не свидетельство использования Playwright или Electron."},
+    {"url":"https://www.reddit.com/r/LocalLLaMA/comments/1oth5pw/ama_with_moonshot_ai_the_opensource_frontier_lab/","claim":"В AMA о K2 Thinking обсуждалось сравнение KDA и MLA при обучении и инференсе.","reason":"Только сниппет. Нельзя проверить автора и контекст конкретного ответа, а сравнение архитектур не определяет программный стек."},
+    {"url":"https://www.reddit.com/r/kimi/comments/1wmbhzu/meet_kimi_code_desktop/","claim":"Kimi Code Desktop — отдельный графический клиент для управления агентами.","reason":"Только сниппет анонса. Реализация проверена непосредственно в релизе kimi-code-desktop@1.9.0, а не по сообщению Reddit."},
+    {"url":"https://github.com/MoonshotAI/kimi-code/issues/4479","claim":"Настольный Kimi Work для Windows может использовать Electron.","reason":"Только сниппет пользовательского отчёта о сбое. Исходники Kimi Code Desktop доказывают применение Electron в другом приложении."},
+    {"url":"https://www.kimi.com/user/agreement/SDKSharing","claim":"В китайском приложении Kimi может использоваться WeChat SDK для отправки материалов в другие приложения.","reason":"Только сниппет перечня интегрированных SDK. Не удалось проверить текст текущей версии соглашения и границы применения по платформам."},
+    {"url":"https://infoq.cn/article/GMbRLSluQqjMvNqgOiWS","claim":"Доклад QCon описывает совместное размещение задач обучения и инференса в кластерах Moonshot.","reason":"Только сниппет редакционной статьи. Состав системы планирования и её актуальность не подтверждены."}
+  ]
+}

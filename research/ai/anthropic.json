@@ -1,0 +1,140 @@
+{
+  "company": "Anthropic",
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "title": "Migrating our Messages API to Rust",
+      "date": "2026-11-25",
+      "uses": [
+        {
+          "product": "Claude API",
+          "component": "Messages API — обработка запросов",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Обрабатывать запросы к моделям Claude и возвращать поток ответов с меньшими затратами процессорного времени на запрос.",
+          "status": "documented",
+          "evidence": "public traffic moved to Rust in September 2026"
+        }
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-we-contain-claude",
+      "title": "How we contain Claude across products",
+      "date": "2026-05-25",
+      "uses": [
+        {
+          "product": "Claude",
+          "component": "claude.ai — выполнение кода в чате",
+          "platform": null,
+          "tech": ["gVisor"],
+          "purpose": "Запускать код на сервере в изолированном контейнере с временной файловой системой для каждого сеанса.",
+          "status": "documented",
+          "evidence": "When Claude runs code inside claude.ai, it does so in a gVisor container"
+        }
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/research/desktop-extensions",
+      "title": "Desktop Extensions: One-click MCP server installation for Claude Desktop",
+      "date": "2025-06-26",
+      "uses": [
+        {
+          "product": "Claude Desktop",
+          "component": "Встроенная среда выполнения расширений",
+          "platform": null,
+          "tech": ["Node.js"],
+          "purpose": "Запускать локальные расширения для Node.js без отдельной установки среды выполнения пользователем.",
+          "status": "documented",
+          "evidence": "We ship Node.js with Claude Desktop, eliminating external dependencies"
+        }
+      ]
+    },
+    {
+      "url": "https://bun.com/blog/bun-v1.5",
+      "title": "Bun 1.5",
+      "date": "2026-12-18",
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Сборка исполняемого файла",
+          "platform": "CLI",
+          "tech": ["Bun"],
+          "purpose": "Начиная с версии 2.1.339 компилировать Claude Code в машинный код при сборке, чтобы ускорить запуск и снизить расход памяти и процессорного времени.",
+          "status": "documented",
+          "evidence": "In v2.1.339, it switched to Bun's ahead-of-time (AOT) compiler"
+        }
+      ]
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sandbox-setup",
+      "title": "Set up Bash sandboxing",
+      "date": null,
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Песочница для команд Bash",
+          "platform": "Linux",
+          "tech": ["bubblewrap", "socat"],
+          "purpose": "При включённой песочнице ограничивать доступ команд Bash к файловой системе и сети.",
+          "status": "documented",
+          "evidence": "Install bubblewrap and socat, two programs the Linux sandbox uses."
+        }
+      ]
+    },
+    {
+      "url": "https://code.claude.com/docs/en/desktop-linux",
+      "title": "Claude Desktop on Linux (beta)",
+      "date": null,
+      "uses": [
+        {
+          "product": "Claude Cowork",
+          "component": "Локальная виртуальная машина в Claude Desktop",
+          "platform": "Linux",
+          "tech": ["QEMU", "KVM"],
+          "purpose": "Выполнять локальные задачи Cowork в виртуальной машине, которую запускает настольное приложение.",
+          "status": "documented",
+          "evidence": "in a virtual machine that the desktop app hosts with QEMU and KVM."
+        }
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+      "title": "A postmortem of three recent issues",
+      "date": "2025-09-17",
+      "uses": [
+        {
+          "product": "Claude",
+          "component": "Вычислительная инфраструктура инференса",
+          "platform": null,
+          "tech": ["AWS Trainium", "NVIDIA GPU", "Google TPU"],
+          "purpose": "Развёртывать модели Claude на разных типах ускорителей, чтобы обеспечить вычислительную мощность и обслуживать запросы в разных регионах.",
+          "status": "documented",
+          "evidence": "We deploy Claude across multiple hardware platforms, namely AWS Trainium, NVIDIA GPUs, and Google TPUs."
+        }
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/research/infrastructure-noise",
+      "title": "Quantifying infrastructure noise in agentic coding evals",
+      "date": "2026-02-05",
+      "uses": [
+        {
+          "product": null,
+          "component": "Оценка агентов программирования — Terminal-Bench 2.0",
+          "platform": null,
+          "tech": ["Google Kubernetes Engine", "Kubernetes"],
+          "purpose": "Запускать задания Terminal-Bench 2.0 в контейнерах и контролировать, сколько памяти и процессорного времени доступно каждому заданию.",
+          "status": "documented",
+          "evidence": "We run Terminal-Bench 2.0 on a Google Kubernetes Engine cluster."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Rust подтверждён для Messages API, а не для всей серверной части Claude. Python был языком прежней реализации этого API.",
+    "Встроенный Node.js относится к запуску расширений Claude Desktop. Он не подтверждает стек интерфейса приложения или серверов claude.ai.",
+    "Песочница Bash ограничивает команды, а не весь процесс Claude Code. Средства изоляции Linux не перенесены на macOS.",
+    "QEMU и KVM подтверждены для локальных задач Cowork в бета-версии Claude Desktop на Linux. Anthropic описывает гипервизоры macOS и Windows в контексте первой версии Cowork; позднее цикл агента вынесли из виртуальной машины.",
+    "Кластер Google Kubernetes Engine описан для тестирования агентов, а не для обслуживания запросов Claude. Распределение конкретных версий моделей по типам ускорителей не установлено."
+  ]
+}

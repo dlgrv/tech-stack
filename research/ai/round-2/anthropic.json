@@ -1,0 +1,236 @@
+{
+  "company": "Anthropic",
+  "sources": [
+    {
+      "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/",
+      "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming — Lex Fridman Podcast #507, Boris Cherny and Katelyn Lesse",
+      "date": "2026-12-20",
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Ядро приложения",
+          "platform": "CLI",
+          "tech": ["TypeScript"],
+          "purpose": "Реализовать основную логику Claude Code, в том числе автодополнение имён файлов при вводе @.",
+          "status": "documented",
+          "evidence": "Because the core Claude Code code base is in TypeScript."
+        }
+      ]
+    },
+    {
+      "url": "https://x.com/trq212/status/2014051501786931427",
+      "title": "Thariq Shihipar — how Claude Code renders its terminal UI",
+      "date": "2026-01-21",
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Отрисовка терминального интерфейса",
+          "platform": "CLI",
+          "tech": ["React"],
+          "purpose": "Строить дерево элементов каждого кадра перед расчётом их расположения и сравнением нового изображения с предыдущим.",
+          "status": "documented",
+          "evidence": "For each frame our pipeline constructs a scene graph with React"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/anthropics/claude-code/blob/61e218495f78cdec575191107a6e0478d56b6d37/CHANGELOG.md",
+      "title": "Claude Code changelog — 2.1.69, 2.1.117, 2.1.330",
+      "date": null,
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Оптимизация отрисовки в нативных сборках",
+          "platform": "CLI",
+          "tech": ["React Compiler"],
+          "purpose": "Сократить затраты на повторную отрисовку элементов терминального интерфейса.",
+          "status": "documented",
+          "evidence": "Improved UI rendering performance in native binaries with React Compiler"
+        },
+        {
+          "product": "Claude Code",
+          "component": "Поиск через Bash в нативных сборках",
+          "platform": "macOS, Linux",
+          "tech": ["bfs", "ugrep"],
+          "purpose": "Искать файлы по имени и тексту через Bash без отдельных обращений к инструментам Glob и Grep.",
+          "status": "documented",
+          "evidence": "the `Glob` and `Grep` tools are replaced by embedded `bfs` and `ugrep`"
+        },
+        {
+          "product": "Claude Code",
+          "component": "Локальный поиск Grep и Glob",
+          "platform": "Windows",
+          "tech": ["ripgrep"],
+          "purpose": "Выполнять поиск по локальным путям и содержимому файлов встроенным в Claude Code инструментом.",
+          "status": "documented",
+          "evidence": "for each built-in ripgrep search on a local path"
+        }
+      ]
+    },
+    {
+      "url": "https://x.com/bcherny/status/2017742757666902374",
+      "title": "Boris Cherny — Use Claude for data & analytics",
+      "date": "2026-01-31",
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Анализ метрик командой разработки",
+          "platform": null,
+          "tech": ["BigQuery"],
+          "purpose": "Запрашивать и анализировать метрики прямо из Claude Code с помощью общего для команды навыка BigQuery и утилиты bq.",
+          "status": "documented",
+          "evidence": "We have a BigQuery skill checked into the codebase"
+        }
+      ]
+    },
+    {
+      "url": "https://threads.com/@boris_cherny/post/DTRejvBkZCy",
+      "title": "Boris Cherny — open-sourcing the code-simplifier agent used by the Claude Code team",
+      "date": "2026-01-09",
+      "uses": [
+        {
+          "product": "Claude Code",
+          "component": "Упрощение изменений при разработке",
+          "platform": null,
+          "tech": ["code-simplifier"],
+          "purpose": "Упрощать изменённый код и облегчать проверку сложных запросов на слияние без изменения поведения программы.",
+          "status": "documented",
+          "evidence": "We just open sourced the code-simplifier agent we use on the Claude Code team."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/electron/electron/v43.0.0/docs/why-electron.md",
+      "title": "Why Electron — документация Electron v43.0.0",
+      "date": null,
+      "uses": [
+        {
+          "product": "Claude Desktop",
+          "component": "Оболочка настольного приложения",
+          "platform": null,
+          "tech": ["Electron"],
+          "purpose": "Запускать клиент Claude как настольное приложение на базе Electron.",
+          "status": "documented",
+          "evidence": "Among AI applications, both OpenAI’s ChatGPT and Anthropic’s Claude use Electron."
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5134895008",
+      "title": "Senior Staff Software Engineer, API — Claude Developer Platform, Technical Stack",
+      "date": null,
+      "uses": [
+        {
+          "product": "Claude API",
+          "component": "Базы данных платформы разработчиков",
+          "platform": null,
+          "tech": ["AlloyDB for PostgreSQL", "Firestore", "Spanner"],
+          "purpose": "Обеспечивать хранение данных для сервисов Claude API. Команда указывает три СУБД, но не раскрывает распределение данных между ними.",
+          "status": "documented",
+          "evidence": "Databases: PostgreSQL (AlloyDB), Vector Stores, Firestore, Spanner"
+        },
+        {
+          "product": "Claude API",
+          "component": "Облачная инфраструктура платформы разработчиков",
+          "platform": null,
+          "tech": ["Google Cloud", "AWS", "Microsoft Azure", "Kubernetes"],
+          "purpose": "Развёртывать и эксплуатировать сервисы Claude API в облачной инфраструктуре.",
+          "status": "documented",
+          "evidence": "Infrastructure: GCP, AWS, Azure, Kubernetes"
+        },
+        {
+          "product": "Claude API",
+          "component": "Мониторинг сервисов платформы разработчиков",
+          "platform": null,
+          "tech": ["Prometheus", "Grafana", "Datadog"],
+          "purpose": "Отслеживать состояние и производительность сервисов Claude API.",
+          "status": "documented",
+          "evidence": "Tools: Feature Flagging, Prometheus, Grafana, Datadog, Claude Code"
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5114768008",
+      "title": "Staff+ Software Engineer, Data Infrastructure — Technologies We Use",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "Внутренняя платформа обработки и анализа данных",
+          "platform": null,
+          "tech": ["BigQuery", "Bigtable", "Apache Airflow", "dbt", "Apache Spark"],
+          "purpose": "Масштабировать обработку данных и давать сотрудникам разных подразделений возможность самостоятельно выполнять аналитические запросы.",
+          "status": "documented",
+          "evidence": "Scale data processing infrastructure using technologies like BigQuery, BigTable, Airflow, dbt, and Spark."
+        },
+        {
+          "product": null,
+          "component": "Объектное хранилище платформы данных",
+          "platform": null,
+          "tech": ["Google Cloud Storage", "Amazon S3"],
+          "purpose": "Хранить петабайты данных в облаке и обеспечивать их доступность и сохранность при сбоях.",
+          "status": "documented",
+          "evidence": "Ensure high availability and durability of data stored in cloud object storage (GCS, S3)."
+        }
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/containers/amazon-eks-enables-ultra-scale-ai-ml-workloads-with-support-for-100k-nodes-per-cluster/",
+      "title": "Amazon EKS enables ultra scale AI/ML workloads with support for 100K nodes per cluster",
+      "date": "2025-07-16",
+      "uses": [
+        {
+          "product": "Claude",
+          "component": "Управление вычислительными кластерами в AWS",
+          "platform": null,
+          "tech": ["Amazon EKS", "Kubernetes"],
+          "purpose": "Запускать модели семейства Claude на производственных кластерах Kubernetes и перераспределять вычислительные ресурсы между задачами машинного обучения.",
+          "status": "documented",
+          "evidence": "Anthropic runs their flagship Claude family of foundation models on Amazon EKS"
+        },
+        {
+          "product": "Claude",
+          "component": "Подготовка данных в кластерах Amazon EKS",
+          "platform": null,
+          "tech": ["AWS Graviton"],
+          "purpose": "Выполнять ресурсоёмкую обработку данных на процессорах в тех же кластерах, где работают ускорители машинного обучения.",
+          "status": "documented",
+          "evidence": "AWS Graviton processors for CPU intensive data processing"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Команда платформы Claude API называет AlloyDB, Firestore и Spanner в разделе Technical Stack, но не связывает эти базы с сообщениями, аккаунтами или историей диалогов claude.ai. Это не описание конкретного обработчика Messages API.",
+    "BigQuery в команде Claude Code и платформа Data Infrastructure служат внутренней аналитике. Это не свидетельство хранения пользовательских сессий или кода в BigQuery.",
+    "React подтверждён для построения кадров терминального интерфейса. Использование исходной библиотеки Ink после переработки рендерера и стек веб-клиента claude.ai не установлены.",
+    "Electron подтверждён для настольного приложения в целом, без перечисления конкретных сборок. Для iOS и Android найдены требования к кандидатам, но не явное описание стека выпускаемых клиентов.",
+    "AWS подтверждает производственные кластеры EKS для моделей Claude. Это не подтверждает использование GKE для тех же задач, конкретные версии моделей или фактический размер каждого кластера."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com/bcherny \"BigQuery\" \"team\" Claude Code ba use bq analytics; site:twitter.com \"Claude Code\" Boris React Ink Bun stack", "result": "Через X oEmbed проверены сообщения о BigQuery и React. Принадлежность автора описания отрисовки к команде в январе дополнительно подтверждена его октябрьским сообщением об уходе."},
+    {"channel": "Threads", "query": "site:threads.com/@boris_cherny \"we use\" \"Claude Code\" codebase commit ship Bun TypeScript formatter; site:threads.net \"Claude Code\" Anthropic stack TypeScript React", "result": "Прочитаны публичные посты создателя Claude Code об агенте code-simplifier и переработке терминального интерфейса. Агент доступен в официальном репозитории плагинов."},
+    {"channel": "Reddit", "query": "site:reddit.com \"Claude Code\" Boris Cherny team AMA React Ink Anthropic TypeScript -leak", "result": "API Reddit вернул HTTP 404. Поиск по сайту нашёл ссылку на интервью и обсуждения сообщества, но не прямое подтверждение от разработчика."},
+    {"channel": "Hacker News", "query": "site:news.ycombinator.com \"Claude Code\" \"work on\" Ink React renderer bcherny TypeScript", "result": "Прочитаны комментарии о дифференциальной отрисовке. Описание роли React совпадает с проверенной записью в X."},
+    {"channel": "Bluesky", "query": "site:bsky.app Claude Code Ink React renderer Anthropic employee team JSX React -leak", "result": "Найдены сторонние проекты для терминала, не документация разработчиков Anthropic."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com Anthropic \"Claude Code\" \"we\" React Ink renderer TypeScript Anthropic engineer -leak", "result": "Основной поисковый движок требует ключ для LinkedIn, резервный нашёл вакансию без подтверждения реализации интерфейса."},
+    {"channel": "YouTube", "query": "site:youtube.com Anthropic engineers Claude Code TypeScript React Boris Cherny how we built Claude Code stack interview", "result": "Найдены интервью Lightcone и Pragmatic Engineer. Для подтверждения языка использована отдельная полная стенограмма интервью у Лекса Фридмана."},
+    {"channel": "Подкасты", "query": "interview transcript Boris Cherny Claude Code written in TypeScript React Bun podcast stack Anthropic -leak", "result": "В выпуске Lex Fridman Podcast №507 на 02:16:54–02:17:37 создатель Claude Code объясняет, на чём написано ядро и как менялось автодополнение. Страницы Pragmatic Engineer и Latent Space вернули HTTP 403."},
+    {"channel": "GitHub", "query": "site:github.com/anthropics/claude-code/issues rendering differential renderer Chris Lloyd team React Ink \"we\"", "result": "Отчёты пользователей не приняты как доказательство. Проверены официальный журнал изменений на SHA, выпуск 2.1.117, агент code-simplifier и история документации Electron."},
+    {"channel": "Anthropic Careers / Greenhouse", "query": "site:job-boards.greenhouse.io/anthropic \"PostgreSQL\" production clusters databases Claude", "result": "Сверены открытый список вакансий и страницы команд API и Data Infrastructure. Выбраны явные разделы Technical Stack и Technologies We Use, а не требования к опыту."},
+    {"channel": "Anthropic Engineering и документация Claude", "query": "site:code.claude.com/docs bundled ripgrep used Claude Code Grep file search internal tools", "result": "Доступ к ряду страниц документации и инженерного блога вернул HTTP 403. Для встроенных поисковых утилит прочитан официальный журнал изменений в GitHub."},
+    {"channel": "Electron", "query": "site:electronjs.org Claude Desktop Anthropic Electron Claude Cowork app", "result": "Claude прямо указан в документации разработчиков Electron. Проверена исходная редакция Феликса Ризеберга и наличие утверждения в текущей редакции."},
+    {"channel": "AWS", "query": "site:aws.amazon.com Anthropic Claude Trainium EKS cluster use kubernetes networking AWS case study Project Rainier", "result": "Прочитан материал AWS с комментарием технического руководителя инфраструктуры Anthropic об эксплуатации EKS. Дата взята из самой статьи, а не из выдачи."}
+  ],
+  "leads": [
+    {"url": "https://x.com/bcherny/status/2009450715081789767", "claim": "Команда Claude Code пользуется агентом code-simplifier и открыла его для других разработчиков.", "reason": "Проверено через X oEmbed. Дублирует сообщение того же автора в Threads от 9 января, поэтому не учтено как отдельное применение."},
+    {"url": "https://threads.com/@boris_cherny/post/DSZbZatiIvJ", "claim": "Команда переписала подсистему отрисовки терминала, чтобы уменьшить мерцание.", "reason": "Пост прочитан, но сам по себе не называет библиотеку. React проверен по X и официальному журналу изменений, сохранение Ink не подтверждено."},
+    {"url": "https://threads.com/@boris_cherny/post/DWmbeB6j-vu", "claim": "В экспериментальном режиме NO_FLICKER команда виртуализировала видимую область терминала.", "reason": "Автор описывает алгоритм и экспериментальный статус, а не переход на другой публичный фреймворк."},
+    {"url": "https://news.ycombinator.com/item?id=46706040", "claim": "React формирует дерево элементов до расчёта расположения и сравнения кадров терминала.", "reason": "Текст сверен с сообщением инженера в X. Авторство аккаунта HN независимо не установлено; повторно применение не учтено."},
+    {"url": "https://x.com/trq212/status/2113844051938054167", "claim": "Автор январского описания рендерера работал над Claude Code более года до ухода из Anthropic в октябре 2026 года.", "reason": "Проверено через X oEmbed для атрибуции более раннего технического сообщения. Само сообщение об уходе не описывает стек."},
+    {"url": "https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-simplifier/agents/code-simplifier.md", "claim": "В официальном каталоге есть публичный агент code-simplifier для упрощения изменённого кода.", "reason": "Содержимое проверено на SHA. Доступность агента отдельно не доказывает его использование командой: об этом сообщает создатель Claude Code в Threads."},
+    {"url": "https://github.com/electron/electron/pull/45191", "claim": "Документ Why Electron с упоминанием Claude предложил Феликс Ризеберг, один из разработчиков Claude Desktop.", "reason": "Автор PR и исходная редакция сверены через GitHub. Это дополнительная проверка происхождения документации, а не второе применение Electron."},
+    {"url": "https://reddit.com/r/ClaudeCode/comments/1r7a5m5/how_anthropic_built_claude_code_w_boris_cherny", "claim": "В сообществе опубликовали интервью Lightcone с создателем Claude Code об истории разработки.", "reason": "Только сниппет Reddit. Для подтверждения актуального языка ядра прочитана более поздняя стенограмма Lex Fridman Podcast."},
+    {"url": "https://job-boards.greenhouse.io/anthropic/jobs/5301750008", "claim": "Команда Databases отвечает за кеширование и перенос данных, в вакансии упомянуты Redis и Debezium.", "reason": "В тексте это примеры желательного опыта кандидата; использование именно этих инструментов не подтверждено."}
+  ]
+}

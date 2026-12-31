@@ -1,0 +1,271 @@
+{
+  "company": "Anysphere",
+  "sources": [
+    {
+      "url": "https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/22",
+      "title": "What do you think about Cursor removing the codebase indexing settings? — ответ команды Cursor № 22",
+      "date": "2026-07-31",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Поиск агента по коду без локального индекса",
+          "platform": "Desktop",
+          "tech": ["ripgrep"],
+          "purpose": "Искать по файлам напрямую, если проект не является репозиторием Git или локальный индекс ещё не построен.",
+          "status": "documented",
+          "evidence": "the same searches fall back to plain ripgrep"
+        }
+      ]
+    },
+    {
+      "url": "https://forum.cursor.com/t/cursor-is-using-231-gb-on-my-mac-i-guess-ive-been-building-an-operating-system-without-knowing-it/165602/7",
+      "title": "Cursor is using 231 GB on my Mac — I guess I've been building an operating system without knowing it? — ответ команды Cursor № 7",
+      "date": "2026-07-14",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "IDE — локальная история чатов и сеансов агента",
+          "platform": "macOS",
+          "tech": ["SQLite"],
+          "purpose": "Хранить историю диалогов и контрольные точки агента в локальной базе state.vscdb. В ответе сотрудник показывает, как обращаться к её таблице cursorDiskKV через sqlite3.",
+          "status": "documented",
+          "evidence": "state.vscdb holds your local chat/agent history and checkpoints"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2603.24477v2",
+      "title": "Composer 2 Technical Report",
+      "date": "2026-03-26",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Composer 2 — асинхронное обучение с подкреплением",
+          "platform": null,
+          "tech": ["Ray", "PyTorch"],
+          "purpose": "Распределять подготовку примеров и обучение модели между исполнителями. Готовые примеры передавать обучающим процессам через хранилище объектов Ray, которое при нехватке памяти выгружает их на локальные диски.",
+          "status": "documented",
+          "evidence": "training stack built on Ray Moritz et al. [2018] and PyTorch"
+        },
+        {
+          "product": "Cursor",
+          "component": "Composer 2 — изоляция учебных сред с репозиториями",
+          "platform": null,
+          "tech": ["Firecracker"],
+          "purpose": "Выделять для каждой среды отдельную виртуальную машину, в которой агент может выполнять код, пользоваться браузером и графическим интерфейсом. Снимки памяти и файловой системы позволяют продолжать прерванные задания.",
+          "status": "documented",
+          "evidence": "Each pod is a dedicated Firecracker VM capable of running a full development environment"
+        },
+        {
+          "product": "Cursor",
+          "component": "Composer 2 — передача обновлений весов в ходе обучения",
+          "platform": null,
+          "tech": ["Amazon S3"],
+          "purpose": "После каждого шага обучения загружать в общий бакет сжатые изменения весов. Оттуда их получают реплики модели, генерирующие новые последовательности действий для обучения.",
+          "status": "documented",
+          "evidence": "we synchronize updated weights to the inference engine by uploading to a shared S3 bucket"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/composer-2-5",
+      "title": "Introducing Composer 2.5",
+      "date": "2026-05-18",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Composer 2.5 — исходные веса для обучения",
+          "platform": null,
+          "tech": ["Kimi K2.5"],
+          "purpose": "Взять открытые веса модели Moonshot за основу Composer 2.5, продолжить предобучение и обучать агента на задачах программирования с текстовой обратной связью.",
+          "status": "documented",
+          "evidence": "Composer 2.5 is built on the same open-source checkpoint as Composer 2, Moonshot's Kimi K2.5"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/cursor/mixture-of-kittens/blob/8f90b740693b60832e09eef7ce0d33c389c44b86/README.md",
+      "title": "Mixture-of-Kittens (MoK)",
+      "date": "2026-08-03",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Composer — вычисления и обмен данными в слое экспертов",
+          "platform": null,
+          "tech": ["Mixture-of-Kittens", "NVIDIA CUDA"],
+          "purpose": "Совместить вычисления слоя экспертов и межпроцессорный обмен в одном ядре CUDA при прямом и обратном проходах обучения Composer. Команда опубликовала реализацию под лицензией Apache 2.0.",
+          "status": "documented",
+          "evidence": "covers both forward and backward passes, and powers production training of Composer at Cursor"
+        },
+        {
+          "product": "Cursor",
+          "component": "Composer — буферы обмена между графическими процессорами",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "Выделять одинаковые по размеру буферы на нескольких графических процессорах и управлять ими через механизм симметричной памяти PyTorch при распределении токенов между экспертами.",
+          "status": "documented",
+          "evidence": "MoK relies on PyTorch symmetric memory to allocate and manage inter-GPU symmetric buffers"
+        }
+      ]
+    },
+    {
+      "url": "https://sequoiacap.com/podcast/how-cursor-trained-composer-on-fireworks-distributed-infrastructure-for-high-performance-rl",
+      "title": "How Cursor Trained Composer on Fireworks: Distributed Infrastructure for High-Performance RL",
+      "date": "2026-05-26",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Composer — синхронизация весов при обучении по обратной связи",
+          "platform": null,
+          "tech": ["Fireworks AI"],
+          "purpose": "Обновлять веса на стороне генерации ответов по мере дообучения модели на сигналах от пользователей, чтобы выпускать обновления с интервалом в несколько часов.",
+          "status": "documented",
+          "evidence": "to do the inference weight sync. We have Fireworks to do this."
+        }
+      ]
+    },
+    {
+      "url": "https://www.warpstream.com/blog/the-future-of-coding-how-cursor-and-warpstream-power-ai-productivity",
+      "title": "The Future of Coding: How Cursor and WarpStream Power AI Productivity",
+      "date": "2025-10-18",
+      "uses": [
+        {
+          "product": null,
+          "component": "Потоковая передача данных — очередь событий",
+          "platform": null,
+          "tech": ["WarpStream"],
+          "purpose": "Передавать данные от серверов сбора в очередь для обработки, не требующей минимальной задержки. Масштабирование узлов отделено от масштабирования хранилища.",
+          "status": "documented",
+          "evidence": "The servers in front of WarpStream that ingest the data and then queue it"
+        },
+        {
+          "product": null,
+          "component": "Потоковая передача данных — хранение событий",
+          "platform": null,
+          "tech": ["Amazon S3"],
+          "purpose": "Хранить данные потоков WarpStream в бакетах собственного облачного аккаунта, чтобы команда Anysphere контролировала доступ к ним.",
+          "status": "documented",
+          "evidence": "all of the data is stored in S3 in a place that we control"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.com/customers/cursor",
+      "title": "Cursor scales to billions in recurring revenue with Stripe",
+      "date": null,
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Защита бесплатного лимита при регистрации",
+          "platform": null,
+          "tech": ["Stripe"],
+          "purpose": "С помощью Stripe Radar оценивать риск массового создания аккаунтов ещё до первой оплаты и блокировать подозрительные регистрации до расходования бесплатных токенов.",
+          "status": "documented",
+          "evidence": "Radar scores each new signup for multi-account abuse risk before a payment even occurs"
+        },
+        {
+          "product": null,
+          "component": "Финансовая аналитика — загрузка данных биллинга",
+          "platform": null,
+          "tech": ["Stripe"],
+          "purpose": "Синхронизировать платёжные данные через Stripe Data Pipeline с аналитическим хранилищем компании, чтобы обновлять внутренние отчёты о выручке и оттоке клиентов.",
+          "status": "documented",
+          "evidence": "Cursor automatically syncs their complete Stripe dataset into their data warehouse"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/automations",
+      "title": "Build agents that run automatically",
+      "date": "2026-03-05",
+      "uses": [
+        {
+          "product": null,
+          "component": "Дежурства — автоматический разбор инцидентов",
+          "platform": null,
+          "tech": ["PagerDuty", "Datadog"],
+          "purpose": "Запускать агента при инциденте в PagerDuty. Агент сопоставляет журналы Datadog с недавними изменениями кода и отправляет дежурным инженерам предложение по исправлению.",
+          "status": "documented",
+          "evidence": "a PagerDuty incident, this automation kicks off an agent that uses the Datadog MCP"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/canvas",
+      "title": "Interact with agent-created visualizations in canvases",
+      "date": "2026-04-15",
+      "uses": [
+        {
+          "product": null,
+          "component": "Расследование сбоев — интерактивная панель диагностики",
+          "platform": null,
+          "tech": ["Datadog", "Databricks", "Sentry"],
+          "purpose": "Давать агенту доступ к диагностическим данным из трёх систем, чтобы инженеры могли исследовать инцидент на интерактивной панели в Cursor.",
+          "status": "documented",
+          "evidence": "Datadog, Databricks, and Sentry MCPs in Cursor have enabled us to dive into observability data"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации о Cursor отделены от материалов про Grok Build. Июльские сообщения форума опубликованы до объявления сделки; у обоих ответов в публичных данных Discourse автор отмечен как сотрудник и модератор. Позднейшая смена названия форума не меняет даты ответов.",
+    "Описан именно учебный контур Composer, а не обслуживание текущих запросов в IDE. Идентификаторы Composer 2 в SDK уже перенаправлялись на 2.5 (https://cursor.com/changelog/sdk-updates-jun-2026). Отчёт о тренировке версии 2 не устанавливает стек всех последующих версий.",
+    "В отчёте названа общая вычислительная платформа для обучения, Cloud Agents и Automations. Подтверждение Firecracker относится к изоляции учебных сред. Слово pod не доказывает наличие Kubernetes, а упоминания EC2 не доказывают размещение там всех машин.",
+    "Ответ команды в июле подтверждает локальный поиск без эмбеддингов. Перенос метаданных старого индекса в PlanetScale и прежние упоминания turbopuffer не доказывают, что они обслуживают новый поиск. Публичный реестр поставщиков https://trust.cursor.com/subprocessors без выполнения JavaScript отдал только заголовок.",
+    "Интервью WarpStream описывает совместимую с Kafka систему, а не собственную установку Apache Kafka в Cursor. Кейс Stripe не называет движок аналитического хранилища."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com Cursor \"Composer\" training infrastructure GPUs Fireworks RL Cursor; site:twitter.com Cursor codebase indexing Turbopuffer database Anysphere", "result": "Сообщения о распределённом обучении и переносе индекса в PlanetScale проверены по публичному oEmbed. Старый аккаунт Cursor в oEmbed теперь подписан Grok Build."},
+    {"channel": "Threads", "query": "site:threads.com Cursor Anysphere infra Composer training Fireworks; site:threads.net Cursor Anysphere database Turbopuffer indexing", "result": "Найден пересказ статьи про основу Composer 2.5. Страница поста ответила HTTP 429, использован только сниппет для наведения на оригинал."},
+    {"channel": "Reddit", "query": "site:reddit.com/r/cursor SQLite storage chat cursor staff database", "result": "В выдаче есть наблюдения о state.vscdb. При открытии поста доступна только оболочка Reddit; реализация проверена на форуме разработчика."},
+    {"channel": "Форум Cursor", "query": "site:forum.cursor.com state.vscdb SQLite chats database 2026 Cursor team; site:forum.cursor.com 2026 cursor staff backend database indexing turbopuffer", "result": "Проверены тексты и роли авторов через Discourse, в том числе https://forum.cursor.com/t/165602/7.json и https://forum.cursor.com/t/165899/22.json. Установлены назначение локальной SQLite и резервный поиск ripgrep."},
+    {"channel": "Hacker News", "query": "site:news.ycombinator.com \"at Cursor\" PlanetScale scaling Vitess database", "result": "Обсуждения Git и Origin не подтверждают текущую задачу для Vitess в Cursor."},
+    {"channel": "Bluesky", "query": "site:bsky.app \"Cursor\" \"Composer\" Fireworks Kimi trained", "result": "Найден пересказ об основе Composer 2.5, не независимое подтверждение от команды."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com/posts cursor AI infrastructure ClickHouse PlanetScale databases cursor Anysphere case study", "result": "Поиск через резервный движок дал пересказ лекции и публикацию ClickHouse; использование ClickHouse самой Cursor не подтверждено."},
+    {"channel": "YouTube", "query": "site:youtube.com \"Cursor\" \"PlanetScale\" talk infrastructure scaling cursor AI database Redis", "result": "Из выдачи не установлена новая задача для PlanetScale. Интервью о Composer https://youtube.com/watch?v=UDTr9yUnLUI проверено по стенограмме издателя."},
+    {"channel": "Подкасты", "query": "site:sequoiacap.com training data Cursor Composer infrastructure podcast transcript Fireworks", "result": "В эпизоде Training Data руководитель исследований Composer объясняет роль Fireworks в обновлении весов. Также изучена стенограмма Life Is But a Stream с инженером Anysphere."},
+    {"channel": "Блог Cursor и arXiv", "query": "site:cursor.com/blog Composer 2.5 training Anyrun environments infrastructure firecracker colfax", "result": "Проверены разделы 6.1–6.2 второй редакции отчёта Cursor Research, обучение Composer 2.5 и публикация о рабочем ядре https://cursor.com/blog/mixture-of-kittens."},
+    {"channel": "Документация и журнал изменений", "query": "site:cursor.com/blog OR site:cursor.com/changelog Composer 2 retired 2.5 deprecated model", "result": "В журнале изменений подтверждено перенаправление запросов SDK. В разделе безопасности https://cursor.com/security есть ссылка на реестр поставщиков, но нет конкретных баз данных."},
+    {"channel": "GitHub", "query": "site:github.com/cursor Mixture-of-Kittens CUDA ThunderKittens; site:github.com/anysphere cursor issue cursorDiskKV state.vscdb sqlite", "result": "Проверена исходная ревизия открытого ядра обучения по SHA. По базе чатов найдены сторонние утилиты и issues; они не служат доказательством."},
+    {"channel": "Кейсы поставщиков", "query": "site:warpstream.com \"Cursor\" customer Warpstream Anysphere Kafka use; site:stripe.com customers Cursor billing Anysphere Cursor usage Stripe", "result": "Найдены интервью и кейсы WarpStream и Stripe. Проверены также Fireworks и PlanetScale. Статья Vercel о микрофронтендах вернула HTTP 404."},
+    {"channel": "Инженерные интервью", "query": "\"Cursor\" \"Anysphere\" customer story observability infrastructure Datadog Vercel Modal braintrust Langfuse Grafana", "result": "Открытая часть интервью The Pragmatic Engineer 2025 года сопоставлена с описаниями наблюдаемости и автоматизации самой Cursor в 2026 году."},
+    {"channel": "Вакансии", "query": "site:jobs.ashbyhq.com/anysphere \"we use\" Kubernetes Cursor infra", "result": "В выдаче преобладают вакансии сторонних компаний, где Cursor — инструмент разработки. Стек оркестрации не установлен."}
+  ],
+  "leads": [
+    {
+      "url": "https://x.com/vmg/status/1961481692817813538",
+      "claim": "Кластер codebase с метаданными синхронизации индекса переносили с Aurora Limitless в PlanetScale.",
+      "reason": "Подтверждено видимой частью сообщения инженера в oEmbed за август 2025 года. После сворачивания семантической индексации актуальность этой нагрузки не установлена."
+    },
+    {
+      "url": "https://x.com/sujayakar314/status/1952526833544794158",
+      "claim": "В PlanetScale перенесли одну из нагрузок индексации Cursor.",
+      "reason": "Второе сообщение, проверенное через oEmbed. Речь о миграции 2025 года, а не об устройстве локального Instant Grep."
+    },
+    {
+      "url": "https://planetscale.com/vitess",
+      "claim": "PlanetScale размещает требовательные к производительности базы Vitess и PostgreSQL.",
+      "reason": "В поисковом сниппете цитата приписана Anysphere (Cursor), но на самой странице указано SpaceX (Grok Build). Конкретные действующие компоненты Cursor не названы."
+    },
+    {
+      "url": "https://x.com/FireworksAI_HQ/status/2036579985998356970",
+      "claim": "Поставщик распределял расчёты при обучении Composer 2 между несколькими кластерами.",
+      "reason": "Проверены oEmbed и кейс https://fireworks.ai/customers/cursor-composer-2-reinforcement-learning. Роль Fireworks — генерация траекторий и инференс при обучении, а не размещение всей инфраструктуры Cursor."
+    },
+    {
+      "url": "https://threads.com/@sung.kim.mw/post/DYfPx_xlHBi/media",
+      "claim": "Исходные веса Composer 2.5 получены от Kimi K2.5.",
+      "reason": "Только сниппет Threads; при открытии HTTP 429. Подтверждено оригиналом Introducing Composer 2.5."
+    },
+    {
+      "url": "https://reddit.com/r/cursor/comments/1wsihxw/cursor_stuck_on_loading_chats_after_reboot_root",
+      "claim": "Локальная история чатов редактора занимает место в SQLite-файле state.vscdb.",
+      "reason": "Доступен только поисковый сниппет. Назначение базы и обращение к ней через sqlite3 подтверждены июльским ответом сотрудника на форуме Cursor."
+    },
+    {
+      "url": "https://newsletter.pragmaticengineer.com/p/cursor",
+      "claim": "В интервью с сооснователем Cursor описаны связка TypeScript и Rust через Node.js, оркестратор и облачные машины.",
+      "reason": "Открытая часть интервью от 10 июня 2025 года описывает в числе примеров прежнюю индексацию. Нет достаточных оснований распространять эту архитектуру на текущий поиск или все облачные среды."
+    }
+  ]
+}

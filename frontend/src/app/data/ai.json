@@ -7,7 +7,7 @@
       {
         "title": "Moving the Habitat storage service to Rust",
         "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
-        "note": "OpenAI rewrote Habitat in Rust after scaling the service in Python. Its architecture includes Valkey caches.",
+        "note": "The Habitat storage service runs on Rust and uses Valkey caches.",
         "tech": ["Python", "Rust", "Valkey"]
       },
       {
@@ -25,13 +25,13 @@
       {
         "title": "Low-latency voice infrastructure",
         "url": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale/",
-        "note": "A Go relay routes WebRTC traffic for real-time voice sessions running on Kubernetes.",
+        "note": "A Go relay routes traffic for real-time voice sessions running on Kubernetes.",
         "tech": ["Go", "WebRTC", "Kubernetes"]
       },
       {
         "title": "Searching ChatGPT conversations",
         "url": "https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug/",
-        "note": "Rockset powers conversation search. Its query execution layer is written in C++.",
+        "note": "The query execution layer for conversation search is written in C++.",
         "tech": ["C++", "Rockset"]
       },
       {

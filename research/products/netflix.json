@@ -1,0 +1,104 @@
+{
+  "company": "Netflix",
+  "sources": [
+    {
+      "url": "https://web.dev/articles/link-prefetch",
+      "title": "Prefetch resources to speed up future navigations",
+      "date": null,
+      "uses": [
+        {"product":"Netflix","component":"Загрузка интерфейса","platform":"Web","tech":["React"],"purpose":"Заранее загружать React на публичных страницах, чтобы быстрее показать интерфейс после входа.","status":"documented","evidence":"to prefetch React, which will be used once users sign in"}
+      ]
+    },
+    {
+      "url": "https://help.netflix.com/en/node/23931",
+      "title": "How to use Netflix on your Windows computer or tablet",
+      "date": null,
+      "uses": [
+        {"product":"Netflix","component":"Проигрыватель для Windows 11","platform":"Desktop","tech":["HEVC"],"purpose":"Воспроизводить потоковое видео Ultra HD в приложении на совместимых ПК с установленным кодеком.","status":"documented","evidence":"HEVC codec required to stream Netflix video in Ultra HD (4K)"}
+      ]
+    },
+    {
+      "url": "https://www.apollographql.com/blog/redefining-api-strategy-why-netflix-platform-engineering-chose-federated-graphql",
+      "title": "Redefining API Strategy: Why Netflix Platform Engineering Chose Federated GraphQL",
+      "date": "2024-03-13",
+      "uses": [
+        {"product":"Netflix","component":"Клиентский API","platform":"iOS","tech":["GraphQL"],"purpose":"Объединить ранее отдельный API iOS с API других клиентов в федеративном графе.","status":"documented","evidence":"Unifying those in a single federated GraphQL API was super valuable"},
+        {"product":"Netflix","component":"Клиентский API","platform":"Android","tech":["GraphQL"],"purpose":"Перенести запросы к специфичному для Android API в общий граф данных клиентов.","status":"documented","evidence":"migrating intricate iOS and Android-specific APIs into a more universally applicable graph"},
+        {"product":"Netflix","component":"Клиентский API","platform":"TV","tech":["GraphQL"],"purpose":"Объединить отдельный API телевизионного интерфейса с мобильными API в федеративном графе.","status":"documented","evidence":"Unifying those in a single federated GraphQL API was super valuable"}
+      ]
+    },
+    {
+      "url": "https://research.netflix.com/publication/bringing-av1-streaming-to-netflix-members-tvs",
+      "title": "Bringing AV1 Streaming to Netflix Members’ TVs",
+      "date": "2021-11-09",
+      "uses": [
+        {"product":"Netflix","component":"Видеостриминг","platform":"TV","tech":["AV1"],"purpose":"Доставлять видеопотоки в формате AV1 на совместимые телевизоры.","status":"documented","evidence":"Netflix has started streaming AV1 to TVs."}
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2608.18322v1",
+      "title": "Multimedia Asset Personalization via Multimodal Embeddings at Netflix",
+      "date": "2026-08-18",
+      "uses": [
+        {"product":"Netflix","component":"Рекомендации — подбор обложек","platform":null,"tech":["CLIP"],"purpose":"Учитывать визуальное сходство изображений при персональном выборе обложки, в том числе для новых фильмов.","status":"documented","evidence":"We concatenate CLIP image embeddings"},
+        {"product":"Netflix","component":"Рекомендации — видеопревью","platform":null,"tech":["MediaFM"],"purpose":"Учитывать изображение, звук и синхронизированный текст при выборе видеопревью для зрителя.","status":"documented","evidence":"an in-house multimodal foundation model that fuses visual, audio, and timed-text signals"},
+        {"product":"Netflix","component":"Персонализация промоматериалов","platform":null,"tech":["Netflix Embedding Store"],"purpose":"Получать векторные представления промоматериалов для моделей выбора обложек и видеопревью.","status":"documented","evidence":"Both systems use the Netflix Embedding Store"}
+      ]
+    },
+    {
+      "url": "https://kotlinlang.org/case-studies",
+      "title": "Kotlin Case Studies | Mobile, Web & Backend",
+      "date": null,
+      "uses": [
+        {"product":null,"component":"Студийные мобильные приложения","platform":"Mobile","tech":["Kotlin Multiplatform"],"purpose":"Переиспользовать логику мобильных инструментов съёмочных групп между платформами.","status":"documented","evidence":"Netflix uses KMP to share logic for their mobile studio apps"}
+      ]
+    },
+    {
+      "url": "https://www.apollographql.com/blog/an-unexpected-journey-how-netflix-transitioned-to-a-federated-supergraph",
+      "title": "An Unexpected Journey: How Netflix Transitioned to a Federated Supergraph",
+      "date": "2024-07-10",
+      "uses": [
+        {"product":"Netflix Studio","component":"Studio Edge","platform":null,"tech":["GraphQL","Apollo Federation"],"purpose":"Объединять подграфы разных команд в единый API для внутренних студийных приложений.","status":"documented","evidence":"Netflix Studio was already using GraphQL, so Federation was the natural next step"}
+      ]
+    },
+    {
+      "url": "https://unity.com/blog/how-night-school-helped-netflix-hatch-black-mirror-thronglets",
+      "title": "How Night School helped Netflix hatch Black Mirror: Thronglets",
+      "date": "2025-04-23",
+      "uses": [
+        {"product":"Black Mirror: Thronglets","component":"Уровни","platform":"Mobile","tech":["Unity","Unity 2D Tilemap"],"purpose":"Собирать уровни из двумерных тайлов для сцены с трёхмерной камерой.","status":"documented","evidence":"We also used Unity2DTilemap to build our levels"},
+        {"product":"Black Mirror: Thronglets","component":"Графика","platform":"Mobile","tech":["Unity Universal Render Pipeline"],"purpose":"Создавать визуальные эффекты цифровых сбоев с помощью постобработки изображения.","status":"documented","evidence":"URP and post-processing helped to break the fourth wall and incorporate custom glitch effects"},
+        {"product":"Black Mirror: Thronglets","component":"Сценарные события","platform":"Mobile","tech":["Unity Timeline"],"purpose":"Задавать последовательность событий, предусмотренных сценарием игры.","status":"documented","evidence":"Timeline was key for sequencing a number of scripted events."}
+      ]
+    },
+    {
+      "url": "https://openconnect.netflix.com/en/appliances",
+      "title": "Netflix | Open Connect Appliances",
+      "date": null,
+      "uses": [
+        {"product":null,"component":"Open Connect Appliances","platform":null,"tech":["FreeBSD"],"purpose":"Запускать системное ПО серверов доставки видеоконтента в сетях интернет-провайдеров.","status":"documented","evidence":"FreeBSD was selected for its balance of stability and features"},
+        {"product":null,"component":"Open Connect Appliances","platform":null,"tech":["NGINX"],"purpose":"Отдавать клиентам аудио- и видеоданные напрямую по HTTP.","status":"documented","evidence":"Web Server NGINX NGINX was chosen for its proven scalability and performance."},
+        {"product":null,"component":"Open Connect — маршрутизация","platform":null,"tech":["BIRD"],"purpose":"Передавать сведения о топологии сетей провайдеров в систему выбора источника контента.","status":"documented","evidence":"BIRD is used to enable the collection and sharing of network topology"},
+        {"product":null,"component":"Open Connect — управление доставкой","platform":null,"tech":["AWS"],"purpose":"Размещать систему, направляющую плееры к источникам контента.","status":"documented","evidence":"the Netflix control system in AWS that directs clients to sources of content"}
+      ]
+    },
+    {
+      "url": "https://netflix.github.io/titus/overview",
+      "title": "Overview - Titus",
+      "date": null,
+      "uses": [
+        {"product":null,"component":"Вычислительная инфраструктура","platform":null,"tech":["Titus"],"purpose":"Управлять контейнерными нагрузками производственных систем, включая сервисы рекомендаций.","status":"documented","evidence":"used in production to power Netflix streaming, recommendation, and content systems"},
+        {"product":null,"component":"Titus Gateway","platform":null,"tech":["gRPC","REST"],"purpose":"Принимать запросы пользователей платформы к API управления контейнерными задачами.","status":"documented","evidence":"The Gateway exposes gRPC and REST APIs"},
+        {"product":null,"component":"Titus Master","platform":null,"tech":["Amazon EC2"],"purpose":"Управлять пулом рабочих узлов для распределения контейнерных задач.","status":"documented","evidence":"scheduling tasks, and managing the pool of EC2 Agents"},
+        {"product":null,"component":"Titus Agent","platform":null,"tech":["Docker"],"purpose":"Запускать контейнер задачи на выделенном рабочем узле.","status":"documented","evidence":"launches the container using Docker"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации web.dev и Kotlin описывают Netflix со стороны поставщиков. До импорта нужны прямые подтверждения от Netflix для предзагрузки React и студийного Kotlin Multiplatform. Apollo и Unity публикуют материалы с участием команд Netflix.",
+    "Для Windows подтверждён кодек, но требование установить Edge само по себе не подтверждает устройство оболочки приложения.",
+    "Для мобильных клиентов и ТВ подтверждён общий API, но не языки или фреймворки интерфейса. Kotlin Multiplatform относится к студийным инструментам.",
+    "Модели выбора промоматериалов не доказывают стек ранжирования самих фильмов или сериалов.",
+    "Движок одной игры нельзя распространять на весь каталог Netflix Games."
+  ]
+}

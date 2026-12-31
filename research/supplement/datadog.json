@@ -1,0 +1,100 @@
+{
+  "company": "Datadog",
+  "sources": [
+    {
+      "url": "https://docs.datadoghq.com/session_replay/",
+      "title": "Session Replay",
+      "date": null,
+      "uses": [
+        {
+          "product": "Datadog RUM",
+          "component": "Session Replay — запись в браузере",
+          "platform": "Web",
+          "tech": [
+            "rrweb",
+            "DOM",
+            "CSS"
+          ],
+          "purpose": "Сохранять снимок DOM и стилей страницы вместе с событиями и их временными метками для последующего воспроизведения.",
+          "status": "documented",
+          "evidence": "The RUM Browser SDK is open source and uses the open source rrweb project."
+        },
+        {
+          "product": "Datadog RUM",
+          "component": "Session Replay — сжатие записей",
+          "platform": "Web",
+          "tech": [
+            "Web Workers"
+          ],
+          "purpose": "Сжимать данные перед отправкой в отдельном потоке, снижая нагрузку на поток интерфейса браузера.",
+          "status": "documented",
+          "evidence": "delegating most of the CPU-intensive work (such as compression) to a dedicated web worker."
+        },
+        {
+          "product": "Datadog RUM",
+          "component": "Session Replay — запись мобильного интерфейса",
+          "platform": "Mobile",
+          "tech": [
+            "RUM Mobile SDK"
+          ],
+          "purpose": "Представлять экран набором прямоугольников и при изменении интерфейса обычно передавать только обновлённые элементы.",
+          "status": "documented",
+          "evidence": "the recorder usually sends \"incremental snapshots\""
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/memory/memory_nix.go",
+      "title": "Datadog Agent — memory/memory_nix.go",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Datadog Agent",
+          "component": "Встроенная проверка memory — память и подкачка",
+          "platform": "Linux",
+          "tech": [
+            "Go",
+            "gopsutil"
+          ],
+          "purpose": "Получать объём доступной и занятой памяти, использование подкачки и объём обмена со swap.",
+          "status": "documented",
+          "evidence": "\"github.com/shirou/gopsutil/v4/mem\""
+        },
+        {
+          "product": "Datadog Agent",
+          "component": "Встроенная проверка memory — нехватка памяти",
+          "platform": "Linux",
+          "tech": [
+            "procfs"
+          ],
+          "purpose": "При включённой настройке collect_memory_pressure читать из vmstat счётчики остановок выделения памяти и сканирования страниц.",
+          "status": "documented",
+          "evidence": "filePath := procfsPath + \"/vmstat\""
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/cpu/cpu/cpu.go",
+      "title": "Datadog Agent — cpu/cpu/cpu.go",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Datadog Agent",
+          "component": "Встроенная проверка cpu",
+          "platform": "Linux",
+          "tech": [
+            "Go",
+            "gopsutil"
+          ],
+          "purpose": "По разнице показаний процессорного времени между запусками проверки вычислять доли времени для пользовательского и системного кода, ожидания ввода-вывода и простоя.",
+          "status": "documented",
+          "evidence": "\"github.com/shirou/gopsutil/v4/cpu\""
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Библиотеки и способы записи Session Replay относятся к клиентским SDK. В частности, rrweb подтверждён для браузера, а не для мобильных приложений или серверного хранения.",
+    "Дата исходников Agent — дата закреплённого коммита, а не выпуска агента. Проверки cpu и memory подтверждают использование Go на Linux, но не определяют язык остальных проверок."
+  ]
+}

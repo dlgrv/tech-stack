@@ -1,0 +1,282 @@
+{
+  "company": "Slack",
+  "sources": [
+    {
+      "url": "https://slack.engineering/rebuilding-slacks-emoji-picker-in-react/",
+      "title": "Rebuilding Slack’s Emoji Picker in React",
+      "date": "2017-05-23",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Emoji Picker",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Хранить состояние панели выбора эмодзи в корневом компоненте и передавать его дочерним элементам для отрисовки.",
+          "status": "documented",
+          "evidence": "The React Emoji Picker is built from a stateful root component with many stateless children."
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/service-workers-at-slack-our-quest-for-faster-boot-times-and-offline-support/",
+      "title": "Service Workers at Slack: Our Quest for Faster Boot Times and Offline Support",
+      "date": "2019-08-29",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Загрузка веб-клиента",
+          "platform": "Web",
+          "tech": ["Service Workers", "Cache API"],
+          "purpose": "Сохранять файлы интерфейса в браузере, чтобы повторно запускать клиент даже без подключения к сети.",
+          "status": "documented",
+          "evidence": "Files are stored using the new Cache API, another part of the Service Worker spec."
+        },
+        {
+          "product": "Slack",
+          "component": "Восстановление состояния клиента",
+          "platform": "Web",
+          "tech": ["Redux", "IndexedDB"],
+          "purpose": "Записывать локальную копию состояния Redux, чтобы при следующем запуске показать данные до ответа сервера.",
+          "status": "documented",
+          "evidence": "a copy of your in-memory Redux store and push it to IndexedDB"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/interops-labyrinth-sharing-code-between-web-electron-apps/",
+      "title": "Interop’s Labyrinth: Sharing Code Between Web & Electron Apps",
+      "date": "2018-01-31",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Оболочка приложения",
+          "platform": "Desktop",
+          "tech": ["Electron"],
+          "purpose": "Запускать веб-приложение Slack в кроссплатформенной оболочке с доступом к функциям настольной системы.",
+          "status": "documented",
+          "evidence": "the cross-platform Slack Desktop app is built on Electron"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/rebuilding-slack-on-the-desktop/",
+      "title": "When a rewrite isn’t: rebuilding Slack on the desktop",
+      "date": "2019-07-22",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Рабочие пространства",
+          "platform": "Desktop",
+          "tech": ["Redux"],
+          "purpose": "Изолировать данные и состояние подключения каждого рабочего пространства без отдельного процесса для каждого из них.",
+          "status": "documented",
+          "evidence": "Each workspace would get its own Redux store"
+        },
+        {
+          "product": "Slack",
+          "component": "Рабочие пространства",
+          "platform": "Desktop",
+          "tech": ["Electron"],
+          "purpose": "Запускать отдельную копию веб-клиента для каждого рабочего пространства до объединения их в одном процессе.",
+          "status": "historical",
+          "evidence": "a stand-alone copy of the web client inside a separate Electron process"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/scaling-slacks-mobile-codebases-modernization/",
+      "title": "Scaling Slack’s Mobile Codebases: Modernization",
+      "date": "2022-05-04",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Архитектура модулей",
+          "platform": "iOS",
+          "tech": ["Swift"],
+          "purpose": "Создавать общую реализацию модуля на основе обобщённых типов и шаблонов, которую команды расширяют для новых функций.",
+          "status": "documented",
+          "evidence": "we used Swift generics and templates to create a basic implementation"
+        },
+        {
+          "product": "Slack",
+          "component": "Обновления данных",
+          "platform": "iOS",
+          "tech": ["Combine"],
+          "purpose": "Передавать обновления от поставщиков данных подписчикам вместо ручного управления уведомлениями и наблюдателями.",
+          "status": "documented",
+          "evidence": "we also adopted Combine throughout the app"
+        },
+        {
+          "product": "Slack",
+          "component": "Обработка JSON",
+          "platform": "Android",
+          "tech": ["Moshi"],
+          "purpose": "Ускорить чтение и запись JSON и упростить работу с моделями данных на Kotlin.",
+          "status": "documented",
+          "evidence": "Moshi reads and writes JSON faster than Gson."
+        },
+        {
+          "product": "Slack",
+          "component": "Обработка JSON",
+          "platform": "Android",
+          "tech": ["Gson"],
+          "purpose": "Читать и записывать JSON до перехода на Moshi.",
+          "status": "historical",
+          "evidence": "replacing Gson with Moshi"
+        },
+        {
+          "product": "Slack",
+          "component": "Фоновые задачи",
+          "platform": "Android",
+          "tech": ["WorkManager"],
+          "purpose": "Планировать фоновые задания после отказа от очереди с приоритетами.",
+          "status": "documented",
+          "evidence": "replacing Android Priority Job Queue with WorkManager"
+        },
+        {
+          "product": "Slack",
+          "component": "Guinness",
+          "platform": "Android",
+          "tech": ["Retrofit", "Moshi", "Okio", "OkHttp"],
+          "purpose": "Обрабатывать вызовы API в общей сетевой библиотеке с учётом особенностей протокола Slack.",
+          "status": "documented",
+          "evidence": "a combination of Retrofit, Moshi, Okio, and OkHttp"
+        }
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/transcribe/customers/",
+      "title": "Amazon Transcribe Customers",
+      "date": null,
+      "uses": [
+        {
+          "product": "Slack Huddles",
+          "component": "Субтитры",
+          "platform": null,
+          "tech": ["Amazon Transcribe", "Amazon Chime SDK"],
+          "purpose": "Показывать участникам субтитры по мере разговора.",
+          "status": "documented",
+          "evidence": "uses Amazon Transcribe and Chime SDK to offer live meeting subtitles"
+        },
+        {
+          "product": "Slack Clips",
+          "component": "Расшифровка записей",
+          "platform": null,
+          "tech": ["Amazon Transcribe"],
+          "purpose": "Преобразовывать речь из аудио- и видеосообщений в текст, доступный для поиска.",
+          "status": "documented",
+          "evidence": "transcribed into searchable text by Amazon Transcribe"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/search-at-slack/",
+      "title": "Search at Slack",
+      "date": "2017-02-07",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Поиск сообщений",
+          "platform": null,
+          "tech": ["Apache Solr"],
+          "purpose": "Отбирать и предварительно сортировать сообщения по признакам, которые поисковый сервер может быстро вычислить.",
+          "status": "documented",
+          "evidence": "leverage Solr’s custom sorting functionality to retrieve a set of messages"
+        },
+        {
+          "product": "Slack",
+          "component": "Поиск по релевантности",
+          "platform": null,
+          "tech": ["Apache Lucene"],
+          "purpose": "Учитывать, насколько хорошо текст сообщения соответствует словам запроса, при ранжировании выдачи.",
+          "status": "documented",
+          "evidence": "takes into account the Lucene score of the document"
+        },
+        {
+          "product": "Slack",
+          "component": "Обучение модели ранжирования",
+          "platform": null,
+          "tech": ["Apache Spark ML", "SVM"],
+          "purpose": "На размеченных примерах определить веса признаков для повторной сортировки результатов поиска.",
+          "status": "documented",
+          "evidence": "we trained a model using SparkML’s built-in SVM algorithm"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/real-time-messaging/",
+      "title": "Real-time Messaging",
+      "date": "2023-04-11",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Доставка событий",
+          "platform": null,
+          "tech": ["WebSockets"],
+          "purpose": "Поддерживать постоянное соединение с сервером, чтобы клиент получал события в реальном времени.",
+          "status": "documented",
+          "evidence": "Every Slack client has a persistent websocket connection to Slack’s servers to receive real-time events"
+        },
+        {
+          "product": "Slack",
+          "component": "Webapp API",
+          "platform": null,
+          "tech": ["Hack"],
+          "purpose": "Принимать запросы клиентов на отправку сообщений и передавать сообщения сервису Admin Server для маршрутизации.",
+          "status": "documented",
+          "evidence": "Webapp is a Hacklang codebase that hosts all the APIs called by our Slack Clients."
+        },
+        {
+          "product": "Slack",
+          "component": "Серверы обмена сообщениями",
+          "platform": null,
+          "tech": ["Java"],
+          "purpose": "Реализовать серверы каналов, клиентских подключений, маршрутизации сообщений и статуса присутствия пользователей.",
+          "status": "documented",
+          "evidence": "Our core services are written in Java"
+        },
+        {
+          "product": "Slack",
+          "component": "Обнаружение серверов каналов",
+          "platform": null,
+          "tech": ["Consul"],
+          "purpose": "Получать актуальную конфигурацию кольца хеширования для маршрутизации событий на сервер нужного канала.",
+          "status": "documented",
+          "evidence": "querying Consul for the up-to-date config"
+        },
+        {
+          "product": "Slack",
+          "component": "Подключение к Gateway Servers",
+          "platform": null,
+          "tech": ["Envoy"],
+          "purpose": "Передавать запрос клиента на установку WebSocket-соединения из ближайшего пограничного региона на сервер шлюза.",
+          "status": "documented",
+          "evidence": "Envoy forwards the request to GS."
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/scaling-datastores-at-slack-with-vitess/",
+      "title": "Scaling Datastores at Slack with Vitess",
+      "date": "2020-12-01",
+      "uses": [
+        {
+          "product": null,
+          "component": "Распределённое хранение данных",
+          "platform": null,
+          "tech": ["Vitess", "MySQL"],
+          "purpose": "Горизонтально масштабировать хранилище MySQL, которое обслуживает в том числе отправку сообщений и Slack Connect.",
+          "status": "documented",
+          "evidence": "over to Vitess — a horizontal scaling system for MySQL"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации описывают реализации на момент выхода. Не подтверждено, что архитектура веб-клиента и настольного приложения осталась неизменной.",
+    "Для iOS и Android подтверждены отдельные библиотеки, но не доля экранов, использующих SwiftUI или Jetpack Compose.",
+    "Описание ранжирования относится к поиску сообщений, а не к современному семантическому поиску или Slack AI.",
+    "Для Huddles и Clips поставщик AWS подтверждает технологии распознавания речи, но не раскрывает полный стек медиасервисов Slack.",
+    "Общее хранилище на Vitess и MySQL не доказывает использование этих технологий каждым сервисом Slack."
+  ]
+}

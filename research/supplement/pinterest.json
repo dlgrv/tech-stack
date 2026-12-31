@@ -1,0 +1,45 @@
+{
+  "company": "Pinterest",
+  "sources": [
+    {
+      "url": "https://www.infoq.com/news/2018/10/kotlin-pinterest/",
+      "title": "Kotlin Q&A with Christina Lee of Pinterest",
+      "date": "2018-10-01",
+      "uses": [
+        {"product":"Pinterest","component":"Поддержка видео","platform":"Android","tech":["Kotlin"],"purpose":"Опробовать Kotlin при реализации поддержки видео до выбора основного языка для нового кода Android-клиента.","status":"historical","evidence":"the feature I was working on at the time (video support for Android)."},
+        {"product":"Pinterest","component":"Существующий код приложения","platform":"Android","tech":["Java"],"purpose":"Сохранять работающие файлы Java без массового переписывания после введения требования писать новый код на Kotlin.","status":"documented","evidence":"we specifically made a call not to preemptively convert existing Java files"}
+      ]
+    },
+    {
+      "url": "https://texturegroup.org/",
+      "title": "Texture | A UI Framework for Effortless Responsiveness",
+      "date": null,
+      "uses": [
+        {"product":"Pinterest","component":"Переработка интерфейса приложения","platform":"iOS","tech":["Texture","UIKit"],"purpose":"Перестроить пользовательский интерфейс iOS-приложения на фреймворке Texture поверх UIKit.","status":"historical","evidence":"it was used to power Pinterest's app rewrite"}
+      ]
+    },
+    {
+      "url": "https://graphql.org/conf/2025/schedule/e80e32b1285a7c9a8c591a34f5e3ce1d",
+      "title": "Relay Migration API at Pinterest - Mauricio Montalvo, Pinterest | GraphQLConf 2025",
+      "date": "2025-09-10",
+      "uses": [
+        {"product":"Pinterest","component":"Поэтапный переход веб-компонентов на GraphQL","platform":"Web","tech":["Relay Migration API","React","GraphQL","REST"],"purpose":"Передавать компонентам React данные в структуре GraphQL, пока страница продолжает запрашивать их через REST.","status":"documented","evidence":"React components to consume GraphQL-shaped data while making requests to REST endpoints"},
+        {"product":"Pinterest","component":"Подписки Relay Migration API","platform":"Web","tech":["Redux","Relay Migration API"],"purpose":"Пересчитывать данные GraphQL только при изменении полей исходного состояния Redux, на которые подписан компонент.","status":"documented","evidence":"a selective subscription system that re-computes GraphQL data only when source fields change"},
+        {"product":"Pinterest","component":"Кэш объектов Relay Migration API","platform":"Web","tech":["Relay Migration API"],"purpose":"Повторно использовать объекты между отрисовками, чтобы ссылки на неизменившиеся данные оставались стабильными.","status":"documented","evidence":"We implemented a caching layer, similar to Relay's, to return consistent objects between renders."}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pinterest/xchammer/master/Docs/FastAndReproducibleBuildsWithXCHammer.md",
+      "title": "Introducing XCHammer, Pinterest's Xcode project generator.",
+      "date": null,
+      "uses": [
+        {"product":"Pinterest","component":"Генерация проектов для разработчиков","platform":"iOS","tech":["XCHammer","Xcode","Bazel"],"purpose":"Генерировать проекты Xcode из конфигурации Bazel на компьютере разработчика, обновляя только нужные части рабочей области.","status":"documented","evidence":"XCHammer reads in a Bazel configuration and outputs an Xcode project"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Интервью 2018 года подтверждает Kotlin для пилотной функции видео и сохранение существующих файлов Java, но не соотношение языков в текущей версии.",
+    "Указание на Texture относится к переработке iOS-клиента и не устанавливает нынешний набор библиотек интерфейса.",
+    "В описании доклада GraphQLConf 2025 упомянуты четыре переведённых раздела, но они не названы. Нельзя привязать эти технологии к Search, Homefeed или Ads по отдельности."
+  ]
+}

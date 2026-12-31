@@ -1,0 +1,116 @@
+{
+  "company": "Discord",
+  "sources": [
+    {
+      "url": "https://discord.com/blog/why-discord-is-sticking-with-react-native",
+      "title": "Why Discord is Sticking with React Native",
+      "date": "2018-07-26",
+      "uses": [
+        {"product":"Discord Web","component":"Интерфейс","platform":"Web","tech":["React"],"purpose":"Строить пользовательский интерфейс веб-клиента.","status":"documented","evidence":"React and Flux make up our web front-end tech stack"},
+        {"product":"Discord Web","component":"Хранилища состояния","platform":"Web","tech":["Flux"],"purpose":"Организовать состояние веб-клиента в хранилищах, логику которых можно переиспользовать в iOS.","status":"documented","evidence":"React and Flux make up our web front-end tech stack"},
+        {"product":"Discord Mobile","component":"Интерфейс","platform":"iOS","tech":["React Native"],"purpose":"Разрабатывать приложение для iOS с переиспользованием бизнес-логики веб-клиента.","status":"documented","evidence":"React Native has proven to be extremely successful at Discord and helped drive our iOS"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/android-react-native-framework-update",
+      "title": "An Exciting Update to Discord for Android",
+      "date": "2022-08-01",
+      "uses": [
+        {"product":"Discord Mobile","component":"Интерфейс","platform":"Android","tech":["React Native"],"purpose":"Перестроить Android-клиент на общей мобильной платформе, сохранив характерные для Android элементы интерфейса.","status":"documented","evidence":"Android app, rebuilt from the ground up using the React Native development framework"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/how-discord-seamlessly-upgraded-millions-of-users-to-64-bit-architecture",
+      "title": "How Discord Seamlessly Upgraded Millions of Users to 64-Bit Architecture",
+      "date": "2024-12-13",
+      "uses": [
+        {"product":"Discord Desktop","component":"Оболочка клиента","platform":"Windows","tech":["Electron"],"purpose":"Запускать веб-интерфейс как настольное приложение с доступом к функциям вроде внутриигрового оверлея.","status":"documented","evidence":"By using a web wrapper called Electron, we can run Discord in a browser-like environment"},
+        {"product":"Discord Desktop","component":"Браузерный движок","platform":"Windows","tech":["Chromium"],"purpose":"Ограничивать объём памяти браузерного движка, чтобы оставить ресурсы запущенной игре.","status":"documented","evidence":"we intentionally added guardrails to Discord, such as capping Chromium’s memory allocation"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc",
+      "title": "How Discord Handles Two and Half Million Concurrent Voice Users using WebRTC",
+      "date": "2018-09-10",
+      "uses": [
+        {"product":"Discord Web","component":"Звонки","platform":"Web","tech":["WebRTC"],"purpose":"Вести аудио- и видеозвонки через реализацию WebRTC самого браузера.","status":"documented","evidence":"our browser app relies on the WebRTC implementation offered by the browser"},
+        {"product":"Discord Desktop","component":"Нативный медиадвижок","platform":"Desktop","tech":["C++","WebRTC"],"purpose":"Обрабатывать медиапотоки звонков в общем движке на базе нативной библиотеки WebRTC.","status":"documented","evidence":"a single C++ media engine built on top of the WebRTC native library"},
+        {"product":"Discord Mobile","component":"Нативный медиадвижок","platform":"iOS","tech":["C++","WebRTC"],"purpose":"Обрабатывать аудио и видео звонка в том же нативном движке, что и на компьютере.","status":"documented","evidence":"Our desktop, iOS, and Android applications, however, make use of a single C++ media engine"},
+        {"product":"Discord Mobile","component":"Нативный медиадвижок","platform":"Android","tech":["C++","WebRTC"],"purpose":"Обрабатывать аудио и видео звонка в том же нативном движке, что и на компьютере.","status":"documented","evidence":"Our desktop, iOS, and Android applications, however, make use of a single C++ media engine"},
+        {"product":null,"component":"Discord Gateway","platform":"Server","tech":["WebSockets"],"purpose":"Доставлять клиенту события каналов, сообщений и присутствия по постоянному соединению.","status":"documented","evidence":"your client maintains a WebSocket connection to a Discord Gateway"},
+        {"product":null,"component":"Сигнализация голосовых соединений","platform":"Server","tech":["Elixir"],"purpose":"Обрабатывать управляющие события подключения к голосовым каналам независимо от пересылки медиапотока.","status":"documented","evidence":"All of our signaling servers are written in Elixir"},
+        {"product":null,"component":"Discord Guilds: выбор голосового сервера","platform":"Server","tech":["etcd"],"purpose":"Хранить данные о доступности и загрузке голосовых серверов для выбора наименее загруженного сервера региона.","status":"documented","evidence":"this information is curated and placed into our service discovery system (we use etcd)"},
+        {"product":null,"component":"Discord Voice: сигнализация","platform":"Server","tech":["WebSockets"],"purpose":"Настраивать пересылку медиа через отдельное соединение с выбранным голосовым сервером.","status":"documented","evidence":"The client opens a second WebSocket connection to the voice server"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/how-it-all-goes-live-an-overview-of-discords-streaming-technology",
+      "title": "How It All Goes Live: An Overview of Discord’s Streaming Technology",
+      "date": "2024-03-05",
+      "uses": [
+        {"product":"Go Live","component":"Видеокодер","platform":null,"tech":["VP8","H.264"],"purpose":"Кодировать видеопоток трансляции форматом, который могут декодировать все зрители.","status":"documented","evidence":"Discord currently supports VP8 and H264 video codecs"},
+        {"product":"Go Live","component":"Дополнительные видеокодеры","platform":null,"tech":["HEVC","AV1"],"purpose":"Кодировать трансляции на платформах, где доступны дополнительные кодеры HEVC или AV1.","status":"documented","evidence":"with HEVC and AV1 encoders available on specific platforms"},
+        {"product":"Go Live","component":"Управление качеством потока","platform":null,"tech":["WebRTC"],"purpose":"Оценивать доступную пропускную способность сети для регулировки качества трансляции.","status":"documented","evidence":"Discord uses different WebRTC bandwidth estimators for different use cases"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+      "title": "Why Discord is switching from Go to Rust",
+      "date": "2020-02-04",
+      "uses": [
+        {"product":"Go Live","component":"Конвейер кодирования видео","platform":"Client","tech":["Rust"],"purpose":"Обрабатывать видео на стороне клиента при кодировании трансляции.","status":"documented","evidence":"we use it on the client side for our video encoding pipeline for Go Live"},
+        {"product":null,"component":"Read States","platform":"Server","tech":["Go"],"purpose":"Отслеживать прочитанные каналы и сообщения до переноса сервиса на Rust.","status":"historical","evidence":"The service we switched from Go to Rust is the “Read States” service"},
+        {"product":null,"component":"Read States","platform":"Server","tech":["Rust"],"purpose":"Обновлять состояние прочтения сообщений для каждого пользователя в каждом канале без прежних скачков задержки.","status":"documented","evidence":"The service we switched from Go to Rust is the “Read States” service"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+      "title": "How Discord Stores Trillions of Messages",
+      "date": "2023-03-06",
+      "uses": [
+        {"product":null,"component":"Хранилище сообщений","platform":"Server","tech":["Apache Cassandra"],"purpose":"Хранить сообщения по каналам и интервалам времени до миграции кластера на ScyllaDB.","status":"historical","evidence":"we’re going from running 177 Cassandra nodes to just 72 ScyllaDB nodes"},
+        {"product":null,"component":"Хранилище сообщений","platform":"Server","tech":["ScyllaDB"],"purpose":"Хранить историю сообщений в кластере из 72 узлов после миграции с Cassandra.","status":"documented","evidence":"we’re going from running 177 Cassandra nodes to just 72 ScyllaDB nodes"},
+        {"product":null,"component":"Сервис доступа к сообщениям","platform":"Server","tech":["Rust"],"purpose":"Объединять одновременные запросы одних и тех же сообщений между API и базой данных.","status":"documented","evidence":"With our Rust-based data services and ScyllaDB, we’re able to shoulder this traffic"},
+        {"product":null,"component":"Мигратор данных сообщений","platform":"Server","tech":["Rust"],"purpose":"Переносить накопленные сообщения из Cassandra в ScyllaDB собственным инструментом миграции.","status":"documented","evidence":"rewrite the data migrator in Rust"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/how-discord-indexes-trillions-of-messages",
+      "title": "How Discord Indexes Trillions of Messages",
+      "date": "2025-04-24",
+      "uses": [
+        {"product":null,"component":"Поиск по сообщениям","platform":"Server","tech":["Elasticsearch"],"purpose":"Разносить сообщения по поисковым индексам для быстрого поиска внутри сервера или личной переписки.","status":"documented","evidence":"We chose to use Elasticsearch, with Discord messages sharded over indices"},
+        {"product":null,"component":"Кластеры поиска","platform":"Server","tech":["Kubernetes","Elastic Cloud on Kubernetes (ECK)"],"purpose":"Управлять развёртыванием и обновлением кластеров Elasticsearch через оператор Kubernetes.","status":"documented","evidence":"we had committed to running on Kubernetes and using the ECK operator"},
+        {"product":null,"component":"Очередь индексации сообщений","platform":"Server","tech":["Redis"],"purpose":"Хранить очередь сообщений для индексации до замены Redis на PubSub.","status":"historical","evidence":"We migrated our indexing message queue from Redis to PubSub"},
+        {"product":null,"component":"Очередь индексации сообщений","platform":"Server","tech":["PubSub"],"purpose":"Сохранять сообщения в очереди при отставании индексации из-за сбоев Elasticsearch.","status":"documented","evidence":"We migrated our indexing message queue from Redis to PubSub"},
+        {"product":null,"component":"Маршрутизатор индексации","platform":"Server","tech":["Tokio"],"purpose":"Формировать отдельные пакеты сообщений для каждой пары кластер–индекс в асинхронных задачах.","status":"documented","evidence":"The message router creates a channel and spawns a tokio task for each Destination"}
+      ]
+    },
+    {
+      "url": "https://discord.com/blog/modern-image-formats-at-discord-supporting-webp-and-avif",
+      "title": "Modern Image Formats at Discord: Supporting WebP and AVIF",
+      "date": "2025-03-12",
+      "uses": [
+        {"product":"Discord Web","component":"Отображение вложений","platform":"Web","tech":["React"],"purpose":"Определять по флагу is_animated, нужно ли воспроизводить анимацию вложения WebP или AVIF.","status":"documented","evidence":"we updated Discord's React Web & Desktop client to handle the new is_animated flag"},
+        {"product":"Discord Desktop","component":"Отображение вложений","platform":"Desktop","tech":["React"],"purpose":"Обрабатывать флаг анимации изображения вместо проверки только расширения файла.","status":"documented","evidence":"we updated Discord's React Web & Desktop client to handle the new is_animated flag"},
+        {"product":"Discord Mobile","component":"Декодирование анимированных изображений","platform":"iOS","tech":["libwebp","SDWebImageWebPCoder"],"purpose":"Декодировать анимированный WebP в реальном времени без отставания при воспроизведении.","status":"documented","evidence":"we switched to using libwebp for WebP decoding through SDWebImageWebPCoder"},
+        {"product":null,"component":"Media Proxy","platform":"Server","tech":["Go"],"purpose":"Обрабатывать запросы к прокси изображений до его переноса на Rust.","status":"historical","evidence":"After recently porting Media Proxy from Go to Rust"},
+        {"product":null,"component":"Media Proxy","platform":"Server","tech":["Rust","Lilliput"],"purpose":"Передавать изображения AVIF в библиотеку обработки из переписанного на Rust медиапрокси.","status":"documented","evidence":"interface the Rust Media Proxy with Lilliput's AVIF-related code"},
+        {"product":null,"component":"Media Proxy: обработка AVIF","platform":"Server","tech":["libyuv","aom","libavif"],"purpose":"Обрабатывать AVIF через нативные зависимости библиотеки Lilliput, собранные для Media Proxy.","status":"documented","evidence":"adding the AVIF-related dependencies to Lilliput: libyuv, aom, and libavif"}
+      ]
+    },
+    {
+      "url": "https://docs.discord.com/developers/discord-social-sdk/how-to/debug-log",
+      "title": "Debug & Log",
+      "date": null,
+      "uses": [
+        {"product":"Discord Social SDK","component":"Голосовая подсистема","platform":null,"tech":["WebRTC"],"purpose":"Обеспечивать голосовую связь в SDK с отдельным потоком диагностических событий для звонков.","status":"documented","evidence":"The voice subsystem (including the underlying WebRTC infrastructure) has its own dedicated logging"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Статьи 2018 года описывают Flux и голосовую инфраструктуру на тот момент. Источники не устанавливают, что эти реализации сохранились без изменений.",
+    "Обзор Go Live не перечисляет точные сочетания операционных систем и оборудования, на которых доступны HEVC и AV1.",
+    "Архитектура медиапрокси не подтверждает использование его серверных библиотек в клиентах. Библиотеки декодирования Android отдельно не названы."
+  ]
+}

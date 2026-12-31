@@ -1,0 +1,105 @@
+{
+  "company": "Dropbox",
+  "sources": [
+    {
+      "url": "https://help.dropbox.com/create-upload/upload-not-working-in-background",
+      "title": "Why aren’t my photos uploading in the background?",
+      "date": "2025-02-14",
+      "uses": [
+        {
+          "product": "Dropbox",
+          "component": "Camera uploads — фоновое обновление",
+          "platform": "iOS",
+          "tech": [
+            "Background App Refresh"
+          ],
+          "purpose": "Разрешать Dropbox фоновую автозагрузку снимков через системную настройку iOS. Это условие работы функции, а не гарантия немедленной отправки.",
+          "status": "documented",
+          "evidence": "Be sure Background app refresh is enabled."
+        }
+      ]
+    },
+    {
+      "url": "https://help.dropbox.com/installs/dropbox-for-macos-support",
+      "title": "Support for Dropbox on File Provider",
+      "date": "2025-11-13",
+      "uses": [
+        {
+          "product": "Dropbox",
+          "component": "Интеграция файлов по требованию",
+          "platform": "macOS",
+          "tech": [
+            "Apple File Provider API"
+          ],
+          "purpose": "Открывать в сторонних приложениях файлы, которые хранятся только в облаке, в версии клиента Dropbox на File Provider.",
+          "status": "documented",
+          "evidence": "Dropbox on File Provider uses Apple's updated File Provider"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/machine-learning/optimizing-dropbox-dash-relevance-judge-with-dspy",
+      "title": "How we optimized Dash's relevance judge with DSPy",
+      "date": "2026-03-17",
+      "uses": [
+        {
+          "product": "Dropbox Dash",
+          "component": "Поиск — автоматическая оценка релевантности",
+          "platform": null,
+          "tech": [
+            "gpt-oss-120b"
+          ],
+          "purpose": "Оценивать соответствие документа поисковому запросу по шкале от 1 до 5 при массовой разметке пар запрос–документ.",
+          "status": "documented",
+          "evidence": "We chose gpt-oss-120b"
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Поиск — настройка модели оценки",
+          "platform": null,
+          "tech": [
+            "DSPy",
+            "GEPA"
+          ],
+          "purpose": "Подбирать инструкции для модели по расхождениям между её оценками релевантности и оценками разметчиков.",
+          "status": "documented",
+          "evidence": "We used DSPy’s GEPA optimizer"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/infrastructure/improving-storage-efficiency-in-magic-pocket-our-immutable-blob-store",
+      "title": "Improving storage efficiency in Magic Pocket, our immutable blob store",
+      "date": "2026-04-02",
+      "uses": [
+        {
+          "product": null,
+          "component": "Magic Pocket — уплотнение L2",
+          "platform": "Backend",
+          "tech": [
+            "Dynamic Programming"
+          ],
+          "purpose": "Подбирать группу слабо заполненных томов так, чтобы оставшиеся данные почти полностью заполнили один новый том.",
+          "status": "documented",
+          "evidence": "L2 is a bounded packing problem solved with dynamic programming."
+        },
+        {
+          "product": null,
+          "component": "Magic Pocket — уплотнение L3",
+          "platform": "Backend",
+          "tech": [
+            "Live Coder"
+          ],
+          "purpose": "Потоком переносить оставшиеся данные с самых пустых томов в новые и освобождать каждый исходный том сразу после опустошения.",
+          "status": "documented",
+          "evidence": "L3 builds on that idea by using Live Coder as a streaming pipeline."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Справка подтверждает фоновую автозагрузку на iOS, но не называет библиотеку планирования заданий и не датирует переход на Swift. Переход на File Provider в macOS описан как необязательный.",
+    "В Dash модель gpt-oss-120b оценивает релевантность документов. Это не доказывает её использование для генерации ответов пользователям.",
+    "Статья 2026 года уточняет механизмы уплотнения Magic Pocket, но не подтверждает прежнее устройство индексов и не перечисляет продукты, которые их используют."
+  ]
+}

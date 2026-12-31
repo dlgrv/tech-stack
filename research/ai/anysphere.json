@@ -1,0 +1,151 @@
+{
+  "company": "Anysphere",
+  "sources": [
+    {
+      "url": "https://cursor.com/blog/app-stability",
+      "title": "Keeping the Cursor app stable",
+      "date": "2026-04-21",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "IDE — многопроцессная архитектура",
+          "platform": "Desktop",
+          "tech": ["Visual Studio Code", "Electron"],
+          "purpose": "Запускать интерфейс редактора и окно агентов в процессах рендеринга, а расширения и хранилище — в отдельных служебных процессах.",
+          "status": "documented",
+          "evidence": "Our desktop app is built on the open-source foundations of Visual Studio Code and Electron"
+        },
+        {
+          "product": "Cursor",
+          "component": "IDE — выполнение кода в процессах рендеринга",
+          "platform": "Desktop",
+          "tech": ["V8"],
+          "purpose": "Выполнять код интерфейса редактора и окна агентов. Исчерпание лимита памяти движка стало основной причиной сбоев этих процессов.",
+          "status": "documented",
+          "evidence": "We've found these are mostly caused by hitting V8 memory limits"
+        },
+        {
+          "product": "Cursor",
+          "component": "IDE — диагностика сбоев",
+          "platform": "Desktop",
+          "tech": ["Statsig"],
+          "purpose": "Связывать статистику сбоев с флагом конкретной функции и проверять в A/B-тесте, как её включение влияет на частоту сбоев.",
+          "status": "documented",
+          "evidence": "we can link crash metrics to the corresponding feature flag in Statsig, our experimentation platform"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/fast-regex-search",
+      "title": "Fast regex search: indexing text for agent tools",
+      "date": "2026-03-23",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Instant Grep — синхронизация локального индекса",
+          "platform": "Desktop",
+          "tech": ["Git"],
+          "purpose": "Привязывать базовый индекс поиска по регулярным выражениям к коммиту репозитория. Правки пользователя и агента хранить отдельным слоем, чтобы быстрее обновлять индекс и загружать его при запуске.",
+          "status": "documented",
+          "evidence": "basing it off a commit in the underlying Git repository"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/agent-sandboxing",
+      "title": "Implementing a secure sandbox for local agents",
+      "date": "2026-02-18",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Локальный агент — изоляция команд терминала",
+          "platform": "macOS",
+          "tech": ["Seatbelt"],
+          "purpose": "Запускать команду через sandbox-exec с профилем, который ограничивает доступ к файлам и системные вызовы для всего дерева дочерних процессов.",
+          "status": "documented",
+          "evidence": "This left Seatbelt, accessed via sandbox-exec."
+        },
+        {
+          "product": "Cursor",
+          "component": "Локальный агент — изоляция команд терминала",
+          "platform": "Linux",
+          "tech": ["Landlock", "seccomp"],
+          "purpose": "Ограничивать доступ процессов к файловой системе через Landlock, в том числе скрывать файлы из .cursorignore. Блокировать опасные системные вызовы через seccomp.",
+          "status": "documented",
+          "evidence": "Seccomp blocks unsafe syscalls, while Landlock enforces filesystem restrictions"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/cloud-agent-lessons",
+      "title": "What we’ve learned building cloud agents",
+      "date": "2026-06-02",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Cloud Agents — управление выполнением задач",
+          "platform": null,
+          "tech": ["Temporal"],
+          "purpose": "Управлять циклом работы агента отдельно от его виртуальной машины, чтобы возобновлять выполнение после сбоев и повторять неудачные вызовы инструментов.",
+          "status": "documented",
+          "evidence": "the agent loop lives in Temporal rather than on the VM itself"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/cloud-agent-environment",
+      "title": "How we set up our cloud agent environment",
+      "date": "2026-07-30",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Cloud Agents — среда разработки монорепозитория Cursor",
+          "platform": null,
+          "tech": ["Linux"],
+          "purpose": "Запускать и тестировать изменения в собственном монорепозитории Cursor на облачных виртуальных машинах с Ubuntu. Для этого команда адаптировала утилиты и скрипты настройки, которыми разработчики пользовались на Mac.",
+          "status": "documented",
+          "evidence": "Most Cursor devs develop locally on Mac machines, but our cloud VMs run on Linux."
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/building-bugbot",
+      "title": "Building a better Bugbot",
+      "date": "2026-01-15",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Bugbot — доступ к репозиторию при проверке кода",
+          "platform": null,
+          "tech": ["Rust", "Git"],
+          "purpose": "Реализовать на Rust модуль работы с Git, чтобы быстрее и надёжнее получать из репозитория данные для проверки изменений.",
+          "status": "documented",
+          "evidence": "rebuilding our Git integration in Rust and minimizing how much data we fetched"
+        }
+      ]
+    },
+    {
+      "url": "https://cursor.com/blog/security-agents",
+      "title": "Securing our codebase with autonomous agents",
+      "date": "2026-03-16",
+      "uses": [
+        {
+          "product": "Cursor",
+          "component": "Развёртывание агентов безопасности в инфраструктуре Cursor",
+          "platform": null,
+          "tech": ["Terraform"],
+          "purpose": "Проводить изменения в автоматизированных проверках безопасности собственной кодовой базы через единый процесс ревью и развёртывания.",
+          "status": "documented",
+          "evidence": "Terraform to ensure that all changes to security tooling go through a standard review"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Anysphere и Cursor — названия компании и продукта для приведённых инженерных публикаций. О поглощении Cursor компанией SpaceX объявлено 14 августа 2026 года (https://cursor.com/blog/joining-spacex). Технологии из описаний Grok Build не приписаны Anysphere.",
+    "Указан только локальный индекс Instant Grep. В январе Cursor описывал серверную индексацию с эмбеддингами (https://cursor.com/blog/secure-codebase-indexing), но актуальная документация прямо исключает хранение эмбеддингов кодовой базы для поиска (https://docs.grok.com/build/agents-window/agent/tools/search).",
+    "Открытая основа Visual Studio Code не подтверждает весь стек редактора Cursor. Rust подтверждён для модуля Git в Bugbot, а не для IDE или всех агентов.",
+    "Статья об изоляции описывает запуск песочницы в WSL2 на Windows, но актуальность этого способа не подтверждена. На macOS утилита sandbox-exec устарела, однако команда прямо описывает её применение.",
+    "Ubuntu подтверждена для работы агентов над монорепозиторием самой Cursor, а не для всех клиентских сред. Упоминания узлов EC2 и подов не устанавливают, где размещены все виртуальные машины или какой оркестратор управляет ими."
+  ]
+}

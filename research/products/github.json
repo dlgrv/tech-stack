@@ -1,0 +1,458 @@
+{
+  "company": "GitHub",
+  "sources": [
+    {
+      "url": "https://github.blog/engineering/architecture-optimization/the-technology-behind-githubs-new-code-search/",
+      "title": "The technology behind GitHub’s new code search",
+      "date": "2023-02-06",
+      "uses": [
+        {
+          "product": "GitHub Code Search",
+          "component": "Blackbird",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Реализовать поисковый движок для поиска по исходному коду в репозиториях.",
+          "status": "documented",
+          "evidence": "we built our own search engine from scratch, in Rust"
+        },
+        {
+          "product": "GitHub Code Search",
+          "component": "Blackbird — индексация",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Передавать документы от обходчиков репозиториев каждому шарду индекса через отдельную партицию топика.",
+          "status": "documented",
+          "evidence": "Each shard consumes a single Kafka partition in the topic."
+        },
+        {
+          "product": "GitHub Code Search",
+          "component": "Blackbird — координатор запросов",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "Управлять квотами на поисковые запросы перед их распределением по кластеру.",
+          "status": "documented",
+          "evidence": "We use Redis to manage quotas"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/",
+      "title": "From latency to instant: Modernizing GitHub Issues navigation performance",
+      "date": "2026-05-14",
+      "uses": [
+        {
+          "product": "GitHub Issues",
+          "component": "Кеш задач",
+          "platform": "Web",
+          "tech": ["IndexedDB"],
+          "purpose": "Сохранять данные открытых задач между вкладками и сеансами для быстрого повторного просмотра.",
+          "status": "documented",
+          "evidence": "IndexedDB gives persistence across tabs and sessions"
+        },
+        {
+          "product": "GitHub Issues",
+          "component": "Навигация по задачам",
+          "platform": "Web",
+          "tech": ["Service Workers"],
+          "purpose": "При полном открытии страницы задачи сообщать серверу через заголовок запроса, что данные есть в локальном кеше.",
+          "status": "documented",
+          "evidence": "When the service worker detects a cache hit, it signals to the server"
+        },
+        {
+          "product": "GitHub Issues",
+          "component": "Загрузка интерфейса",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Разделять код по маршрутам с помощью React.lazy, чтобы не загружать весь интерфейс при первом переходе.",
+          "status": "documented",
+          "evidence": "we split code by route using React.lazy and dynamic route preloading"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/architecture-optimization/github-mobile-and-graphql/",
+      "title": "GitHub Mobile and GraphQL",
+      "date": "2020-09-23",
+      "uses": [
+        {
+          "product": "GitHub Mobile",
+          "component": "Клиент API",
+          "platform": "iOS",
+          "tech": ["Apollo iOS", "GraphQL"],
+          "purpose": "Генерировать статически типизированные модели ответов API по схеме GraphQL для клиента iOS.",
+          "status": "documented",
+          "evidence": "Apollo’s tooling allows us to statically type our network responses."
+        },
+        {
+          "product": "GitHub Mobile",
+          "component": "Клиент API",
+          "platform": "Android",
+          "tech": ["Apollo Kotlin", "GraphQL", "Kotlin"],
+          "purpose": "Обрабатывать ответы GraphQL в приложении Android с помощью поддержки Kotlin в Apollo.",
+          "status": "documented",
+          "evidence": "it’s working well enough for us to use in production."
+        },
+        {
+          "product": "GitHub Mobile",
+          "component": "Лента событий",
+          "platform": null,
+          "tech": ["GraphQL"],
+          "purpose": "Повторно использовать фрагмент actorFields в запросах ленты, чтобы унифицировать модель участника события.",
+          "status": "documented",
+          "evidence": "We re-use this fragment across large parts of our application."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/desktop/desktop/development/README.md",
+      "title": "GitHub Desktop",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Desktop",
+          "component": "Настольный клиент",
+          "platform": null,
+          "tech": ["Electron"],
+          "purpose": "Запускать графический клиент GitHub как настольное приложение для Windows и macOS.",
+          "status": "documented",
+          "evidence": "GitHub Desktop is an open-source Electron-based GitHub app."
+        },
+        {
+          "product": "GitHub Desktop",
+          "component": "Пользовательский интерфейс",
+          "platform": null,
+          "tech": ["TypeScript", "React"],
+          "purpose": "Реализовать графический интерфейс настольного клиента для работы с репозиториями.",
+          "status": "documented",
+          "evidence": "It is written in TypeScript and uses React."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cli/cli/trunk/docs/project-layout.md",
+      "title": "GitHub CLI project layout",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub CLI",
+          "component": "Исполняемый файл gh",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Собирать исполняемый файл gh из пакета с точкой входа в командную строку.",
+          "status": "documented",
+          "evidence": "then compiles the cmd/gh/main.go file into a bin/gh binary."
+        },
+        {
+          "product": "GitHub CLI",
+          "component": "Диспетчер команд gh",
+          "platform": null,
+          "tech": ["Cobra"],
+          "purpose": "Передавать управление обработчику подкоманды gh issue list по аргументам командной строки.",
+          "status": "documented",
+          "evidence": "the execution reaches the RunE block of the cobra.Command"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/codespaces/about-codespaces/deep-dive",
+      "title": "Deep dive into GitHub Codespaces",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Codespaces",
+          "component": "Виртуальная машина",
+          "platform": null,
+          "tech": ["Linux"],
+          "purpose": "Предоставлять выделенную виртуальную машину под среду разработки при создании codespace.",
+          "status": "documented",
+          "evidence": "The host image defines the version of Linux that is used for the VM."
+        },
+        {
+          "product": "GitHub Codespaces",
+          "component": "Контейнер разработки",
+          "platform": "Linux",
+          "tech": ["Docker"],
+          "purpose": "Создавать среду разработки из конфигурации devcontainer.json или стандартного образа.",
+          "status": "documented",
+          "evidence": "GitHub Codespaces uses a Docker container as the development environment."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds",
+      "title": "About GitHub Codespaces prebuilds",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Codespaces",
+          "component": "Предварительная сборка сред",
+          "platform": null,
+          "tech": ["GitHub Actions"],
+          "purpose": "Автоматически обновлять предварительную сборку среды разработки при отправке изменений в настроенную ветку.",
+          "status": "documented",
+          "evidence": "GitHub Codespaces uses GitHub Actions to automatically update your prebuilds."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller",
+      "title": "Actions Runner Controller",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Actions",
+          "component": "Actions Runner Controller",
+          "platform": "Self-hosted runners",
+          "tech": ["Kubernetes"],
+          "purpose": "Автоматически изменять число контейнеров с исполнителями заданий в кластере пользователя.",
+          "status": "documented",
+          "evidence": "a Kubernetes operator that orchestrates and scales self-hosted runners for GitHub Actions."
+        },
+        {
+          "product": "GitHub Actions",
+          "component": "Дистрибутив Actions Runner Controller",
+          "platform": "Self-hosted runners",
+          "tech": ["Helm", "OCI"],
+          "purpose": "Поставлять два чарта для установки контроллера и наборов исполнителей как пакеты OCI.",
+          "status": "documented",
+          "evidence": "The Helm charts are only published as Open Container Initiative (OCI) packages."
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/news-insights/product-news/copilot-new-embedding-model-vs-code/",
+      "title": "GitHub Copilot gets smarter at finding your code: Inside our new embedding model",
+      "date": "2025-09-24",
+      "uses": [
+        {
+          "product": "GitHub Copilot",
+          "component": "Подбор контекста для чата",
+          "platform": "Visual Studio Code",
+          "tech": ["Copilot embedding model"],
+          "purpose": "Находить фрагменты кода и документации по смыслу запроса, даже когда слова запроса и текста не совпадают.",
+          "status": "documented",
+          "evidence": "It now powers context retrieval for GitHub Copilot chat"
+        },
+        {
+          "product": "GitHub Copilot",
+          "component": "Обучение модели эмбеддингов",
+          "platform": null,
+          "tech": ["InfoNCE", "Matryoshka Representation Learning"],
+          "purpose": "Обучать модель отличать подходящие фрагменты кода от почти идентичных, но нерелевантных примеров.",
+          "status": "documented",
+          "evidence": "We optimized retrieval quality using contrastive learning with InfoNCE loss and Matryoshka Representation Learning"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/",
+      "title": "Migrating the GitHub Copilot runtime to Rust, using Copilot",
+      "date": "2026-09-16",
+      "uses": [
+        {
+          "product": "GitHub Copilot",
+          "component": "Copilot agent runtime",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Выполнять общий цикл агента, который используют приложение Copilot, CLI и SDK.",
+          "status": "documented",
+          "evidence": "By August 21, the runtime was 100% production Rust"
+        },
+        {
+          "product": "GitHub Copilot",
+          "component": "Copilot agent runtime",
+          "platform": null,
+          "tech": ["TypeScript", "Node.js", "V8"],
+          "purpose": "Выполнять цикл агента в исходной реализации среды до её полной замены на Rust.",
+          "status": "historical",
+          "evidence": "It was originally written in TypeScript on Node.js and the V8 JavaScript engine"
+        },
+        {
+          "product": "GitHub Copilot CLI",
+          "component": "Подключение среды агента",
+          "platform": null,
+          "tech": ["Node.js", "Node-API"],
+          "purpose": "Загружать среду агента на Rust как нативный модуль непосредственно в процесс CLI.",
+          "status": "documented",
+          "evidence": "the napi door, which a Node process loads as a native addon"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/developer-skills/application-development/github-issues-search-now-supports-nested-queries-and-boolean-operators-heres-how-we-rebuilt-it/",
+      "title": "GitHub Issues search now supports nested queries and boolean operators: Here’s how we (re)built it",
+      "date": "2025-05-13",
+      "uses": [
+        {
+          "product": "GitHub Issues",
+          "component": "Расширенный поиск",
+          "platform": null,
+          "tech": ["Elasticsearch"],
+          "purpose": "Выполнять поиск задач с вложенными группами условий и операторами AND и OR.",
+          "status": "documented",
+          "evidence": "With this new query document, we execute a search against Elasticsearch."
+        },
+        {
+          "product": "GitHub Issues",
+          "component": "Проверка новой реализации поиска",
+          "platform": null,
+          "tech": ["Ruby", "Scientist"],
+          "purpose": "Сравнивать скорость старой и новой реализации поиска на выборке из 1% запросов пользователей.",
+          "status": "documented",
+          "evidence": "We used scientist, GitHub’s open source Ruby library"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/infrastructure/kubernetes-at-github/",
+      "title": "Kubernetes at GitHub",
+      "date": "2017-08-16",
+      "uses": [
+        {
+          "product": "GitHub.com",
+          "component": "Основное веб-приложение",
+          "platform": "Web",
+          "tech": ["Ruby", "Ruby on Rails", "Kubernetes"],
+          "purpose": "Обслуживать веб-запросы к основному приложению на Rails в контейнерах под управлением Kubernetes.",
+          "status": "documented",
+          "evidence": "all web and API requests are served by containers running in Kubernetes clusters"
+        },
+        {
+          "product": "GitHub.com",
+          "component": "Развёртывание веб-приложения",
+          "platform": null,
+          "tech": ["Capistrano"],
+          "purpose": "До перехода на Kubernetes обновлять код на каждом сервере веб-приложения и перезапускать процессы.",
+          "status": "historical",
+          "evidence": "Capistrano established SSH connections to each frontend server, then updated the code in place"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/infrastructure/upgrading-github-com-to-mysql-8-0/",
+      "title": "Upgrading GitHub.com to MySQL 8.0",
+      "date": "2023-12-07",
+      "uses": [
+        {
+          "product": null,
+          "component": "Реляционные базы данных",
+          "platform": null,
+          "tech": ["MySQL"],
+          "purpose": "Хранить реляционные данные GitHub в кластерах MySQL с разделением по предметным областям.",
+          "status": "documented",
+          "evidence": "We have MySQL clusters that store data for specific product-domain areas."
+        },
+        {
+          "product": null,
+          "component": "Горизонтальное шардирование",
+          "platform": null,
+          "tech": ["Vitess", "MySQL"],
+          "purpose": "Распределять данные между шардами, когда для предметной области уже недостаточно одного ведущего узла MySQL.",
+          "status": "documented",
+          "evidence": "horizontally sharded Vitess clusters for large-domain areas that outgrew the single-primary MySQL cluster."
+        },
+        {
+          "product": null,
+          "component": "Инфраструктура MySQL",
+          "platform": null,
+          "tech": ["Azure Virtual Machines"],
+          "purpose": "Размещать часть узлов MySQL на виртуальных машинах Azure наряду с физическими серверами собственного дата-центра.",
+          "status": "documented",
+          "evidence": "It’s a combination of Azure Virtual Machines and bare metal hosts in our data center."
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-july-2026/",
+      "title": "GitHub availability report: July 2026",
+      "date": "2026-08-12",
+      "uses": [
+        {
+          "product": "GitHub Actions",
+          "component": "Назначение заданий",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "Поддерживать согласованное состояние назначения заданий между регионами исполнения рабочих процессов.",
+          "status": "documented",
+          "evidence": "a critical-path Redis cluster for Actions"
+        },
+        {
+          "product": "GitHub Pages",
+          "component": "Сборка сайтов",
+          "platform": null,
+          "tech": ["GitHub Actions"],
+          "purpose": "Выполнять задания сборки сайтов Pages на исполнителях GitHub Actions.",
+          "status": "documented",
+          "evidence": "they depend on GitHub Actions for job execution."
+        },
+        {
+          "product": "GitHub Copilot",
+          "component": "Cloud Agent",
+          "platform": null,
+          "tech": ["GitHub Actions"],
+          "purpose": "Запускать задания облачного агента Copilot на исполнителях GitHub Actions.",
+          "status": "documented",
+          "evidence": "they depend on GitHub Actions for job execution."
+        },
+        {
+          "product": "GitHub Copilot",
+          "component": "Code Review",
+          "platform": null,
+          "tech": ["GitHub Actions"],
+          "purpose": "Запускать задания автоматической проверки изменений кода через GitHub Actions.",
+          "status": "documented",
+          "evidence": "they depend on GitHub Actions for job execution."
+        },
+        {
+          "product": "GitHub.com",
+          "component": "Pull Requests",
+          "platform": null,
+          "tech": ["Vitess"],
+          "purpose": "Хранить данные запросов на слияние в отдельном пространстве ключей Vitess.",
+          "status": "documented",
+          "evidence": "the Vitess keyspace hosting pull request data"
+        },
+        {
+          "product": null,
+          "component": "Монолит GitHub",
+          "platform": null,
+          "tech": ["Microsoft Azure"],
+          "purpose": "Обслуживать часть запросов на чтение к монолиту в регионе Central US.",
+          "status": "documented",
+          "evidence": "Monolith read traffic served from Azure Central US peaked at 52.75% on July 28"
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
+      "title": "Inside GitHub’s new Git storage architecture",
+      "date": "2026-11-05",
+      "uses": [
+        {
+          "product": null,
+          "component": "Хранилище Git — Rubicon (закрытое тестирование)",
+          "platform": null,
+          "tech": ["Azure Blob Storage"],
+          "purpose": "Хранить объекты Git в упакованном виде отдельно от вычислительных узлов, обслуживающих запросы.",
+          "status": "documented",
+          "evidence": "packs and auxiliary read acceleration data, live in Azure Blob Storage."
+        },
+        {
+          "product": null,
+          "component": "Маршрутизация Git — Rubicon (закрытое тестирование)",
+          "platform": null,
+          "tech": ["Spokes"],
+          "purpose": "Направлять запросы к репозиторию на назначенные ему виртуальные реплики, по возможности повторно используя прогретый кеш.",
+          "status": "documented",
+          "evidence": "Spokes routes each request to one of a small group of virtual replicas"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Статья о GitHub Mobile подтверждает сетевой слой обеих платформ, но не определяет основной стек пользовательского интерфейса iOS и Android.",
+    "Kubernetes и Helm описаны для Actions Runner Controller в кластере пользователя. Эти сведения нельзя переносить на управляемые GitHub исполнители.",
+    "Статья о переходе Copilot на Rust относится к среде агента, а не ко всему интерфейсу CLI или редакторским расширениям.",
+    "На 5 ноября 2026 года Rubicon был доступен только в ограниченном закрытом тестировании; массовый переход репозиториев не подтверждён."
+  ]
+}

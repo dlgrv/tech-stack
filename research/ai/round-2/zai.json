@@ -1,0 +1,326 @@
+{
+  "company": "Z.ai (Zhipu AI)",
+  "sources": [
+    {
+      "url": "https://z.ai/blog/glm-5.3-flash",
+      "title": "GLM-5.3-Flash: Frontier Intelligence, Flash Cost",
+      "date": "2026-08-26",
+      "uses": [
+        {
+          "product": "GLM-5.3-Flash",
+          "component": "Движок промышленного инференса",
+          "platform": null,
+          "tech": ["SGLang"],
+          "purpose": "Обслуживать запросы к мультимодальной модели на кластере китайских ускорителей. Команда построила на SGLang специализированный движок с учётом ограничений памяти и производительности отдельных чипов.",
+          "status": "documented",
+          "evidence": "we built a dedicated inference engine for this architecture on top of SGLang."
+        }
+      ]
+    },
+    {
+      "url": "https://z.ai/blog/glm-built-its-inference-infrastructure",
+      "title": "Toward Recursive Self-Improvement: How GLM Built Its Own Inference Infrastructure",
+      "date": "2026-09-17",
+      "uses": [
+        {
+          "product": "GLM-5.3-Flash",
+          "component": "Инференс — распределение токенов между экспертами",
+          "platform": null,
+          "tech": ["DeepEP"],
+          "purpose": "Распределять токены между экспертами внутри узла и собирать результаты. Команда изменила вызовы dispatch и combine, чтобы они не задерживали передачу кеша.",
+          "status": "documented",
+          "evidence": "In DeepEP v1.2.1, the version we used"
+        },
+        {
+          "product": "GLM-5.3-Flash",
+          "component": "Инференс — передача кеша ключей и значений",
+          "platform": null,
+          "tech": ["Mooncake Transfer Engine", "Python"],
+          "purpose": "Передавать KV-кеш параллельно с вычислениями. Задачи передачи ставит в очередь отдельный поток Python, для которого команда освободила GIL на время операций DeepEP в C++.",
+          "status": "documented",
+          "evidence": "allowing the Mooncake Transfer Python thread to advance its tasks promptly."
+        }
+      ]
+    },
+    {
+      "url": "https://z.ai/blog/scaling-pain",
+      "title": "Scaling Pain of Coding Agent Serving: Lessons from Debugging GLM-5 at Scale",
+      "date": "2026-04-30",
+      "uses": [
+        {
+          "product": "GLM-5",
+          "component": "Инференс для агентов программирования — кеширование префиксов",
+          "platform": null,
+          "tech": ["SGLang HiCache"],
+          "purpose": "Повторно использовать длинные префиксы запросов, подгружая кеш из оперативной памяти. Команда синхронизировала чтение кеша с вычислениями, чтобы индексатор не получал незагруженные данные.",
+          "status": "documented",
+          "evidence": "to alleviate KV Cache capacity pressure on the Prefill side, we introduced HiCache."
+        }
+      ]
+    },
+    {
+      "url": "https://chatglm.cn/legal/thirdPartySdkList",
+      "title": "智谱清言 — 第三方信息共享清单",
+      "date": null,
+      "uses": [
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Голосовой ввод",
+          "platform": "Mobile",
+          "tech": ["iFLYTEK SDK"],
+          "purpose": "Преобразовывать речь пользователя в текст при диктовке запроса.",
+          "status": "documented",
+          "evidence": "使用目的：帮助用户语音输入时生成文本"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Озвучивание ответов",
+          "platform": "Mobile",
+          "tech": ["Volcengine TTS SDK"],
+          "purpose": "Синтезировать речь из ответа модели, когда пользователь выбирает прослушивание.",
+          "status": "documented",
+          "evidence": "使用场景：在用户使用听模型输出内容时使用"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Голосовые и видеодиалоги",
+          "platform": "Mobile",
+          "tech": ["Agora RTC SDK"],
+          "purpose": "Передавать аудио и видео в реальном времени в режиме разговора с ассистентом.",
+          "status": "documented",
+          "evidence": "使用目的：实现语音对话和视频对话功能"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Просмотр встроенных веб-страниц",
+          "platform": "Mobile",
+          "tech": ["Chromium"],
+          "purpose": "Показывать в приложении страницы справки, политики конфиденциальности и пользовательского соглашения.",
+          "status": "documented",
+          "evidence": "Chromium浏览器内核（org.chromium）"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Мониторинг производительности клиента",
+          "platform": "Mobile",
+          "tech": ["Volcengine APMPlus"],
+          "purpose": "Выявлять аномалии на устройствах пользователей и получать показатели производительности приложения.",
+          "status": "documented",
+          "evidence": "识别移动端应用的终端用户的设备异常与性能数据"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Загрузка и хранение пользовательских файлов",
+          "platform": "Desktop, Web",
+          "tech": ["Alibaba Cloud Object Storage Service"],
+          "purpose": "Загружать и хранить аватары, изображения и документы базы знаний через SDK объектного хранилища.",
+          "status": "documented",
+          "evidence": "用于上传存储用户头像、图片知识库文档文件"
+        },
+        {
+          "product": "智谱清言 (ChatGLM)",
+          "component": "Аналитика использования приложения",
+          "platform": "Mobile",
+          "tech": ["Sensors Analytics SDK"],
+          "purpose": "Анализировать использование мобильного приложения, чтобы улучшать взаимодействие с пользователями.",
+          "status": "documented",
+          "evidence": "使用目的：用户数据分析及体验优化"
+        }
+      ]
+    },
+    {
+      "url": "https://autoclaw.z.ai/cn/blog/news/autoclaw-product-introduction",
+      "title": "智谱AutoClaw官方正版产品介绍：国内首个一键安装本地AI智能体平台",
+      "date": "2026-10-21",
+      "uses": [
+        {
+          "product": "AutoClaw",
+          "component": "Локальная среда выполнения агента",
+          "platform": "Desktop",
+          "tech": ["OpenClaw"],
+          "purpose": "Упаковать среду агента в графический установщик для macOS и Windows, чтобы запускать локальные задачи без ручной настройки среды разработки.",
+          "status": "documented",
+          "evidence": "基于开源OpenClaw框架封装，支持macOS和Windows"
+        }
+      ]
+    },
+    {
+      "url": "https://z.ai/blog/glm-5.3",
+      "title": "GLM-5.3: Frontier Coding with Emergent Cyber Capabilities",
+      "date": "2026-08-14",
+      "uses": [
+        {
+          "product": "GLM-5.3",
+          "component": "Обучение с подкреплением — обновление весов и генерация траекторий",
+          "platform": null,
+          "tech": ["slime", "Megatron-LM", "SGLang"],
+          "purpose": "Связать обучение модели в Megatron-LM с генерацией траекторий агентов в SGLang через общий поток данных и буфер slime.",
+          "status": "documented",
+          "evidence": "with Megatron on the training side and SGLang on the rollout side."
+        },
+        {
+          "product": "GLM-5.3",
+          "component": "Оценка агентов — Agent’s Last Exam",
+          "platform": "CLI",
+          "tech": ["Docker"],
+          "purpose": "Изолировать каждую из 105 задач теста в отдельном контейнере и выделять ей ресурсы по спецификации задания.",
+          "status": "documented",
+          "evidence": "Each of the 105 tasks runs in an isolated Docker container"
+        }
+      ]
+    },
+    {
+      "url": "https://z.ai/blog/glm-5.2",
+      "title": "GLM-5.2: Built for Long-Horizon Tasks",
+      "date": "2026-06-16",
+      "uses": [
+        {
+          "product": "GLM-5.2",
+          "component": "Дообучение — параллельная дистилляция",
+          "platform": null,
+          "tech": ["slime"],
+          "purpose": "Объединить знания более десяти специализированных моделей в итоговой GLM-5.2 с помощью параллельной дистилляции на ответах обучаемой модели (OPD).",
+          "status": "documented",
+          "evidence": "we used the slime framework to conduct parallel OPD training"
+        }
+      ]
+    },
+    {
+      "url": "https://z.ai/blog/glm-image",
+      "title": "GLM-Image: Auto-regressive for Dense-knowledge and High-fidelity Image Generation",
+      "date": "2026-01-14",
+      "uses": [
+        {
+          "product": "GLM-Image",
+          "component": "Обучение авторегрессионной части модели",
+          "platform": "Huawei Ascend Atlas 800T A2",
+          "tech": ["MindSpore"],
+          "purpose": "Обучать базовую авторегрессионную модель, которая генерирует последовательность визуальных токенов до диффузионного декодирования.",
+          "status": "documented",
+          "evidence": "自回归结构基座训练基于昇腾Atlas 800T A2设备和昇思MindSpore AI框架完成"
+        },
+        {
+          "product": "GLM-Image",
+          "component": "Подготовка конвейера обучения генерации изображений",
+          "platform": null,
+          "tech": ["MindSpeed-LLM"],
+          "purpose": "Построить на основе фреймворка собственный процесс предварительного обучения и дообучения авторегрессионного генератора изображений.",
+          "status": "documented",
+          "evidence": "我们基于Mindspeed-LLM框架自研完成了预训练及后训练的视觉自回归生成训练方案的开发"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2512.14291v1",
+      "title": "GLM-TTS Technical Report",
+      "date": "2025-12-16",
+      "uses": [
+        {
+          "product": "GLM-TTS",
+          "component": "Подготовка обучающего аудио — отделение речи от фона",
+          "platform": null,
+          "tech": ["Mel-Band RoFormer"],
+          "purpose": "Отделять речь от фоновых звуков перед дополнительным подавлением остаточного шума.",
+          "status": "documented",
+          "evidence": "we first adopt the Mel-Band Roformer model"
+        },
+        {
+          "product": "GLM-TTS",
+          "component": "Подготовка обучающего аудио — разделение по говорящим",
+          "platform": null,
+          "tech": ["pyannote.audio"],
+          "purpose": "Размечать реплики разных людей, чтобы объединять в обучающий пример только фрагменты речи одного человека.",
+          "status": "documented",
+          "evidence": "We leverage the pyannote.audio model"
+        },
+        {
+          "product": "GLM-TTS",
+          "component": "Фильтрация обучающих записей на английском языке",
+          "platform": null,
+          "tech": ["OpenAI Whisper", "Reverb ASR"],
+          "purpose": "Расшифровывать английскую речь для перекрёстной проверки записей и оставлять только примеры с долей ошибок по словам ниже 5%.",
+          "status": "documented",
+          "evidence": "Open-source ASR models including Whisper"
+        },
+        {
+          "product": "GLM-TTS",
+          "component": "Фильтрация обучающих записей на китайском языке",
+          "platform": null,
+          "tech": ["Paraformer", "SenseVoice"],
+          "purpose": "Сопоставлять расшифровки китайской речи с исходным текстом и отсеивать записи с долей ошибок по словам от 5%.",
+          "status": "documented",
+          "evidence": "Open-source Automatic Speech Recognition (ASR) models including Paraformer"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/GLM-ASR/a324aa59a30952c54e8097c85efea592b7fafd81/inference.py",
+      "title": "GLM-ASR — inference.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "GLM-ASR-Nano-2512",
+          "component": "Открытая реализация инференса — загрузка аудиофайлов",
+          "platform": "CLI",
+          "tech": ["TorchAudio"],
+          "purpose": "Читать аудиозаписи и при необходимости менять частоту дискретизации на требуемую для извлечения признаков.",
+          "status": "documented",
+          "evidence": "wav = torchaudio.transforms.Resample(sr, feature_extractor.sampling_rate)(wav)"
+        },
+        {
+          "product": "GLM-ASR-Nano-2512",
+          "component": "Открытая реализация инференса — акустические признаки",
+          "platform": "CLI",
+          "tech": ["Hugging Face Transformers"],
+          "purpose": "Извлекать акустические признаки каждого фрагмента записи с помощью WhisperFeatureExtractor перед распознаванием речи моделью GLM-ASR.",
+          "status": "documented",
+          "evidence": "feature_extractor = WhisperFeatureExtractor(**WHISPER_FEAT_CFG)"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Промышленный движок на SGLang подтверждён именно для GLM-5.3-Flash. Производитель китайских ускорителей в этом описании не указан. Кластер нельзя автоматически считать Huawei Ascend или переносить этот стек на весь API Z.ai.",
+    "В GLM-5 доказано использование HiCache в обслуживании агентов, а не универсальная конфигурация всех моделей. ZCube у GLM-5.1 описана как совместная разработка, но не подтверждена доступность другим командам.",
+    "Китайский перечень интеграций относится к 智谱清言, не к международному Z.ai. Для большинства мобильных SDK он не разделяет iOS и Android. Хранение в Alibaba Cloud OSS прямо отнесено к ПК и веб-версии.",
+    "Для GLM-Image описание обучения на MindSpore и разработки на MindSpeed-LLM есть в китайской версии той же статьи. Оно не доказывает, что диффузионный декодер обучали на этом стеке.",
+    "GLM-TTS описывает подготовку обучающего корпуса, GLM-ASR — открытый локальный скрипт. Ни один из них не доказывает устройство облачного сервиса голосового ввода. Docker в GLM-5.3 относится к оценке агента."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com Z.ai GLM SGLang production inference Zhipu powering API; site:twitter.com Zhipu AI inference SGLang GLM Zai", "result": "Через публичный oEmbed подтверждён анонс @Zai_org о расследовании сбоев GLM-5. Технические детали проверены в блоге."},
+    {"channel": "Threads", "query": "site:threads.com Zhipu AI GLM inference Z.ai SGLang infrastructure; site:threads.net 智谱 推理 引擎 GLM", "result": "В сниппете threads.com найдена ссылка на инженерный отчёт о GLM-5.3-Flash; threads.net не дал отдельного подтверждения от команды."},
+    {"channel": "Reddit", "query": "site:reddit.com Z.ai serving GLM production inference backend SGLang engineers", "result": "Публикации о ZCube и GLM-5.3-Flash привели к первоисточникам. Для AMA 1n2ghx4 прямая страница не отдала обсуждение, в поиске доступны сниппеты."},
+    {"channel": "Hacker News", "query": "Z.ai GLM inference infrastructure", "result": "Найдена дискуссия по статье Z.ai о построении инференса; рассмотрен оригинал."},
+    {"channel": "Bluesky", "query": "site:bsky.app \"Z.ai\" inference GLM ZCube SGLang", "result": "Сниппет содержит ссылку на отчёт команды о GLM-5.3-Flash."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com/posts \"Z.ai\" GLM 5 serving scaling pain", "result": "В резервной поисковой выдаче найден анонс Scaling Pain. Использована полная статья на z.ai."},
+    {"channel": "YouTube", "query": "Z.ai GLM engineering serving SGLang inference talk Zhipu AI", "result": "Найдена запись выступления Z.ai о GLM-5.2 на AI Engineer; описание не доказывает конкретный стек."},
+    {"channel": "Подкасты", "query": "podcast Zhipu Z.ai GLM inference engineer training infrastructure interview", "result": "Найдены пересказы AI Engineer и InferenceX без достаточной атрибуции технических деталей."},
+    {"channel": "Zhihu", "query": "site:zhihu.com 智谱 推理基础设施 SGLang 智谱技术团队", "result": "Пересказы про оптимизацию GLM-5.3-Flash проверены по статье Z.ai. Изучение исходников библиотек не равнозначно их запуску."},
+    {"channel": "WeChat", "query": "site:mp.weixin.qq.com 智谱 AI 基础设施 实践 Kubernetes 训练 智谱", "result": "Поиск по домену не вернул содержательных фрагментов публикаций команды."},
+    {"channel": "Weibo", "query": "site:weibo.com 智谱 推理基础设施 HiCache 智谱AI", "result": "Публикации о китайских ускорителях не подтверждают конкретного производителя чипов для Flash."},
+    {"channel": "Bilibili", "query": "智谱 GLM 推理基础设施 SGLang 演讲", "result": "В выдаче новости и сторонние выступления, без релевантного доклада команды."},
+    {"channel": "V2EX", "query": "智谱 GLM 推理基础设施", "result": "Платформенный поиск не вернул результатов."},
+    {"channel": "掘金", "query": "site:juejin.cn 智谱 AI 推理 大模型基础设施 训练 Kubernetes 实践", "result": "Найдены общие инструкции, не подтверждающие собственное развёртывание Zhipu."},
+    {"channel": "InfoQ / AICon", "query": "site:infoq.cn 智谱 AI 大模型 训练 基础设施 落地 实践", "result": "В выдаче доклад 2024 года о тренировочной платформе. При открытии страницы AICon истекло время TLS-соединения."},
+    {"channel": "Вакансии", "query": "智谱 招聘 训练平台 Kubernetes 团队 推理平台 技术栈", "result": "У агрегатора не удалось подтвердить работодателя для описания облачной платформы Kubernetes; полная страница не открылась по тайм-ауту."},
+    {"channel": "GitHub", "query": "site:github.com/zai-org/GLM-ASR implementation transformers GLM-ASR Whisper use", "result": "GitHub API вернул 403; публичные страницы репозитория и raw доступны. Проверены код и README на актуальном SHA."},
+    {"channel": "GitHub Issues / PR", "query": "site:github.com/sgl-project/sglang/issues GLM-5 z.ai HiCache bug production sync", "result": "Пользовательские issues не подтверждают внедрение. По ссылке из блога проверено включённое в SGLang исправление №22811."},
+    {"channel": "Z.ai Engineering", "query": "site:z.ai/blog \"we\" GLM 5.3 inference system SGLang Triton PyTorch", "result": "В публичных текстах статей проверены инференс, дообучение и тестирование. web_fetch отклонил DNS-адреса, содержимое прочитано из ресурсов обычных публичных страниц по HTTPS."},
+    {"channel": "Документация Z.ai", "query": "site:docs.z.ai Z.ai SDK typescript Python HTTPX client repositories Z.ai", "result": "Примеры подключения API для клиентов не использованы для описания внутренних сервисов."},
+    {"channel": "智谱清言", "query": "智谱清言 App 使用 第三方 SDK 清单 安卓 iOS 智谱清言 官网", "result": "Прочитан официальный перечень встроенных SDK с назначением и разделением мобильного клиента и ПК/веба."},
+    {"channel": "AutoClaw", "query": "site:autoclaw.z.ai \"OpenClaw\" built on Desktop AutoClaw Playwright Chromium browser agent", "result": "Китайская статья и документация описывают упаковку локального OpenClaw, а не простую совместимость."},
+    {"channel": "MindSpore", "query": "智谱 GLM-Image 训练 MindSpore 昇腾 site:mindspore.cn OR site:hub.baai.ac.cn OR site:ascend.cn OR site:huggingface.co/zai-org", "result": "Анонс партнёра найден в сниппете, открытие по HTTPS завершилось тайм-аутом. Связь подтверждена в китайском оригинале Z.ai."},
+    {"channel": "arXiv", "query": "site:arxiv.org GLM-TTS ASR Z.ai speech model trained pipeline vocoder glm-tts techniques", "result": "Проверены версия, авторство и раздел 2.1 отчёта GLM-TTS."}
+  ],
+  "leads": [
+    {"url": "https://x.com/Zai_org/status/2049601030170857891", "claim": "Команда расследовала редкие искажения ответов GLM-5 при обслуживании запросов.", "reason": "Авторство Z.ai подтверждено через oEmbed. Сам анонс не называет кеш, в статье Scaling Pain описано применение HiCache."},
+    {"url": "https://threads.com/@choi.openai/post/DdaxrQyDwqU/전체내용-httpszaiblogglm-built-its-inference-infrastructure", "claim": "Агент на GLM-5.3 участвовал в создании инфраструктуры инференса.", "reason": "Только сниппет стороннего поста; детали об использовании DeepEP и Mooncake проверены по указанной в нём статье Z.ai."},
+    {"url": "https://reddit.com/r/LocalLLaMA/comments/1n2ghx4/ama_with_zai_the_lab_behind_glm_models", "claim": "GLM-4.5 поддерживает спекулятивное декодирование в SGLang.", "reason": "Только сниппет AMA. Не проверено авторство конкретного ответа, и поддержка функции не доказывает её включение в API."},
+    {"url": "https://reddit.com/r/LLMDevs/comments/1tr0epz/zai_published_the_network_architecture_running", "claim": "Сетевая топология ZCube применялась для инференса GLM-5.1.", "reason": "Только сниппет Reddit; проверено по https://z.ai/blog/zcube. Нет подтверждения общедоступности решения."},
+    {"url": "https://www.linkedin.com/posts/zdotai_scaling-pain-of-coding-agent-serving-lessons-activity-7455389284162777089-VH5J", "claim": "Z.ai опубликовала разбор ошибок инференса GLM-5 под нагрузкой.", "reason": "Только сниппет LinkedIn. Дата и технические выводы взяты из оригинальной статьи инженерного блога."},
+    {"url": "https://zhuanlan.zhihu.com/p/2083960484445820352", "claim": "При оптимизации инференса изучались реализации ядер SGLang, Flash Linear Attention и DeepGEMM.", "reason": "Только сниппет Zhihu. В отчёте команды последние две библиотеки фигурируют как источники приёмов оптимизации, а не обязательно как зависимости сервиса."},
+    {"url": "https://github.com/sgl-project/sglang/pull/22811", "claim": "В SGLang устранена гонка при чтении кеша в GLM-5.", "reason": "Прочитан объединённый PR, указанный в Scaling Pain. Подтверждает механизм исправления, а не сам по себе эксплуатацию в Z.ai."},
+    {"url": "https://mindspore.cn/news/zh/2026-1-14", "claim": "Авторегрессионную часть GLM-Image обучали на Atlas 800T A2 с MindSpore.", "reason": "Только сниппет анонса поставщика из-за тайм-аута. Проверено по китайской версии статьи GLM-Image на z.ai."},
+    {"url": "https://www.youtube.com/watch?v=9JFGohx4E7U", "claim": "Представитель Z.ai выступал на AI Engineer с обзором GLM-5.2.", "reason": "Только метаданные видеозаписи. Сведения о параллельной дистилляции через slime получены из технического описания модели, а не приписаны докладу."}
+  ]
+}

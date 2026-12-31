@@ -1,0 +1,1359 @@
+{
+  "airbnb": {
+    "https://airbnb.tech/infrastructure/building-a-next-generation-key-value-store-at-airbnb/": {
+      "Mussel v2 — диспетчер запросов": [
+        "Kubernetes"
+      ],
+      "Mussel v2 — журнал записи": [
+        "Apache Kafka"
+      ],
+      "Mussel v2 — пакетная загрузка": [
+        "Apache Airflow",
+        "Amazon S3"
+      ]
+    },
+    "https://airbnb.tech/infrastructure/skipper-building-airbnbs-embedded-workflow-engine/": {
+      "Оркестрация инфраструктурных задач": [
+        "Skipper",
+        "Apache Flink"
+      ],
+      "Skipper — хранение состояния": [
+        "MySQL"
+      ]
+    },
+    "https://airbnb.tech/opensource/horizoncalendar/": {
+      "Airbnb Homes / Календарь доступности жилья / iOS": [
+        "HorizonCalendar"
+      ]
+    },
+    "https://airbnb.tech/mobile/understanding-and-improving-swiftui-performance/": {
+      "Airbnb / Прокрутка главного экрана поиска / iOS": [
+        "Swift"
+      ],
+      "Airbnb / Статический анализ экранов SwiftUI / iOS": [
+        "SwiftLint",
+        "SwiftSyntax"
+      ]
+    }
+  },
+  "canva": {
+    "https://www.electronjs.org/docs/latest/why-electron": {
+      "Canva / Настольное приложение / Desktop": [
+        "Electron"
+      ]
+    },
+    "https://www.canva.dev/blog/engineering/session-revocations-at-scale/": {
+      "Canva / Проверка отозванных сеансов": [
+        "MySQL"
+      ],
+      "Canva / Загрузка кеша отозванных сеансов": [
+        "Amazon S3"
+      ]
+    },
+    "https://jobs.smartrecruiters.com/Canva/6000000001100020-staff-frontend-engineer-level-above-senior-editing-performance-design-exp-": {
+      "Canva / Веб-интерфейс редактора / Web": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "MobX"
+      ]
+    }
+  },
+  "cloudflare": {
+    "https://developers.cloudflare.com/workers/reference/how-workers-works/": {
+      "Cloudflare Workers / Исполнение JavaScript": [
+        "V8"
+      ]
+    },
+    "https://blog.cloudflare.com/d1-read-replication-beta/": {
+      "Cloudflare D1 / Маршрутизация запросов": [
+        "Cloudflare Workers"
+      ],
+      "Cloudflare D1 / Выполнение SQL-запросов": [
+        "Cloudflare Durable Objects",
+        "SQLite"
+      ]
+    },
+    "https://developers.cloudflare.com/r2/how-r2-works/": {
+      "Cloudflare R2 / R2 Gateway": [
+        "Cloudflare Workers"
+      ],
+      "Cloudflare R2 / Metadata Service": [
+        "Cloudflare Durable Objects"
+      ]
+    },
+    "https://developers.cloudflare.com/pages/configuration/build-image/": {
+      "Cloudflare Pages / Сборка сайта — среда выполнения / Backend": [
+        "gVisor"
+      ]
+    },
+    "https://blog.cloudflare.com/r2-local-uploads/": {
+      "Cloudflare R2 / Local Uploads — очередь репликации / Backend": [
+        "Cloudflare Queues"
+      ],
+      "Cloudflare R2 / Local Uploads — перенос данных / Backend": [
+        "Cloudflare Workers"
+      ]
+    }
+  },
+  "datadog": {
+    "https://www.datadoghq.com/blog/engineering/rust-timeseries-engine/": {
+      "Datadog Metrics / RTDB: движок Monocle / Backend": [
+        "Rust"
+      ],
+      "Datadog Metrics / Monocle: выполнение задач / Backend": [
+        "Tokio"
+      ]
+    },
+    "https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions/": {
+      "Data Platform: буфер событий / Backend": [
+        "Apache Kafka"
+      ],
+      "Streaming Platform: потоки / Backend": [
+        "Kubernetes"
+      ],
+      "libstreaming: клиент Kafka / Backend": [
+        "Rust"
+      ]
+    },
+    "https://www.datadoghq.com/blog/engineering/rust-tracing-opentelemetry/": {
+      "Datadog APM / Библиотека трассировки dd-trace-rs": [
+        "Rust",
+        "OpenTelemetry Rust SDK"
+      ]
+    },
+    "https://docs.datadoghq.com/session_replay/": {
+      "Datadog RUM / Session Replay — запись в браузере / Web": [
+        "rrweb"
+      ]
+    },
+    "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/memory/memory_nix.go": {
+      "Datadog Agent / Встроенная проверка memory — память и подкачка / Linux": [
+        "Go",
+        "gopsutil"
+      ]
+    },
+    "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/cpu/cpu/cpu.go": {
+      "Datadog Agent / Встроенная проверка cpu / Linux": [
+        "Go",
+        "gopsutil"
+      ]
+    }
+  },
+  "discord": {
+    "https://discord.com/blog/how-discord-indexes-trillions-of-messages": {
+      "Поиск по сообщениям / Server": [
+        "Elasticsearch"
+      ],
+      "Кластеры поиска / Server": [
+        "Kubernetes",
+        "Elastic Cloud on Kubernetes (ECK)"
+      ],
+      "Очередь индексации сообщений / Server": [
+        "Google Cloud Pub/Sub"
+      ],
+      "Маршрутизатор индексации / Server": [
+        "Tokio"
+      ]
+    },
+    "https://discord.com/blog/modern-image-formats-at-discord-supporting-webp-and-avif": {
+      "Discord Web / Отображение вложений / Web": [
+        "React"
+      ],
+      "Discord Desktop / Отображение вложений / Desktop": [
+        "React"
+      ],
+      "Discord Mobile / Декодирование анимированных изображений / iOS": [
+        "libwebp",
+        "SDWebImageWebPCoder"
+      ],
+      "Media Proxy / Server": [
+        "Rust",
+        "Lilliput"
+      ],
+      "Media Proxy: обработка AVIF / Server": [
+        "libyuv",
+        "libaom",
+        "libavif"
+      ]
+    },
+    "https://discord.com/blog/discord-patch-notes-december-14-2026": {
+      "Discord Desktop / Phoenix — ранний доступ Nitro / Desktop": [
+        "Rust"
+      ],
+      "Discord Mobile / Phoenix — ранний доступ Nitro / iOS": [
+        "Rust"
+      ],
+      "Discord Mobile / Phoenix — ранний доступ Nitro / Android": [
+        "Rust"
+      ]
+    },
+    "https://discord.com/blog/discord-linux-a-year-of-upgrades": {
+      "Discord Desktop / Автоматическое обновление клиента / Linux": [
+        "Rust",
+        "bsdiff"
+      ],
+      "Go Live / Захват окна или экрана / Linux": [
+        "PipeWire",
+        "xdg-desktop-portal"
+      ],
+      "Go Live / Аппаратное кодирование трансляции / Linux": [
+        "VA-API"
+      ]
+    }
+  },
+  "dropbox": {
+    "https://dropbox.tech/machine-learning/feature-store-powering-realtime-ai-in-dropbox-dash": {
+      "Dropbox Dash / Хранилище признаков — оркестрация": [
+        "Feast"
+      ],
+      "Dropbox Dash / Хранилище признаков — пакетная обработка": [
+        "Apache Spark"
+      ],
+      "Dropbox Dash / Сервис выдачи признаков": [
+        "Go"
+      ]
+    },
+    "https://help.dropbox.com/installs/dropbox-for-macos-support": {
+      "Dropbox / Интеграция файлов по требованию / macOS": [
+        "Apple File Provider API"
+      ]
+    },
+    "https://dropbox.tech/machine-learning/optimizing-dropbox-dash-relevance-judge-with-dspy": {
+      "Dropbox Dash / Поиск — автоматическая оценка релевантности": [
+        "gpt-oss-120b"
+      ],
+      "Dropbox Dash / Поиск — настройка модели оценки": [
+        "DSPy",
+        "GEPA"
+      ]
+    },
+    "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience": {
+      "Dropbox / Оболочка настольного приложения / Desktop": [
+        "Electron"
+      ],
+      "Dropbox / Общие элементы интерфейса веб-версии и настольного клиента": [
+        "React"
+      ]
+    },
+    "https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash": {
+      "Dropbox Dash / Ранжирование результатов поиска / Backend": [
+        "XGBoost"
+      ],
+      "Dropbox Dash / Настройка автоматической оценки релевантности / Backend": [
+        "DSPy"
+      ]
+    }
+  },
+  "figma": {
+    "https://www.figma.com/blog/figma-rendering-powered-by-webgpu/": {
+      "Графический движок / Web": [
+        "WebGPU",
+        "WebGL"
+      ],
+      "Сборка рендерера / Web": [
+        "C++",
+        "Emscripten"
+      ],
+      "Обработка шейдеров": [
+        "GLSL",
+        "Naga",
+        "WGSL"
+      ],
+      "Нативная сборка рендерера / x64/arm64": [
+        "Dawn",
+        "WebGPU"
+      ]
+    },
+    "https://www.figma.com/blog/supporting-faster-file-load-times-with-memory-optimizations-in-rust/": {
+      "Multiplayer: десериализация файлов / Server": [
+        "Rust"
+      ]
+    },
+    "https://www.figma.com/blog/how-we-brought-code-to-the-figma-platform/": {
+      "Figma Make / Восстановление рабочей копии / Backend": [
+        "Git"
+      ],
+      "Figma Make / Подготовка среды проекта / Backend": [
+        "mise"
+      ]
+    }
+  },
+  "github": {
+    "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/": {
+      "GitHub Issues / Кеш задач / Web": [
+        "IndexedDB"
+      ],
+      "GitHub Issues / Загрузка интерфейса / Web": [
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/desktop/desktop/development/README.md": {
+      "GitHub Desktop / Настольный клиент": [
+        "Electron"
+      ],
+      "GitHub Desktop / Пользовательский интерфейс": [
+        "TypeScript",
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/cli/cli/trunk/docs/project-layout.md": {
+      "GitHub CLI / Исполняемый файл gh": [
+        "Go"
+      ],
+      "GitHub CLI / Диспетчер команд gh": [
+        "Cobra"
+      ]
+    },
+    "https://docs.github.com/en/codespaces/about-codespaces/deep-dive": {
+      "GitHub Codespaces / Виртуальная машина": [
+        "Linux"
+      ],
+      "GitHub Codespaces / Контейнер разработки / Linux": [
+        "Docker"
+      ]
+    },
+    "https://docs.github.com/en/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds": {
+      "GitHub Codespaces / Предварительная сборка сред": [
+        "GitHub Actions"
+      ]
+    },
+    "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller": {
+      "GitHub Actions / Actions Runner Controller / Self-hosted runners": [
+        "Kubernetes"
+      ]
+    },
+    "https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/": {
+      "GitHub Copilot / Copilot agent runtime": [
+        "Rust"
+      ],
+      "GitHub Copilot CLI / Подключение среды агента": [
+        "Node.js"
+      ]
+    },
+    "https://github.blog/developer-skills/application-development/github-issues-search-now-supports-nested-queries-and-boolean-operators-heres-how-we-rebuilt-it/": {
+      "GitHub Issues / Расширенный поиск": [
+        "Elasticsearch"
+      ]
+    },
+    "https://github.blog/news-insights/company-news/github-availability-report-july-2026/": {
+      "GitHub Actions / Назначение заданий": [
+        "Redis"
+      ],
+      "GitHub Pages / Сборка сайтов": [
+        "GitHub Actions"
+      ],
+      "GitHub Copilot / Cloud Agent": [
+        "GitHub Actions"
+      ],
+      "GitHub Copilot / Code Review": [
+        "GitHub Actions"
+      ],
+      "GitHub.com / Pull Requests": [
+        "Vitess"
+      ],
+      "Монолит GitHub": [
+        "Microsoft Azure"
+      ]
+    },
+    "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/": {
+      "Хранилище Git — Rubicon (закрытое тестирование)": [
+        "Azure Blob Storage"
+      ]
+    },
+    "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners": {
+      "GitHub Actions / Пул управляемых исполнителей Linux / Linux": [
+        "AWS",
+        "Microsoft Azure"
+      ],
+      "GitHub Actions / Управляемые исполнители Windows / Windows": [
+        "Azure Virtual Machines"
+      ]
+    },
+    "https://raw.githubusercontent.com/github/CopilotForXcode/main/Copilot%20for%20Xcode/App.swift": {
+      "GitHub Copilot / Окно настроек приложения Copilot for Xcode / macOS": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "GitHub Copilot / Фон окна настроек Copilot for Xcode / macOS": [
+        "AppKit",
+        "SwiftUI"
+      ]
+    },
+    "https://raw.githubusercontent.com/github/CopilotForXcode/main/DEVELOPMENT.md": {
+      "GitHub Copilot / Связь расширения редактора с фоновой службой / Xcode": [
+        "XPC"
+      ]
+    }
+  },
+  "google": {
+    "https://blog.google/products-and-platforms/products/photos/updates-ask-photos-search/": {
+      "Google Photos / Ask Photos": [
+        "Gemini"
+      ]
+    },
+    "https://developer.chrome.com/docs/web-platform/blink": {
+      "Google Chrome / Рендеринг страниц / Chromium": [
+        "Blink"
+      ],
+      "Google Chrome / Blink / Chromium": [
+        "Skia",
+        "V8"
+      ],
+      "Android / WebView / Android": [
+        "Blink"
+      ]
+    },
+    "https://source.android.com/docs/core/runtime": {
+      "Android / Среда выполнения приложений": [
+        "Android Runtime (ART)"
+      ],
+      "Android / Android Runtime (ART)": [
+        "dex2oat"
+      ]
+    },
+    "https://go.dev/solutions/google/firebase": {
+      "Firebase Hosting / Серверная часть хостинга / Google Cloud": [
+        "Go"
+      ]
+    },
+    "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/MobileIconViewModel.kt": {
+      "Android / SystemUI / MobileIconViewModel": [
+        "Kotlin",
+        "Kotlin Coroutines"
+      ]
+    },
+    "https://cloud.google.com/blog/products/databases/spanner-wins-the-2025-acm-sigmod-systems-award": {
+      "Cloud Storage / Хранилище метаданных / Google Cloud": [
+        "Spanner"
+      ]
+    },
+    "https://developers.googleblog.com/en/building-real-world-on-device-ai-with-litert-and-npu/": {
+      "Google Meet / Сегментация видео на NPU / Mobile": [
+        "LiteRT"
+      ]
+    },
+    "https://blog.google/products-and-platforms/products/search/gemini-capabilities-translation-upgrades/": {
+      "Google Translate / Перевод текста": [
+        "Gemini"
+      ],
+      "Google Translate / Live translate / Android": [
+        "Gemini"
+      ]
+    },
+    "https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/": {
+      "Gmail / AI Overviews — вопросы о почте": [
+        "Gemini"
+      ]
+    },
+    "https://developer.chrome.com/release-notes/153": {
+      "Google Chrome / Разбор XML без преобразований XSLT": [
+        "Rust"
+      ]
+    },
+    "https://docs.cloud.google.com/dataflow/docs/overview": {
+      "Google Cloud Dataflow / Выполнение конвейеров обработки данных / Backend": [
+        "Apache Beam"
+      ]
+    }
+  },
+  "linear": {
+    "https://linear.app/now/rebuilding-delta-sync-read-path": {
+      "Linear / Дельта-синхронизация: журнал изменений / Backend": [
+        "PostgreSQL"
+      ],
+      "Linear / Дельта-синхронизация: вторичный индекс / Backend": [
+        "turbopuffer"
+      ]
+    },
+    "https://linear.app/now/linear-liquid-glass": {
+      "Linear Mobile / Панель вкладок: эффект стекла / iOS": [
+        "SwiftUI"
+      ]
+    },
+    "https://linear.app/developers/graphql": {
+      "Linear API / Доступ к данным": [
+        "GraphQL"
+      ],
+      "Linear SDK / Типизированный клиент": [
+        "TypeScript",
+        "GraphQL"
+      ]
+    },
+    "https://linear.app/careers/0c7c2e26-0a98-42cf-a47c-9a3999fb513b": {
+      "Общий стек разработки": [
+        "TypeScript"
+      ],
+      "Общий фронтенд / Web": [
+        "React",
+        "MobX",
+        "StyleX"
+      ],
+      "Общий бэкенд / Backend": [
+        "Node.js",
+        "PostgreSQL",
+        "Temporal",
+        "Redis"
+      ],
+      "Размещение сервисов": [
+        "Google Cloud",
+        "Kubernetes"
+      ]
+    },
+    "https://linear.app/mobile": {
+      "Linear Mobile / Нативные мобильные клиенты / iOS, Android": [
+        "Swift",
+        "Kotlin"
+      ]
+    },
+    "https://linear.app/changelog/2026-08-20-coding-environments": {
+      "Linear / Diffs: кэш рецензирования изменений": [
+        "IndexedDB"
+      ]
+    },
+    "https://linear.app/changelog/2026-03-24-introducing-linear-agent": {
+      "Linear API / Проверка описания шаблона": [
+        "ProseMirror"
+      ]
+    }
+  },
+  "linkedin": {
+    "https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin": {
+      "LinkedIn Search / Ранжирование результатов поиска людей и вакансий": [
+        "SGLang"
+      ],
+      "LinkedIn Search / Сервер запросов к модели ранжирования": [
+        "Python",
+        "gRPC"
+      ]
+    },
+    "https://www.linkedin.com/blog/engineering/analytics/building-view-agnostic-analytics-for-modern-ios-ui-systems": {
+      "LinkedIn / Аналитика показов интерфейса / iOS": [
+        "UIKit"
+      ]
+    },
+    "https://www.linkedin.com/blog/engineering/search/reimagining-linkedins-search-stack": {
+      "LinkedIn Search / Поиск людей: пояснения к результатам / Backend": [
+        "Venice"
+      ]
+    },
+    "https://www.linkedin.com/blog/engineering/ai/semantic-search-for-ai-agents-at-scale-retrieval-and-ranking-for-linkedins-hiring-assistant": {
+      "LinkedIn Hiring Assistant / MUSE: данные для ранжирования / Backend": [
+        "Venice"
+      ]
+    },
+    "https://www.linkedin.com/blog/engineering/infrastructure/fishdb-a-generic-retrieval-engine-for-scaling-linkedins-feed": {
+      "LinkedIn Feed / Инвертированный индекс FishDB / Backend": [
+        "Rust",
+        "DashMap"
+      ]
+    }
+  },
+  "meta": {
+    "https://engineering.fb.com/2025/07/28/android/executorch-on-device-ml-meta-family-of-apps/": {
+      "Instagram / Cutouts / Mobile": [
+        "ExecuTorch"
+      ],
+      "WhatsApp / Видеозвонки / Mobile": [
+        "ExecuTorch"
+      ],
+      "Messenger / Определение языка / Mobile": [
+        "ExecuTorch"
+      ],
+      "Facebook / Stories / Mobile": [
+        "ExecuTorch"
+      ]
+    },
+    "https://developer.android.com/static/events/dev-summit/talks/lessons-from-whatsapps-wear-os-journey.txt": {
+      "WhatsApp / Список сообщений / Wear OS": [
+        "Jetpack Compose",
+        "Material 3"
+      ]
+    },
+    "https://arxiv.org/html/2512.05314v1": {
+      "WhatsApp / Код приложения / Android": [
+        "Java",
+        "Kotlin"
+      ],
+      "WhatsApp / Код приложения / iOS": [
+        "Swift",
+        "Objective-C"
+      ],
+      "WhatsApp / Код веб-клиента / Web": [
+        "JavaScript",
+        "Flow"
+      ],
+      "WhatsApp / Серверная кодовая база / Backend": [
+        "Erlang",
+        "Hack",
+        "C++"
+      ]
+    },
+    "https://arxiv.org/html/2612.21445v1": {
+      "WhatsApp / Общее хранилище «ключ — значение» / Backend": [
+        "Erlang",
+        "RocksDB"
+      ]
+    },
+    "https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/": {
+      "Добавление полей в конвейер данных / Backend": [
+        "Python",
+        "C++",
+        "Hack"
+      ]
+    },
+    "https://engineering.fb.com/2026/01/27/security/rust-at-scale-security-whatsapp/": {
+      "WhatsApp / Проверка медиафайлов при загрузке": [
+        "Rust"
+      ]
+    }
+  },
+  "microsoft": {
+    "https://github.com/microsoft/PowerToys/blob/main/src/modules/launcher/PowerLauncher/PowerLauncher.csproj": {
+      "": [
+        "C#",
+        ".NET",
+        "WPF"
+      ]
+    },
+    "https://github.com/microsoft/vscode/blob/main/package.json": {
+      "": [
+        "TypeScript",
+        "Electron"
+      ]
+    },
+    "https://github.com/microsoft/terminal": {
+      "": [
+        "C++"
+      ]
+    },
+    "https://github.com/microsoft/vscode/blob/main/src/vs/platform/storage/electron-main/storageMain.ts": {
+      "": [
+        "SQLite"
+      ]
+    },
+    "https://devblogs.microsoft.com/commandline/the-new-run-dialog-faster-cleaner-and-more-capable/": {
+      "Windows / Run (Win+R) / Windows 11 Insider": [
+        "C#",
+        "WinUI 3"
+      ],
+      "PowerToys / Command Palette / Windows": [
+        "WinUI 3"
+      ]
+    },
+    "https://code.visualstudio.com/api/advanced-topics/extension-host": {
+      "Visual Studio Code / Local Extension Host / Desktop": [
+        "Node.js"
+      ],
+      "Visual Studio Code / Remote Extension Host / Remote Development": [
+        "Node.js"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview": {
+      "Microsoft 365 / Copilot (Premium)": [
+        "Microsoft Graph"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/office/dev/add-ins/concepts/browsers-used-by-office-web-add-ins": {
+      "Office / Office Add-ins / Windows": [
+        "Microsoft Edge WebView2"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-azure-storage-provider": {
+      "Azure Functions / Durable Functions — Azure Storage provider / Azure": [
+        "Azure Queue Storage",
+        "Azure Table Storage",
+        "Azure Blob Storage"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-sql-database-vcore?view=azuresql": {
+      "Azure SQL Database / General Purpose — compute layer / Azure": [
+        "Azure Service Fabric"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/windows/wsl/compare-versions": {
+      "Windows / WSL 2": [
+        "Linux kernel",
+        "Hyper-V"
+      ]
+    },
+    "https://support.microsoft.com/en-us/excel/python/python-in-excel-dataframes": {
+      "Excel / Python in Excel": [
+        "Python",
+        "pandas"
+      ]
+    },
+    "https://code.visualstudio.com/updates/v1_102": {
+      "Visual Studio Code / Сборка редактора": [
+        "esbuild"
+      ],
+      "Visual Studio Code / Сборка стилей": [
+        "esbuild"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/webview2-install": {
+      "Outlook / Room Finder / Windows": [
+        "Microsoft Edge WebView2"
+      ],
+      "Outlook / Meeting Insights / Windows": [
+        "Microsoft Edge WebView2"
+      ]
+    },
+    "https://github.com/microsoft/fluentui-contrib/blob/main/packages/react-chat/README.md": {
+      "Teams / Интерфейс чата": [
+        "React",
+        "Fluent UI",
+        "@fluentui-contrib/react-chat"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/overview-new-outlook-windows": {
+      "Outlook / Новый Outlook — оболочка приложения / Windows": [
+        "Microsoft Edge WebView2"
+      ]
+    }
+  },
+  "netflix": {
+    "https://github.com/Netflix/dgs-framework": {
+      "": [
+        "Java",
+        "Spring Boot",
+        "GraphQL"
+      ]
+    },
+    "https://github.com/Netflix/maestro": {
+      "": [
+        "Python"
+      ]
+    },
+    "https://github.com/Netflix/Priam": {
+      "": [
+        "Apache Cassandra",
+        "Amazon S3"
+      ]
+    },
+    "https://github.com/Netflix/EVCache": {
+      "": [
+        "Memcached"
+      ]
+    },
+    "https://arxiv.org/html/2608.18322v1": {
+      "Netflix / Рекомендации — подбор обложек": [
+        "CLIP"
+      ]
+    },
+    "https://kotlinlang.org/case-studies": {
+      "Студийные мобильные приложения / Mobile": [
+        "Kotlin Multiplatform"
+      ]
+    },
+    "https://openconnect.netflix.com/en/appliances": {
+      "Open Connect Appliances": [
+        "FreeBSD",
+        "NGINX"
+      ],
+      "Open Connect — маршрутизация": [
+        "BIRD"
+      ],
+      "Open Connect — управление доставкой": [
+        "AWS"
+      ]
+    }
+  },
+  "notion": {
+    "https://www.notion.com/blog/how-we-made-notion-available-offline": {
+      "Notion / Offline Mode": [
+        "SQLite"
+      ]
+    },
+    "https://www.notion.com/blog/rebuilding-notion-calendar-for-ios": {
+      "Notion Calendar / Интерфейс приложения / iOS": [
+        "SwiftUI"
+      ],
+      "Notion Calendar / Сетка календаря / iOS": [
+        "UIKit"
+      ]
+    },
+    "https://www.notion.com/blog/rebuilding-notions-lexical-search-reindexer": {
+      "Notion / Лексический поиск": [
+        "Elasticsearch"
+      ],
+      "Notion / Полная перестройка лексического индекса": [
+        "Apache Spark",
+        "Elasticsearch"
+      ]
+    },
+    "https://www.notion.com/blog/two-years-of-vector-search-at-notion": {
+      "Notion AI / Векторный поиск": [
+        "turbopuffer"
+      ],
+      "Notion AI / Page State": [
+        "DynamoDB"
+      ],
+      "Notion AI / Индексация векторных представлений": [
+        "Ray",
+        "Anyscale"
+      ],
+      "Notion AI / Обработка поисковых запросов": [
+        "Ray Serve"
+      ]
+    }
+  },
+  "openai": {
+    "https://openai.com/index/scaling-storage-one-billion-users-part-one/": {
+      "": [
+        "Rust",
+        "Valkey"
+      ],
+      "Habitat — сервис доступа к данным": [
+        "Rust"
+      ],
+      "Habitat — уровень кэширования": [
+        "Valkey"
+      ],
+      "Общая сетевая инфраструктура OpenAI": [
+        "Istio",
+        "Envoy"
+      ]
+    },
+    "https://openai.com/index/scaling-postgresql/": {
+      "": [
+        "PostgreSQL",
+        "Kubernetes",
+        "PgBouncer"
+      ],
+      "ChatGPT / Основная реляционная база данных": [
+        "PostgreSQL"
+      ],
+      "OpenAI API / Реляционное хранилище": [
+        "PostgreSQL"
+      ],
+      "Пулы подключений к репликам PostgreSQL": [
+        "Kubernetes",
+        "PgBouncer"
+      ],
+      "Миграция нагрузок с интенсивной записью": [
+        "Azure Cosmos DB"
+      ]
+    },
+    "https://openai.com/index/delivering-low-latency-voice-ai-at-scale/": {
+      "": [
+        "Go",
+        "Kubernetes"
+      ],
+      "Global Relay / Linux": [
+        "Go"
+      ],
+      "Развёртывание медиасервисов": [
+        "Kubernetes"
+      ]
+    },
+    "https://openai.com/index/scaling-storage-one-billion-users-part-two/": {
+      "": [
+        "Azure Cosmos DB"
+      ]
+    },
+    "https://openai.com/index/unlocking-the-codex-harness/": {
+      "": [
+        "TypeScript",
+        "Rust"
+      ],
+      "Codex / App Server — описание протокола": [
+        "Rust"
+      ],
+      "Codex / Codex SDK": [
+        "TypeScript"
+      ]
+    },
+    "https://openai.com/index/how-we-built-intelligent-ui/": {
+      "ChatGPT / Intelligent UI — потоковый компилятор / Server": [
+        "JavaScript"
+      ],
+      "ChatGPT / Intelligent UI — среда выполнения / Web": [
+        "JavaScript"
+      ]
+    },
+    "https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug/": {
+      "Rockset — движок выполнения запросов": [
+        "C++"
+      ]
+    },
+    "https://openai.com/index/building-chatgpt-atlas/": {
+      "ChatGPT Atlas / Интерфейс браузера / macOS": [
+        "SwiftUI",
+        "AppKit",
+        "Metal"
+      ],
+      "ChatGPT Atlas / OpenAI Web Layer (OWL) — хост / macOS": [
+        "Chromium"
+      ],
+      "ChatGPT Atlas / OpenAI Web Layer (OWL) — связь между процессами / macOS": [
+        "Swift"
+      ]
+    },
+    "https://raw.githubusercontent.com/openai/codex/rust-v0.83.0/codex-rs/README.md": {
+      "Codex / Codex CLI / CLI": [
+        "Rust"
+      ],
+      "Codex / Полноэкранный интерфейс Codex CLI / CLI": [
+        "Ratatui"
+      ]
+    },
+    "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt": {
+      "ChatGPT / Анализ данных — выполнение кода": [
+        "Python",
+        "Jupyter"
+      ],
+      "ChatGPT / Анализ данных — интерактивные таблицы": [
+        "pandas"
+      ]
+    },
+    "https://raw.githubusercontent.com/openai/gpt-oss/main/README.md": {
+      "gpt-oss / Эталонная реализация": [
+        "PyTorch"
+      ]
+    }
+  },
+  "pinterest": {
+    "https://arxiv.org/html/2506.02267v1": {
+      "Pinterest Homefeed / TransAct V2": [
+        "Triton"
+      ]
+    },
+    "https://opensource.pinterest.com/": {
+      "Pinterest / Изображения / iOS": [
+        "PINRemoteImage"
+      ],
+      "Развёртывание сервисов": [
+        "Teletraan"
+      ]
+    },
+    "https://medium.com/pinterest-engineering/next-gen-data-processing-at-massive-scale-at-pinterest-with-moka-part-2-of-2-d0210ded34e0": {
+      "Внутренняя система журналирования": [
+        "Pinterest Singer"
+      ]
+    },
+    "https://raw.githubusercontent.com/pinterest/memq/main/README.md": {
+      "Обмен сообщениями": [
+        "Apache Kafka"
+      ]
+    }
+  },
+  "reddit": {
+    "https://job-boards.greenhouse.io/reddit/jobs/8205402": {
+      "Платформа загрузки данных": [
+        "Apache Kafka",
+        "BigQuery"
+      ]
+    },
+    "https://job-boards.greenhouse.io/reddit/jobs/6909093": {
+      "Reddit Ads / Разработка рекламных сервисов": [
+        "Go",
+        "Python",
+        "Scala"
+      ],
+      "Reddit Ads / Хранилища рекламной платформы": [
+        "PostgreSQL",
+        "BigQuery",
+        "Redis",
+        "Apache Druid"
+      ]
+    },
+    "https://job-boards.greenhouse.io/reddit/jobs/8194576": {
+      "Reddit Ads / Форматы брендовой рекламы / Web": [
+        "TypeScript",
+        "React"
+      ]
+    }
+  },
+  "shopify": {
+    "https://shopify.engineering/shop-app-migration": {
+      "Shop / Мобильный клиент / iOS": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "Shop / Мобильный клиент / Android": [
+        "Kotlin",
+        "Jetpack Compose"
+      ]
+    },
+    "https://shopify.engineering/shopify-app-rebuild": {
+      "Shopify Mobile / Экраны приложения продавца / iOS": [
+        "Swift"
+      ],
+      "Shopify Mobile / Экраны приложения продавца / Android": [
+        "Kotlin"
+      ]
+    },
+    "https://shopify.engineering/react-native-new-architecture": {
+      "Shopify POS / Кассовый клиент / iOS, Android": [
+        "React Native"
+      ]
+    },
+    "https://shopify.engineering/remixing-admin": {
+      "Admin / Сборка маршрутов / Web": [
+        "Vite"
+      ],
+      "Admin / Загрузка страниц / Web": [
+        "Remix"
+      ],
+      "Admin / Предзагрузка данных / Web": [
+        "Apollo Client"
+      ]
+    },
+    "https://shopify.engineering/rust": {
+      "Storefront / Storefront Renderer / Web": [
+        "Rust",
+        "Liquid"
+      ],
+      "Storefront / Развёртывание Storefront Renderer": [
+        "Kubernetes",
+        "Rust"
+      ],
+      "Storefront / Storefront API": [
+        "GraphQL"
+      ]
+    },
+    "https://shopify.engineering/scaling-inventory-reservations": {
+      "Checkout / Резервирование остатков": [
+        "MySQL"
+      ]
+    },
+    "https://shopify.engineering/upgrading-checkout-blocks-app-to-polaris-web-components": {
+      "Checkout Blocks / Пять расширений интерфейса Checkout / Web": [
+        "Preact",
+        "Polaris Web Components"
+      ],
+      "Checkout Blocks / Передача изменений интерфейса / Web": [
+        "remote-dom"
+      ],
+      "Checkout Blocks / Общая библиотека расширений / Web": [
+        "TypeScript"
+      ]
+    },
+    "https://github.com/Shopify/hydrogen/blob/main/README.md": {
+      "Hydrogen / Клиент Storefront API / Web": [
+        "GraphQL"
+      ]
+    },
+    "https://arxiv.org/html/2611.08804v2": {
+      "Рекомендации товаров": [
+        "LFM2-2.6B"
+      ]
+    },
+    "https://shopify.engineering/skypilot": {
+      "Платформа обучения моделей": [
+        "SkyPilot",
+        "Kubernetes"
+      ],
+      "Очереди заданий обучения": [
+        "Kueue",
+        "Kubernetes"
+      ]
+    },
+    "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/tap-to-pay-android": {
+      "Shopify Payments / Обработка платежей Tap to Pay в Shopify POS / Android": [
+        "Stripe"
+      ]
+    },
+    "https://raw.githubusercontent.com/Shopify/checkout-kit/main/README.md": {
+      "Checkout Kit / Мобильная обёртка SDK / iOS, Android": [
+        "React Native"
+      ],
+      "Checkout Kit / Кнопки ускоренной оплаты / iOS": [
+        "SwiftUI"
+      ]
+    }
+  },
+  "slack": {
+    "https://aws.amazon.com/transcribe/customers/": {
+      "Slack Huddles / Субтитры": [
+        "Amazon Transcribe",
+        "Amazon Chime SDK"
+      ],
+      "Slack Clips / Расшифровка записей": [
+        "Amazon Transcribe"
+      ]
+    },
+    "https://slack.engineering/how-slack-rebuilt-notifications/": {
+      "Slack / Настройки уведомлений": [
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/slackhq/circuit/main/docs/index.md": {
+      "Архитектура интерфейса на Kotlin": [
+        "Circuit",
+        "Kotlin",
+        "Compose Runtime"
+      ]
+    },
+    "https://slack.engineering/shipyard-how-we-built-slacks-next-generation-ec2-platform/": {
+      "Управление виртуальными машинами в Shipyard": [
+        "Amazon EC2"
+      ],
+      "Инвентаризация серверов в Peekaboo": [
+        "OpenSearch",
+        "Amazon EventBridge",
+        "AWS Lambda"
+      ],
+      "Обновление рабочих узлов кластеров": [
+        "Kubernetes",
+        "Karpenter"
+      ]
+    },
+    "https://slack.engineering/from-ssh-to-rest-a-security-driven-modernization-of-slacks-emr-data-pipelines/": {
+      "Оркестрация обработки данных": [
+        "Apache Airflow"
+      ],
+      "Выполнение заданий через Quarry": [
+        "Apache Spark",
+        "Apache Hive"
+      ]
+    }
+  },
+  "spotify": {
+    "https://portal.spotify.com/blog/agents-broke-our-rules": {
+      "Общая кодовая база Android / Android": [
+        "Kotlin",
+        "Kotlin Coroutines"
+      ]
+    },
+    "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4": {
+      "Конвейеры обработки данных": [
+        "Scala",
+        "Scio",
+        "SQL",
+        "dbt"
+      ]
+    },
+    "https://spotify.github.io/scio/": {
+      "Scio / Интерфейс распределённой обработки данных": [
+        "Scala",
+        "Apache Beam"
+      ]
+    }
+  },
+  "stripe": {
+    "https://stripe.com/blog/how-we-built-it-usage-based-billing": {
+      "Stripe Billing / Usage-based billing": [
+        "Apache Flink"
+      ]
+    },
+    "https://stripe.dev/blog/how-we-built-it-real-time-analytics-for-stripe-billing": {
+      "Stripe Billing / Аналитика подписок": [
+        "Apache Flink"
+      ],
+      "Stripe Billing / Инициализация аналитики подписок": [
+        "Apache Spark"
+      ],
+      "Stripe Billing / Запросы к метрикам подписок в Dashboard": [
+        "Apache Pinot"
+      ],
+      "Stripe Billing / Пересчёт метрик подписок": [
+        "Apache Flink"
+      ]
+    },
+    "https://docs.stripe.com/terminal/payments/setup-reader/stripe-reader-s700": {
+      "Stripe Terminal / Stripe Reader S700/S710 / Android": [
+        "Android"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/stripe-ios/master/StripePaymentSheet/StripePaymentSheet/Source/PaymentSheet/PaymentSheet.swift": {
+      "Stripe iOS SDK / PaymentSheet / iOS": [
+        "Swift",
+        "UIKit"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/stripe-android/master/paymentsheet/src/main/java/com/stripe/android/paymentsheet/PaymentSheet.kt": {
+      "Stripe Android SDK / PaymentSheet.FlowController / Android": [
+        "Kotlin",
+        "Jetpack Compose"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/stripe-react-native/master/README.md": {
+      "Stripe React Native SDK / PaymentSheet / Android": [
+        "Google Payment Card Recognition"
+      ],
+      "Stripe React Native SDK / Зависимости iOS / iOS": [
+        "Swift Package Manager"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/stripe-terminal-react-native/master/src/hooks/useStripeTerminal.tsx": {
+      "Stripe Terminal / useStripeTerminal.processPaymentIntent / iOS, Android": [
+        "React Native",
+        "TypeScript"
+      ],
+      "Stripe Terminal / useStripeTerminal.setReaderDisplay / iOS, Android": [
+        "React Native",
+        "TypeScript"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/stripe-ios/master/StripePaymentSheet/StripePaymentSheet/Source/PaymentSheet/PaymentSheet+SwiftUI.swift": {
+      "Stripe iOS SDK / PaymentSheet.FlowController — paymentOptionsSheet / iOS": [
+        "Swift",
+        "SwiftUI"
+      ]
+    },
+    "https://raw.githubusercontent.com/stripe/react-stripe-js/master/package.json": {
+      "React Stripe.js / Библиотека компонентов оплаты": [
+        "React",
+        "TypeScript"
+      ]
+    }
+  },
+  "twitch": {
+    "https://job-boards.greenhouse.io/twitch/jobs/8906750002": {
+      "Twitch / Клипы и видео по запросу": [
+        "Go",
+        "React"
+      ]
+    },
+    "https://job-boards.greenhouse.io/twitch/jobs/8986120002": {
+      "Twitch / Монетизация каналов": [
+        "Go",
+        "TypeScript"
+      ]
+    },
+    "https://blog.twitch.tv/en/2025/06/26/the-qoux-journey/": {
+      "Twitch / Мониторинг качества работы сервиса (QoUX)": [
+        "Amazon Kinesis",
+        "AWS Lambda",
+        "Amazon CloudWatch"
+      ]
+    }
+  },
+  "uber": {
+    "https://www.uber.com/us/en/blog/streamlining-the-airport-experience/": {
+      "Uber Rides / IRIS — события поездок в аэропортах": [
+        "Apache Kafka"
+      ],
+      "Uber Rides / IRIS — интеграция с аэропортами": [
+        "Apache Flink"
+      ]
+    },
+    "https://www.uber.com/ca/en/blog/high-performance-search-platform/": {
+      "Uber Freight / Freight Search": [
+        "Java"
+      ],
+      "Uber Freight / Freight Search — построение индекса": [
+        "Apache Spark"
+      ],
+      "Uber Freight / Freight Search — обновление индекса": [
+        "Apache Flink"
+      ],
+      "Uber Freight / Freight Search — поиск грузов": [
+        "OpenSearch"
+      ]
+    },
+    "https://www.uber.com/us/en/blog/from-batch-to-streaming-accelerating-data-freshness-in-ubers-data-lake/": {
+      "IngestionNext — загрузка в озеро данных": [
+        "Apache Kafka",
+        "Apache Flink"
+      ]
+    },
+    "https://www.uber.com/us/en/blog/scaling-real-time-traffic/": {
+      "DeepETT — свежие данные о трафике": [
+        "Apache Flink"
+      ]
+    },
+    "https://www.uber.com/us/en/blog/next-gen-restaurant-recommendation/": {
+      "Uber Eats / Главная лента — обучение модели рекомендаций": [
+        "PyTorch"
+      ],
+      "Uber Eats / Главная лента — подготовка модели к запуску": [
+        "NVIDIA TensorRT"
+      ]
+    },
+    "https://www.uber.com/us/en/blog/taming-ml-firehose/": {
+      "Uber Eats / Подготовка обучающих данных по показам / Backend": [
+        "Apache Flink",
+        "Apache Kafka"
+      ]
+    },
+    "https://www.uber.com/us/en/blog/uber-data-lake/": {
+      "Запись результатов пакетных заданий в озеро данных / Backend": [
+        "Apache Spark",
+        "Google Cloud"
+      ]
+    }
+  },
+  "vercel": {
+    "https://github.com/vercel/swr": {
+      "": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    "https://vercel.com/blog/optimizing-vercel-sandbox-snapshots": {
+      "Vercel Sandbox / Среда выполнения": [
+        "Firecracker"
+      ],
+      "Vercel Sandbox / Хранение снимков диска": [
+        "Amazon S3"
+      ],
+      "Vercel Sandbox / Восстановление снимков": [
+        "AWS SDK for Go"
+      ]
+    },
+    "https://vercel.com/blog/introducing-the-new-v0-api": {
+      "v0 / Предпросмотр через v0 API": [
+        "Vercel Sandbox"
+      ]
+    },
+    "https://vercel.com/blog/how-we-built-the-v0-ios-app": {
+      "v0 / Мобильный клиент / iOS": [
+        "React Native",
+        "Expo"
+      ],
+      "v0 / Чат / iOS": [
+        "React Native Reanimated"
+      ],
+      "v0 / Клавиатура чата / iOS": [
+        "React Native Keyboard Controller"
+      ],
+      "v0 / Контекстные меню / iOS": [
+        "Zeego",
+        "react-native-ios-context-menu"
+      ]
+    },
+    "https://nextjs.org/docs/architecture/nextjs-compiler": {
+      "Next.js / Компилятор": [
+        "Rust",
+        "SWC"
+      ]
+    },
+    "https://nextjs.org/docs/app/api-reference/turbopack": {
+      "Next.js / Сборка модулей": [
+        "Turbopack",
+        "Rust"
+      ],
+      "Next.js / Стили в Turbopack": [
+        "Lightning CSS"
+      ]
+    },
+    "https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans": {
+      "Turborepo / Анализ репозитория перед запуском задач": [
+        "gix-index"
+      ]
+    },
+    "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/src/bin/next.ts": {
+      "Next.js / Диспетчер команд next": [
+        "TypeScript",
+        "Node.js",
+        "Commander.js"
+      ],
+      "Next.js / Проверка версии Node.js при запуске CLI": [
+        "semver"
+      ]
+    },
+    "https://raw.githubusercontent.com/vercel/next.js/canary/turbo.json": {
+      "Next.js / Сборка монорепозитория": [
+        "Turborepo"
+      ]
+    },
+    "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/package.json": {
+      "Next.js / Среда выполнения интерфейсов": [
+        "React"
+      ]
+    }
+  }
+}

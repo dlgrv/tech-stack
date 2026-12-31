@@ -1,0 +1,392 @@
+{
+  "company": "Microsoft",
+  "sources": [
+    {
+      "url": "https://devblogs.microsoft.com/commandline/the-new-run-dialog-faster-cleaner-and-more-capable/",
+      "title": "The new Run dialog: faster, cleaner, and more capable",
+      "date": "2026-05-01",
+      "uses": [
+        {
+          "product": "Windows",
+          "component": "Run (Win+R)",
+          "platform": "Windows 11 Insider",
+          "tech": ["C#", "WinUI 3"],
+          "purpose": "Реализовать новый диалог для запуска команд и открытия путей по Win+R.",
+          "status": "documented",
+          "evidence": "the new Run dialog is a C#/WinUI 3 application."
+        },
+        {
+          "product": "PowerToys",
+          "component": "Command Palette",
+          "platform": "Windows",
+          "tech": ["WinUI 3"],
+          "purpose": "Создать нативную палитру команд с быстрым вызовом с клавиатуры.",
+          "status": "documented",
+          "evidence": "With CmdPal, we could iterate on building a native WinUI 3 application"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/advanced-settings/modern-run",
+      "title": "Modern Run dialog",
+      "date": "2026-07-03",
+      "uses": [
+        {
+          "product": "Windows",
+          "component": "Run (Win+R)",
+          "platform": "Windows 11 Insider",
+          "tech": [".NET AOT"],
+          "purpose": "Заранее компилировать новый диалог «Выполнить» в машинный код для быстрого запуска.",
+          "status": "documented",
+          "evidence": "compiled with .NET AOT for native performance."
+        }
+      ]
+    },
+    {
+      "url": "https://code.visualstudio.com/api/advanced-topics/extension-host",
+      "title": "Extension Host",
+      "date": "2026-12-15",
+      "uses": [
+        {
+          "product": "Visual Studio Code",
+          "component": "Local Extension Host",
+          "platform": "Desktop",
+          "tech": ["Node.js"],
+          "purpose": "Запускать локальные расширения на том же компьютере, что и интерфейс редактора.",
+          "status": "documented",
+          "evidence": "A Node.js extension host running locally, on the same machine as the user interface."
+        },
+        {
+          "product": "Visual Studio Code",
+          "component": "Remote Extension Host",
+          "platform": "Remote Development",
+          "tech": ["Node.js"],
+          "purpose": "Выполнять расширения в контейнере или на удалённой машине с рабочим проектом.",
+          "status": "documented",
+          "evidence": "A Node.js extension host running remotely in a container or a remote location."
+        },
+        {
+          "product": "Visual Studio Code",
+          "component": "Web Extension Host",
+          "platform": "Web",
+          "tech": ["Web Workers"],
+          "purpose": "Выполнять веб-расширения в фоновом потоке браузера.",
+          "status": "documented",
+          "evidence": "Extensions are running in Browser WebWorker runtime."
+        }
+      ]
+    },
+    {
+      "url": "https://blogs.bing.com/search-quality-insights/2024/12/Bing-s-Transition-to-LLM-SLM-Models-Optimizing-Search-with-TensorRT-LLM",
+      "title": "Bing’s Transition to LLM/SLM Models: Optimizing Search with TensorRT-LLM",
+      "date": "2024-12-17",
+      "uses": [
+        {
+          "product": "Bing",
+          "component": "Deep Search",
+          "platform": null,
+          "tech": ["NVIDIA TensorRT-LLM"],
+          "purpose": "Сократить задержку при выполнении малых языковых моделей, которые определяют намерение пользователя и оценивают релевантность результатов.",
+          "status": "documented",
+          "evidence": "One of the products where we leverage TensorRT-LLM is in ‘Deep search’."
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview",
+      "title": "What is Microsoft Copilot?",
+      "date": "2026-12-21",
+      "uses": [
+        {
+          "product": "Microsoft 365",
+          "component": "Copilot (Premium)",
+          "platform": null,
+          "tech": ["Microsoft Graph"],
+          "purpose": "Дополнять запрос к модели рабочим контекстом из писем, файлов и встреч пользователя.",
+          "status": "documented",
+          "evidence": "Microsoft Graph brings a personalized organizational data context into the prompt"
+        }
+      ]
+    },
+    {
+      "url": "https://devblogs.microsoft.com/dotnet/microsoft-teams-assignments-service-dotnet-6-journey/",
+      "title": "Microsoft Teams Assignments Service’s Journey to .NET 6",
+      "date": "2022-09-14",
+      "uses": [
+        {
+          "product": "Teams",
+          "component": "Assignments Service",
+          "platform": "Teams for Education",
+          "tech": [".NET", "ASP.NET Core"],
+          "purpose": "Обслуживать REST API учебных заданий после переноса серверных процессов на .NET 6.",
+          "status": "documented",
+          "evidence": "we migrated from ASP.NET to ASP.NET Core."
+        },
+        {
+          "product": "Teams",
+          "component": "Assignments Service",
+          "platform": "Teams for Education",
+          "tech": ["Azure Blob Storage"],
+          "purpose": "Выдавать статические файлы сервиса учебных заданий из объектного хранилища.",
+          "status": "documented",
+          "evidence": "serves static content from Azure Blob Storage"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/concepts/browsers-used-by-office-web-add-ins",
+      "title": "Browsers and webview controls used by Office Add-ins",
+      "date": "2026-08-21",
+      "uses": [
+        {
+          "product": "Office",
+          "component": "Office Add-ins",
+          "platform": "Windows",
+          "tech": ["Microsoft Edge WebView2"],
+          "purpose": "Отображать веб-интерфейсы надстроек внутри настольных приложений Office для Windows.",
+          "status": "documented",
+          "evidence": "Microsoft Edge (Chromium-based) with WebView2"
+        },
+        {
+          "product": "Office",
+          "component": "Office Add-ins",
+          "platform": "macOS",
+          "tech": ["WKWebView"],
+          "purpose": "Встраивать веб-интерфейс надстроек в приложения Office на Mac.",
+          "status": "documented",
+          "evidence": "Safari with WKWebView"
+        },
+        {
+          "product": "Office",
+          "component": "Office Add-ins",
+          "platform": "iOS",
+          "tech": ["WKWebView"],
+          "purpose": "Показывать надстройки в мобильных приложениях Office для iOS.",
+          "status": "documented",
+          "evidence": "Safari with WKWebView"
+        },
+        {
+          "product": "Office",
+          "component": "Office Add-ins",
+          "platform": "Web",
+          "tech": ["HTML iframe"],
+          "purpose": "Отображать каждую веб-надстройку во вложенном фрейме страницы Office.",
+          "status": "documented",
+          "evidence": "Office Add-ins are web applications that are displayed using iframes"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-azure-storage-provider",
+      "title": "Azure Storage Provider for Durable Functions",
+      "date": "2026-11-24",
+      "uses": [
+        {
+          "product": "Azure Functions",
+          "component": "Durable Functions — Azure Storage provider",
+          "platform": "Azure",
+          "tech": ["Azure Queue Storage"],
+          "purpose": "Передавать сообщения для запуска функций и управления выполнением рабочих процессов.",
+          "status": "documented",
+          "evidence": "Azure Queues drive all function execution."
+        },
+        {
+          "product": "Azure Functions",
+          "component": "Durable Functions — Azure Storage provider",
+          "platform": "Azure",
+          "tech": ["Azure Table Storage"],
+          "purpose": "Хранить статус и историю выполнения оркестраций и сущностей.",
+          "status": "documented",
+          "evidence": "Azure Tables store orchestration and entity status and history."
+        },
+        {
+          "product": "Azure Functions",
+          "component": "Durable Functions — Azure Storage provider",
+          "platform": "Azure",
+          "tech": ["Azure Blob Storage"],
+          "purpose": "Распределять оркестрации и сущности между исполнителями с помощью аренды блобов.",
+          "status": "documented",
+          "evidence": "Azure Blobs and blob leases distribute orchestration instances and entities across multiple app instances"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-sql-database-vcore?view=azuresql",
+      "title": "vCore purchasing model - Azure SQL Database",
+      "date": "2026-10-19",
+      "uses": [
+        {
+          "product": "Azure SQL Database",
+          "component": "General Purpose — compute layer",
+          "platform": "Azure",
+          "tech": ["Azure Service Fabric"],
+          "purpose": "Переносить процесс ядра базы данных на резервный вычислительный узел при отказе или обновлении.",
+          "status": "documented",
+          "evidence": "Azure Service Fabric moves the stateless process to another stateless compute node."
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/compare-versions",
+      "title": "Comparing WSL Versions",
+      "date": "2026-06-02",
+      "uses": [
+        {
+          "product": "Windows",
+          "component": "WSL 2",
+          "platform": null,
+          "tech": ["Linux kernel"],
+          "purpose": "Обрабатывать системные вызовы Linux-приложений собственным ядром Linux вместо слоя трансляции WSL 1.",
+          "status": "documented",
+          "evidence": "WSL 2 includes its own Linux kernel with full system call compatibility."
+        },
+        {
+          "product": "Windows",
+          "component": "WSL 2",
+          "platform": null,
+          "tech": ["Hyper-V"],
+          "purpose": "Запускать дистрибутивы Linux внутри управляемой виртуальной машины.",
+          "status": "documented",
+          "evidence": "WSL 2 is running as a Hyper-V virtual machine."
+        }
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/msedgedev/2023/05/23/microsoft-edge-build-2023-innovations-in-AI-productivity-management-sidebar-apps/",
+      "title": "Microsoft Edge: Your AI-powered browser, innovating for businesses and developers",
+      "date": "2023-05-23",
+      "uses": [
+        {
+          "product": "Teams",
+          "component": "Клиентское приложение",
+          "platform": null,
+          "tech": ["Microsoft Edge WebView2"],
+          "purpose": "Встроить веб-интерфейс в клиент Teams. Снижение расхода памяти с помощью новых API проверяли во внутренних тестах.",
+          "status": "documented",
+          "evidence": "the Microsoft Teams team evaluated their tech stack and chose WebView2"
+        }
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/msedgedev/2024/05/28/an-even-faster-microsoft-edge/",
+      "title": "An even faster Microsoft Edge",
+      "date": "2024-05-28",
+      "uses": [
+        {
+          "product": "Microsoft Edge",
+          "component": "Browser Essentials",
+          "platform": null,
+          "tech": ["WebUI 2.0", "Web Components"],
+          "purpose": "Ускорить открытие панели Browser Essentials за счёт готовой разметки и сокращения объёма JavaScript при инициализации.",
+          "status": "documented",
+          "evidence": "we now rely on a repository of web components that are tuned for performance"
+        }
+      ]
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/excel/python/python-in-excel-dataframes",
+      "title": "Python in Excel DataFrames",
+      "date": null,
+      "uses": [
+        {
+          "product": "Excel",
+          "component": "Python in Excel",
+          "platform": null,
+          "tech": ["Python", "pandas"],
+          "purpose": "Представлять двумерные диапазоны ячеек объектами pandas DataFrame по умолчанию при расчётах на Python.",
+          "status": "documented",
+          "evidence": "Python in Excel uses a DataFrame as the default object for two-dimensional ranges."
+        }
+      ]
+    },
+    {
+      "url": "https://code.visualstudio.com/updates/v1_102",
+      "title": "June 2025 (version 1.102)",
+      "date": "2025-07-09",
+      "uses": [
+        {
+          "product": "Visual Studio Code",
+          "component": "Сборка редактора",
+          "platform": null,
+          "tech": ["esbuild"],
+          "purpose": "Объединять и минифицировать исходные файлы JavaScript при сборке редактора.",
+          "status": "documented",
+          "evidence": "VS Code has been using esbuild for bundling and minifying the JavaScript sources"
+        },
+        {
+          "product": "Visual Studio Code",
+          "component": "Сборка стилей",
+          "platform": null,
+          "tech": ["esbuild"],
+          "purpose": "Объединять и минифицировать таблицы стилей редактора с версии 1.102.",
+          "status": "documented",
+          "evidence": "We now also use esbuild to bundle and minify our CSS files."
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage",
+      "title": "Understand Direct Lake query performance - Microsoft Fabric",
+      "date": "2026-08-03",
+      "uses": [
+        {
+          "product": "Microsoft Fabric",
+          "component": "Direct Lake — Storage Engine",
+          "platform": null,
+          "tech": ["VertiPaq"],
+          "purpose": "Хранить загруженные столбцы семантической модели в оперативной памяти для выполнения запросов.",
+          "status": "documented",
+          "evidence": "the Storage Engine uses its VertiPaq engine to maintain a columnar in-memory store."
+        },
+        {
+          "product": "Microsoft Fabric",
+          "component": "Direct Lake — VertiScan",
+          "platform": null,
+          "tech": ["VertiScan", "V-Order"],
+          "purpose": "Вычислять результаты запросов непосредственно по сжатым данным без предварительной распаковки.",
+          "status": "documented",
+          "evidence": "V-Order compression enables VertiScan to compute results directly on top of compressed data"
+        },
+        {
+          "product": "Microsoft Fabric",
+          "component": "Direct Lake — загрузка столбцов",
+          "platform": null,
+          "tech": ["Apache Parquet", "VertiPaq"],
+          "purpose": "Объединять локальные словари фрагментов Parquet в единый словарь VertiPaq для каждого столбца.",
+          "status": "documented",
+          "evidence": "Direct Lake must merge the local Parquet dictionaries for each column chunk"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/webview2-install",
+      "title": "Microsoft Edge WebView2 and Microsoft 365 Apps",
+      "date": "2025-12-09",
+      "uses": [
+        {
+          "product": "Outlook",
+          "component": "Room Finder",
+          "platform": "Windows",
+          "tech": ["Microsoft Edge WebView2"],
+          "purpose": "Показывать в настольном Outlook тот же интерфейс поиска переговорных, что и в веб-версии.",
+          "status": "documented",
+          "evidence": "by using WebView2, the Room Finder feature looks the same"
+        },
+        {
+          "product": "Outlook",
+          "component": "Meeting Insights",
+          "platform": "Windows",
+          "tech": ["Microsoft Edge WebView2"],
+          "purpose": "Отображать веб-интерфейс сведений о встрече внутри настольного Outlook.",
+          "status": "documented",
+          "evidence": "For example, the Room Finder and the Meeting Insights features in Outlook."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "По новому клиенту Teams подтверждён WebView2, но основная инженерная статья об архитектуре недоступна. React, GraphQL и замены старых технологий не включены.",
+    "По Office подтверждены среды выполнения надстроек, а не языки реализации ядер Word и PowerPoint. Для Python in Excel дата публикации не указана.",
+    "Данные о новом диалоге Win+R относятся к Windows 11 Insider. Для Azure описаны конкретный провайдер Durable Functions и тариф General Purpose в Azure SQL Database, а не все конфигурации."
+  ]
+}
