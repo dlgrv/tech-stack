@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
 const base = process.env.APP_URL || 'http://127.0.0.1:5178/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: process.env.CSS_ONLY === '1' ? ['--disable-webgl'] : [],
+})
 try {
   for (const lang of ['en', 'ru']) {
     const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: lang === 'ru' ? 'dark' : 'light' })

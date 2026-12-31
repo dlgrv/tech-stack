@@ -8,7 +8,10 @@ const summary = {
   tech: ['Kubernetes'], groups: { Infrastructure: ['Kubernetes'] }, sourceCount: 1,
 }
 const profile = { ...summary, sources: [{ title: 'First source', url: 'https://example.org/doc', note: 'Example note', tech: summary.tech }] }
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: process.env.CSS_ONLY === '1' ? ['--disable-webgl'] : [],
+})
 try {
   const page = await browser.newPage()
   const errors = []
