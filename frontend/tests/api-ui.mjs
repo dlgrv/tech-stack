@@ -8,7 +8,10 @@ const summary = {
   tech: ['Kubernetes'], groups: { Infrastructure: ['Kubernetes'] }, sourceCount: 1,
 }
 const profile = { ...summary, sources: [{ title: 'First source', url: 'https://example.org/doc', note: 'Example note', tech: summary.tech }] }
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: process.env.CSS_ONLY === '1' ? ['--disable-webgl'] : [],
+})
 try {
   const page = await browser.newPage()
   const errors = []
@@ -75,8 +78,12 @@ try {
   await dialog.getByText('Company not found').waitFor()
   assert.equal(missingRequests, 1, 'Invalid slugs must not generate requests')
   await page.route(`**${api}`, route => route.fulfill({ json: [{ ...summary, slug: 'removed' }] }))
+  // Change the document URL, not just the hash. Start with a fresh query cache
+  // and wait for the replacement fixture before testing keyboard prefetch.
+  base.searchParams.set('source', 'removed')
+  const replaced = page.waitForResponse(r => new URL(r.url()).pathname === api)
   await page.goto(base.href)
-  await page.reload()
+  assert.deepEqual(await (await replaced).json(), [{ ...summary, slug: 'removed' }])
   await button('View Example stack').focus()
   const removed = page.waitForResponse(r => new URL(r.url()).pathname === `${api}/removed`)
   await page.keyboard.down('Space')

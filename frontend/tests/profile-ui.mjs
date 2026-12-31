@@ -33,7 +33,10 @@ applications.push(
   { ...applications[0], product: 'Hidden product', historical: true },
   { ...applications[0], product: 'Hidden product', tech: [context] },
 )
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: process.env.CSS_ONLY === '1' ? ['--disable-webgl'] : [],
+})
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   page.setDefaultTimeout(6000)
