@@ -1,0 +1,71 @@
+name: Verify TechStack
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Public PR code stays on disposable GitHub VMs, never the private pool.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: |
+            backend/go.sum
+            Makefile
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check runner tools
+        run: |
+          docker compose version
+          psql --version
+          google-chrome --version
+      - name: Go vet and race tests
+        run: make test-api
+      - name: Frontend tests and production build
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: PostgreSQL integration and migration tests
+        run: make test-db
+      - name: Browser tests against a fresh catalog and local API
+        shell: bash
+        env:
+          CSS_ONLY: '1'
+        run: |
+          set -euo pipefail
+          make up
+          cleanup() {
+            if [[ -n ${web:-} ]]; then kill "$web" || true; fi
+            if [[ -n ${api:-} ]]; then kill "$api" || true; fi
+            make down
+          }
+          trap cleanup EXIT
+          make migrate import-catalog build-api
+          bash backend/dev.sh serve &
+          api=$!
+          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/readyz
+          (cd frontend && exec node_modules/.bin/vite preview --host 127.0.0.1 --port 5178 --strictPort) &
+          web=$!
+          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:5178/api/v1/companies -o /dev/null
+          npm --prefix frontend run test:ui

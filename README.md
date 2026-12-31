@@ -42,6 +42,10 @@ Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile
 
 `make test-auth` checks GoTrue and access control. `make test-auth-ui` runs Chrome against a disposable stack with two users. Both work without OAuth credentials; the browser test simulates the provider handoff.
 
+## Delivery
+
+[Production](https://techstack.dlgrv.com/) follows verified `main` commits. [Pull requests and pushes](.github/workflows/verify.yml) run on disposable GitHub-hosted VMs without production credentials. A separate private pipeline builds the exact public `main` revision on isolated Go and Node runners. The host verifies both artifacts, stages the database changes against a restored snapshot and checks the API and site before completing the release. A green application check alone does not confirm deployment.
+
 ## Development
 
 Vite proxies `/api/` to `127.0.0.1:8080`. Migrations alone leave a fresh database empty. `make down` stops PostgreSQL without deleting its data. `make test-db` checks the HTTP API against a separate PostgreSQL instance loaded from the catalog snapshot. See the [backend guide](backend/README.md) for prerequisites, endpoints and tests.
