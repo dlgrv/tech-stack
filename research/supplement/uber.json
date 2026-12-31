@@ -1,0 +1,150 @@
+{
+  "company": "Uber",
+  "sources": [
+    {
+      "url": "https://www.uber.com/us/en/blog/driver-app-ribs-architecture/",
+      "title": "Architecting Uber’s New Driver App in RIBs",
+      "date": "2018-11-09",
+      "uses": [
+        {
+          "product": "Uber Driver",
+          "component": "Карта в приложении Carbon",
+          "platform": null,
+          "tech": [
+            "RIBs"
+          ],
+          "purpose": "Реализовать навигацию и индикаторы повышенного спроса через общую библиотеку поверх картографических фреймворков.",
+          "status": "documented",
+          "evidence": "navigation, surge indicators and others were built using our new RIBs-oriented map library"
+        }
+      ]
+    },
+    {
+      "url": "https://dpe.org/files/sessions/2022/Mobile_Developer_Productivity_at_Scale__Ty_Smith.pdf",
+      "title": "Mobile Developer Productivity at Uber Scale",
+      "date": "2022",
+      "uses": [
+        {
+          "product": null,
+          "component": "Общая платформа мобильных приложений — архитектура",
+          "platform": "Android",
+          "tech": [
+            "Kotlin",
+            "Jetpack Compose",
+            "Kotlin Coroutines"
+          ],
+          "purpose": "Разрабатывать клиентскую логику на Kotlin, описывать интерфейсы в Compose и выполнять асинхронные операции с помощью корутин.",
+          "status": "documented",
+          "evidence": "Kotlin, Compose, Coroutines"
+        },
+        {
+          "product": null,
+          "component": "Общая платформа мобильных приложений — внедрение зависимостей",
+          "platform": "Android",
+          "tech": [
+            "Motif"
+          ],
+          "purpose": "Генерировать код для внедрения зависимостей между компонентами Android-приложений.",
+          "status": "documented",
+          "evidence": "Motif - Code generated DI"
+        },
+        {
+          "product": null,
+          "component": "Общая платформа мобильных приложений — отрисовка интерфейса",
+          "platform": "Android",
+          "tech": [
+            "Base SDUI"
+          ],
+          "purpose": "Отрисовывать на устройстве интерфейс по описанию, полученному от сервера.",
+          "status": "documented",
+          "evidence": "Base SDUI - Server Driven UI Rendering"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/scaling-real-time-traffic/",
+      "title": "Scaling Real-Time Traffic Forecasting with a Graph-Aware Transformer",
+      "date": "2026-05-19",
+      "uses": [
+        {
+          "product": null,
+          "component": "Карты — прогноз времени проезда по сегменту дороги",
+          "platform": null,
+          "tech": [
+            "DeepETT",
+            "Transformer"
+          ],
+          "purpose": "Оценивать время проезда по отдельному сегменту дороги с учётом соседних участков и передавать прогноз маршрутизатору.",
+          "status": "documented",
+          "evidence": "DeepETT uses a transformer architecture that treats each spatiotemporal view as a token"
+        },
+        {
+          "product": null,
+          "component": "DeepETT — свежие данные о трафике",
+          "platform": null,
+          "tech": [
+            "Apache Flink"
+          ],
+          "purpose": "Обновлять дорожные данные каждые несколько минут, чтобы прогнозы учитывали изменения трафика.",
+          "status": "documented",
+          "evidence": "Apache Flink® pipelines deliver real-time data updates every few minutes, enabling dynamic forecasts."
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/next-gen-restaurant-recommendation/",
+      "title": "Next-Gen Restaurant Recommendation with Generative Modeling and Real-Time Features",
+      "date": null,
+      "uses": [
+        {
+          "product": "Uber Eats",
+          "component": "Главная лента — обучение модели рекомендаций",
+          "platform": null,
+          "tech": [
+            "PyTorch"
+          ],
+          "purpose": "Обучать модели рекомендаций заведений на последовательностях действий пользователя после перехода с Keras и TensorFlow.",
+          "status": "documented",
+          "evidence": "We migrated from Keras/TensorFlow™ to PyTorch™ v2"
+        },
+        {
+          "product": "Uber Eats",
+          "component": "Главная лента — подготовка модели к запуску",
+          "platform": null,
+          "tech": [
+            "ONNX",
+            "TensorRT"
+          ],
+          "purpose": "Заранее преобразовывать модель рекомендаций в TensorRT, чтобы не задерживать запуск сервиса и не нагружать видеокарту конвертацией при старте.",
+          "status": "documented",
+          "evidence": "By performing ONNX-to-TensorRT conversion ahead of time"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/ubereats-react-native/",
+      "title": "Powering UberEATS with React Native and Uber Engineering",
+      "date": "2017-03-28",
+      "uses": [
+        {
+          "product": "Uber Eats",
+          "component": "Restaurant Dashboard — первая версия для ресторанов",
+          "platform": "Web",
+          "tech": [
+            "React",
+            "Flux"
+          ],
+          "purpose": "Показывать сотрудникам ресторана входящие заказы и этапы передачи курьеру в одностраничном приложении на планшете.",
+          "status": "historical",
+          "evidence": "Restaurant Dashboard, a React / Flux single-page web application accessed through tablet devices."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Доклад об Android описывает общую платформу Uber. Он не даёт перечня библиотек и языков для отдельных приложений Rider, Driver, Eats и Freight.",
+    "Картографическая библиотека Driver в версии Carbon — надстройка. Из описания нельзя определить конкретный движок отрисовки карт или поставщика тайлов.",
+    "DeepETT прогнозирует время проезда по сегменту до расчёта маршрута. Публикация не указывает СУБД дорожного графа.",
+    "Веб-панель ресторана не является приложением заказчика Uber Eats. Дата публикации о новой модели ленты не указана в доступном тексте."
+  ]
+}

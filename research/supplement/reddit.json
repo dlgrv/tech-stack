@@ -1,0 +1,45 @@
+{
+  "company": "Reddit",
+  "sources": [
+    {
+      "url": "https://newsletter.pragmaticengineer.com/p/building-reddits-ios-and-android",
+      "title": "Building Reddit’s iOS and Android app",
+      "date": "2025-04-23",
+      "uses": [
+        {"product":"Reddit","component":"Интерфейс мобильного приложения","platform":"iOS","tech":["SliceKit","SwiftUI"],"purpose":"Постепенно переводить интерфейс с собственного фреймворка SliceKit на SwiftUI. На момент интервью команда уже начала переход.","status":"documented","evidence":"iOS has started to move from SliceKit to SwiftUI again"}
+      ]
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/google-cloud-powers-part-of-reddit-answers-on-platform-search-experiences-with-generative-ai-302423847.html",
+      "title": "Google Cloud Powers Part of Reddit Answers, On-Platform Search Experiences with Generative AI",
+      "date": "2025-04-09",
+      "uses": [
+        {"product":"Reddit Search","component":"Reddit Answers: подбор обсуждений","platform":"Backend","tech":["Vertex AI Search"],"purpose":"Ускорять поиск подходящих обсуждений для ответа на вопрос пользователя в сочетании с собственными технологиями Reddit.","status":"documented","evidence":"Reddit Answers uses Vertex AI Search to accelerate and refine the discovery of Answers."},
+        {"product":"Reddit Search","component":"Reddit Answers: подготовка сводки","platform":"Backend","tech":["Gemini","Vertex AI"],"purpose":"Составлять сводки по публикациям и обсуждениям Reddit с отсылками к исходным материалам. Gemini обслуживает часть функций Answers.","status":"documented","evidence":"Gemini on Vertex AI is one of a number of features that power"}
+      ]
+    },
+    {
+      "url": "https://archive.haystackconf.com/us2024/talk-4",
+      "title": "Learning to Rank at Reddit : A Project Retro",
+      "date": "2024",
+      "uses": [
+        {"product":"Reddit Search","component":"Индекс комментариев","platform":"Backend","tech":["Apache Solr"],"purpose":"Обеспечивать поиск по комментариям в отдельном кластере Solr, крупнейшем в Reddit на момент доклада.","status":"documented","evidence":"bootstrapping the largest Solr cluster at Reddit for Comments"},
+        {"product":"Reddit Search","component":"Обновление поискового индекса","platform":"Backend","tech":["Scala","Apache Flink"],"purpose":"Обрабатывать поток изменений для индексации в поиске Reddit после переноса серверной части этого конвейера на Scala и Flink.","status":"documented","evidence":"migrating the streaming indexing backend to Scala/Flink"}
+      ]
+    },
+    {
+      "url": "https://archive.haystackconf.com/files/slides/haystackUS24/Turnbull%20Learning%20to%20Rank%20at%20Reddit%20-%20Project%20Retro.pdf",
+      "title": "Learning to Rank @ Reddit",
+      "date": "2024",
+      "uses": [
+        {"product":"Reddit Search","component":"Эксперимент с повторным ранжированием","platform":"Backend","tech":["Solr LTR"],"purpose":"Вычислять признаки внутри Solr и повторно ранжировать лучшие документы из каждого раздела индекса при испытаниях модели поиска.","status":"documented","evidence":"Features Computed internal to Solr"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Интервью подтверждает начало перехода Reddit для iOS на SwiftUI, но не завершение миграции и не реализацию конкретных экранов ленты.",
+    "В 2025 году Gemini и Vertex AI Search обеспечивали часть функций Reddit Answers. Состав моделей после объединения с основным поиском в 2026 году не установлен.",
+    "Доклад 2024 года подтверждает Solr для комментариев и испытания Solr LTR, но не применение Lucidworks Fusion или Solr LTR для всех поисковых запросов в 2026 году.",
+    "Полный текст публикации команды Reddit о веб-компонентах недоступен для проверки. Фреймворк актуального веб-интерфейса остаётся неподтверждённым."
+  ]
+}

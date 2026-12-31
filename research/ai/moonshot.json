@@ -1,0 +1,194 @@
+{
+  "company": "Moonshot AI",
+  "sources": [
+    {
+      "url": "https://www.kimi.com/en/help/new-user-guide/agentic-chat",
+      "title": "How to Use Kimi: Model Selection and Chat Basics",
+      "date": null,
+      "uses": [
+        {
+          "product": "Kimi",
+          "component": "Чат — анализ и визуализация данных",
+          "platform": "Web",
+          "tech": ["IPython", "Python"],
+          "purpose": "Выполнять код Python во встроенном инструменте чата для анализа данных и построения графиков.",
+          "status": "documented",
+          "evidence": "IPython | Run Python code for data analysis and visualization"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/en/blog/mooncake",
+      "title": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi",
+          "component": "Серверный инференс — распределённый кеш внимания",
+          "platform": null,
+          "tech": ["Mooncake"],
+          "purpose": "Разделять обработку входного контекста и генерацию токенов между кластерами и повторно использовать кеш ключей и значений внимания при обработке запросов.",
+          "status": "documented",
+          "evidence": "Mooncake is the serving platform for Kimi, a leading LLM service provided by Moonshot AI."
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/news/kimi-k3-open-source",
+      "title": "Kimi K3 开放日：模型权重、技术报告和关键 Infra 技术同步开放",
+      "date": "2026-07-27",
+      "uses": [
+        {
+          "product": "Kimi K3",
+          "component": "Дообучение агентов — изоляция заданий",
+          "platform": null,
+          "tech": ["AgentENV"],
+          "purpose": "Запускать агентов в изолированных средах, сохранять снимки состояния и создавать из них параллельные ветви выполнения при дообучении модели.",
+          "status": "documented",
+          "evidence": "它为 Kimi K3 的后训练提供高保真、强隔离沙箱"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2607.24653v1",
+      "title": "Kimi K3: Open Frontier Intelligence",
+      "date": "2026-07-27",
+      "uses": [
+        {
+          "product": "Kimi K3",
+          "component": "Предобучение — параллельные вычисления экспертов",
+          "platform": null,
+          "tech": ["MoonEP"],
+          "purpose": "Распределять вычисления наиболее загруженных экспертов между несколькими GPU, чтобы выровнять нагрузку при предобучении модели.",
+          "status": "documented",
+          "evidence": "For 2.8T-parameter MoE pre-training, MoonEP provides perfectly balanced expert execution"
+        },
+        {
+          "product": "Kimi K3",
+          "component": "Предобучение — память стадий вычислительного конвейера",
+          "platform": null,
+          "tech": ["Mooncake Transfer Engine"],
+          "purpose": "Переносить промежуточные активации в память других участников конвейера, чтобы предотвратить нехватку памяти на перегруженных стадиях.",
+          "status": "documented",
+          "evidence": "offload activations to the memory of other PP ranks using the Mooncake Transfer Engine"
+        },
+        {
+          "product": "Kimi K3",
+          "component": "Kimi Delta Attention — блочное вычисление внимания",
+          "platform": null,
+          "tech": ["FlashKDA"],
+          "purpose": "Совмещать вычисления внутри блока токенов с передачей состояния между блоками при обучении и обработке входного контекста модели.",
+          "status": "documented",
+          "evidence": "FlashKDA serves both training and inference prefill"
+        },
+        {
+          "product": "Kimi K3",
+          "component": "Обучение с подкреплением — проверка вычислительных ядер GPU",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "Сверять результаты сгенерированных GPU-ядер с эталонными реализациями и обнулять награду за решения, превысившие порог численной ошибки.",
+          "status": "documented",
+          "evidence": "each kernel provides a PyTorch reference implementation"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2612.35218v1",
+      "title": "AgentENV: Scaling Execution Environments for AI Agents",
+      "date": "2026-12-21",
+      "uses": [
+        {
+          "product": "AgentENV",
+          "component": "Обучение и оценка агентов Kimi K3 и K3.1 — виртуализация",
+          "platform": null,
+          "tech": ["Firecracker"],
+          "purpose": "Изолировать запуски агентов в микровиртуальных машинах и восстанавливать их состояние из снимков с помощью открытой модификации Firecracker.",
+          "status": "documented",
+          "evidence": "our Firecracker-based sandbox deployment at Moonshot AI"
+        },
+        {
+          "product": "AgentENV",
+          "component": "Реализация платформы изолированных сред",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Реализовать основную часть платформы, которая управляет средами выполнения агентов при обучении и оценке Kimi K3 и K3.1.",
+          "status": "documented",
+          "evidence": "AgentENV’s implementation is primarily Rust"
+        },
+        {
+          "product": "AgentENV",
+          "component": "Шлюз и планировщик изолированных сред",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Маршрутизировать запросы к средам агентов и выбирать для их запуска доступные узлы с подходящими ресурсами.",
+          "status": "documented",
+          "evidence": "the gateway and the scheduler written in Go"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/CONTRIBUTING.md",
+      "title": "Contributing to kimi-code",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code CLI",
+          "component": "Реализация терминального клиента",
+          "platform": "CLI",
+          "tech": ["TypeScript"],
+          "purpose": "Реализовать команды клиента и управление интерактивным сеансом агента в терминале.",
+          "status": "documented",
+          "evidence": "TypeScript across the codebase."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/README.md",
+      "title": "Kimi Code CLI",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code CLI",
+          "component": "Интерактивный интерфейс терминала",
+          "platform": "CLI",
+          "tech": ["pi-tui"],
+          "purpose": "Строить терминальный интерфейс агента на основе библиотеки pi-tui с локальными изменениями Moonshot AI.",
+          "status": "documented",
+          "evidence": "Our TUI is built on top of [`pi-tui`]"
+        },
+        {
+          "product": "Kimi Code CLI",
+          "component": "Выполнение команд оболочки",
+          "platform": "Windows",
+          "tech": ["Git Bash"],
+          "purpose": "Запускать команды агента в оболочке из состава Git for Windows.",
+          "status": "documented",
+          "evidence": "Kimi Code CLI uses the bundled Git Bash as its shell environment."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/docs/en/configuration/config-files.md",
+      "title": "Configuration files",
+      "date": "2026-12-30",
+      "uses": [
+        {
+          "product": "Kimi Code CLI",
+          "component": "Локальный индекс сеансов",
+          "platform": "CLI",
+          "tech": ["SQLite", "Node.js"],
+          "purpose": "Индексировать сеансы в SQLite через встроенный модуль Node.js. Если индекс недоступен, клиент читает файлы сеансов напрямую.",
+          "status": "documented",
+          "evidence": "Session indexing uses a single SQLite backend built on Node.js `node:sqlite`"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Репозиторий kimi-code закреплён на стабильном релизе Kimi Code CLI 2.12.0. Архивный Python-клиент kimi-cli не учитывался. Стек терминального клиента не описывает серверы Kimi или другие приложения.",
+    "SQLite хранит производный индекс, а не единственную копию истории. Встроенный модуль Node.js не означает, что для готового исполняемого файла нужно отдельно устанавливать Node.js.",
+    "IPython подтверждён для анализа данных в чате, а PyTorch — для эталонных решений в конкретных задачах обучения K3. Язык серверной части чата и основной фреймворк обучения модели этим не установлены.",
+    "Статья о Mooncake датирована по полю datePublished на сайте Kimi, а не по дате исходной научной работы. Интеграции Mooncake с vLLM и SGLang не доказывают, что Kimi обслуживает запросы через эти движки.",
+    "AgentENV разработана совместно с KVCache.ai. Её компоненты относятся к средам обучения и оценки K3 и K3.1, а не к выполнению пользовательских заданий в чате. Стек предобучения K3 на другие модели не переносился."
+  ]
+}

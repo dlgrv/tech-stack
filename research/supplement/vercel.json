@@ -1,0 +1,54 @@
+{
+  "company": "Vercel",
+  "sources": [
+    {
+      "url": "https://vercel.com/blog/how-vercel-adopted-microfrontends",
+      "title": "How Vercel adopted microfrontends",
+      "date": "2024-10-22",
+      "uses": [
+        {"product":"Vercel","component":"Разделы сайта vercel.com","platform":"Web","tech":["Next.js","Next.js Multi-Zones"],"purpose":"Разделить публичный сайт, документацию и панель управления на независимые приложения по группам маршрутов.","status":"documented","evidence":"we used the Next.js Multi-Zones feature, which supports vertical microfrontends."},
+        {"product":"Vercel","component":"Навигация между разделами vercel.com","platform":"Web","tech":["Speculation Rules API"],"purpose":"Предварительно загружать ресурсы и отрисовывать целевую страницу при переходах между разными микрофронтендами в Chromium.","status":"documented","evidence":"prefetching and prerendering using Chromium’s Speculation Rules."},
+        {"product":"Vercel","component":"Сборка монорепозитория vercel.com","platform":null,"tech":["Turborepo","Vercel Remote Cache"],"purpose":"Повторно использовать результаты задач сборки и ограничивать запуск задач затронутыми изменениями пакетами.","status":"documented","evidence":"Vercel’s monorepo is powered by Turborepo"}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/behind-the-scenes-of-vercels-infrastructure",
+      "title": "Behind the scenes of Vercel's infrastructure: Achieving optimal scalability and performance",
+      "date": "2023-01-27",
+      "uses": [
+        {"product":"Vercel","component":"Хранение метаданных развёртывания","platform":null,"tech":["Amazon S3"],"purpose":"В архитектуре 2023 года сохранять метаданные развёртывания в объектном хранилище после подготовки ресурсов приложения.","status":"historical","evidence":"the deployment metadata is uploaded to static storage¹."},
+        {"product":"Vercel","component":"Очередь сборок","platform":null,"tech":["Amazon SQS"],"purpose":"В описанном в 2023 году процессе ставить развёртывание в очередь на сборку после проверки запроса API.","status":"historical","evidence":"the deployment gets scheduled for building²."}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/cdn-request-collapsing",
+      "title": "Preventing the stampede: Request collapsing in the Vercel CDN",
+      "date": "2025-09-25",
+      "uses": [
+        {"product":"Vercel CDN","component":"Объединение запросов при регенерации страниц","platform":null,"tech":["Distributed locking"],"purpose":"Объединять запросы к одной странице сначала на узле CDN, затем в регионе, чтобы запускать регенерацию не более одного раза одновременно на регион.","status":"documented","evidence":"Request collapsing works through a two-level distributed locking system."}
+      ]
+    },
+    {
+      "url": "https://vercel.com/blog/vercel-functions-are-now-faster-and-powered-by-rust",
+      "title": "Vercel Functions are now faster—and powered by Rust",
+      "date": "2024-05-03",
+      "uses": [
+        {"product":"Vercel Functions","component":"Слой запуска функций Node.js","platform":null,"tech":["Rust"],"purpose":"Подготавливать переменные окружения, запускать процесс Node.js и обрабатывать waitUntil до завершения вызова функции.","status":"documented","evidence":"The following parts of our function \"bridge\" are now optimized with Rust:"}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/src/bin/next.ts",
+      "title": "Next.js — CLI entry point (next.ts)",
+      "date": null,
+      "uses": [
+        {"product":"Next.js","component":"Диспетчер команд next","platform":null,"tech":["TypeScript","Node.js","Commander.js"],"purpose":"Разбирать аргументы командной строки и вызывать обработчики next dev и next build с выбранными параметрами.","status":"documented","evidence":"class NextRootCommand extends Command {"},
+        {"product":"Next.js","component":"Проверка версии Node.js при запуске CLI","platform":null,"tech":["semver"],"purpose":"Проверять, входит ли версия запущенного Node.js в допустимый диапазон, до выполнения команды next.","status":"documented","evidence":"!semver.satisfies("}
+      ]
+    }
+  ],
+  "gaps": [
+    "Сноски ¹ и ² в статье 2023 года указывают на Amazon S3 и Amazon SQS. Это не подтверждает, что в 2026 году CDN читает фрагменты метаданных маршрутов из S3 или что Hive использует ту же очередь.",
+    "Next.js Multi-Zones и Speculation Rules описаны для vercel.com; их применение в веб-клиенте v0 не подтверждено. Сведений о реализации v0 на Android не найдено.",
+    "Исходный код команды next относится к ветке canary Next.js, а не к отдельной утилите Vercel CLI."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "company": "Airbnb",
+  "sources": [
+    {
+      "url": "https://airbnb.tech/opensource/horizoncalendar/",
+      "title": "HorizonCalendar — Open Source",
+      "date": null,
+      "uses": [
+        {
+          "product": "Airbnb Homes",
+          "component": "Календарь доступности жилья",
+          "platform": "iOS",
+          "tech": [
+            "HorizonCalendar"
+          ],
+          "purpose": "Показывать доступные для проживания даты в календаре объявления.",
+          "status": "documented",
+          "evidence": "Stays Availability Calendar"
+        },
+        {
+          "product": "Airbnb Experiences",
+          "component": "Выбор даты при бронировании",
+          "platform": "iOS",
+          "tech": [
+            "HorizonCalendar"
+          ],
+          "purpose": "Дать гостю выбрать дату впечатления при оформлении бронирования.",
+          "status": "documented",
+          "evidence": "Experience Reservation"
+        },
+        {
+          "product": "Airbnb Experiences",
+          "component": "Расписание организатора",
+          "platform": "iOS",
+          "tech": [
+            "HorizonCalendar"
+          ],
+          "purpose": "Отображать календарь, в котором организатор управляет расписанием впечатлений.",
+          "status": "documented",
+          "evidence": "Experience Host Calendar Management"
+        }
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/mobile/introducing-trio-part-iii/",
+      "title": "Introducing Trio | Part III",
+      "date": "2024-04-11",
+      "uses": [
+        {
+          "product": "Airbnb",
+          "component": "Передача данных между экранами Trio",
+          "platform": "Android",
+          "tech": [
+            "Kotlin",
+            "Trio Props"
+          ],
+          "purpose": "Передавать дочерним экранам данные и функции обратного вызова от родительского экрана в типизированном классе данных.",
+          "status": "documented",
+          "evidence": "Props are a collection of Kotlin properties, held in a data class"
+        }
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/mobile/understanding-and-improving-swiftui-performance/",
+      "title": "Understanding and improving SwiftUI performance",
+      "date": "2025-08-11",
+      "uses": [
+        {
+          "product": "Airbnb",
+          "component": "Прокрутка главного экрана поиска",
+          "platform": "iOS",
+          "tech": [
+            "Swift",
+            "@Equatable"
+          ],
+          "purpose": "Генерировать сравнение свойств представлений макросом Swift, чтобы при прокрутке реже перерисовывать неизменившиеся части экрана поиска.",
+          "status": "documented",
+          "evidence": "we reduced scroll hitches by 15% on our main Search screen by adopting @Equatable"
+        },
+        {
+          "product": "Airbnb",
+          "component": "Статический анализ экранов SwiftUI",
+          "platform": "iOS",
+          "tech": [
+            "SwiftLint",
+            "SwiftSyntax"
+          ],
+          "purpose": "Разбирать код представления и измерять его сложность, чтобы выявлять компоненты, которые стоит разделить на более мелкие.",
+          "status": "documented",
+          "evidence": "a custom SwiftLint rule that parses the view body using SwiftSyntax and measures its complexity"
+        }
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/ai-ml/improving-search-ranking-for-maps/",
+      "title": "Improving search ranking for maps",
+      "date": "2026-02-25",
+      "uses": [
+        {
+          "product": "Airbnb",
+          "component": "Поиск на карте — вид меток",
+          "platform": null,
+          "tech": [
+            "Tiered user attention"
+          ],
+          "purpose": "В эксперименте выделять наиболее вероятные бронирования метками с ценой, а остальные объявления показывать уменьшенными метками без цены.",
+          "status": "documented",
+          "evidence": "The listings with the highest booking probabilities are displayed as regular oval pins with price."
+        },
+        {
+          "product": "Airbnb",
+          "component": "Поиск на карте — выбор центра",
+          "platform": null,
+          "tech": [
+            "Discounted user attention"
+          ],
+          "purpose": "В эксперименте выбирать центр карты из нескольких точек так, чтобы объявления с наибольшей вероятностью бронирования оказались ближе к центру экрана.",
+          "status": "documented",
+          "evidence": "the listings with the highest booking probabilities appear closer to the center"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Документация календаря не датирована и не подтверждает использование HorizonCalendar для Services или сохранение реализации после перезапуска Experiences.",
+    "Эксперименты с метками не устанавливают поставщика карт, движок отрисовки или применение алгоритмов в каждом направлении Airbnb.",
+    "Алгоритмы ранжирования Services и Experiences остаются неподтверждёнными. Радиус выезда для Services — понятие модели данных, а не название технологии."
+  ]
+}

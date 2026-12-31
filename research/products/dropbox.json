@@ -1,0 +1,317 @@
+{
+  "company": "Dropbox",
+  "sources": [
+    {
+      "url": "https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine",
+      "title": "Rewriting the heart of our sync engine",
+      "date": "2020-03-09",
+      "uses": [
+        {
+          "product": "Dropbox",
+          "component": "Nucleus",
+          "platform": "Desktop",
+          "tech": ["Rust"],
+          "purpose": "Синхронизировать изменения файлов и папок между компьютером и Dropbox, в том числе при одновременном перемещении каталогов.",
+          "status": "documented",
+          "evidence": "We wrote Nucleus in Rust!"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Nucleus — управляющий поток",
+          "platform": "Desktop",
+          "tech": ["Rust futures"],
+          "purpose": "Планировать множество параллельно выполняемых действий движка синхронизации в одном управляющем потоке.",
+          "status": "documented",
+          "evidence": "uses Rust’s futures library for scheduling many concurrent actions on this single thread"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/mobile/making-camera-uploads-for-android-faster-and-more-reliable",
+      "title": "Making camera uploads for Android faster and more reliable",
+      "date": "2022-03-16",
+      "uses": [
+        {
+          "product": "Dropbox",
+          "component": "Camera uploads",
+          "platform": "Android",
+          "tech": ["Kotlin", "Kotlin Coroutines"],
+          "purpose": "Загружать несколько фото и видео одновременно вместо последовательной отправки по одному файлу.",
+          "status": "documented",
+          "evidence": "Kotlin coroutines made it easy to run uploads concurrently"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Camera uploads — фоновые задания",
+          "platform": "Android",
+          "tech": ["WorkManager"],
+          "purpose": "Планировать фоновую отправку снимков с учётом доступности сети и ограничений Android.",
+          "status": "documented",
+          "evidence": "We use WorkManager to handle these background constraints for us"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Camera uploads",
+          "platform": "iOS",
+          "tech": ["Swift"],
+          "purpose": "Для отдельной реализации автозагрузки на iOS команда выбрала Swift. Статья об Android не подтверждает выпуск версии для iOS.",
+          "status": "documented",
+          "evidence": "Android and iOS implementations would be separate and use platform-native languages (Kotlin and Swift respectively)"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Camera uploads",
+          "platform": "Android",
+          "tech": ["C++"],
+          "purpose": "Автоматически копировать снимки через общую с iOS библиотеку до выпуска отдельной реализации для Android.",
+          "status": "historical",
+          "evidence": "camera uploads was built on a C++ library shared between the Android and iOS"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/frontend/edison-webserver-a-faster-more-powerful-dropbox-on-the-web",
+      "title": "How Edison is helping us build a faster, more powerful Dropbox on the web",
+      "date": "2023-04-11",
+      "uses": [
+        {
+          "product": "Dropbox",
+          "component": "Edison Server",
+          "platform": "Web",
+          "tech": ["Go", "Envoy"],
+          "purpose": "Принимать запросы к веб-интерфейсу через прокси и координировать подготовку страницы.",
+          "status": "documented",
+          "evidence": "written in Go accepts direct web traffic via our Envoy proxy layer"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Edison Server — загрузка данных",
+          "platform": "Web",
+          "tech": ["Courier", "gRPC"],
+          "purpose": "Запрашивать данные у внутренних сервисов, пока продолжается серверная отрисовка страницы.",
+          "status": "documented",
+          "evidence": "performs data fetches via Courier, our gRPC framework"
+        },
+        {
+          "product": "Dropbox",
+          "component": "Edison Client",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Отрисовывать страницу файлового менеджера как одно приложение вместо набора независимых виджетов.",
+          "status": "documented",
+          "evidence": "implements a single React app for the whole page"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/application/dropbox-paper-emojis-and-exformation",
+      "title": "Dropbox Paper: Emojis and Exformation",
+      "date": "2017-11-15",
+      "uses": [
+        {
+          "product": "Dropbox Paper",
+          "component": "Хранение документов",
+          "platform": null,
+          "tech": ["MySQL"],
+          "purpose": "Хранить текст документов Paper с учётом требований к кодировке символов эмодзи.",
+          "status": "documented",
+          "evidence": "Paper uses MySQL for its databases"
+        },
+        {
+          "product": "Dropbox Paper",
+          "component": "Редактор — пользовательские эмодзи",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Выводить пользовательский эмодзи на месте специального символа с атрибутами в тексте документа.",
+          "status": "documented",
+          "evidence": "the React class or component that defines its behavior"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/application/jquery-to-react--how-we-rewrote-the-hellosign-editor",
+      "title": "JQuery to React: How we rewrote the HelloSign Editor",
+      "date": "2020-09-30",
+      "uses": [
+        {
+          "product": "Dropbox Sign",
+          "component": "HelloSign Editor",
+          "platform": "Web",
+          "tech": ["jQuery"],
+          "purpose": "Размещать поля формы на документе в первоначальном редакторе до перехода на React.",
+          "status": "historical",
+          "evidence": "one 12,000 line jQuery file"
+        },
+        {
+          "product": "Dropbox Sign",
+          "component": "HelloSign Editor",
+          "platform": "Web",
+          "tech": ["React", "React Context"],
+          "purpose": "Хранить состояние редактора полей формы в верхнем компоненте и передавать его дочерним компонентам.",
+          "status": "documented",
+          "evidence": "holds everything in local state and then publishes it through React.Context"
+        },
+        {
+          "product": "Dropbox Sign",
+          "component": "HelloSPA",
+          "platform": "Web",
+          "tech": ["React Router"],
+          "purpose": "Переключать страницы в браузере и загружать код интерфейса по частям.",
+          "status": "documented",
+          "evidence": "HelloSPA uses React Router to do its own routing with code splitting"
+        },
+        {
+          "product": "Dropbox Sign",
+          "component": "HelloSign Overlay",
+          "platform": null,
+          "tech": ["PHP", "Cairo"],
+          "purpose": "Собирать итоговый PDF с заполненными полями документа.",
+          "status": "documented",
+          "evidence": "PHP scripts that build the final PDF using Cairo"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/machine-learning/building-dash-rag-multi-step-ai-agents-business-users",
+      "title": "Building Dash: How RAG and AI agents help us meet the needs of businesses",
+      "date": "2025-04-24",
+      "uses": [
+        {
+          "product": "Dropbox Dash",
+          "component": "Ответы на вопросы и резюме документов",
+          "platform": null,
+          "tech": ["RAG"],
+          "purpose": "Подбирать фрагменты рабочих документов и на их основе формировать ответ на вопрос или краткое изложение.",
+          "status": "documented",
+          "evidence": "we turned to RAG, an industry-standard approach for tasks like query responses and summarization"
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Поиск для генерации ответов",
+          "platform": null,
+          "tech": ["Lexical Search", "Embeddings"],
+          "purpose": "Находить документы по словам, затем ранжировать их фрагменты по смысловой близости к запросу.",
+          "status": "documented",
+          "evidence": "We use a lexical-based system, along with smarter rerankers that use embedding features."
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "ИИ-агенты",
+          "platform": null,
+          "tech": ["Domain-Specific Language (DSL)"],
+          "purpose": "Описывать последовательность действий агента на специализированном языке с синтаксисом, похожим на Python.",
+          "status": "documented",
+          "evidence": "The AI agent, however, expresses this logic as statements of code in our Python-like DSL."
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/machine-learning/feature-store-powering-realtime-ai-in-dropbox-dash",
+      "title": "Inside the feature store powering real-time AI in Dropbox Dash",
+      "date": "2025-12-18",
+      "uses": [
+        {
+          "product": "Dropbox Dash",
+          "component": "Хранилище признаков — оркестрация",
+          "platform": null,
+          "tech": ["Feast"],
+          "purpose": "Управлять обработкой признаков и предоставлять единый интерфейс для их получения моделями.",
+          "status": "documented",
+          "evidence": "Feast gave us the orchestration layer and serving APIs"
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Хранилище признаков — пакетная обработка",
+          "platform": null,
+          "tech": ["Apache Spark"],
+          "purpose": "Загружать исходные данные и вычислять признаки для поиска и агентов Dash в облаке.",
+          "status": "documented",
+          "evidence": "Spark jobs handled feature ingestion and computation"
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Хранилище признаков — поиск по ключу",
+          "platform": null,
+          "tech": ["Dynovault"],
+          "purpose": "Быстро извлекать значения признаков для каждого поискового запроса из внутреннего хранилища Dropbox.",
+          "status": "documented",
+          "evidence": "Dynovault handled the instant feature lookups needed for each search query."
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Сервис выдачи признаков",
+          "platform": null,
+          "tech": ["Python", "Feast SDK"],
+          "purpose": "Обслуживать запросы к признакам через SDK Feast до переноса сервиса на Go.",
+          "status": "historical",
+          "evidence": "Our initial feature-serving implementation was built in Python using the Feast SDK."
+        },
+        {
+          "product": "Dropbox Dash",
+          "component": "Сервис выдачи признаков",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Обрабатывать больше одновременных запросов к признакам и сократить задержки разбора JSON.",
+          "status": "documented",
+          "evidence": "we rewrote the feature serving layer in Go"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/infrastructure/inside-the-magic-pocket",
+      "title": "Inside the Magic Pocket",
+      "date": "2016-05-06",
+      "uses": [
+        {
+          "product": null,
+          "component": "Magic Pocket — Block Index",
+          "platform": null,
+          "tech": ["MySQL"],
+          "purpose": "Определять по идентификатору блока файловых данных, в какой логической группе он хранится.",
+          "status": "documented",
+          "evidence": "The Block Index is a giant sharded MySQL cluster"
+        },
+        {
+          "product": null,
+          "component": "Magic Pocket — Replication Table",
+          "platform": null,
+          "tech": ["MySQL"],
+          "purpose": "Сопоставлять логические группы блоков с томами и устройствами, на которых лежат их копии.",
+          "status": "documented",
+          "evidence": "the Replication Table is stored as a MySQL database"
+        }
+      ]
+    },
+    {
+      "url": "https://dropbox.tech/infrastructure/meet-chrono-our-scalable-consistent-metadata-caching-solution",
+      "title": "Meet Chrono, our scalable, consistent, metadata caching solution",
+      "date": "2024-07-25",
+      "uses": [
+        {
+          "product": null,
+          "component": "Chrono — базовое хранилище метаданных",
+          "platform": null,
+          "tech": ["Panda", "MVCC"],
+          "purpose": "Использовать версии записей и временные метки операций для согласованного чтения метаданных.",
+          "status": "documented",
+          "evidence": "Chrono is built on top of Panda, our multi-version concurrency control (MVCC) key-value storage system."
+        },
+        {
+          "product": null,
+          "component": "Chrono — кэш метаданных",
+          "platform": null,
+          "tech": ["Memcache", "Chrono"],
+          "purpose": "Сверять временные метки кэшированных значений с данными Chrono, чтобы не возвращать устаревшие записи.",
+          "status": "documented",
+          "evidence": "using the timestamps stored in Chrono to detect when Memcache entries are stale"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Статья о Camera uploads подробно описывает выпуск для Android. Для iOS указан выбор Swift, но не подтверждены сроки выпуска и библиотеки фоновых задач.",
+    "Сведения о Paper относятся к хранению текста и отображению эмодзи в 2017 году, а о Sign — к редактору HelloSign и сборке PDF в 2020 году. Они не описывают весь современный стек этих продуктов.",
+    "Для Dash подтверждены отдельные этапы поиска, генерации ответов и выдачи признаков, но не единая модель для всех запросов.",
+    "Magic Pocket и Chrono описаны как инфраструктура Dropbox. Нельзя заключить, что каждый продукт использует эти системы или что устройство индексов Magic Pocket осталось неизменным с 2016 года."
+  ]
+}

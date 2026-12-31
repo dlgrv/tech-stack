@@ -1,0 +1,118 @@
+{
+  "company": "Google",
+  "sources": [
+    {
+      "url": "https://workspaceupdates.googleblog.com/2024/09/contextual-smart-replies.html",
+      "title": "Gemini in Gmail will now provide contextual Smart Replies",
+      "date": "2024-09-26",
+      "uses": [
+        {
+          "product": "Gmail",
+          "component": "Контекстные ответы Smart Reply",
+          "platform": null,
+          "tech": ["Gemini"],
+          "purpose": "Предлагать несколько развёрнутых вариантов ответа с учётом всей переписки в цепочке писем.",
+          "status": "documented",
+          "evidence": "a new Gemini in Gmail feature, contextual Smart Replies"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/",
+      "title": "Gmail is entering the Gemini era",
+      "date": "2026-01-08",
+      "uses": [
+        {
+          "product": "Gmail",
+          "component": "AI Overviews — вопросы о почте",
+          "platform": null,
+          "tech": ["Gemini"],
+          "purpose": "Формировать краткий ответ на вопрос пользователя по содержимому писем при запуске функции для подписчиков Google AI Pro и Ultra в США.",
+          "status": "documented",
+          "evidence": "we use Gemini to generate a simple AI Overview with the answer"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/blog/quick-access-in-drive-using-machine-learning-to-save-you-time/",
+      "title": "Quick Access in Drive: Using Machine Learning to Save You Time",
+      "date": "2017-03-10",
+      "uses": [
+        {
+          "product": "Google Drive",
+          "component": "Рекомендации файлов Quick Access",
+          "platform": null,
+          "tech": ["Deep Neural Networks"],
+          "purpose": "Оценивать релевантность файлов для главного экрана по истории действий в Drive, встречам в календаре и другим сигналам.",
+          "status": "documented",
+          "evidence": "Quick Access uses deep neural networks to determine patterns from various signals"
+        }
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system",
+      "title": "Colossus under the hood: a peek into Google’s scalable storage system",
+      "date": "2021-04-20",
+      "uses": [
+        {
+          "product": "Google Drive",
+          "component": "Базовая файловая система",
+          "platform": null,
+          "tech": ["Colossus"],
+          "purpose": "Обеспечивать распределённое хранение данных Drive на общей инфраструктуре Google.",
+          "status": "documented",
+          "evidence": "YouTube, Drive, and Gmail. That foundational storage system is Colossus"
+        },
+        {
+          "product": "Gmail",
+          "component": "Базовая файловая система",
+          "platform": null,
+          "tech": ["Colossus"],
+          "purpose": "Обеспечивать распределённое хранение данных Gmail на общей инфраструктуре Google.",
+          "status": "documented",
+          "evidence": "YouTube, Drive, and Gmail. That foundational storage system is Colossus"
+        },
+        {
+          "product": "YouTube",
+          "component": "Хранилище для узлов выдачи контента",
+          "platform": null,
+          "tech": ["Colossus"],
+          "purpose": "Предоставлять узлам выдачи контента YouTube доступ к общей файловой системе при обработке запросов.",
+          "status": "documented",
+          "evidence": "YouTube serving nodes, and Ads MapReduce nodes—all of which are able to share"
+        }
+      ]
+    },
+    {
+      "url": "https://web.dev/case-studies/better-youtube-web-part1",
+      "title": "Building a better web: A faster YouTube",
+      "date": "2022-10-20",
+      "uses": [
+        {
+          "product": "YouTube",
+          "component": "Загрузка компонентов страницы",
+          "platform": "Web",
+          "tech": ["JavaScript"],
+          "purpose": "По таблице соответствия компонентов и модулей загружать код для первого экрана одним запросом, а остальные модули откладывать.",
+          "status": "documented",
+          "evidence": "the team built a component to JS module map"
+        },
+        {
+          "product": "YouTube",
+          "component": "Загрузка заставки видеоплеера",
+          "platform": "Web",
+          "tech": ["HTML", "fetchpriority", "preload"],
+          "purpose": "Заранее сообщать браузеру адрес изображения для заставки видео и задавать высокий приоритет его загрузки.",
+          "status": "documented",
+          "evidence": "fetchpriority attribute, which we use with <link rel=preload> to prioritize discovering and loading"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Контекстные ответы Smart Reply и ответы на вопросы о почте — отдельные функции Gmail. Использование в них Gemini не устанавливает архитектуру автодополнения Smart Compose.",
+    "Описание Quick Access относится к рекомендациям Drive в 2017 году. Оно не устанавливает модель ранжирования на современном главном экране.",
+    "Colossus подтверждена как общая файловая система, но источник не разграничивает хранение писем, вложений и метаданных и не уточняет роль Spanner для каждого продукта.",
+    "Оптимизации веб-клиента YouTube не подтверждают конкретный фреймворк интерфейса или устройство мобильных приложений."
+  ]
+}

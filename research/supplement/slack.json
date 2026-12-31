@@ -1,0 +1,92 @@
+{
+  "company": "Slack",
+  "sources": [
+    {
+      "url": "https://slack.engineering/typescript-at-slack/",
+      "title": "TypeScript at Slack",
+      "date": "2017-04-11",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Типизация настольного клиента",
+          "platform": "Desktop",
+          "tech": ["TypeScript"],
+          "purpose": "Писать новый код настольного клиента на TypeScript и явно задавать типы там, где компилятор не может вывести их сам.",
+          "status": "documented",
+          "evidence": "we started using it for all new code within days of starting the conversion."
+        },
+        {
+          "product": "Slack",
+          "component": "Сборка настольного клиента",
+          "platform": "Desktop",
+          "tech": ["TypeScript", "Git"],
+          "purpose": "Перед отправкой ветки запускать компилятор TypeScript для проверки кодовой базы и преобразования конструкций вроде async/await в код, совместимый с ES2016.",
+          "status": "documented",
+          "evidence": "Git first runs the whole codebase against TypeScript’s compiler"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/balancing-safety-and-velocity-in-ci-cd-at-slack/",
+      "title": "Balancing Safety and Velocity in CI/CD at Slack",
+      "date": "2022-02-18",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Клиентская часть Webapp",
+          "platform": "Web",
+          "tech": ["TypeScript"],
+          "purpose": "Реализовать клиентскую часть Slack в общем репозитории Webapp, который также содержит код серверного API и очереди задач.",
+          "status": "documented",
+          "evidence": "frontend client written in Typescript."
+        },
+        {
+          "product": "Slack",
+          "component": "Очередь асинхронных задач Webapp",
+          "platform": "Backend",
+          "tech": ["Hack"],
+          "purpose": "Реализовать очередь асинхронных задач в серверной части Webapp.",
+          "status": "documented",
+          "evidence": "asynchronous job queue written in Hacklang"
+        }
+      ]
+    },
+    {
+      "url": "https://slack.engineering/how-slack-rebuilt-notifications/",
+      "title": "How Slack Rebuilt Notifications 📣",
+      "date": "2026-03-19",
+      "uses": [
+        {
+          "product": "Slack",
+          "component": "Настройки уведомлений",
+          "platform": null,
+          "tech": ["React"],
+          "purpose": "Унифицировать интерфейс настроек уведомлений с помощью повторно используемых компонентов. В обновлённом окне изменения сохраняются автоматически.",
+          "status": "documented",
+          "evidence": "we built cross-platform consistency through reusable React components, replacing legacy mobile-specific UI code."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/slackhq/circuit/main/docs/index.md",
+      "title": "⚡️ Circuit",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "Архитектура интерфейса на Kotlin",
+          "platform": null,
+          "tech": ["Circuit", "Kotlin", "Compose Runtime"],
+          "purpose": "Разделять логику экрана и отрисовку: Presenter управляет состоянием через Compose Runtime и передаёт его интерфейсу. Команда подтверждает применение Circuit в рабочей среде Slack.",
+          "status": "documented",
+          "evidence": "Circuit is used in production at Slack"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Документация Circuit не называет конкретный клиент Slack и долю экранов на Compose UI. Пример приложения из репозитория не подтверждает стек клиентов Slack.",
+    "Статья об уведомлениях не уточняет, в каких клиентах работают компоненты React. Она не доказывает использование React Native.",
+    "Данные о типизации и сборке настольного приложения относятся к периоду перехода на TypeScript и не подтверждают нынешнюю конфигурацию сборки."
+  ]
+}

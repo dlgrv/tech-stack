@@ -1,0 +1,101 @@
+{
+  "company": "OpenAI",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/app-server-client/README.md",
+      "title": "codex-app-server-client",
+      "date": "2026-11-20",
+      "uses": [
+        {
+          "product": "Codex",
+          "component": "Codex CLI — запуск App Server",
+          "platform": "CLI",
+          "tech": ["codex-app-server-client", "codex-app-server"],
+          "purpose": "Запускать App Server внутри процесса клиента и управлять его жизненным циклом через общую библиотеку для codex-tui и codex-exec.",
+          "status": "documented",
+          "evidence": "Shared in-process app-server client used by conversational CLI surfaces:"
+        },
+        {
+          "product": "Codex",
+          "component": "Codex CLI — ответы встроенного App Server",
+          "platform": "CLI",
+          "tech": ["JSON-RPC"],
+          "purpose": "Сохранять формат результата JSON-RPC для ответов на типизированные запросы, передавая данные по каналам в памяти без сериализации в JSON.",
+          "status": "documented",
+          "evidence": "Typed requests still receive app-server responses through the JSON-RPC result envelope internally."
+        }
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+      "title": "Add UI to your MCP server",
+      "date": null,
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Виджеты MCP Apps — отображение",
+          "platform": null,
+          "tech": ["MCP Apps", "iframe"],
+          "purpose": "Показывать рядом с перепиской интерактивные компоненты, которые MCP-сервер возвращает для отдельных инструментов.",
+          "status": "documented",
+          "evidence": "Components run inside an iframe in ChatGPT"
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Виджеты MCP Apps — обмен сообщениями",
+          "platform": null,
+          "tech": ["JSON-RPC", "postMessage"],
+          "purpose": "Передавать между виджетом и ChatGPT уведомления, вызовы инструментов и контекст для модели.",
+          "status": "documented",
+          "evidence": "communicate with the host through the MCP Apps bridge (JSON-RPC over postMessage"
+        }
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "title": "Data analysis with ChatGPT",
+      "date": null,
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Анализ данных — выполнение кода",
+          "platform": null,
+          "tech": ["Python", "Jupyter"],
+          "purpose": "Выполнять расчёты и преобразования загруженных данных в блокноте, сохраняющем состояние между операциями.",
+          "status": "documented",
+          "evidence": "ChatGPT writes and runs Python code in a stateful Jupyter notebook environment."
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Анализ данных — интерактивные таблицы",
+          "platform": null,
+          "tech": ["pandas"],
+          "purpose": "Показывать результаты анализа из объектов DataFrame в виде интерактивных таблиц.",
+          "status": "documented",
+          "evidence": "display pandas DataFrames as interactive tables"
+        }
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/20001153-using-chatgpt-in-carplay",
+      "title": "Using ChatGPT in CarPlay",
+      "date": null,
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Голосовые диалоги на экране автомобиля",
+          "platform": "iOS",
+          "tech": ["Apple CarPlay"],
+          "purpose": "Начинать голосовой диалог или продолжать недавнюю беседу с экрана автомобиля на поддерживаемых iPhone с iOS 26.4 и новее.",
+          "status": "documented",
+          "evidence": "ChatGPT is available in Apple CarPlay on supported iPhone models running iOS 26.4 or later."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В Codex CLI версии 0.171.0 подтверждён встроенный App Server для TUI и exec. Формат ответа JSON-RPC не означает, что эти клиенты передают JSONL через стандартные потоки.",
+    "Компоненты MCP Apps работают в iframe. Из этого не следует, что ChatGPT отображает обычные ответы в iframe или использует какой-либо конкретный фреймворк для всего интерфейса.",
+    "Интеграция с CarPlay не устанавливает язык разработки клиента iOS. Языки мобильных приложений и стек интерфейса настольного ChatGPT не подтверждены."
+  ]
+}

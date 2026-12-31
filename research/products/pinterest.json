@@ -1,0 +1,297 @@
+{
+  "company": "Pinterest",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2404.16260v1",
+      "title": "OmniSearchSage: Multi-Task Multi-Entity Embeddings for Pinterest Search",
+      "date": "2024-04-25",
+      "uses": [
+        {
+          "product": "Pinterest Search",
+          "component": "OmniSearchSage",
+          "platform": null,
+          "tech": ["HNSW"],
+          "purpose": "Находить пины и товары, векторы которых близки к вектору поискового запроса.",
+          "status": "documented",
+          "evidence": "power the retrieval of pins and products using HNSW"
+        },
+        {
+          "product": "Pinterest Search",
+          "component": "Scorpion Model Server",
+          "platform": null,
+          "tech": ["C++", "Scorpion Model Server"],
+          "purpose": "Вычислять вектор запроса на графических процессорах в момент поиска.",
+          "status": "documented",
+          "evidence": "our in-house C++-based machine learning model server, the Scorpion Model Server (SMS)"
+        },
+        {
+          "product": "Pinterest Search",
+          "component": "Подготовка индекса",
+          "platform": null,
+          "tech": ["OmniSearchSage"],
+          "purpose": "Заранее вычислять векторы пинов и товаров раз в сутки, чтобы не пересчитывать их при каждом запросе.",
+          "status": "documented",
+          "evidence": "pin and product embeddings are derived offline on a daily basis through batch inference"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2410.17152v1",
+      "title": "Improving Pinterest Search Relevance Using Large Language Models",
+      "date": "2024-10-22",
+      "uses": [
+        {
+          "product": "Pinterest Search",
+          "component": "Обучение модели релевантности",
+          "platform": null,
+          "tech": ["Knowledge Distillation", "Large Language Models"],
+          "purpose": "Передавать оценки большой языковой модели компактной модели, которая обрабатывает запросы пользователей.",
+          "status": "documented",
+          "evidence": "The online-served student model is trained via distillation from the LLM-based relevance teacher model."
+        },
+        {
+          "product": "Pinterest Search",
+          "component": "Оценка релевантности",
+          "platform": null,
+          "tech": ["Feedforward Neural Networks"],
+          "purpose": "Оценивать соответствие пина запросу по векторам запроса и пина, числовым и категориальным признакам.",
+          "status": "documented",
+          "evidence": "The student model is based on a feed-forward neural network"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2506.02267v1",
+      "title": "TransAct V2: Lifelong User Action Sequence Modeling on Pinterest Recommendation",
+      "date": "2025-06-02",
+      "uses": [
+        {
+          "product": "Pinterest Homefeed",
+          "component": "Ранжирование ленты",
+          "platform": null,
+          "tech": ["TransAct V2"],
+          "purpose": "Учитывать длинную историю действий пользователя при оценке вероятности клика по пину в главной ленте.",
+          "status": "documented",
+          "evidence": "TransAct V2 is now serving production traffic on Pinterest’s Homefeed"
+        },
+        {
+          "product": "Pinterest Homefeed",
+          "component": "TransAct V2",
+          "platform": null,
+          "tech": ["Triton"],
+          "purpose": "Искать ближайшие векторы в истории пользователя без копирования всей последовательности для каждого кандидата.",
+          "status": "documented",
+          "evidence": "we developed a custom Triton kernel to conduct an NN search"
+        },
+        {
+          "product": "Pinterest Homefeed",
+          "component": "TransAct V2",
+          "platform": null,
+          "tech": ["NVIDIA A10G"],
+          "purpose": "Выполнять расчёты трансформера на графических процессорах при ранжировании пинов.",
+          "status": "documented",
+          "evidence": "Our inference server utilizes Nvidia A10G GPUs"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2508.05700v1",
+      "title": "Multi-Faceted Large Embedding Tables for Pinterest Ads Ranking",
+      "date": "2025-08-07",
+      "uses": [
+        {
+          "product": "Pinterest Ads",
+          "component": "Предобучение для ранжирования",
+          "platform": null,
+          "tech": ["Contrastive Learning"],
+          "purpose": "Обучать векторные представления пинов по взаимодействиям пользователей с контентом перед настройкой рекламной модели.",
+          "status": "documented",
+          "evidence": "User-Pin Contrastive Learning We first adopt the contrastive learning pretraining method"
+        },
+        {
+          "product": "Pinterest Ads",
+          "component": "Таблицы признаков",
+          "platform": null,
+          "tech": ["Knowledge Graph Embeddings"],
+          "purpose": "Дополнять признаки рекламной модели векторами из графа связей между сущностями.",
+          "status": "documented",
+          "evidence": "we further introduced pretrained large-scale Knowledge Graph Embedding (KGE) tables"
+        },
+        {
+          "product": "Pinterest Ads",
+          "component": "Вычисление рекламных оценок",
+          "platform": null,
+          "tech": ["CPU-GPU Hybrid Serving"],
+          "purpose": "Извлекать векторы из больших таблиц на CPU параллельно другим операциям, а прогноз рассчитывать на GPU.",
+          "status": "documented",
+          "evidence": "CPU-based embedding fetching and GPU inference"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/1908.01707v1",
+      "title": "Learning a Unified Embedding for Visual Search at Pinterest",
+      "date": "2019-08-05",
+      "uses": [
+        {
+          "product": "Pinterest Lens",
+          "component": "Визуальные рекомендации",
+          "platform": null,
+          "tech": ["Image Embeddings"],
+          "purpose": "Рекомендовать похожие пины по фотографии с камеры, сопоставляя её с изображениями из каталога.",
+          "status": "documented",
+          "evidence": "Lens aims to recommend visually relevant Pins based on the photos our users take"
+        },
+        {
+          "product": "Pinterest Flashlight",
+          "component": "Визуальные рекомендации",
+          "platform": null,
+          "tech": ["Image Embeddings"],
+          "purpose": "Подбирать тематически близкие пины по исходному изображению из Pinterest или с другого сайта.",
+          "status": "documented",
+          "evidence": "recommends relevant Pins inspired by the input images for the users to browse"
+        },
+        {
+          "product": "Pinterest Visual Search",
+          "component": "Обучение единой модели изображений",
+          "platform": null,
+          "tech": ["PyTorch", "DistributedDataParallel"],
+          "purpose": "Распределять обучение модели, создающей общее векторное представление для Flashlight, Lens и Shop the Look.",
+          "status": "documented",
+          "evidence": "We use the DistributedDataParallel implementation provided by the PyTorch framework for distributed training."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2006.10866",
+      "title": "Shop The Look: Building a Large Scale Visual Shopping System at Pinterest",
+      "date": "2020-06-18",
+      "uses": [
+        {
+          "product": "Pinterest Shop the Look",
+          "component": "Обнаружение товаров",
+          "platform": null,
+          "tech": ["ResNeXt101", "Faster R-CNN", "Feature Pyramid Networks"],
+          "purpose": "Определять границы и категории предметов разных размеров на фотографии перед подбором товаров.",
+          "status": "documented",
+          "evidence": "to train the ResNeXt101-FasterRCNN-FPN models."
+        },
+        {
+          "product": "Pinterest Shop the Look",
+          "component": "Поиск похожих товаров",
+          "platform": null,
+          "tech": ["FLANN"],
+          "purpose": "Находить кандидатов в древовидном индексе на первом этапе развития сервиса, до перехода к другим схемам индексации.",
+          "status": "historical",
+          "evidence": "from a tree index using Fast Library for Approximate Nearest Neighbors (FLANN)"
+        },
+        {
+          "product": "Pinterest Shop the Look",
+          "component": "Поиск похожих товаров",
+          "platform": null,
+          "tech": ["Locality-Sensitive Hashing"],
+          "purpose": "Преобразовывать векторы изображений в ключи обратного индекса для быстрого подбора похожих товаров.",
+          "status": "documented",
+          "evidence": "we use a LSH-based method to generate a set of tokens"
+        }
+      ]
+    },
+    {
+      "url": "https://opensource.pinterest.com/",
+      "title": "Open Source | Pinterest Open Source",
+      "date": null,
+      "uses": [
+        {
+          "product": "Pinterest",
+          "component": "Изображения",
+          "platform": "iOS",
+          "tech": ["PINRemoteImage"],
+          "purpose": "Загружать, обрабатывать и кэшировать изображения в приложении Pinterest.",
+          "status": "documented",
+          "evidence": "image downloading, caching and processing library which powers the Pinterest iOS app."
+        },
+        {
+          "product": null,
+          "component": "Развёртывание сервисов",
+          "platform": null,
+          "tech": ["Teletraan"],
+          "purpose": "Развёртывать внутренние сервисы Pinterest на большом числе серверов.",
+          "status": "documented",
+          "evidence": "Teletraan is Pinterest's deploy system."
+        },
+        {
+          "product": null,
+          "component": "Сбор журналов",
+          "platform": null,
+          "tech": ["Singer", "Apache Kafka"],
+          "purpose": "Передавать журналы приложений в Kafka с помощью агента Singer.",
+          "status": "documented",
+          "evidence": "Singer is a high performance logging agent for uploading logs to Kafka"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pinterest/xchammer/blob/master/Docs/PinterestFocusedXcodeProjects.md",
+      "title": "Pinterest iOS Development Xcode project usage",
+      "date": null,
+      "uses": [
+        {
+          "product": "Pinterest",
+          "component": "Локальная сборка",
+          "platform": "iOS",
+          "tech": ["Bazel", "Clang"],
+          "purpose": "Ускорять сборку iOS-приложения за счёт кэширования и параллельных запусков компилятора.",
+          "status": "documented",
+          "evidence": "We use Bazel locally to maximize caching and paralleism of clang invocations."
+        }
+      ]
+    },
+    {
+      "url": "https://android-developers.googleblog.com/2017/05/android-announces-support-for-kotlin.html",
+      "title": "Android Announces Support for Kotlin",
+      "date": "2017-05-17",
+      "uses": [
+        {
+          "product": "Pinterest",
+          "component": "Клиентское приложение",
+          "platform": "Android",
+          "tech": ["Kotlin"],
+          "purpose": "Писать код Android-приложения, выпускаемого для пользователей Pinterest.",
+          "status": "documented",
+          "evidence": "Expedia, Flipboard, Pinterest, Square, and others — for their production apps."
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pinterest/gestalt",
+      "title": "Gestalt",
+      "date": null,
+      "uses": [
+        {
+          "product": "Pinterest",
+          "component": "Дизайн-система Gestalt",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Предоставлять командам Pinterest общую библиотеку веб-компонентов с едиными правилами оформления.",
+          "status": "documented",
+          "evidence": "Gestalt is Pinterest’s design system. Our system includes a React component library"
+        },
+        {
+          "product": "Pinterest",
+          "component": "Пакет компонентов Gestalt",
+          "platform": "Web",
+          "tech": ["ES Modules", "CSS"],
+          "purpose": "Поставлять компоненты отдельными модулями JavaScript, а стили — одним заранее собранным файлом.",
+          "status": "documented",
+          "evidence": "Gestalt exports each component as ES6 modules and a single, precompiled CSS file"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации описывают модели на момент внедрения. Они не подтверждают, что все версии до сих пор обслуживают трафик, и не раскрывают полный стек поисковых и рекламных сервисов.",
+    "Для Android официальный блог команды Android подтверждает применение Kotlin в 2017 году, но не долю кода на нём сегодня. Для iOS подтверждены загрузка изображений и инструменты сборки, а не весь стек клиента.",
+    "Публичный репозиторий Gestalt помечен как неподдерживаемый с ноября 2025 года. Судьба внутренней библиотеки и стек конкретных веб-страниц не установлены.",
+    "Описание Teletraan и Singer относится к общей инфраструктуре и не доказывает их использование в каждом продукте."
+  ]
+}

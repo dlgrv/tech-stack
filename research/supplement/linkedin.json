@@ -1,0 +1,119 @@
+{
+  "company": "LinkedIn",
+  "sources": [
+    {
+      "url": "https://www.linkedin.com/blog/engineering/analytics/building-view-agnostic-analytics-for-modern-ios-ui-systems",
+      "title": "Building View-Agnostic Analytics for Modern iOS UI Systems",
+      "date": "2026-11-12",
+      "uses": [
+        {
+          "product": "LinkedIn",
+          "component": "Аналитика показов интерфейса",
+          "platform": "iOS",
+          "tech": [
+            "UIKit",
+            "MeasurableNode"
+          ],
+          "purpose": "Связывать обычные представления UIKit и виртуальные элементы разметки в одной иерархии, чтобы при учёте показов сохранять контекст карточек и разделов экрана.",
+          "status": "documented",
+          "evidence": "the same analytics APIs, since both satisfy MeasurableNode."
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/search/reimagining-linkedins-search-stack",
+      "title": "Reimagining LinkedIn’s search tech stack",
+      "date": "2026-01-21",
+      "uses": [
+        {
+          "product": "LinkedIn Jobs",
+          "component": "AI Job Search: индекс вакансий",
+          "platform": "Backend",
+          "tech": [
+            "GPU",
+            "k-Nearest Neighbors"
+          ],
+          "purpose": "Заранее вычислять векторы вакансий и при каждом запросе полным перебором индекса на GPU выбирать ближайшие вакансии по скалярному произведению.",
+          "status": "documented",
+          "evidence": "In production, we precompute and store all job embeddings in GPU-backed indexes."
+        },
+        {
+          "product": "LinkedIn Search",
+          "component": "Поиск людей: пояснения к результатам",
+          "platform": "Backend",
+          "tech": [
+            "Venice"
+          ],
+          "purpose": "Хранить векторы фраз из разделов профиля, чтобы при поиске людей выбирать и показывать фрагменты, объясняющие совпадение с запросом.",
+          "status": "documented",
+          "evidence": "encode them into embeddings in a Venice key-value store"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/ai/semantic-search-for-ai-agents-at-scale-retrieval-and-ranking-for-linkedins-hiring-assistant",
+      "title": "Semantic Search for AI Agents at Scale: Retrieval and Ranking for LinkedIn’s Hiring Assistant",
+      "date": "2026-06-11",
+      "uses": [
+        {
+          "product": "LinkedIn Hiring Assistant",
+          "component": "MUSE: поиск кандидатов",
+          "platform": "Backend",
+          "tech": [
+            "IVFPQ",
+            "Galene"
+          ],
+          "purpose": "Искать кандидатов по 2048-мерным векторам профилей в приближённом векторном индексе, совмещённом с фильтрацией по атрибутам и инвертированным индексом Galene.",
+          "status": "documented",
+          "evidence": "IVFPQ ANN search index (integrated with ABM + inverted index in Galene)"
+        },
+        {
+          "product": "LinkedIn Hiring Assistant",
+          "component": "MUSE: данные для ранжирования",
+          "platform": "Backend",
+          "tech": [
+            "Venice"
+          ],
+          "purpose": "Хранить полные 4096-мерные векторы профилей для модели, которая ранжирует найденных кандидатов.",
+          "status": "documented",
+          "evidence": "the full 4096-dimensional embeddings pushed to a key-value store (Venice) for the ranking model."
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/infrastructure/fishdb-a-generic-retrieval-engine-for-scaling-linkedins-feed",
+      "title": "FishDB: a generic retrieval engine for scaling LinkedIn’s feed",
+      "date": "2025-11-17",
+      "uses": [
+        {
+          "product": "LinkedIn Feed",
+          "component": "Распределение данных ленты",
+          "platform": "Backend",
+          "tech": [
+            "FishDB"
+          ],
+          "purpose": "Распределять записи ленты между разделами индекса по идентификатору участника, совершившего действие, и собирать лучшие результаты из разделов.",
+          "status": "documented",
+          "evidence": "for the feed use case, we use actor ID as the partitioning key"
+        },
+        {
+          "product": "LinkedIn Feed",
+          "component": "Инвертированный индекс FishDB",
+          "platform": "Backend",
+          "tech": [
+            "Rust",
+            "DashMap"
+          ],
+          "purpose": "Хранить в памяти соответствия между терминами и списками идентификаторов документов, позволяя одновременно читать и обновлять индекс.",
+          "status": "documented",
+          "evidence": "We use Rust’s dashmap library to provide a resizable segmented hashmap"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В статье про iOS раскрыт механизм измерения показов, а не полный стек отрисовки приложения. Упоминание SwiftUI как примера не подтверждает его внедрение.",
+    "Индекс FishDB в описанном сценарии охватывает последние 30 дней активности. Он не определяет основное хранилище публикаций или архитектуру всех источников ленты.",
+    "В поиске людей Venice хранит векторы фраз для пояснений, а в Hiring Assistant — векторы профилей для ранжирования. Эти применения не подтверждают хранение в Venice самих профилей."
+  ]
+}

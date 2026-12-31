@@ -1,0 +1,116 @@
+{
+  "company": "Cloudflare",
+  "sources": [
+    {
+      "url": "https://blog.cloudflare.com/moderizing-cloudflare-pages-builds-toolbox/",
+      "title": "Modernizing the toolbox for Cloudflare Pages builds",
+      "date": "2023-05-17",
+      "uses": [
+        {
+          "product": "Cloudflare Pages",
+          "component": "Сборка сайта — этапы задания",
+          "platform": "Backend",
+          "tech": [
+            "Kubernetes"
+          ],
+          "purpose": "Последовательно запускать три контейнера для клонирования репозитория, сборки проекта и выгрузки файлов. Контейнеры обмениваются файлами через общий том.",
+          "status": "documented",
+          "evidence": "We make use of Kubernetes' init containers feature"
+        },
+        {
+          "product": "Cloudflare Pages",
+          "component": "Сборка сайта — журналы",
+          "platform": "Backend",
+          "tech": [
+            "Cloudflare Workers",
+            "Cloudflare Durable Objects"
+          ],
+          "purpose": "Направлять записи общего сборщика журналов по метке сборки в соответствующий экземпляр Durable Object для показа в панели управления.",
+          "status": "documented",
+          "evidence": "delegating to the relevant build's Durable Object instance"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.cloudflare.com/pages/configuration/build-image/",
+      "title": "Build image",
+      "date": "2026-11-28",
+      "uses": [
+        {
+          "product": "Cloudflare Pages",
+          "component": "Сборка сайта — среда выполнения",
+          "platform": "Backend",
+          "tech": [
+            "gVisor"
+          ],
+          "purpose": "Запускать команды сборки проекта в контейнере на инфраструктуре Pages.",
+          "status": "documented",
+          "evidence": "Cloudflare Pages builds are run in a gVisor"
+        },
+        {
+          "product": "Cloudflare Pages",
+          "component": "Сборка сайта — версия Node.js",
+          "platform": "Backend",
+          "tech": [
+            "Node.js"
+          ],
+          "purpose": "Закреплять версию Node.js для конкретного проекта через NODE_VERSION, .node-version или .nvmrc вместо версии из образа по умолчанию.",
+          "status": "documented",
+          "evidence": "to pin Node.js 20.19.0, set a NODE_VERSION environment variable"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.cloudflare.com/d1/best-practices/read-replication/",
+      "title": "Global read replication",
+      "date": "2026-12-08",
+      "uses": [
+        {
+          "product": "Cloudflare D1",
+          "component": "Чтение с реплик",
+          "platform": "Backend",
+          "tech": [
+            "D1 Sessions API"
+          ],
+          "purpose": "При включённой репликации читать с реплик с сохранением последовательной согласованности в сеансе. Без Sessions API все запросы обслуживает основная база.",
+          "status": "documented",
+          "evidence": "To use read replication, you must use the D1 Sessions API"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/r2-local-uploads/",
+      "title": "Improve global upload performance with R2 Local Uploads",
+      "date": "2026-02-03",
+      "uses": [
+        {
+          "product": "Cloudflare R2",
+          "component": "Local Uploads — очередь репликации",
+          "platform": "Backend",
+          "tech": [
+            "Cloudflare Queues"
+          ],
+          "purpose": "Распределять задания фонового копирования объекта между очередями региона назначения и регулировать скорость обработки.",
+          "status": "documented",
+          "evidence": "R2 shards replication tasks across multiple queues per storage region."
+        },
+        {
+          "product": "Cloudflare R2",
+          "component": "Local Uploads — перенос данных",
+          "platform": "Backend",
+          "tech": [
+            "Cloudflare Workers"
+          ],
+          "purpose": "После локальной загрузки копировать сами данные в регион бакета по заданию службы опроса очередей, затем обновлять метаданные объекта.",
+          "status": "documented",
+          "evidence": "The worker reads object data from the source location, writes it to the destination"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Схема из трёх контейнеров и маршрутизация журналов описаны при обновлении Pages в 2023 году. Документация образа подтверждает gVisor, но не всю внутреннюю схему версии v3.",
+    "Репликация чтения в D1 включается отдельно для каждой базы. Использование Sessions API само по себе не означает, что реплики включены.",
+    "Перенос объектов между регионами описан для открытой бета-версии Local Uploads, а не для всех загрузок R2. Движок хранения содержимого объектов не назван."
+  ]
+}

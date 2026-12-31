@@ -1,0 +1,151 @@
+{
+  "company": "Shopify",
+  "sources": [
+    {
+      "url": "https://shopify.engineering/shop-app-migration",
+      "title": "Migrating Shop app from React Native to native",
+      "date": "2026-09-10",
+      "uses": [
+        {"product":"Shop","component":"Мобильный клиент","platform":"iOS","tech":["Swift","SwiftUI"],"purpose":"Реализовать экраны и переходы покупательского приложения в нативном клиенте iOS.","status":"documented","evidence":"a native iOS app built with SwiftUI"},
+        {"product":"Shop","component":"Мобильный клиент","platform":"Android","tech":["Kotlin","Jetpack Compose"],"purpose":"Реализовать нативный интерфейс покупательского приложения для Android.","status":"documented","evidence":"React Native engineers become productive in SwiftUI and Jetpack Compose"},
+        {"product":"Shop","component":"Мобильный клиент","platform":"iOS, Android","tech":["React Native"],"purpose":"Поддерживать общую реализацию экранов для двух платформ до перехода на отдельные нативные приложения.","status":"historical","evidence":"We migrated the Shop app from React Native to Swift and Kotlin."},
+        {"product":"Shop","component":"Проверка переноса экранов","platform":"iOS, Android","tech":["Tardis"],"purpose":"Сопоставлять снимки экранов и события аналитики старого и нового клиентов в контрольных точках.","status":"documented","evidence":"a Tardis feature that captured screenshots and event windows"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/horizontally-scaling-the-rails-backend-of-shop-app-with-vitess",
+      "title": "Horizontally scaling the Rails backend of Shop app with Vitess",
+      "date": "2024-01-17",
+      "uses": [
+        {"product":"Shop","component":"Серверное приложение","platform":null,"tech":["Ruby","Ruby on Rails","MySQL"],"purpose":"Обрабатывать запросы Shop в приложении Rails с основной базой данных MySQL.","status":"documented","evidence":"We wrote the backend in Ruby on Rails, and used a MySQL database"},
+        {"product":"Shop","component":"Хранилище пользовательских данных","platform":null,"tech":["Vitess","MySQL"],"purpose":"Распределять записи по шардам по user_id, оставляя общие данные в отдельном нешардированном пространстве.","status":"documented","evidence":"user_id was chosen as the sharding key"},
+        {"product":"Shop","component":"Перенос таблиц","platform":null,"tech":["GhostFerry"],"purpose":"Перенести часть таблиц в отдельную базу при разделении основного хранилища.","status":"documented","evidence":"used GhostFerry to move a few tables onto a new database"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/shopify-app-rebuild",
+      "title": "How we rebuilt the Shopify app in 12 weeks",
+      "date": "2026-11-10",
+      "uses": [
+        {"product":"Shopify Mobile","component":"Экраны приложения продавца","platform":"iOS","tech":["Swift"],"purpose":"Реализовать нативную версию приложения продавца с той же структурой состояния экранов, что и на Android.","status":"documented","evidence":"An iOS ViewModel for the orders screen looks like the Android ViewModel"},
+        {"product":"Shopify Mobile","component":"Экраны приложения продавца","platform":"Android","tech":["Kotlin"],"purpose":"Реализовать нативную версию приложения продавца с теми же действиями на экранах, что и на iOS.","status":"documented","evidence":"the Android ViewModel, whether you’re reading the Swift or Kotlin version"},
+        {"product":"Shopify Mobile","component":"Мобильный клиент продавца","platform":"iOS, Android","tech":["React Native"],"purpose":"Реализовывать экраны продавца в едином клиенте до перехода на нативные версии.","status":"historical","evidence":"rebuilt the Shopify app from React Native to Swift and Kotlin"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/react-native-new-architecture",
+      "title": "Migrating to React Native's New Architecture",
+      "date": "2025-09-05",
+      "uses": [
+        {"product":"Shopify POS","component":"Кассовый клиент","platform":"iOS, Android","tech":["React Native"],"purpose":"Запускать кассовое приложение на новой архитектуре React Native после поэтапного развёртывания на обеих платформах.","status":"documented","evidence":"Shopify Point of Sale (POS) to React Native's New Architecture"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/implementing-android-pos-receipt-printing",
+      "title": "Implementing Android POS Receipt Printing on Shopify",
+      "date": "2019-06-05",
+      "uses": [
+        {"product":"Shopify POS","component":"Подготовка чеков к печати","platform":"Android","tech":["SQLite","GraphQL"],"purpose":"Асинхронно получать данные для чека из локальной базы или через удалённый API.","status":"documented","evidence":"from either the local SQLite database or our GraphQL API"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/remixing-admin",
+      "title": "Remixing Shopify's Admin: How We Made It 30% Faster and AI-Ready",
+      "date": "2025-06-30",
+      "uses": [
+        {"product":"Admin","component":"Сборка маршрутов","platform":"Web","tech":["Vite"],"purpose":"Автоматически находить манифесты маршрутов при разработке и сборке одностраничной панели.","status":"documented","evidence":"Get automatically globbed by Vite during build and development"},
+        {"product":"Admin","component":"Загрузка страниц","platform":"Web","tech":["Remix"],"purpose":"Запрашивать данные маршрута параллельно с загрузкой кода его компонентов, а не после неё.","status":"documented","evidence":"With Remix loaders, we flipped the script"},
+        {"product":"Admin","component":"Предзагрузка данных","platform":"Web","tech":["Apollo Client"],"purpose":"В периоды простоя браузера заранее заполнять кеш данными для вероятных следующих переходов.","status":"documented","evidence":"Execute those loaders to warm the Apollo cache"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/rust",
+      "title": "Making the internet faster: Shopify’s 90-day Storefront Renderer rewrite in Rust",
+      "date": "2026-12-08",
+      "uses": [
+        {"product":"Storefront","component":"Storefront Renderer","platform":"Web","tech":["Rust","Liquid"],"purpose":"Рендерить страницы тем Liquid на сервере, читая объекты магазина в той же среде исполнения, что и шаблон.","status":"documented","evidence":"In the Rust renderer, the same reads are unified within one runtime."},
+        {"product":"Storefront","component":"Storefront Renderer","platform":"Web","tech":["Ruby"],"purpose":"Обслуживать страницы витрин прежним рендерером до переноса обработки запросов на Rust.","status":"historical","evidence":"going all-in on Rust was the safest move"},
+        {"product":"Storefront","component":"Развёртывание Storefront Renderer","platform":null,"tech":["Kubernetes","Rust"],"purpose":"Обслуживать множество запросов одним многопоточным процессом рендерера в каждом поде.","status":"documented","evidence":"Our Rust renderer is one multi-threaded process per Kubernetes pod serving many requests at once"},
+        {"product":"Storefront","component":"Storefront API","platform":null,"tech":["GraphQL"],"purpose":"Обслуживать запросы к API витрин из той же кодовой базы, которая рендерит темы.","status":"documented","evidence":"including the GraphQL Storefront API"},
+        {"product":"Storefront","component":"Проверка совместимости рендереров","platform":null,"tech":["Prism"],"purpose":"Разбирать синтаксические деревья интеграционных тестов Ruby для переноса проверок в общий формат.","status":"documented","evidence":"We parsed the syntax tree of every test with Prism"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/scaling-inventory-reservations",
+      "title": "We replaced Redis with MySQL for inventory reservations—and it scaled",
+      "date": "2026-05-12",
+      "uses": [
+        {"product":"Checkout","component":"Резервирование остатков","platform":null,"tech":["MySQL","InnoDB"],"purpose":"Резервировать единицы товара на время оплаты, пропуская уже заблокированные строки с помощью SKIP LOCKED.","status":"documented","evidence":"MySQL skips them and returns other available rows"},
+        {"product":"Checkout","component":"Резервирование остатков","platform":null,"tech":["Redis"],"purpose":"Вести основной счётчик доступного количества товара до переноса резервов в базу учёта остатков.","status":"historical","evidence":"The previous system stored reservations in Redis."}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/upgrading-checkout-blocks-app-to-polaris-web-components",
+      "title": "Upgrading Checkout Blocks app to Polaris web components",
+      "date": "2026-07-16",
+      "uses": [
+        {"product":"Checkout Blocks","component":"Пять расширений интерфейса Checkout","platform":"Web","tech":["Preact","Polaris Web Components"],"purpose":"Отрисовывать элементы расширений оформления заказа с меньшим объёмом загружаемого кода.","status":"documented","evidence":"We picked Preact for React's hooks model at a fraction of the size"},
+        {"product":"Checkout Blocks","component":"Передача изменений интерфейса","platform":"Web","tech":["remote-dom"],"purpose":"Отражать DOM-узлы расширения в интерфейсе страницы оформления заказа.","status":"documented","evidence":"it mirrors real DOM nodes from the sandbox to the host"},
+        {"product":"Checkout Blocks","component":"Общая библиотека расширений","platform":"Web","tech":["TypeScript"],"purpose":"Реализовать новую общую библиотеку core-next, на которую поочерёдно переводили расширения.","status":"documented","evidence":"We stood up a new core-next (Preact/TypeScript, remote-dom)"},
+        {"product":"Checkout Blocks","component":"Пять расширений интерфейса Checkout","platform":"Web","tech":["React","Remote UI"],"purpose":"Передавать дерево компонентов прежних расширений через мост Remote UI до перехода на remote-dom.","status":"historical","evidence":"were built on React and Shopify's legacy Remote UI bridge"}
+      ]
+    },
+    {
+      "url": "https://github.com/Shopify/hydrogen/blob/main/README.md",
+      "title": "Hydrogen",
+      "date": null,
+      "uses": [
+        {"product":"Hydrogen","component":"Клиент Storefront API","platform":"Web","tech":["GraphQL"],"purpose":"Выполнять и кешировать типизированные запросы витрины по схеме Storefront API.","status":"documented","evidence":"Storefront API client: typed gql() queries, caching, and typed errors."},
+        {"product":"Hydrogen","component":"Стартовый шаблон витрины","platform":"Web","tech":["React Router","Oxygen"],"purpose":"Предоставить готовую витрину с маршрутизацией для развёртывания из панели Shopify на Oxygen.","status":"documented","evidence":"React Router on Oxygen. Shopify's starter template"},
+        {"product":"Hydrogen","component":"Примеры и шаблон витрины","platform":"Web","tech":["Node.js"],"purpose":"Запускать серверную часть примеров и шаблона репозитория вне Oxygen.","status":"documented","evidence":"The template and examples in this repository run on Oxygen and Node.js."}
+      ]
+    },
+    {
+      "url": "https://shopify.dev/docs/storefronts/hydrogen/deploy/oxygen",
+      "title": "Deploy to Oxygen",
+      "date": null,
+      "uses": [
+        {"product":"Oxygen","component":"Среда исполнения витрин Hydrogen","platform":"Web","tech":["Web Workers"],"purpose":"Обрабатывать запросы к развёрнутой витрине в модульном воркере, а не на сервере Node.js.","status":"documented","evidence":"It runs your storefront as a Web Worker, not a Node server"},
+        {"product":"Hydrogen","component":"Локальная разработка витрины для Oxygen","platform":"Web","tech":["MiniOxygen","Vite"],"purpose":"Локально запускать воркер витрины через плагин Vite в той же среде исполнения, что и на Oxygen.","status":"documented","evidence":"MiniOxygen runs your Worker locally in the same runtime as Oxygen."}
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2611.08804v2",
+      "title": "Generative Search and Recommendation at Shopify",
+      "date": "2026-11-15",
+      "uses": [
+        {"product":null,"component":"Поиск товаров","platform":null,"tech":["SID-LLM"],"purpose":"Подбирать товары-кандидаты по поисковому запросу, генерируя семантические идентификаторы.","status":"documented","evidence":"SID-LLM generates candidates for production search and recommendation stacks"},
+        {"product":null,"component":"Ранжирование результатов поиска","platform":null,"tech":["SID-LLM"],"purpose":"Передавать признаки моделей генеративного поиска последующим моделям ранжирования.","status":"documented","evidence":"it is one of the retrievers, and it supplies features to the rankers"},
+        {"product":null,"component":"Рекомендации товаров","platform":null,"tech":["SID-LLM","LFM2-2.6B"],"purpose":"Генерировать кандидатов для рекомендаций авторегрессионной моделью с декодированием по совместной вероятности.","status":"documented","evidence":"The production model is the AR LFM2-2.6B, paired with the joint-probability decoder"},
+        {"product":"Shop","component":"Главная лента","platform":null,"tech":["SID-LLM"],"purpose":"Проверить в A/B-тесте главной ленты, как добавление нового источника рекомендаций влияет на заказы.","status":"documented","evidence":"We ran an A/B test on our home feed using SID-LLM"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/skypilot",
+      "title": "SkyPilot at Shopify: Multi-cloud GPUs without the pain",
+      "date": "2026-01-26",
+      "uses": [
+        {"product":null,"component":"Платформа обучения моделей","platform":null,"tech":["SkyPilot","Kubernetes"],"purpose":"Направлять задания обучения на уже работающие кластеры в нескольких облаках с учётом доступных GPU.","status":"documented","evidence":"We run persistent Kubernetes clusters on multiple clouds. Shopify uses SkyPilot as a launcher"},
+        {"product":null,"component":"Очереди заданий обучения","platform":null,"tech":["Kueue","Kubernetes"],"purpose":"Распределять вычислительные ресурсы между командами по квотам при полной загрузке кластера.","status":"documented","evidence":"Kueue is a Kubernetes job scheduler that handles fair-share scheduling"},
+        {"product":null,"component":"Обмен данными между GPU","platform":"Nebius","tech":["InfiniBand","RDMA"],"purpose":"Передавать данные напрямую между GPU на узлах H200 в облаке Nebius.","status":"documented","evidence":"H200 nodes use InfiniBand for GPU-to-GPU communication."}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/five-common-data-stores-usage",
+      "title": "Five Common Data Stores and When to Use Them",
+      "date": "2019-10-15",
+      "uses": [
+        {"product":null,"component":"Реляционное хранилище","platform":null,"tech":["MySQL"],"purpose":"Обеспечивать долговременное хранение реляционных данных платформы.","status":"documented","evidence":"At Shopify, we use MySQL as our RDBMS."},
+        {"product":null,"component":"Хранилища ключ-значение","platform":null,"tech":["Redis","Memcached"],"purpose":"Хранить значения в оперативной памяти и извлекать их по ключу.","status":"documented","evidence":"At Shopify, we use two key-value stores: Redis and Memcached."},
+        {"product":null,"component":"Потоковая передача сообщений","platform":null,"tech":["Apache Kafka"],"purpose":"Передавать сообщения от производителей к потребителям через топики распределённого журнала.","status":"documented","evidence":"At Shopify, we use Kafka for all our streaming needs."},
+        {"product":null,"component":"Полнотекстовый поиск","platform":null,"tech":["Elasticsearch"],"purpose":"Выполнять полнотекстовый поиск в распределённом индексе.","status":"documented","evidence":"At Shopify we use Elasticsearch for our full-text search."}
+      ]
+    }
+  ],
+  "gaps": [
+    "Для Shopify POS подтверждён переход на новую архитектуру React Native в 2025 году, но не завершение последующего перехода на нативные клиенты.",
+    "Описание Checkout Blocks относится к пяти расширениям и не устанавливает стек основного интерфейса Checkout.",
+    "React Router подтверждён для стартового шаблона Hydrogen, а не для всех витрин, использующих библиотеку.",
+    "Обзор хранилищ 2019 года не раскрывает распределение технологий по продуктам или их нынешний охват."
+  ]
+}

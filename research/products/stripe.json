@@ -1,0 +1,397 @@
+{
+  "company": "Stripe",
+  "sources": [
+    {
+      "url": "https://stripe.com/blog/how-we-built-it-usage-based-billing",
+      "title": "How we built it: Usage-based billing",
+      "date": "2025-01-28",
+      "uses": [
+        {
+          "product": "Stripe Billing",
+          "component": "Usage-based billing",
+          "platform": null,
+          "tech": ["Apache Flink"],
+          "purpose": "Обрабатывать одни и те же события потребления параллельно в двух регионах, чтобы продолжать расчёт начислений при сбое одного из них.",
+          "status": "documented",
+          "evidence": "we decided to deploy Flink in an active-active setup"
+        },
+        {
+          "product": "Stripe Billing",
+          "component": "Usage-based billing API",
+          "platform": null,
+          "tech": ["Webhooks"],
+          "purpose": "Оповещать разработчика о провале проверки события потребления после его асинхронного приёма.",
+          "status": "documented",
+          "evidence": "webhooks that notify you when validation fails"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/how-we-built-it-stripe-radar",
+      "title": "How we built it: Stripe Radar",
+      "date": "2023-03-29",
+      "uses": [
+        {
+          "product": "Stripe Radar",
+          "component": "Risk insights",
+          "platform": null,
+          "tech": ["Elasticsearch"],
+          "purpose": "Находить связанные транзакции, чтобы пользователь мог сопоставить их с отклонённым платежом.",
+          "status": "documented",
+          "evidence": "using Elasticsearch to quickly share related transactions"
+        },
+        {
+          "product": "Stripe Radar",
+          "component": "Модель оценки транзакций",
+          "platform": null,
+          "tech": ["Deep Neural Networks"],
+          "purpose": "Объединять результаты нескольких параллельных ветвей нейросети для оценки транзакций без отдельной модели на деревьях.",
+          "status": "documented",
+          "evidence": "adopted a multi-branch DNN-only architecture inspired by ResNeXt"
+        },
+        {
+          "product": "Stripe Radar",
+          "component": "Wide & Deep",
+          "platform": null,
+          "tech": ["XGBoost"],
+          "purpose": "Запоминать характерные сочетания признаков транзакций в составе ансамбля до перехода на нейросеть в 2022 году.",
+          "status": "historical",
+          "evidence": "By removing the XGBoost component of the architecture"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/migrating-to-typescript",
+      "title": "Migrating millions of lines of code to TypeScript",
+      "date": "2022-05-20",
+      "uses": [
+        {
+          "product": "Stripe Dashboard",
+          "component": "Frontend",
+          "platform": "Web",
+          "tech": ["TypeScript"],
+          "purpose": "Проверять типы в коде панели управления, разделив его на связанные проекты для снижения нагрузки на компилятор.",
+          "status": "documented",
+          "evidence": "the Dashboard was now in TypeScript"
+        },
+        {
+          "product": "Stripe Dashboard",
+          "component": "Frontend",
+          "platform": "Web",
+          "tech": ["Flow"],
+          "purpose": "Проверять типы JavaScript в панели управления до перехода на TypeScript в 2022 году.",
+          "status": "historical",
+          "evidence": "(powering the Stripe Dashboard) from Flow to TypeScript"
+        },
+        {
+          "product": "Stripe Dashboard",
+          "component": "Тесты Dashboard со снимками",
+          "platform": "Web",
+          "tech": ["Jest"],
+          "purpose": "Сохранять снимки результатов тестов и обновлять в них ссылки на файлы при переходе на TSX.",
+          "status": "documented",
+          "evidence": "Jest generates snapshot files with a hardcoded reference to the test file"
+        },
+        {
+          "product": null,
+          "component": "Sail",
+          "platform": null,
+          "tech": ["React", "TypeScript"],
+          "purpose": "Предоставлять приложениям на TypeScript определения типов для общих React-компонентов дизайн-системы Sail.",
+          "status": "documented",
+          "evidence": "We generated TypeScript definitions for Sail"
+        },
+        {
+          "product": "Stripe Checkout",
+          "component": "Frontend",
+          "platform": "Web",
+          "tech": ["TypeScript"],
+          "purpose": "Типизировать код интерфейса оформления платежа в рамках перевода платёжных интерфейсов Stripe на TypeScript.",
+          "status": "documented",
+          "evidence": "including all of our Payments UIs, such as Stripe Checkout"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/how-stripe-is-designing-checkout-for-ai-agents",
+      "title": "How Stripe is designing Checkout for AI agents",
+      "date": "2026-09-22",
+      "uses": [
+        {
+          "product": "Stripe Checkout",
+          "component": "Интерфейс для браузерных агентов",
+          "platform": "Web",
+          "tech": ["WebMCP"],
+          "purpose": "Предоставлять агенту только те действия и поля формы, которые доступны на текущем шаге оформления заказа.",
+          "status": "documented",
+          "evidence": "we enabled WebMCP on all Stripe Checkout UIs"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.com/blog/ai-enhancements-to-adaptive-acceptance",
+      "title": "AI enhancements to Adaptive Acceptance",
+      "date": "2025-02-12",
+      "uses": [
+        {
+          "product": "Stripe Payments",
+          "component": "Adaptive Acceptance",
+          "platform": null,
+          "tech": ["TabTransformer+"],
+          "purpose": "Выбирать отклонённые платежи для повторной попытки и определять, как скорректировать запрос для повышения вероятности одобрения.",
+          "status": "documented",
+          "evidence": "We transitioned to a TabTransformer-based deep neural network, which we call TabTransformer+."
+        },
+        {
+          "product": "Stripe Payments",
+          "component": "Adaptive Acceptance",
+          "platform": null,
+          "tech": ["XGBoost"],
+          "purpose": "Распознавать ошибочные отказы в оплате до замены модели на TabTransformer+.",
+          "status": "historical",
+          "evidence": "Our previous approach, based on a gradient-boosted tree model (XGBoost)"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/how-we-built-it-real-time-analytics-for-stripe-billing",
+      "title": "How we built it: Real-time analytics for Stripe Billing",
+      "date": "2025-09-16",
+      "uses": [
+        {
+          "product": "Stripe Billing",
+          "component": "Аналитика подписок",
+          "platform": null,
+          "tech": ["Apache Flink"],
+          "purpose": "Обновлять сжатую историю подписки по мере поступления событий, не пересчитывая её целиком при каждом платеже.",
+          "status": "documented",
+          "evidence": "Apache Flink, which stores a highly compressed version of subscription history"
+        },
+        {
+          "product": "Stripe Billing",
+          "component": "Инициализация аналитики подписок",
+          "platform": null,
+          "tech": ["Apache Spark"],
+          "purpose": "Параллельно обрабатывать архивные события, чтобы сформировать начальное состояние Flink для давних подписок.",
+          "status": "documented",
+          "evidence": "Apache Spark, which can process large amounts of historical events in parallel"
+        },
+        {
+          "product": "Stripe Billing",
+          "component": "Запросы к метрикам подписок в Dashboard",
+          "platform": null,
+          "tech": ["Apache Pinot"],
+          "purpose": "Вычислять динамику ежемесячной регулярной выручки по временным окнам в момент запроса без предварительной агрегации.",
+          "status": "documented",
+          "evidence": "enabling the simultaneous calculation of MRR over time without offline preaggregation"
+        },
+        {
+          "product": "Stripe Billing",
+          "component": "Пересчёт метрик подписок",
+          "platform": null,
+          "tech": ["Apache Flink"],
+          "purpose": "При смене формулы метрики временно сохранять входящие события в памяти и повторно обрабатывать их после пересчёта истории.",
+          "status": "documented",
+          "evidence": "we allow Flink to reprocess the stored events on top of the updated history"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.stripe.com/terminal/payments/setup-reader/stripe-reader-s700",
+      "title": "Set up Stripe Reader S700/S710",
+      "date": null,
+      "uses": [
+        {
+          "product": "Stripe Terminal",
+          "component": "Stripe Reader S700/S710",
+          "platform": "Android",
+          "tech": ["Android"],
+          "purpose": "Запускать интерфейс оплаты непосредственно на экране стационарного или переносного считывателя.",
+          "status": "documented",
+          "evidence": "Stripe Reader S700/S710 is an Android-based smart reader for countertop and handheld use."
+        },
+        {
+          "product": "Stripe Terminal",
+          "component": "Stripe Reader S710 с мобильной связью",
+          "platform": "Android",
+          "tech": ["Ethernet", "Wi-Fi"],
+          "purpose": "Автоматически выбирать проводную сеть прежде Wi-Fi, а сотовую связь использовать при недоступности обоих вариантов.",
+          "status": "documented",
+          "evidence": "the reader prioritizes network connectivity in the following order: Ethernet, then WiFi, then cellular."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.stripe.com/terminal/payments/setup-reader/stripe-m2",
+      "title": "Set up Stripe Reader M2",
+      "date": null,
+      "uses": [
+        {
+          "product": "Stripe Terminal",
+          "component": "Stripe Reader M2",
+          "platform": "iOS, Android",
+          "tech": ["Bluetooth Low Energy"],
+          "purpose": "Подключать считыватель M2 к Terminal SDK на мобильном устройстве без кабеля.",
+          "status": "documented",
+          "evidence": "It uses Bluetooth Low Energy (LE) or USB (Android only)"
+        },
+        {
+          "product": "Stripe Terminal",
+          "component": "Stripe Reader M2",
+          "platform": "Android",
+          "tech": ["USB"],
+          "purpose": "Передавать данные между M2 и Android SDK по проводному соединению.",
+          "status": "documented",
+          "evidence": "USB (Android SDK only)"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stripe/stripe-ios/master/StripePaymentSheet/StripePaymentSheet/Source/PaymentSheet/PaymentSheet.swift",
+      "title": "Stripe iOS SDK — StripePaymentSheet / PaymentSheet.swift",
+      "date": null,
+      "uses": [
+        {
+          "product": "Stripe iOS SDK",
+          "component": "PaymentSheet",
+          "platform": "iOS",
+          "tech": ["Swift", "UIKit"],
+          "purpose": "Открывать платёжную форму поверх текущего экрана приложения через UIViewController.",
+          "status": "documented",
+          "evidence": "The view controller to present a payment sheet"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stripe/stripe-android/master/paymentsheet/src/main/java/com/stripe/android/paymentsheet/PaymentSheet.kt",
+      "title": "Stripe Android SDK — PaymentSheet.kt",
+      "date": null,
+      "uses": [
+        {
+          "product": "Stripe Android SDK",
+          "component": "PaymentSheet.FlowController",
+          "platform": "Android",
+          "tech": ["Kotlin", "Jetpack Compose"],
+          "purpose": "Выводить кнопки электронных кошельков для быстрой оплаты через предварительную версию компонента WalletButtons.",
+          "status": "documented",
+          "evidence": "Displays a list of wallet buttons that can be used to checkout instantly"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stripe/stripe-react-native/master/README.md",
+      "title": "Stripe React Native SDK",
+      "date": null,
+      "uses": [
+        {
+          "product": "Stripe React Native SDK",
+          "component": "PaymentSheet",
+          "platform": "Android",
+          "tech": ["Google Payment Card Recognition"],
+          "purpose": "Распознавать платёжную карту при сканировании в форме оплаты на Android.",
+          "status": "documented",
+          "evidence": "with the Android functionality provided by Google Payment Card Recognition"
+        },
+        {
+          "product": "Stripe React Native SDK",
+          "component": "Зависимости iOS",
+          "platform": "iOS",
+          "tech": ["Swift Package Manager"],
+          "purpose": "Подключать нативный Stripe iOS SDK как зависимость пакета React Native.",
+          "status": "documented",
+          "evidence": "resolves its Stripe iOS SDK dependency through Swift Package Manager"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations",
+      "title": "How Stripe’s document databases supported 99.999% uptime with zero-downtime data migrations",
+      "date": "2024-06-06",
+      "uses": [
+        {
+          "product": null,
+          "component": "DocDB",
+          "platform": null,
+          "tech": ["MongoDB"],
+          "purpose": "Хранить документы приложений в распределённых по шардам коллекциях собственной платформы баз данных Stripe.",
+          "status": "documented",
+          "evidence": "Stripe’s DocDB is an extension of MongoDB Community"
+        },
+        {
+          "product": null,
+          "component": "Прокси DocDB",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Посредством прокси направлять запросы приложений к шардам DocDB и регулировать входящую нагрузку.",
+          "status": "documented",
+          "evidence": "database proxy servers, which we developed in-house in Go"
+        },
+        {
+          "product": null,
+          "component": "DocDB Data Movement Platform",
+          "platform": null,
+          "tech": ["Apache Kafka", "Amazon S3"],
+          "purpose": "Воспроизводить операции из журнала изменений на целевых шардах при миграции, не нагружая исходные шарды дополнительными чтениями.",
+          "status": "documented",
+          "evidence": "target DocDB shards using the oplog events in Kafka and Amazon S3"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/sorbet-stripes-type-checker-for-ruby",
+      "title": "Sorbet: Stripe’s type checker for Ruby",
+      "date": "2022-03-28",
+      "uses": [
+        {
+          "product": null,
+          "component": "Статическая проверка типов",
+          "platform": null,
+          "tech": ["Ruby", "Sorbet"],
+          "purpose": "Проверять типы во всей кодовой базе Stripe на Ruby и сообщать разработчикам об ошибках при редактировании.",
+          "status": "documented",
+          "evidence": "Today Sorbet runs over Stripe’s entire Ruby codebase"
+        },
+        {
+          "product": null,
+          "component": "Серверная разработка",
+          "platform": null,
+          "tech": ["Java"],
+          "purpose": "Разрабатывать серверные части новых продуктов Stripe без привязки к конкретному сервису.",
+          "status": "documented",
+          "evidence": "Stripe is also deeply investing in building new product backends in Java"
+        }
+      ]
+    },
+    {
+      "url": "https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement",
+      "title": "Ledger: Stripe’s system for tracking and validating money movement",
+      "date": "2024-02-16",
+      "uses": [
+        {
+          "product": null,
+          "component": "Ledger — контроль качества данных",
+          "platform": null,
+          "tech": ["Presto", "SQL"],
+          "purpose": "По выбранной точке графика запрашивать идентификаторы и метаданные операций для разбора расхождений в движении средств.",
+          "status": "documented",
+          "evidence": "Clicking on a point in the graph generates SQL queries in Presto"
+        },
+        {
+          "product": null,
+          "component": "Global Payments and Treasury Network",
+          "platform": null,
+          "tech": ["gRPC"],
+          "purpose": "Связывать отдельные внутренние сервисы платформы движения средств через программные интерфейсы.",
+          "status": "documented",
+          "evidence": "segmenting the Stripe platform into discrete services, databases, and APIs/gRPC interfaces"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Для Payments подтверждена модель Adaptive Acceptance, но не языки и хранилища основного сервиса проведения платежей.",
+    "Для Checkout и Dashboard подтверждены технологии веб-интерфейсов, но не стек их отдельных серверных приложений.",
+    "Документация Terminal описывает устройства и способы подключения, но не раскрывает внутренний стек серверной обработки операций.",
+    "Общие сведения о Java, Ruby, DocDB и Ledger не позволяют приписать эти технологии каждому продукту Stripe."
+  ]
+}

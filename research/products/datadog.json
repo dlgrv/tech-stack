@@ -1,0 +1,328 @@
+{
+  "company": "Datadog",
+  "sources": [
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/rust-timeseries-engine/",
+      "title": "Evolving our real-time timeseries storage again: Built in Rust for performance at scale",
+      "date": "2025-08-04",
+      "uses": [
+        {
+          "product": "Datadog Metrics",
+          "component": "RTDB: движок Monocle",
+          "platform": "Backend",
+          "tech": [
+            "Rust"
+          ],
+          "purpose": "Хранить временные ряды в реальном времени. В публикации подтверждено внедрение RTDB для метрик распределений.",
+          "status": "documented",
+          "evidence": "Monocle, our custom storage engine built in Rust"
+        },
+        {
+          "product": "Datadog Metrics",
+          "component": "Monocle: выполнение задач",
+          "platform": "Backend",
+          "tech": [
+            "Tokio"
+          ],
+          "purpose": "Выделять однопоточный планировщик каждому обработчику своего сегмента данных.",
+          "status": "documented",
+          "evidence": "Each storage worker runs on a single-threaded Tokio scheduler."
+        },
+        {
+          "product": "Datadog Metrics",
+          "component": "Monocle: структура хранения",
+          "platform": "Backend",
+          "tech": [
+            "LSM-tree"
+          ],
+          "purpose": "Вести отдельное дерево для каждого сегмента и объединять файлы в фоне.",
+          "status": "documented",
+          "evidence": "Monocle uses an LSM-tree architecture and follows a worker-per-shard design"
+        },
+        {
+          "product": "Datadog Metrics",
+          "component": "Хранилище третьего поколения",
+          "platform": "Backend",
+          "tech": [
+            "MDBM"
+          ],
+          "purpose": "Хранить значения по ключу с отображением файлов в память до перехода на собственный движок с B+ деревом.",
+          "status": "historical",
+          "evidence": "we replaced MDBM with a custom-built B+ tree storage engine written in Go"
+        },
+        {
+          "product": "Datadog Metrics",
+          "component": "Прежнее хранение распределений",
+          "platform": "Backend",
+          "tech": [
+            "RocksDB"
+          ],
+          "purpose": "Хранить данные DDSketch в отдельном движке до внедрения RTDB для распределений.",
+          "status": "historical",
+          "evidence": "we integrated RocksDB as the storage engine for DDSketch data"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/introducing-husky/",
+      "title": "Introducing Husky, Datadog’s third-generation event store",
+      "date": "2022-05-17",
+      "uses": [
+        {
+          "product": "Datadog Log Management",
+          "component": "Flex Logs",
+          "platform": "Backend",
+          "tech": [
+            "Husky"
+          ],
+          "purpose": "Разделять стоимость приёма событий и вычислений при запросах к журналам.",
+          "status": "documented",
+          "evidence": "This is the technical underpinning of our Flex Logs indexing tier."
+        },
+        {
+          "product": null,
+          "component": "Husky: файлы событий",
+          "platform": "Backend",
+          "tech": [
+            "Amazon S3"
+          ],
+          "purpose": "Хранить файлы событий в объектном хранилище, отдельно от метаданных. S3 приведён как пример, а не единственный поставщик.",
+          "status": "documented",
+          "evidence": "battle-tested systems like FoundationDB and S3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/husky-deep-dive/",
+      "title": "Husky: Exactly-once ingestion and multi-tenancy at scale",
+      "date": "2023-02-22",
+      "uses": [
+        {
+          "product": null,
+          "component": "Husky: Writers",
+          "platform": "Backend",
+          "tech": [
+            "Apache Kafka"
+          ],
+          "purpose": "Читать потоки событий перед записью в собственный колоночный формат.",
+          "status": "documented",
+          "evidence": "reading events from Kafka, generating Husky columnar format files in blob storage"
+        },
+        {
+          "product": null,
+          "component": "Husky: Metadata Service",
+          "platform": "Backend",
+          "tech": [
+            "FoundationDB"
+          ],
+          "purpose": "Согласованно фиксировать идентификаторы и данные событий, выявлять конфликты при устранении дубликатов.",
+          "status": "documented",
+          "evidence": "Husky’s Metadata Service is backed by FoundationDB"
+        },
+        {
+          "product": null,
+          "component": "Sharding Allocator",
+          "platform": "Backend",
+          "tech": [
+            "FoundationDB"
+          ],
+          "purpose": "Атомарно проверять и при необходимости создавать назначение сегмента для клиента и отметки времени.",
+          "status": "documented",
+          "evidence": "Sharding Allocator leverages FoundationDB’s strong transactional guarantees"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions/",
+      "title": "Achieving relentless Kafka reliability at scale with the Streaming Platform",
+      "date": "2025-02-19",
+      "uses": [
+        {
+          "product": null,
+          "component": "Data Platform: буфер событий",
+          "platform": "Backend",
+          "tech": [
+            "Apache Kafka"
+          ],
+          "purpose": "Сохранять поступающие события до обработки в распределённой платформе данных.",
+          "status": "documented",
+          "evidence": "we use Apache Kafka as a durable, flexible buffer in our Data Platform"
+        },
+        {
+          "product": null,
+          "component": "Streaming Platform: потоки",
+          "platform": "Backend",
+          "tech": [
+            "Kubernetes"
+          ],
+          "purpose": "Распределять потоки по нескольким кластерам и зонам доступности.",
+          "status": "documented",
+          "evidence": "multiple Kafka clusters, availability zones (AZs), and Kubernetes clusters"
+        },
+        {
+          "product": null,
+          "component": "libstreaming: клиент Kafka",
+          "platform": "Backend",
+          "tech": [
+            "rdkafka"
+          ],
+          "purpose": "Подключаться к Kafka до замены исходного клиента собственной реализацией на Rust.",
+          "status": "historical",
+          "evidence": "Initially, libstreaming relied on rdkafka as its underlying Kafka client"
+        },
+        {
+          "product": null,
+          "component": "libstreaming: клиент Kafka",
+          "platform": "Backend",
+          "tech": [
+            "Rust"
+          ],
+          "purpose": "Реализовать собственный клиент чтения и распаковки сообщений с поддержкой нужного подмножества возможностей Kafka.",
+          "status": "documented",
+          "evidence": "we built our own Kafka client in Rust"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/making-fetch-happen-building-a-general-purpose-query-and-render-scheduler/",
+      "title": "Making fetch happen: Building a general-purpose query and render scheduler",
+      "date": "2023-04-17",
+      "uses": [
+        {
+          "product": "Datadog Dashboards",
+          "component": "Планирование отрисовки виджетов",
+          "platform": "Web",
+          "tech": [
+            "Browser Scheduling API"
+          ],
+          "purpose": "Отдавать приоритет видимым виджетам и откладывать отрисовку остальных до освобождения браузера.",
+          "status": "documented",
+          "evidence": "we implemented a general-purpose render scheduler using the new Browser Scheduling API"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/druids-the-design-system-that-powers-datadog/",
+      "title": "DRUIDS, the design system that powers Datadog",
+      "date": "2022-09-29",
+      "uses": [
+        {
+          "product": null,
+          "component": "Дизайн-система DRUIDS",
+          "platform": "Web",
+          "tech": [
+            "React",
+            "TypeScript",
+            "CSS"
+          ],
+          "purpose": "Задавать внешний вид и поведение компонентов в коде, который служит эталоном для документации.",
+          "status": "documented",
+          "evidence": "we treat the underlying React, TypeScript, and CSS code as the source of truth"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/rust-tracing-opentelemetry/",
+      "title": "Making Rust observability reliable at scale with OpenTelemetry",
+      "date": "2026-09-01",
+      "uses": [
+        {
+          "product": "Datadog APM",
+          "component": "Библиотека трассировки dd-trace-rs",
+          "platform": null,
+          "tech": [
+            "Rust",
+            "OpenTelemetry Rust SDK"
+          ],
+          "purpose": "Настраивать распределённую трассировку Rust-приложений и распространение контекста между сервисами.",
+          "status": "documented",
+          "evidence": "It builds on the OpenTelemetry Rust SDK"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/dotnet-continuous-profiler/",
+      "title": ".NET Continuous Profiler: Under the hood",
+      "date": "2024-01-09",
+      "uses": [
+        {
+          "product": "Datadog Continuous Profiler",
+          "component": "Профилировщик приложений .NET",
+          "platform": ".NET",
+          "tech": [
+            "C++",
+            "Rust"
+          ],
+          "purpose": "Выполнять нативный код профилировщика внутри процесса наблюдаемого приложения.",
+          "status": "documented",
+          "evidence": "Datadog .NET continuous profiler is written in native code (C++ and Rust)"
+        },
+        {
+          "product": "Datadog Continuous Profiler",
+          "component": "Сбор исключений",
+          "platform": ".NET",
+          "tech": [
+            "ICorProfilerCallback"
+          ],
+          "purpose": "Получать от среды CLR уведомления об исключениях приложения.",
+          "status": "documented",
+          "evidence": "Notified of thrown exceptions via ICorProfilerCallback::ExceptionThrown"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/how-datadog-uses-datadog-to-gain-visibility-into-the-datadog-user-experience/",
+      "title": "How Datadog uses Datadog to gain visibility into the Datadog user experience",
+      "date": "2022-02-22",
+      "uses": [
+        {
+          "product": null,
+          "component": "Внутреннее наблюдение за интерфейсом",
+          "platform": "Web",
+          "tech": [
+            "Datadog RUM"
+          ],
+          "purpose": "Оценивать пользовательский опыт в собственном интерфейсе Datadog вместе с анализом логов и записных книжек.",
+          "status": "documented",
+          "evidence": "we use Datadog’s Real User Monitoring (RUM), in conjunction with logs and notebooks"
+        }
+      ]
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/engineering/cgo-and-python/",
+      "title": "Cgo and Python",
+      "date": "2018-04-16",
+      "uses": [
+        {
+          "product": "Datadog Agent",
+          "component": "Исполняемый файл агента",
+          "platform": null,
+          "tech": [
+            "Go",
+            "CPython"
+          ],
+          "purpose": "Запускать проверки Python из агента на Go через встроенный интерпретатор.",
+          "status": "documented",
+          "evidence": "the Datadog Agent, a regular Go binary, embeds a CPython interpreter"
+        },
+        {
+          "product": "Datadog Agent",
+          "component": "Проверки сбора метрик",
+          "platform": null,
+          "tech": [
+            "Python"
+          ],
+          "purpose": "Собирать метрики проверками на Python в описанной версии агента.",
+          "status": "documented",
+          "evidence": "the checks we use to gather metrics are still written in Python"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Datadog Metrics обозначает систему метрик, а не все продукты мониторинга. Переход на RTDB подтверждён для распределений, не для всех скалярных рядов.",
+    "Husky — внутреннее хранилище событий. Для Flex Logs описана конкретная связь с Husky. Остальные детали хранения и потоковой обработки оставлены на уровне инфраструктуры.",
+    "Использование Datadog RUM для наблюдения за собственным интерфейсом не раскрывает стек реализации RUM. Библиотека dd-trace-rs не характеризует весь сервер APM.",
+    "Публикация об Agent описывает реализацию 2018 года; она не устанавливает язык каждой современной проверки."
+  ]
+}

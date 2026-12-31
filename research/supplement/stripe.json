@@ -1,0 +1,54 @@
+{
+  "company": "Stripe",
+  "sources": [
+    {
+      "url": "https://docs.stripe.com/dashboard/mobile.md",
+      "title": "Stripe Dashboard mobile app",
+      "date": null,
+      "uses": [
+        {"product":"Stripe Dashboard","component":"Приём оплаты в мобильном приложении","platform":"iOS, Android","tech":["Tap to Pay"],"purpose":"Принимать оплату бесконтактной картой прямо на телефоне продавца без внешнего считывателя.","status":"documented","evidence":"Accept in-person payments through a contactless card without needing a hardware reader"},
+        {"product":"Stripe Dashboard","component":"Payment Links","platform":"iOS","tech":["QR Code"],"purpose":"Создавать QR-код для платёжной ссылки, чтобы покупатель мог открыть готовую страницу оплаты на своём устройстве.","status":"documented","evidence":"You can copy the link, generate a QR code"}
+      ]
+    },
+    {
+      "url": "https://docs.stripe.com/checkout/embedded/quickstart.md",
+      "title": "Embed a checkout page in your site",
+      "date": null,
+      "uses": [
+        {"product":"Stripe Checkout","component":"Встроенная форма оплаты","platform":"Web","tech":["Stripe.js","iframe"],"purpose":"Размещать форму Checkout внутри выбранного контейнера на странице магазина без перехода на отдельную страницу оплаты.","status":"documented","evidence":"Checkout is rendered in an iframe"},
+        {"product":"Stripe Checkout","component":"Автозаполнение встроенной формы","platform":"Web","tech":["Stripe Link"],"purpose":"Подставлять сохранённые платёжные данные и адрес доставки для вернувшихся покупателей через включённый по умолчанию Link.","status":"documented","evidence":"Link is available in embedded Checkout by default."}
+      ]
+    },
+    {
+      "url": "https://docs.stripe.com/terminal/payments/setup-reader/tap-to-pay.md?platform=android&terminal-sdk-platform=react-native",
+      "title": "Tap to Pay",
+      "date": null,
+      "uses": [
+        {"product":"Stripe Terminal","component":"Tap to Pay on Android","platform":"Android","tech":["NFC","Stripe Terminal React Native SDK"],"purpose":"Принимать бесконтактные карты и мобильные кошельки через встроенный NFC-модуль совместимого Android-устройства из приложения React Native.","status":"documented","evidence":"Discover contactless cards, NFC-based mobile wallets"},
+        {"product":"Stripe Terminal","component":"Подсказка о расположении NFC-антенны","platform":"Android","tech":["NFC","Stripe Terminal SDK"],"purpose":"Сдвигать индикатор на экране к месту, куда нужно приложить карту, если SDK определил расположение зоны считывания.","status":"documented","evidence":"the Tap to Pay on Android SDK automatically moves the tap zone indicator"}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stripe/stripe-terminal-react-native/master/src/hooks/useStripeTerminal.tsx",
+      "title": "Stripe Terminal React Native SDK — useStripeTerminal.tsx",
+      "date": null,
+      "uses": [
+        {"product":"Stripe Terminal","component":"useStripeTerminal.processPaymentIntent","platform":"iOS, Android","tech":["React Native","TypeScript"],"purpose":"Дать кассовому приложению единый вызов для получения способа оплаты и подтверждения PaymentIntent.","status":"documented","evidence":"Collects a payment method and confirms the PaymentIntent in a single call."},
+        {"product":"Stripe Terminal","component":"useStripeTerminal.setReaderDisplay","platform":"iOS, Android","tech":["React Native","TypeScript"],"purpose":"Выводить содержимое корзины из кассового приложения на экран подключённого считывателя.","status":"documented","evidence":"Displays a cart on the reader's screen."}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stripe/stripe-ios/master/StripePaymentSheet/StripePaymentSheet/Source/PaymentSheet/PaymentSheet+SwiftUI.swift",
+      "title": "Stripe iOS SDK — PaymentSheet+SwiftUI.swift",
+      "date": null,
+      "uses": [
+        {"product":"Stripe iOS SDK","component":"PaymentSheet.FlowController — paymentOptionsSheet","platform":"iOS","tech":["Swift","SwiftUI"],"purpose":"Показывать отдельную панель выбора способа оплаты через модификатор SwiftUI и сообщать приложению, отменил ли покупатель выбор.","status":"documented","evidence":"The didCancel parameter is \"true\" if the user canceled the sheet"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Поддержка Tap to Pay в Dashboard не раскрывает язык и интерфейсный фреймворк мобильного клиента.",
+    "TypeScript подтверждён для хука Terminal SDK, а не для прошивки считывателей или серверной обработки платежей.",
+    "Встраивание Checkout через Stripe.js не определяет язык и хранилища серверных сервисов Checkout и Payments."
+  ]
+}

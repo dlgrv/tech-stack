@@ -1,0 +1,654 @@
+{
+  "company": "Google",
+  "sources": [
+    {
+      "url": "https://blog.youtube/inside-youtube/new-era-video-infrastructure/",
+      "title": "Reimagining video infrastructure to empower YouTube",
+      "date": "2021-04-21",
+      "uses": [
+        {
+          "product": "YouTube",
+          "component": "Транскодирование видео",
+          "platform": null,
+          "tech": ["Video Coding Unit (VCU)"],
+          "purpose": "Перекодировать загруженные ролики в дата-центрах для просмотра на устройствах с разным разрешением экрана.",
+          "status": "documented",
+          "evidence": "our transcoding special brain – the Video (trans)Coding Unit (VCU)"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/blog/smart-compose-using-neural-networks-to-help-write-emails/",
+      "title": "Smart Compose: Using Neural Networks to Help Write Emails",
+      "date": "2018-05-16",
+      "uses": [
+        {
+          "product": "Gmail",
+          "component": "Smart Compose",
+          "platform": null,
+          "tech": ["Bag of Words", "RNN-LM"],
+          "purpose": "Предлагать продолжение фразы при наборе письма с учётом темы и текста предыдущего сообщения.",
+          "status": "documented",
+          "evidence": "we combined a BoW model with an RNN-LM"
+        },
+        {
+          "product": "Gmail",
+          "component": "Smart Compose",
+          "platform": null,
+          "tech": ["TPUv2 Pod"],
+          "purpose": "Ускорять обучение модели автодополнения в экспериментах с разными гиперпараметрами.",
+          "status": "documented",
+          "evidence": "we used a full TPUv2 Pod to perform experiments"
+        },
+        {
+          "product": "Gmail",
+          "component": "Smart Compose",
+          "platform": null,
+          "tech": ["TPU"],
+          "purpose": "Сократить среднюю задержку выдачи подсказки при вводе текста до десятков миллисекунд.",
+          "status": "documented",
+          "evidence": "By offloading the bulk of the computation onto TPUs, we improved the average latency"
+        }
+      ]
+    },
+    {
+      "url": "https://deepmind.google/blog/traffic-prediction-with-advanced-graph-neural-networks/",
+      "title": "Traffic prediction with advanced Graph Neural Networks",
+      "date": "2020-09-03",
+      "uses": [
+        {
+          "product": "Google Maps",
+          "component": "Прогноз времени прибытия",
+          "platform": null,
+          "tech": ["Graph Neural Networks"],
+          "purpose": "Предсказывать время проезда группы смежных дорожных участков с учётом движения на соседних дорогах.",
+          "status": "documented",
+          "evidence": "we used a generalised machine learning architecture called Graph Neural Networks"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/photos/updates-ask-photos-search/",
+      "title": "We’re improving Ask Photos and bringing it to more Google Photos users.",
+      "date": "2025-06-26",
+      "uses": [
+        {
+          "product": "Google Photos",
+          "component": "Ask Photos",
+          "platform": null,
+          "tech": ["Gemini"],
+          "purpose": "Находить фотографии и сведения из личной галереи по сложным вопросам на естественном языке.",
+          "status": "documented",
+          "evidence": "Ask Photos uses Gemini models to answer complex queries"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/search/how-ai-powers-great-search-results/",
+      "title": "How AI powers great search results",
+      "date": "2022-02-03",
+      "uses": [
+        {
+          "product": "Google Search",
+          "component": "Ранжирование",
+          "platform": null,
+          "tech": ["RankBrain"],
+          "purpose": "Определять порядок первых результатов с учётом понятий, которые стоят за словами запроса.",
+          "status": "documented",
+          "evidence": "RankBrain (as its name suggests) is used to help rank"
+        },
+        {
+          "product": "Google Search",
+          "component": "Отбор документов из индекса",
+          "platform": null,
+          "tech": ["Neural matching"],
+          "purpose": "Отбирать страницы по смысловому сходству с запросом целиком, а не только по совпадению ключевых слов.",
+          "status": "documented",
+          "evidence": "Neural matching helps us understand fuzzier representations of concepts in queries and pages"
+        },
+        {
+          "product": "Google Search",
+          "component": "Ранжирование",
+          "platform": null,
+          "tech": ["BERT"],
+          "purpose": "Оценивать релевантность документов с учётом контекста и порядка слов в запросе.",
+          "status": "documented",
+          "evidence": "BERT can very quickly rank documents for relevance"
+        }
+      ]
+    },
+    {
+      "url": "https://developer.chrome.com/docs/web-platform/blink",
+      "title": "What is Blink?",
+      "date": null,
+      "uses": [
+        {
+          "product": "Google Chrome",
+          "component": "Рендеринг страниц",
+          "platform": "Chromium",
+          "tech": ["Blink"],
+          "purpose": "Разбирать HTML и CSS и рассчитывать расположение элементов страницы.",
+          "status": "documented",
+          "evidence": "Blink serves as the rendering engine for Chromium-based browsers, including Chrome"
+        },
+        {
+          "product": "Google Chrome",
+          "component": "Blink",
+          "platform": "Chromium",
+          "tech": ["Skia"],
+          "purpose": "Отрисовывать графику страницы через единый интерфейс к графическому оборудованию устройства.",
+          "status": "documented",
+          "evidence": "Blink uses the open-source Skia graphics engine to interact with the underlying graphics hardware"
+        },
+        {
+          "product": "Google Chrome",
+          "component": "Blink",
+          "platform": "Chromium",
+          "tech": ["V8"],
+          "purpose": "Разбирать и исполнять код JavaScript и WebAssembly на веб-страницах.",
+          "status": "documented",
+          "evidence": "To parse and execute JavaScript and WebAssembly code, Blink uses V8"
+        },
+        {
+          "product": "Android",
+          "component": "WebView",
+          "platform": "Android",
+          "tech": ["Blink"],
+          "purpose": "Отображать веб-страницы внутри приложений Android.",
+          "status": "documented",
+          "evidence": "Blink serves as the rendering engine for Chromium-based browsers, including Chrome, Android WebView"
+        }
+      ]
+    },
+    {
+      "url": "https://source.android.com/docs/core/runtime",
+      "title": "Android runtime and Dalvik",
+      "date": null,
+      "uses": [
+        {
+          "product": "Android",
+          "component": "Среда выполнения приложений",
+          "platform": null,
+          "tech": ["Android Runtime (ART)", "DEX"],
+          "purpose": "Исполнять байт-код приложений и части системных служб Android.",
+          "status": "documented",
+          "evidence": "ART as the runtime executes the Dalvik executable (DEX) format and DEX bytecode specification"
+        },
+        {
+          "product": "Android",
+          "component": "Android Runtime (ART)",
+          "platform": null,
+          "tech": ["dex2oat"],
+          "purpose": "Компилировать DEX-файлы в исполняемый код для конкретного устройства при установке приложения.",
+          "status": "documented",
+          "evidence": "At install time, ART compiles apps using the on-device dex2oat tool"
+        }
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/bigquery/separation-of-storage-and-compute-in-bigquery",
+      "title": "Separation of storage and compute in BigQuery",
+      "date": "2017-11-30",
+      "uses": [
+        {
+          "product": "BigQuery",
+          "component": "Вычислительный кластер",
+          "platform": "Google Cloud",
+          "tech": ["Dremel"],
+          "purpose": "Исполнять запросы Standard SQL на вычислительном кластере, общем для нескольких клиентов.",
+          "status": "documented",
+          "evidence": "Compute is Dremel, a large multi-tenant cluster that executes Standard SQL queries"
+        },
+        {
+          "product": "BigQuery",
+          "component": "Физическое хранилище",
+          "platform": "Google Cloud",
+          "tech": ["Colossus"],
+          "purpose": "Хранить данные таблиц отдельно от кластера, обрабатывающего запросы.",
+          "status": "documented",
+          "evidence": "BigQuery leverages Colossus for most of its storage needs"
+        },
+        {
+          "product": "BigQuery",
+          "component": "Сеть дата-центра",
+          "platform": "Google Cloud",
+          "tech": ["Jupiter"],
+          "purpose": "Передавать данные между вычислительным кластером и хранилищем BigQuery.",
+          "status": "documented",
+          "evidence": "Compute and storage talk to each other through the petabit Jupiter network"
+        },
+        {
+          "product": "BigQuery",
+          "component": "Оркестрация",
+          "platform": "Google Cloud",
+          "tech": ["Borg"],
+          "purpose": "Управлять запуском и размещением задач BigQuery в кластерах.",
+          "status": "documented",
+          "evidence": "BigQuery is orchestrated via Borg"
+        },
+        {
+          "product": "BigQuery",
+          "component": "Колоночный формат хранения",
+          "platform": "Google Cloud",
+          "tech": ["Capacitor"],
+          "purpose": "Кодировать и сжимать данные по столбцам перед записью в Colossus.",
+          "status": "documented",
+          "evidence": "Capacitor encodes and compresses data in more efficient ways"
+        },
+        {
+          "product": "BigQuery",
+          "component": "Колоночный формат хранения",
+          "platform": "Google Cloud",
+          "tech": ["ColumnIO"],
+          "purpose": "Хранить данные по столбцам до перехода на формат Capacitor.",
+          "status": "historical",
+          "evidence": "Capacitor, BigQuery’s next generation columnar storage format, which replaced ColumnIO"
+        }
+      ]
+    },
+    {
+      "url": "https://opensource.googleblog.com/2020/08/new-case-studies-about-googles-use-of-go.html",
+      "title": "New Case Studies About Google’s Use of Go",
+      "date": "2020-08-27",
+      "uses": [
+        {
+          "product": "YouTube",
+          "component": "Доступ к базе данных",
+          "platform": null,
+          "tech": ["Vitess", "Go"],
+          "purpose": "Обрабатывать запросы YouTube к базе данных через написанный на Go сервис Vitess.",
+          "status": "documented",
+          "evidence": "started serving YouTube database traffic with Vitess"
+        },
+        {
+          "product": "Google Search",
+          "component": "Анализ качества поиска",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Анализировать качество поисковой выдачи после перехода с Sawzall на Go.",
+          "status": "documented",
+          "evidence": "Go replaced Sawzall for Google’s search quality analysis"
+        },
+        {
+          "product": "Google Search",
+          "component": "Анализ качества поиска",
+          "platform": null,
+          "tech": ["Sawzall"],
+          "purpose": "Анализировать качество поиска до замены Sawzall на Go в 2012 году.",
+          "status": "historical",
+          "evidence": "Go replaced Sawzall for Google’s search quality analysis"
+        },
+        {
+          "product": "Google Chrome",
+          "component": "Сервер Chrome Optimization Guide",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Передавать мобильному браузеру в режиме Lite подсказки по оптимизации загрузки популярных в регионе сайтов.",
+          "status": "documented",
+          "evidence": "That server, written in Go, helps deliver faster page loads and lowered data usage"
+        }
+      ]
+    },
+    {
+      "url": "https://go.dev/solutions/google/firebase",
+      "title": "How the Firebase Hosting Team Scaled With Go",
+      "date": null,
+      "uses": [
+        {
+          "product": "Firebase Hosting",
+          "component": "Серверная часть хостинга",
+          "platform": "Google Cloud",
+          "tech": ["Go"],
+          "purpose": "Обслуживать миллиарды запросов в день к размещённым на хостинге статическим сайтам.",
+          "status": "documented",
+          "evidence": "Go code is used to serve billions of requests per day"
+        },
+        {
+          "product": "Firebase Hosting",
+          "component": "Серверная часть хостинга",
+          "platform": null,
+          "tech": ["Node.js"],
+          "purpose": "Обеспечивать работу серверной части хостинга до полной замены кода на Go.",
+          "status": "historical",
+          "evidence": "the Firebase Hosting team has replaced 100% of backend Node.js code with Go"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/",
+      "title": "Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations",
+      "date": "2019",
+      "uses": [
+        {
+          "product": "YouTube",
+          "component": "Рекомендации видео",
+          "platform": null,
+          "tech": ["Neural Deep Retrieval (NDR)"],
+          "purpose": "Отбирать персональные рекомендации из десятков миллионов видео с поправкой на смещение обучающей выборки.",
+          "status": "documented",
+          "evidence": "a large scale retrieval system called Neural Deep Retrieval (NDR) for YouTube recommendations"
+        }
+      ]
+    },
+    {
+      "url": "https://android-developers.googleblog.com/2022/03/play-time-with-jetpack-compose.html",
+      "title": "Play Time with Jetpack Compose",
+      "date": "2022-03-10",
+      "uses": [
+        {
+          "product": "Google Play Store",
+          "component": "Витрина магазина",
+          "platform": "Android",
+          "tech": ["Jetpack Compose", "Kotlin"],
+          "purpose": "Описывать интерфейс витрины декларативно, в частности отрисовывать таблицу оценок приложения.",
+          "status": "documented",
+          "evidence": "We have been writing UI code using Jetpack Compose for over a year now"
+        },
+        {
+          "product": "Google Play Store",
+          "component": "Видеоплееры витрины",
+          "platform": "Android",
+          "tech": ["Jetpack Compose", "ExoPlayer", "YouTube Player"],
+          "purpose": "Встраивать видеоплееры на базе Android View в интерфейс магазина на Compose.",
+          "status": "documented",
+          "evidence": "We successfully integrated with popular libraries like ExoPlayer and YouTube’s Player in this fashion"
+        }
+      ]
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/MobileIconViewModel.kt",
+      "title": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/MobileIconViewModel.kt - platform/frameworks/base - Git at Google",
+      "date": null,
+      "uses": [
+        {
+          "product": "Android",
+          "component": "SystemUI / MobileIconViewModel",
+          "platform": null,
+          "tech": ["Kotlin", "Kotlin Coroutines", "StateFlow"],
+          "purpose": "Передавать разным представлениям индикатора мобильной связи единое состояние для выбранной SIM-карты, включая признак роуминга.",
+          "status": "documented",
+          "evidence": "every flow funding the [MobileIconViewModelCommon] * interface is implemented as a [StateFlow]"
+        }
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/spanner-wins-the-2025-acm-sigmod-systems-award",
+      "title": "Spanner's enduring impact: Celebrating the 2025 ACM SIGMOD Systems Award",
+      "date": "2025-06-18",
+      "uses": [
+        {
+          "product": "Spanner",
+          "component": "Фиксация транзакций",
+          "platform": null,
+          "tech": ["TrueTime"],
+          "purpose": "Присваивать транзакциям метки времени фиксации, согласованные между дата-центрами.",
+          "status": "documented",
+          "evidence": "When a transaction commits, Spanner assigns it a commit timestamp derived from TrueTime"
+        },
+        {
+          "product": "Cloud Storage",
+          "component": "Хранилище метаданных",
+          "platform": "Google Cloud",
+          "tech": ["Spanner"],
+          "purpose": "Хранить метаданные Cloud Storage в распределённой базе данных.",
+          "status": "documented",
+          "evidence": "Gmail, YouTube, Google Photos, metadata for Cloud Storage, and BigQuery"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+      "title": "Large-scale cluster management at Google with Borg",
+      "date": "2015",
+      "uses": [
+        {
+          "product": null,
+          "component": "Управление вычислительными кластерами",
+          "platform": null,
+          "tech": ["Borg"],
+          "purpose": "Планировать и размещать задания разных приложений на общих машинах кластеров Google.",
+          "status": "documented",
+          "evidence": "Google's Borg system is a cluster manager that runs hundreds of thousands of jobs"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/",
+      "title": "Autopilot: Workload Autoscaling at Google Scale",
+      "date": "2020",
+      "uses": [
+        {
+          "product": null,
+          "component": "Горизонтальное масштабирование заданий",
+          "platform": null,
+          "tech": ["Autopilot"],
+          "purpose": "Автоматически подбирать число задач, которые выполняются одновременно в рамках одного задания.",
+          "status": "documented",
+          "evidence": "adjusting both the number of concurrent tasks in a job (horizontal scaling)"
+        },
+        {
+          "product": null,
+          "component": "Вертикальное масштабирование задач",
+          "platform": null,
+          "tech": ["Autopilot"],
+          "purpose": "Подбирать лимиты процессорного времени и памяти для отдельной задачи по истории выполнения задания.",
+          "status": "documented",
+          "evidence": "the CPU/memory limits for individual tasks (vertical scaling)"
+        }
+      ]
+    },
+    {
+      "url": "https://android-developers.googleblog.com/2024/04/google-drive-cut-code-and-development-time-in-half-with-jetpack-compose-and-new-architecture.html",
+      "title": "Google Drive cut code and development time in half with Jetpack Compose and new architecture",
+      "date": "2024-04-09",
+      "uses": [
+        {
+          "product": "Google Drive",
+          "component": "Главный экран",
+          "platform": "Android",
+          "tech": [
+            "Jetpack Compose"
+          ],
+          "purpose": "Реализовать новый нативный интерфейс главного экрана приложения.",
+          "status": "documented",
+          "evidence": "The new Compose-based home screen has many new features"
+        },
+        {
+          "product": "Google Drive",
+          "component": "Главный экран",
+          "platform": "Android",
+          "tech": [
+            "Kotlin"
+          ],
+          "purpose": "Переписать код главного экрана после изменения архитектуры приложения.",
+          "status": "documented",
+          "evidence": "paving the way for the new Kotlin codebase"
+        }
+      ]
+    },
+    {
+      "url": "https://web.dev/case-studies/google-sheets-wasmgc",
+      "title": "Why Google Sheets ported its calculation worker from JavaScript to WasmGC",
+      "date": "2024-06-26",
+      "uses": [
+        {
+          "product": "Google Sheets",
+          "component": "Расчётный Web Worker",
+          "platform": "Web",
+          "tech": [
+            "WebAssembly"
+          ],
+          "purpose": "Ускорить пересчёт таблиц в Chrome с помощью расширения WasmGC.",
+          "status": "documented",
+          "evidence": "Google Sheets is one of the first products at Google to use WasmGC on Chrome"
+        },
+        {
+          "product": "Google Sheets",
+          "component": "Расчётный Web Worker",
+          "platform": "Web",
+          "tech": [
+            "JavaScript"
+          ],
+          "purpose": "Пересчитывать формулы в браузере в реализации, предшествовавшей переходу на WasmGC в Chrome.",
+          "status": "historical",
+          "evidence": "The JavaScript calculation engine runs in a Web Worker"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/blog/background-features-in-google-meet-powered-by-web-ml/",
+      "title": "Background Features in Google Meet, Powered by Web ML",
+      "date": "2020-10-30",
+      "uses": [
+        {
+          "product": "Google Meet",
+          "component": "Обработка фона",
+          "platform": "Web",
+          "tech": [
+            "MediaPipe"
+          ],
+          "purpose": "Объединить обработку видеокадров для размытия и замены фона в браузере.",
+          "status": "documented",
+          "evidence": "Background blur and background replacement, powered by MediaPipe on the web."
+        },
+        {
+          "product": "Google Meet",
+          "component": "Обработка фона",
+          "platform": "Web",
+          "tech": [
+            "C++",
+            "WebAssembly"
+          ],
+          "purpose": "Выполнять ресурсоёмкие операции над кадрами внутри браузера.",
+          "status": "documented",
+          "evidence": "operations are implemented in C++/OpenGL and run within the browser via WebAssembly"
+        },
+        {
+          "product": "Google Meet",
+          "component": "Сегментация видео на CPU",
+          "platform": "Web",
+          "tech": [
+            "XNNPACK"
+          ],
+          "purpose": "Ускорить вычисление маски участника на процессоре устройства.",
+          "status": "documented",
+          "evidence": "ML models with inference accelerated by the XNNPACK library"
+        },
+        {
+          "product": "Google Meet",
+          "component": "Отрисовка фона",
+          "platform": "Web",
+          "tech": [
+            "WebGL"
+          ],
+          "purpose": "Наложить маску и отрисовать размытый или заменённый фон через WebGL 2.",
+          "status": "documented",
+          "evidence": "render the video output via WebGL2, with the background blurred or replaced"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/blog/high-definition-segmentation-in-google-meet/",
+      "title": "High-Definition Segmentation in Google Meet",
+      "date": "2022-08-25",
+      "uses": [
+        {
+          "product": "Google Meet",
+          "component": "Сегментация видео на GPU",
+          "platform": "Web",
+          "tech": [
+            "WebGL"
+          ],
+          "purpose": "Выполнять модель сегментации высокого разрешения на GPU через фрагментные шейдеры на подходящих устройствах.",
+          "status": "documented",
+          "evidence": "we adopt a significantly faster pure GPU pipeline, which is integrated using WebGL"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.googleblog.com/en/building-real-world-on-device-ai-with-litert-and-npu/",
+      "title": "Building real-world on-device AI with LiteRT and NPU",
+      "date": "2026-04-23",
+      "uses": [
+        {
+          "product": "Google Meet",
+          "component": "Сегментация видео на NPU",
+          "platform": "Mobile",
+          "tech": [
+            "LiteRT"
+          ],
+          "purpose": "Выполнять модель сегментации Ultra HD на мобильном нейропроцессоре для замены фона.",
+          "status": "documented",
+          "evidence": "By leveraging the mobile NPU, Google Meet successfully deployed an Ultra-HD segmentation model"
+        }
+      ]
+    },
+    {
+      "url": "https://research.google/blog/recent-advances-in-google-translate/",
+      "title": "Recent Advances in Google Translate",
+      "date": "2020-06-08",
+      "uses": [
+        {
+          "product": "Google Translate",
+          "component": "Машинный перевод",
+          "platform": null,
+          "tech": [
+            "GNMT"
+          ],
+          "purpose": "Переводить текст в исходной системе GNMT до замены её гибридной моделью.",
+          "status": "historical",
+          "evidence": "we have replaced the original GNMT system"
+        },
+        {
+          "product": "Google Translate",
+          "component": "Обучение модели перевода",
+          "platform": null,
+          "tech": [
+            "Lingvo",
+            "TensorFlow"
+          ],
+          "purpose": "Обучать модели перевода с кодировщиком Transformer и декодером RNN в описанной в 2020 году реализации.",
+          "status": "documented",
+          "evidence": "an RNN decoder, implemented in Lingvo (a TensorFlow framework)"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/search/gemini-capabilities-translation-upgrades/",
+      "title": "Bringing state-of-the-art Gemini translation capabilities to Google Translate",
+      "date": "2025-12-12",
+      "uses": [
+        {
+          "product": "Google Translate",
+          "component": "Перевод текста",
+          "platform": null,
+          "tech": [
+            "Gemini"
+          ],
+          "purpose": "Передавать смысл идиом и сленга с учётом контекста при поэтапном запуске в США и Индии.",
+          "status": "documented",
+          "evidence": "Google Translate uses advanced Gemini capabilities to better improve translations"
+        },
+        {
+          "product": "Google Translate",
+          "component": "Live translate",
+          "platform": "Android",
+          "tech": [
+            "Gemini"
+          ],
+          "purpose": "Переводить речь в реальном времени для прослушивания в наушниках в бета-версии для США, Мексики и Индии.",
+          "status": "documented",
+          "evidence": "Building on Gemini’s new live speech-to-speech translation capabilities, we are rolling out a beta"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Переход на WasmGC касается расчётного модуля Sheets в Chrome, а не всего JavaScript в редакторе. Для Meet источники различают обработку на CPU, GPU и мобильном NPU.",
+    "Описание Gemini в Translate не подтверждает замену всех моделей перевода во всех языковых парах. Для Drive подтверждён главный экран Android, а не весь клиент.",
+    "В публикации о Spanner перечислены Gmail, YouTube и Google Photos, но не указано, какие данные каждого продукта хранятся в этой базе.",
+    "Описание Smart Compose относится к модели 2018 года и не подтверждает архитектуру современных подсказок Gmail.",
+    "Документация Blink не распространяет стек Chromium на Chrome для iOS и iPadOS.",
+    "Для Google Maps подтверждена модель прогноза времени проезда, но не язык реализации и не база дорожного графа."
+  ]
+}

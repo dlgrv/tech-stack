@@ -1,0 +1,111 @@
+{
+  "company": "Figma",
+  "sources": [
+    {
+      "url": "https://www.figma.com/blog/introducing-browserview-for-electron/",
+      "title": "Introducing BrowserView for Electron",
+      "date": "2017-06-29",
+      "uses": [
+        {
+          "product": "Figma Desktop",
+          "component": "Настольный клиент Figma",
+          "platform": "Desktop",
+          "tech": [
+            "Electron"
+          ],
+          "purpose": "Запускать веб-приложение Figma в кроссплатформенной настольной оболочке.",
+          "status": "documented",
+          "evidence": "For our desktop app, we doubled down on the web by going with Electron"
+        },
+        {
+          "product": "Figma Desktop",
+          "component": "Встраивание веб-приложения в Figma Desktop 2.0",
+          "platform": "Desktop",
+          "tech": [
+            "BrowserView"
+          ],
+          "purpose": "Встраивать содержимое в иерархию окон операционной системы вместо элемента webview в DOM.",
+          "status": "historical",
+          "evidence": "We just released Figma Desktop 2.0 and shipped BrowserView to our users."
+        }
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/how-we-brought-code-to-the-figma-platform/",
+      "title": "How we brought code to the Figma platform",
+      "date": "2026-12-15",
+      "uses": [
+        {
+          "product": "Figma Make",
+          "component": "Сборка прототипов первой версии",
+          "platform": "Web",
+          "tech": [
+            "esbuild"
+          ],
+          "purpose": "Собирать исходный код прототипа в браузере до переноса сборок на сервер.",
+          "status": "historical",
+          "evidence": "built using esbuild running in the browser"
+        },
+        {
+          "product": "Figma Make",
+          "component": "Восстановление рабочей копии",
+          "platform": "Backend",
+          "tech": [
+            "Git"
+          ],
+          "purpose": "Сохранять промежуточные правки во временном индексе для восстановления файлов без публикации коммита в репозитории пользователя.",
+          "status": "documented",
+          "evidence": "Make uses a temporary Git index to capture the working tree"
+        },
+        {
+          "product": "Figma Make",
+          "component": "Подготовка среды проекта",
+          "platform": "Backend",
+          "tech": [
+            "mise"
+          ],
+          "purpose": "Устанавливать версии инструментов, указанные в проекте, перед его запуском.",
+          "status": "documented",
+          "evidence": "Make uses mise to install the tool versions the project declares"
+        },
+        {
+          "product": "Figma Make",
+          "component": "Визуальное редактирование отступов",
+          "platform": null,
+          "tech": [
+            "React",
+            "JSX",
+            "Tailwind CSS"
+          ],
+          "purpose": "Находить в JSX выбранный элемент и менять класс отступа Tailwind без обращения к агенту для поддерживаемых правок.",
+          "status": "documented",
+          "evidence": "Make can locate the JSX and update a spacing utility itself"
+        }
+      ]
+    },
+    {
+      "url": "https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/",
+      "title": "The Figma agent is now available in FigJam and Slides",
+      "date": "2026-11-23",
+      "uses": [
+        {
+          "product": "Figma Slides",
+          "component": "Обновление диаграмм",
+          "platform": null,
+          "tech": [
+            "Figma agent",
+            "CSV"
+          ],
+          "purpose": "Обновлять существующую диаграмму на слайде по данным из приложенного CSV-файла.",
+          "status": "documented",
+          "evidence": "update an existing chart with data from a CSV file"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикация о Figma Desktop 2.0 не устанавливает, как реализовано встраивание веб-приложений в нынешних версиях клиента.",
+    "React, JSX и Tailwind относятся к коду редактируемого проекта, а не обязательно к интерфейсу самого Make. Набор инструментов зависит от проекта.",
+    "CSV — входные данные для агента Slides. Источник не раскрывает язык реализации или движок отрисовки слайдов."
+  ]
+}

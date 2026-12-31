@@ -1,0 +1,227 @@
+{
+  "company": "Cloudflare",
+  "sources": [
+    {
+      "url": "https://blog.cloudflare.com/workerd-open-source-workers-runtime/",
+      "title": "Introducing workerd: the Open Source Workers runtime",
+      "date": "2022-09-27",
+      "uses": [
+        {
+          "product": "Cloudflare Workers",
+          "component": "Ядро среды выполнения",
+          "platform": null,
+          "tech": ["workerd"],
+          "purpose": "Исполнять JavaScript и WebAssembly в облачной среде Workers на общей кодовой базе с открытой версией workerd.",
+          "status": "documented",
+          "evidence": "workerd is the core of Cloudflare Workers"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/",
+      "title": "How Workers works",
+      "date": "2026-09-18",
+      "uses": [
+        {
+          "product": "Cloudflare Workers",
+          "component": "Исполнение JavaScript",
+          "platform": null,
+          "tech": ["V8"],
+          "purpose": "Запускать множество скриптов в отдельных контекстах одного движка без создания виртуальной машины для каждой функции.",
+          "status": "documented",
+          "evidence": "the Workers runtime uses the V8 engine"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/d1-read-replication-beta/",
+      "title": "Sequential consistency without borders: How D1 implements global read replication",
+      "date": "2025-04-10",
+      "uses": [
+        {
+          "product": "Cloudflare D1",
+          "component": "Маршрутизация запросов",
+          "platform": null,
+          "tech": ["Cloudflare Workers"],
+          "purpose": "Направлять запрос по идентификатору базы в нужный Durable Object через промежуточный сервис без собственного состояния.",
+          "status": "documented",
+          "evidence": "a stateless Worker layer that routes requests based on database ID"
+        },
+        {
+          "product": "Cloudflare D1",
+          "component": "Выполнение SQL-запросов",
+          "platform": null,
+          "tech": ["Cloudflare Durable Objects", "SQLite"],
+          "purpose": "Выполнять SQL-запросы в объекте, на сервере которого хранится локальный файл базы SQLite.",
+          "status": "documented",
+          "evidence": "D1 is implemented on top of SQLite-backed Durable Objects"
+        },
+        {
+          "product": "Cloudflare D1",
+          "component": "Реплики для чтения",
+          "platform": null,
+          "tech": ["SQLite WAL", "Storage Relay Service"],
+          "purpose": "Передавать новые записи журнала основной базы на реплики, чтобы обновлять их без повторной загрузки снимка.",
+          "status": "documented",
+          "evidence": "primary leader sends the replicas every entry written to the WAL"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/sqlite-in-durable-objects/",
+      "title": "Zero-latency SQLite storage in every Durable Object",
+      "date": "2024-09-26",
+      "uses": [
+        {
+          "product": "Cloudflare Durable Objects",
+          "component": "Локальное SQL-хранилище",
+          "platform": null,
+          "tech": ["SQLite"],
+          "purpose": "Выполнять запросы в том же потоке, что и код объекта, без сетевого обращения к отдельному серверу базы данных.",
+          "status": "documented",
+          "evidence": "SQLite is being called as a library in the same thread as the application"
+        },
+        {
+          "product": "Cloudflare Durable Objects",
+          "component": "Подтверждение записи",
+          "platform": null,
+          "tech": ["Storage Relay Service"],
+          "purpose": "Отправлять журнал изменений на пять машин в разных дата-центрах и подтверждать запись после ответа как минимум трёх из них.",
+          "status": "documented",
+          "evidence": "SRS will immediately forward the change log to five \"follower\" machines"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.cloudflare.com/r2/how-r2-works/",
+      "title": "How R2 works",
+      "date": "2026-12-08",
+      "uses": [
+        {
+          "product": "Cloudflare R2",
+          "component": "R2 Gateway",
+          "platform": null,
+          "tech": ["Cloudflare Workers"],
+          "purpose": "Принимать запросы к API объектного хранилища в глобальной сети Cloudflare и направлять их к внутренним службам R2.",
+          "status": "documented",
+          "evidence": "This service is deployed across Cloudflare's global network via Cloudflare Workers."
+        },
+        {
+          "product": "Cloudflare R2",
+          "component": "Metadata Service",
+          "platform": null,
+          "tech": ["Cloudflare Durable Objects"],
+          "purpose": "Хранить метаданные объектов и фиксировать их изменения до подтверждения записи, чтобы последующие чтения видели новую версию.",
+          "status": "documented",
+          "evidence": "A distributed layer built on Durable Objects used to store and manage object metadata"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/how-we-decreased-pages-latency/",
+      "title": "Making Cloudflare Pages the fastest way to serve your sites",
+      "date": "2023-06-23",
+      "uses": [
+        {
+          "product": "Cloudflare Pages",
+          "component": "Маршрутизация по имени хоста",
+          "platform": null,
+          "tech": ["Cloudflare Workers for Platforms"],
+          "purpose": "Выбирать развёрнутую версию сайта по имени хоста без перебора таблицы маршрутов всех версий проекта.",
+          "status": "documented",
+          "evidence": "we adopted Workers for Platforms"
+        },
+        {
+          "product": "Cloudflare Pages",
+          "component": "Asset Server Worker",
+          "platform": null,
+          "tech": ["Cloudflare Workers"],
+          "purpose": "Отдавать статические файлы сайта через служебный Worker, к которому Pages привязывает файлы конкретной версии.",
+          "status": "documented",
+          "evidence": "static assets which are then bound to our special Asset Server Worker"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/instant-purge/",
+      "title": "Instant Purge: invalidating cached content in under 150ms",
+      "date": "2024-09-24",
+      "uses": [
+        {
+          "product": "Cloudflare CDN",
+          "component": "CacheDB",
+          "platform": null,
+          "tech": ["Rust", "RocksDB"],
+          "purpose": "Поддерживать локальные индексы файлов на каждом сервере кеша и по запросу на очистку находить и удалять подходящие файлы.",
+          "status": "documented",
+          "evidence": "a service written in Rust and built on RocksDB"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+      "title": "How we built Pingora, the proxy that connects Cloudflare to the Internet",
+      "date": "2022-09-14",
+      "uses": [
+        {
+          "product": null,
+          "component": "Pingora",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Проксировать HTTP-запросы к исходным серверам сайтов и повторно использовать уже открытые соединения.",
+          "status": "documented",
+          "evidence": "Pingora, a new HTTP proxy we’ve built in-house using Rust"
+        },
+        {
+          "product": null,
+          "component": "Предшественник Pingora",
+          "platform": null,
+          "tech": ["NGINX"],
+          "purpose": "Проксировать запросы к исходным серверам до перехода на Pingora, используя отдельный пул соединений для каждого рабочего процесса.",
+          "status": "historical",
+          "evidence": "As Cloudflare has scaled we’ve outgrown NGINX."
+        }
+      ]
+    },
+    {
+      "url": "https://blog.cloudflare.com/an-overview-of-cloudflares-logging-pipeline/",
+      "title": "An overview of Cloudflare's logging pipeline",
+      "date": "2024-01-08",
+      "uses": [
+        {
+          "product": null,
+          "component": "Локальный сбор журналов",
+          "platform": null,
+          "tech": ["systemd-journald"],
+          "purpose": "Собирать стандартный вывод и сообщения об ошибках сервисов на каждой машине и ограничивать частоту записи.",
+          "status": "documented",
+          "evidence": "systemd-journald which handles the local machine logs"
+        },
+        {
+          "product": null,
+          "component": "Пересылка журналов",
+          "platform": null,
+          "tech": ["syslog-ng"],
+          "purpose": "Добавлять к локальным записям имена машины и дата-центра и отправлять их в центральные дата-центры в формате JSON.",
+          "status": "documented",
+          "evidence": "the next step of our pipeline is syslog-ng"
+        },
+        {
+          "product": null,
+          "component": "Центральная очередь журналов",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Буферизовать журналы в центральных дата-центрах, чтобы переживать кратковременные сбои обработчиков без потери данных.",
+          "status": "documented",
+          "evidence": "we buffer them in a Kafka queue"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Описание R2 раскрывает устройство шлюза и слоя метаданных, но не называет движок хранения самих объектов.",
+    "Для Pages подтверждены маршрутизация и выдача статических файлов, но не внутренний стек системы сборки сайтов.",
+    "Описание репликации D1 относится к бета-версии 2025 года. Оно не подтверждает, что каждая база D1 имеет реплики для чтения.",
+    "Переход с NGINX на Pingora описан для прокси исходящих запросов, а не для всех сервисов Cloudflare. Общая система журналирования также не привязана к конкретным продуктам."
+  ]
+}

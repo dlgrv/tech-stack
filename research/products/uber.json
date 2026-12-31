@@ -1,0 +1,255 @@
+{
+  "company": "Uber",
+  "sources": [
+    {
+      "url": "https://www.uber.com/us/en/blog/how-uber-deals-with-large-ios-app-size/",
+      "title": "How Uber Deals with Large iOS App Size",
+      "date": "2021-02-26",
+      "uses": [
+        {
+          "product": "Uber Rides",
+          "component": "Uber Rider",
+          "platform": "iOS",
+          "tech": ["Swift", "Objective-C"],
+          "purpose": "Разрабатывать приложение пассажира преимущественно на Swift, сочетая его с модулями на Objective-C.",
+          "status": "documented",
+          "evidence": "The Uber Rider app is written in a mix of Swift and Objective-C"
+        },
+        {
+          "product": "Uber Rides",
+          "component": "Сборка Uber Rider",
+          "platform": "iOS",
+          "tech": ["LLVM"],
+          "purpose": "Уменьшать размер приложения, заменяя повторяющиеся последовательности машинных инструкций из разных модулей вызовами общей функции.",
+          "status": "documented",
+          "evidence": "we enable machine outlining on the whole program"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/streamlining-the-airport-experience/",
+      "title": "Ready for Take-Off: Streamlining the Airport Experience",
+      "date": "2026-12-01",
+      "uses": [
+        {
+          "product": "Uber Rides",
+          "component": "IRIS — события поездок в аэропортах",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Получать сообщения о назначении водителя на поездку, снятии назначения и отмене поездки.",
+          "status": "documented",
+          "evidence": "from Kafka topics whenever a trip is assigned, unassigned, or canceled"
+        },
+        {
+          "product": "Uber Rides",
+          "component": "IRIS — интеграция с аэропортами",
+          "platform": null,
+          "tech": ["Apache Flink"],
+          "purpose": "Обрабатывать поток событий поездок и передавать данные системам аэропортов для автоматического пропуска автомобилей.",
+          "status": "documented",
+          "evidence": "we designed the IRIS airports integration as a multi-stage streaming pipeline on Apache Flink®"
+        },
+        {
+          "product": "Uber Rides",
+          "component": "IRIS — состояние поездки",
+          "platform": null,
+          "tech": ["Docstore"],
+          "purpose": "Сверять фактическое состояние поездки, если сообщение об отмене пришло раньше сообщения о назначении водителя.",
+          "status": "documented",
+          "evidence": "we use Docstore (Uber’s distributed NoSQL store) to track the ground truth of every trip"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/carbon-driver-app-preferences-ribs/",
+      "title": "Architecting a Safe, Scalable, and Server-Driven Platform for Driver Preferences with RIBs",
+      "date": "2019-03-01",
+      "uses": [
+        {
+          "product": "Uber Driver",
+          "component": "Preferences Hub",
+          "platform": null,
+          "tech": ["RIBs"],
+          "purpose": "Собирать экран настроек водителя из независимых компонентов, чтобы команды могли добавлять новые параметры через плагины и управлять ими с сервера.",
+          "status": "documented",
+          "evidence": "we built the platform as a set of reusable RIBs components"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/uber-eats-query-understanding/",
+      "title": "Food Discovery with Uber Eats: Building a Query Understanding Engine",
+      "date": "2018-06-10",
+      "uses": [
+        {
+          "product": "Uber Eats",
+          "component": "Поиск блюд и ресторанов",
+          "platform": null,
+          "tech": ["Knowledge Graph"],
+          "purpose": "Определять по связям между понятиями о еде, что ищет пользователь, и находить варианты при отсутствии прямых совпадений.",
+          "status": "documented",
+          "evidence": "we use a knowledge graph and representation learning to understand explicit eater intent"
+        },
+        {
+          "product": "Uber Eats",
+          "component": "Расширение поисковых запросов",
+          "platform": null,
+          "tech": ["query2vec"],
+          "purpose": "Находить близкие по смыслу запросы по тому, из каких ресторанов пользователи заказывали еду после поиска.",
+          "status": "documented",
+          "evidence": "we designed the following query2vec model with our eater search behavior data"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/orders-near-you/",
+      "title": "‘Orders Near You’ and User-Facing Analytics on Real-Time Geospatial Data",
+      "date": "2021-07-20",
+      "uses": [
+        {
+          "product": "Uber Eats",
+          "component": "Orders Near You",
+          "platform": null,
+          "tech": ["Apache Pinot"],
+          "purpose": "Показывать пользователю, какие блюда недавно заказали поблизости, выполняя аналитические запросы по свежим данным о заказах.",
+          "status": "documented",
+          "evidence": "The core building block of Orders near you is Apache Pinot"
+        },
+        {
+          "product": "Uber Eats",
+          "component": "Orders Near You — геопространственный индекс",
+          "platform": null,
+          "tech": ["H3"],
+          "purpose": "Ускорять поиск в заданном радиусе: выбирать целиком попавшие в круг ячейки и проверять точное расстояние только на границе.",
+          "status": "documented",
+          "evidence": "Geospatial indexing in Pinot is based on Uber’s H3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/ca/en/blog/high-performance-search-platform/",
+      "title": "Freight Search: Composing a Shared Search Index from Independently Owned Fragments",
+      "date": "2026-10-27",
+      "uses": [
+        {
+          "product": "Uber Freight",
+          "component": "Freight Search",
+          "platform": null,
+          "tech": ["Java"],
+          "purpose": "Реализовать поисковый слой, объединяющий описания данных разных сервисов с конвейерами загрузки на JVM.",
+          "status": "documented",
+          "evidence": "Freight Search is implemented in Java"
+        },
+        {
+          "product": "Uber Freight",
+          "component": "Freight Search — построение индекса",
+          "platform": null,
+          "tech": ["Apache Spark"],
+          "purpose": "Параллельно читать данные из разных источников и собирать исходный набор документов поискового индекса.",
+          "status": "documented",
+          "evidence": "It runs as an Apache Spark™ job, so many sources are read in parallel"
+        },
+        {
+          "product": "Uber Freight",
+          "component": "Freight Search — обновление индекса",
+          "platform": null,
+          "tech": ["Apache Flink"],
+          "purpose": "После первоначальной загрузки читать поток изменений исходных записей и обновлять затронутые документы за несколько секунд.",
+          "status": "documented",
+          "evidence": "Live ingestion is an Apache Flink® streaming job that consumes CDC events"
+        },
+        {
+          "product": "Uber Freight",
+          "component": "Freight Search — поиск грузов",
+          "platform": null,
+          "tech": ["OpenSearch"],
+          "purpose": "Индексировать документы, собранные из фрагментов разных сервисов, для поиска грузов по отправителю, сроку или маршруту.",
+          "status": "documented",
+          "evidence": "The resulting documents make up the index and are written to OpenSearch"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/h3/",
+      "title": "H3: Uber’s Hexagonal Hierarchical Spatial Index",
+      "date": "2018-06-27",
+      "uses": [
+        {
+          "product": "Uber Rides",
+          "component": "Карты спроса и предложения",
+          "platform": null,
+          "tech": ["H3"],
+          "purpose": "Группировать события по шестиугольным ячейкам карты города и сопоставлять спрос с числом доступных машин для расчёта динамических тарифов.",
+          "status": "documented",
+          "evidence": "Uber developed H3, our grid system for efficiently optimizing ride pricing and dispatch"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/deepeta-how-uber-predicts-arrival-times/",
+      "title": "DeepETA: How Uber Predicts Arrival Times Using Deep Learning",
+      "date": "2022-02-10",
+      "uses": [
+        {
+          "product": null,
+          "component": "Карты и маршрутизация — DeepETA",
+          "platform": null,
+          "tech": ["Linear Transformer"],
+          "purpose": "Уточнять прогноз времени прибытия по дорожному графу с учётом места, времени и трафика, избегая вычисления полной матрицы внимания.",
+          "status": "documented",
+          "evidence": "we chose the linear transformer, which uses the kernel trick"
+        },
+        {
+          "product": null,
+          "component": "DeepETA — обучение и развёртывание",
+          "platform": null,
+          "tech": ["Canvas", "Michelangelo"],
+          "purpose": "Обучать модель поправки ко времени прибытия и развёртывать её на платформе машинного обучения Uber.",
+          "status": "documented",
+          "evidence": "Canvas framework from Uber’s ML platform – Michelangelo [15] to train and deploy the model"
+        },
+        {
+          "product": null,
+          "component": "DeepETA — расчёт прогноза",
+          "platform": null,
+          "tech": ["Michelangelo Online"],
+          "purpose": "Передавать базовую оценку маршрутизатора и дополнительные признаки в сервис модели для получения прогноза в реальном времени.",
+          "status": "documented",
+          "evidence": "Michelangelo Online prediction service to get predictions from the DeepETA model"
+        }
+      ]
+    },
+    {
+      "url": "https://www.uber.com/us/en/blog/from-batch-to-streaming-accelerating-data-freshness-in-ubers-data-lake/",
+      "title": "From Batch to Streaming: Accelerating Data Freshness in Uber’s Data Lake",
+      "date": "2025-12-11",
+      "uses": [
+        {
+          "product": null,
+          "component": "IngestionNext — загрузка в озеро данных",
+          "platform": null,
+          "tech": ["Apache Kafka", "Apache Flink"],
+          "purpose": "Читать события из Kafka потоковыми заданиями Flink, чтобы новые данные становились доступны аналитикам за минуты вместо часов.",
+          "status": "documented",
+          "evidence": "events arrive in Apache Kafka® and are consumed by Flink jobs"
+        },
+        {
+          "product": null,
+          "component": "IngestionNext — хранение таблиц",
+          "platform": null,
+          "tech": ["Apache Hudi"],
+          "purpose": "Записывать данные с поддержкой транзакций, отката изменений и чтения предыдущих версий таблиц.",
+          "status": "documented",
+          "evidence": "These jobs write to the data lake in Apache Hudi™ format"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации описывают состояние систем на указанные даты. Они не подтверждают, что все решения ранних версий Rider, Driver и Eats сохранились без изменений.",
+    "Описание Preferences Hub не раскрывает стек всего приложения водителя. Языки iOS-клиента Rider не перенесены на Driver, Eats или Android.",
+    "Данные о Freight Search относятся к поиску и индексации, а не к бронированию грузов, расчёту ставок или мобильному приложению перевозчика.",
+    "Для карт подтверждены географическая индексация и прогноз времени прибытия, но не движок отрисовки карты и не хранилище дорожного графа.",
+    "Общие системы DeepETA и IngestionNext не приписаны отдельным продуктам. Переход части загрузок на Flink не означает полного отказа Uber от Spark."
+  ]
+}

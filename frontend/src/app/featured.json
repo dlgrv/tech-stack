@@ -1,0 +1,15 @@
+{
+  "OpenAI": ["Python", "PyTorch", "Rust", "PostgreSQL", "Kubernetes"],
+  "Google": ["Go", "Python", "TensorFlow", "C++", "Java"],
+  "Microsoft": ["C#", ".NET", "TypeScript", "C++", "Electron"],
+  "Stripe": ["Ruby", "TypeScript", "React", "MongoDB", "Java"],
+  "Netflix": ["Java", "Spring Boot", "Python", "GraphQL", "Amazon S3"],
+  "Meta": ["React", "Python", "GraphQL", "JavaScript", "MySQL"],
+  "Figma": ["TypeScript", "React", "C++", "WebAssembly", "Rust"],
+  "Spotify": ["Python", "Java", "Scala", "Apache Cassandra", "BigQuery"],
+  "GitHub": ["Ruby", "Go", "React", "TypeScript", "Redis"],
+  "Vercel": ["Next.js", "React", "TypeScript", "Node.js", "Rust"],
+  "Discord": ["Elixir", "Python", "Rust", "React", "ScyllaDB"],
+  "Airbnb": [],
+  "Shopify": []
+}

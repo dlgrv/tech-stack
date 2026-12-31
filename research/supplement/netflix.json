@@ -1,0 +1,43 @@
+{
+  "company": "Netflix",
+  "sources": [
+    {
+      "url": "https://portal.gitnation.org/contents/my-adventure-of-learning-tvui",
+      "title": "Journey Into the Unknown: My Adventure Unravelling the Mysteries of the Netflix TVUI Universe",
+      "date": "2023-11-13",
+      "uses": [
+        {"product":"Netflix","component":"Телевизионный интерфейс TVUI","platform":"TV","tech":["React"],"purpose":"Строить экраны телевизионного приложения из компонентов, которые выводятся на экран через виджеты вместо элементов HTML.","status":"documented","evidence":"how we use React to bring Netflix to your TV"},
+        {"product":"Netflix","component":"Разработка экранов TVUI","platform":"TV","tech":["TVUI Explorer"],"purpose":"Проверять варианты компонентов и собирать новые экраны на тестовых данных без запуска всего приложения.","status":"documented","evidence":"we actually can mock data and iteratively build out a new TVUI screen"}
+      ]
+    },
+    {
+      "url": "https://www.infoq.com/presentations/server-ui-mobile/",
+      "title": "Server-Driven UI for Mobile and beyond",
+      "date": "2024-12-26",
+      "uses": [
+        {"product":"Netflix","component":"Промежуточные экраны клиентских приложений","platform":null,"tech":["Customer Lifecycle Component System (CLCS)"],"purpose":"Получать с сервера описание многошаговых форм и передавать введённые данные обратно для выбора следующего экрана.","status":"documented","evidence":"It supports multi-step interstitials because it completely abstracts away all of the backend logic"},
+        {"product":"Netflix","component":"Компоненты интерфейса CLCS","platform":null,"tech":["Hawkins"],"purpose":"Использовать общую дизайн-систему для кнопок, полей ввода, типографики и цветов на экранах, управляемых сервером.","status":"documented","evidence":"We utilize the particular levers that the Hawkins design system was able to provide"}
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2606.31031v2",
+      "title": "GenPage: Towards End-to-End Generative Homepage Construction at Netflix",
+      "date": "2026-08-01",
+      "uses": [
+        {"product":"Netflix","component":"Рекомендации главной страницы — A/B-тест","platform":null,"tech":["GenPage","Transformer"],"purpose":"В онлайн-эксперименте генерировать сразу всю главную страницу с несколькими рядами рекомендаций вместо многоэтапного отбора.","status":"documented","evidence":"We validate GenPage in an online A/B test against the production homepage recommender at Netflix"}
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2608.10257v1",
+      "title": "GenRec: An LLM-Backed Recommendation Ranker at Netflix",
+      "date": "2026-08-10",
+      "uses": [
+        {"product":"Netflix","component":"Ранжирование рекомендаций — A/B-тест","platform":null,"tech":["GenRec"],"purpose":"Сравнить ранжирование рекомендаций на основе языковой модели с рабочей моделью на части трафика Netflix в течение четырёх недель.","status":"documented","evidence":"A/B test in comparing GenRec against the current production ranker model"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Доклад о TVUI подтверждает React для ТВ, но не React Native и не стек мобильных клиентов. В докладе о CLCS SwiftUI и Jetpack Compose приведены как возможные реализации.",
+    "GenPage и GenRec проверяли в отдельных онлайн-экспериментах. Полный переход Netflix на эти модели не подтверждён."
+  ]
+}

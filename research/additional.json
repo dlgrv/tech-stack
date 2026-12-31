@@ -1,0 +1,620 @@
+{
+  "slack": [
+    {
+      "title": "Shipyard: How We Built Slack’s Next-Generation EC2 Platform",
+      "url": "https://slack.engineering/shipyard-how-we-built-slacks-next-generation-ec2-platform/",
+      "date": "2026-07-14",
+      "uses": [
+        {
+          "component": "Управление виртуальными машинами в Shipyard",
+          "product": null,
+          "platform": null,
+          "purpose": "Развёртывать и регулярно заменять виртуальные машины Slack по мере обновления системных образов.",
+          "tech": [
+            "Amazon EC2"
+          ],
+          "evidence": "Shipyard is Slack’s next-generation EC2 platform.",
+          "status": "documented"
+        },
+        {
+          "component": "Инвентаризация серверов в Peekaboo",
+          "product": null,
+          "platform": null,
+          "purpose": "Отслеживать состояние виртуальных машин EC2 почти в реальном времени.",
+          "tech": [
+            "OpenSearch",
+            "Amazon EventBridge",
+            "AWS Lambda"
+          ],
+          "evidence": "We built Peekaboo using AWS EventBridge, OpenSearch, and Lambda.",
+          "status": "documented"
+        },
+        {
+          "component": "Обновление рабочих узлов кластеров",
+          "product": null,
+          "platform": null,
+          "purpose": "Обновлять рабочие узлы Kubernetes по мере завершения срока службы виртуальных машин.",
+          "tech": [
+            "Kubernetes",
+            "Karpenter"
+          ],
+          "evidence": "Kubernetes worker fleets use Karpenter for lifecycle-driven updates.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "From SSH to REST: A Security-Driven Modernization of Slack’s EMR Data Pipelines",
+      "url": "https://slack.engineering/from-ssh-to-rest-a-security-driven-modernization-of-slacks-emr-data-pipelines/",
+      "date": "2026-05-05",
+      "uses": [
+        {
+          "component": "Оркестрация обработки данных",
+          "product": null,
+          "platform": null,
+          "purpose": "Отправлять задания на выполнение через шлюз Quarry без прямого подключения к вычислительному кластеру.",
+          "tech": [
+            "Apache Airflow"
+          ],
+          "evidence": "Instead of establishing SSH connections, Airflow operators make HTTP requests to Quarry.",
+          "status": "documented"
+        },
+        {
+          "component": "Выполнение заданий через Quarry",
+          "product": null,
+          "platform": null,
+          "purpose": "Запускать вычисления Spark и запросы Hive через единый интерфейс шлюза.",
+          "tech": [
+            "Apache Spark",
+            "Apache Hive"
+          ],
+          "evidence": "Whether you’re running a Spark job, a Hive query, or a simple shell script, it all goes through the same REST API.",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "spotify": [
+    {
+      "title": "Background Coding Agents: Supercharging Downstream Consumer Dataset Migrations (Honk, Part 4)",
+      "url": "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4",
+      "date": "2026-04-22",
+      "uses": [
+        {
+          "component": "Конвейеры обработки данных",
+          "product": null,
+          "platform": null,
+          "purpose": "Описывать преобразования наборов данных на Scala с помощью Scio или на SQL в BigQuery Runner и dbt.",
+          "tech": [
+            "Scala",
+            "Scio",
+            "SQL",
+            "dbt"
+          ],
+          "evidence": "pipeline frameworks that we use at Spotify: the SQL-based BigQuery Runner and dbt frameworks, and the Scala-based Scio.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Scio",
+      "url": "https://spotify.github.io/scio/",
+      "date": null,
+      "uses": [
+        {
+          "component": "Интерфейс распределённой обработки данных",
+          "product": "Scio",
+          "platform": null,
+          "purpose": "Предоставлять разработчикам интерфейс на Scala для описания вычислений Apache Beam и их запуска в Google Cloud Dataflow.",
+          "tech": [
+            "Scala",
+            "Apache Beam",
+            "Google Cloud Dataflow"
+          ],
+          "evidence": "Scio is a Scala API for Apache Beam and Google Cloud Dataflow",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "twitch": [
+    {
+      "title": "Software Engineer I - Engagement Growth",
+      "url": "https://job-boards.greenhouse.io/twitch/jobs/8906750002",
+      "date": "2026-10-21",
+      "uses": [
+        {
+          "component": "Клипы и видео по запросу",
+          "product": "Twitch",
+          "platform": null,
+          "purpose": "Разрабатывать серверную часть на Go и интерфейс на React для создания, отбора и распространения клипов и записей трансляций.",
+          "tech": [
+            "Go",
+            "React"
+          ],
+          "evidence": "Learn and contribute across the full stack of our software Backend (Go), Frontend (React)",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Software Engineer I, Creator Monetization",
+      "url": "https://job-boards.greenhouse.io/twitch/jobs/8986120002",
+      "date": "2026-12-17",
+      "uses": [
+        {
+          "component": "Монетизация каналов",
+          "product": "Twitch",
+          "platform": null,
+          "purpose": "Развивать сервисы расчёта доходов и выплат авторам, а также инструменты анализа заработка.",
+          "tech": [
+            "Go",
+            "TypeScript"
+          ],
+          "evidence": "Write and maintain code in Go, TypeScript, or other languages in our stack",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Leveling Up Customer Experience Monitoring at Twitch: The QoUX Journey",
+      "url": "https://blog.twitch.tv/en/2025/06/26/the-qoux-journey/",
+      "date": "2025-06-26",
+      "uses": [
+        {
+          "component": "Мониторинг качества работы сервиса (QoUX)",
+          "product": "Twitch",
+          "platform": null,
+          "purpose": "Передавать события через Kinesis, фильтровать и агрегировать их в функциях Lambda и публиковать метрики в CloudWatch.",
+          "tech": [
+            "Amazon Kinesis",
+            "AWS Lambda",
+            "Amazon CloudWatch"
+          ],
+          "evidence": "The combination of Kinesis for streaming, Lambda for processing, and CloudWatch for monitoring",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "canva": [
+    {
+      "title": "Session revocations at scale",
+      "url": "https://www.canva.dev/blog/engineering/session-revocations-at-scale/",
+      "date": "2026-07-22",
+      "uses": [
+        {
+          "component": "Проверка отозванных сеансов",
+          "product": "Canva",
+          "platform": null,
+          "purpose": "Проверять в базе данных, не отозван ли сеанс, при периодическом обновлении cookie.",
+          "tech": [
+            "MySQL"
+          ],
+          "evidence": "we store 12 hours of revocations in memory and rely on slower MySQL lookups during these refreshes.",
+          "status": "documented"
+        },
+        {
+          "component": "Загрузка кеша отозванных сеансов",
+          "product": "Canva",
+          "platform": null,
+          "purpose": "При запуске шлюза загружать из объектного хранилища компактные блоки записей об отозванных сеансах, снижая нагрузку на базу данных.",
+          "tech": [
+            "Amazon S3"
+          ],
+          "evidence": "streaming a compact binary version of this data from S3 is significantly faster and more scalable than asking MySQL to serve over a billion rows.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Canva App Scripts",
+      "url": "https://www.canva.dev/docs/apps/canva-app-scripts/",
+      "date": null,
+      "uses": [
+        {
+          "component": "Шаблоны встроенных приложений",
+          "product": "Canva Apps SDK",
+          "platform": "Web",
+          "purpose": "Предоставлять разработчикам приложений для Canva готовую конфигурацию сборки интерфейсов на React и TypeScript.",
+          "tech": [
+            "React",
+            "TypeScript"
+          ],
+          "evidence": "Apps created with the starter kit or a CLI template come with sensible defaults already configured for React, TypeScript",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Staff Frontend Engineer (level above Senior) Editing Performance, Design exp",
+      "url": "https://jobs.smartrecruiters.com/Canva/6000000001100020-staff-frontend-engineer-level-above-senior-editing-performance-design-exp-",
+      "date": "2026-05-25",
+      "uses": [
+        {
+          "component": "Веб-интерфейс редактора",
+          "product": "Canva",
+          "platform": "Web",
+          "purpose": "Разрабатывать интерфейс редактора и повышать его производительность.",
+          "tech": [
+            "React",
+            "TypeScript",
+            "JavaScript",
+            "MobX"
+          ],
+          "evidence": "Our frontend stack consists of JavaScript, HTML, CSS, React, TypeScript, MobX.",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "meta": [
+    {
+      "title": "How Meta Used AI to Map Tribal Knowledge in Large-Scale Data Pipelines",
+      "url": "https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/",
+      "date": "2026-04-06",
+      "uses": [
+        {
+          "component": "Добавление полей в конвейер данных",
+          "product": null,
+          "platform": "Backend",
+          "purpose": "Описывать конфигурации на Python, обрабатывать данные в сервисах на C++ и автоматизировать изменения скриптами на Hack.",
+          "tech": [
+            "Python",
+            "C++",
+            "Hack"
+          ],
+          "evidence": "Our pipeline is config-as-code: Python configurations, C++ services, and Hack automation scripts working together across multiple repositories.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Rust at Scale: An Added Layer of Security for WhatsApp",
+      "url": "https://engineering.fb.com/2026/01/27/security/rust-at-scale-security-whatsapp/",
+      "date": "2026-01-27",
+      "uses": [
+        {
+          "component": "Проверка медиафайлов при загрузке",
+          "product": "WhatsApp",
+          "platform": null,
+          "purpose": "Проверять структуру загруженных видео в библиотеке wamedia на Rust до их дальнейшей обработки на устройстве.",
+          "tech": [
+            "Rust"
+          ],
+          "evidence": "creating and distributing our media consistency library in Rust to billions of devices and browsers",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "google": [
+    {
+      "title": "Chrome 153",
+      "url": "https://developer.chrome.com/release-notes/153",
+      "date": "2026-09-08",
+      "uses": [
+        {
+          "component": "Разбор XML без преобразований XSLT",
+          "product": "Google Chrome",
+          "platform": null,
+          "purpose": "Разбирать XML в ряде сценариев без XSLT с помощью реализации на Rust, чтобы снизить риск ошибок при работе с памятью.",
+          "tech": [
+            "Rust"
+          ],
+          "evidence": "Chrome 153 updates its XML parsing engine to a memory-safe Rust implementation for several common scenarios.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Dataflow overview",
+      "url": "https://docs.cloud.google.com/dataflow/docs/overview",
+      "date": null,
+      "uses": [
+        {
+          "component": "Выполнение конвейеров обработки данных",
+          "product": "Google Cloud Dataflow",
+          "platform": "Backend",
+          "purpose": "Выполнять в облаке конвейеры пакетной и потоковой обработки данных, описанные с помощью Apache Beam.",
+          "tech": [
+            "Apache Beam"
+          ],
+          "evidence": "Dataflow is built on the open source Apache Beam project.",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "uber": [
+    {
+      "title": "Taming the ML Firehose: Scaling Feature Consistency",
+      "url": "https://www.uber.com/us/en/blog/taming-ml-firehose/",
+      "date": "2026-09-22",
+      "uses": [
+        {
+          "component": "Подготовка обучающих данных по показам",
+          "product": "Uber Eats",
+          "platform": "Backend",
+          "purpose": "Сопоставлять события показов в приложении с признаками, которые модель использовала для прогноза, чтобы сохранить их для обучения.",
+          "tech": [
+            "Apache Flink",
+            "Apache Kafka"
+          ],
+          "evidence": "These impression events are independently streamed to Flink™, where they are joined with the previously logged prediction features arriving from Kafka.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "How Uber Migrated 1.5 Million cores and 750 Petabytes of Datalake to the Cloud",
+      "url": "https://www.uber.com/us/en/blog/uber-data-lake/",
+      "date": "2026-12-14",
+      "uses": [
+        {
+          "component": "Запись результатов пакетных заданий в озеро данных",
+          "product": null,
+          "platform": "Backend",
+          "purpose": "Фиксировать результаты заданий Spark в объектном хранилище Google Cloud через манифест вместо переименования каталогов.",
+          "tech": [
+            "Apache Spark",
+            "Google Cloud"
+          ],
+          "evidence": "For GCS, we moved Spark onto an optimized file committer that coordinates output commits through a manifest",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "dropbox": [
+    {
+      "title": "How AI-assisted development helped us build the new Dropbox experience",
+      "url": "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience",
+      "date": "2026-11-05",
+      "uses": [
+        {
+          "component": "Оболочка настольного приложения",
+          "product": "Dropbox",
+          "platform": "Desktop",
+          "purpose": "Отображать интерфейс настольного клиента Dropbox в окнах Electron.",
+          "tech": [
+            "Electron"
+          ],
+          "evidence": "Electron, the framework behind desktop’s interface.",
+          "status": "documented"
+        },
+        {
+          "component": "Общие элементы интерфейса веб-версии и настольного клиента",
+          "product": "Dropbox",
+          "platform": null,
+          "purpose": "Повторно использовать компоненты интерфейса и логику работы с данными в браузере и настольном приложении.",
+          "tech": [
+            "React"
+          ],
+          "evidence": "We share React components—the pieces of code that build what people see and interact with—along with the code they need to work with data.",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Using LLMs to amplify human labeling and improve Dash search relevance",
+      "url": "https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash",
+      "date": "2026-02-26",
+      "uses": [
+        {
+          "component": "Ранжирование результатов поиска",
+          "product": "Dropbox Dash",
+          "platform": "Backend",
+          "purpose": "Обучать модель ранжирования на парах «запрос — документ» с оценками релевантности вместо ручной настройки правил.",
+          "tech": [
+            "XGBoost"
+          ],
+          "evidence": "Dash’s ranking model is trained using machine learning techniques such as XGBoost rather than manually tuned rules.",
+          "status": "documented"
+        },
+        {
+          "component": "Настройка автоматической оценки релевантности",
+          "product": "Dropbox Dash",
+          "platform": "Backend",
+          "purpose": "Подбирать инструкции для языковой модели, чтобы её оценки релевантности документов лучше совпадали с разметкой людей.",
+          "tech": [
+            "DSPy"
+          ],
+          "evidence": "incorporation of query context, and automated optimization with DSPy.",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "openai": [
+    {
+      "title": "gpt-oss · Reference PyTorch implementation",
+      "url": "https://raw.githubusercontent.com/openai/gpt-oss/main/README.md",
+      "date": null,
+      "uses": [
+        {
+          "product": "gpt-oss",
+          "component": "Эталонная реализация",
+          "purpose": "Запускать открытую реализацию модели для проверки корректности вычислений.",
+          "tech": [
+            "PyTorch"
+          ],
+          "status": "documented",
+          "platform": null,
+          "evidence": "We include an inefficient reference PyTorch implementation"
+        }
+      ]
+    }
+  ],
+  "stripe": [
+    {
+      "title": "React Stripe.js · package.json",
+      "url": "https://raw.githubusercontent.com/stripe/react-stripe-js/master/package.json",
+      "date": null,
+      "uses": [
+        {
+          "product": "React Stripe.js",
+          "component": "Библиотека компонентов оплаты",
+          "purpose": "Разрабатывать и проверять компоненты оплаты для React с помощью TypeScript.",
+          "tech": [
+            "React",
+            "TypeScript"
+          ],
+          "status": "documented",
+          "platform": null,
+          "evidence": "\"react\": \"19.1.0\""
+        }
+      ]
+    }
+  ],
+  "vercel": [
+    {
+      "title": "Next.js · turbo.json",
+      "url": "https://raw.githubusercontent.com/vercel/next.js/canary/turbo.json",
+      "date": null,
+      "uses": [
+        {
+          "product": "Next.js",
+          "component": "Сборка монорепозитория",
+          "purpose": "Определять порядок выполнения задач в монорепозитории Next.js.",
+          "tech": [
+            "Turborepo"
+          ],
+          "status": "documented",
+          "platform": null,
+          "evidence": "\"$schema\": \"https://turborepo.org/schema.json\""
+        }
+      ]
+    },
+    {
+      "title": "Next.js · package.json",
+      "url": "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/package.json",
+      "date": null,
+      "uses": [
+        {
+          "product": "Next.js",
+          "component": "Среда выполнения интерфейсов",
+          "purpose": "Обеспечивать совместимость пакета Next.js с поддерживаемыми версиями React.",
+          "tech": [
+            "React"
+          ],
+          "status": "documented",
+          "platform": null,
+          "evidence": "\"react\": \"^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0\""
+        }
+      ]
+    }
+  ],
+  "reddit": [
+    {
+      "title": "Staff Software Engineer - Ingestion Platform",
+      "url": "https://job-boards.greenhouse.io/reddit/jobs/8205402",
+      "date": "2026-09-15",
+      "uses": [
+        {
+          "component": "Платформа загрузки данных",
+          "product": null,
+          "platform": null,
+          "purpose": "Передавать данные из Kafka в BigQuery в потоковом и пакетном режимах.",
+          "tech": [
+            "Apache Kafka",
+            "BigQuery"
+          ],
+          "evidence": "Our platform supports streaming and batch data movement from Kafka to destinations such as BigQuery",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Senior Software Engineer, Ads",
+      "url": "https://job-boards.greenhouse.io/reddit/jobs/6909093",
+      "date": "2025-10-21",
+      "uses": [
+        {
+          "component": "Разработка рекламных сервисов",
+          "product": "Reddit Ads",
+          "platform": null,
+          "purpose": "Разрабатывать сервисы рекламной платформы. Команда указывает языки для платформы в целом, без разбивки по сервисам.",
+          "tech": [
+            "Go",
+            "Python",
+            "Scala"
+          ],
+          "evidence": "Technologies used on the team include: Languages: Go, Python, Scala",
+          "status": "documented"
+        },
+        {
+          "component": "Хранилища рекламной платформы",
+          "product": "Reddit Ads",
+          "platform": null,
+          "purpose": "Хранить и анализировать данные рекламной платформы.",
+          "tech": [
+            "PostgreSQL",
+            "BigQuery",
+            "Redis",
+            "Apache Druid"
+          ],
+          "evidence": "Datastores: Postgres, BigQuery, Redis, Druid",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "Frontend Engineer, Ads",
+      "url": "https://job-boards.greenhouse.io/reddit/jobs/8194576",
+      "date": "2026-09-11",
+      "uses": [
+        {
+          "component": "Форматы брендовой рекламы",
+          "product": "Reddit Ads",
+          "platform": "Web",
+          "purpose": "Разрабатывать форматы брендовой рекламы для веб-версии Reddit.",
+          "tech": [
+            "TypeScript",
+            "React"
+          ],
+          "evidence": "Languages: Typescript, HTML, CSS, Go Frameworks: React, Thrift, gRPC",
+          "status": "documented"
+        }
+      ]
+    }
+  ],
+  "pinterest": [
+    {
+      "title": "Next Gen Data Processing at Massive Scale At Pinterest With Moka (Part 2 of 2)",
+      "url": "https://medium.com/pinterest-engineering/next-gen-data-processing-at-massive-scale-at-pinterest-with-moka-part-2-of-2-d0210ded34e0",
+      "date": "2025-09-10",
+      "uses": [
+        {
+          "component": "Внутренняя система журналирования",
+          "product": null,
+          "platform": null,
+          "purpose": "Собирать журналы работы сервисов Pinterest.",
+          "tech": [
+            "Pinterest Singer"
+          ],
+          "evidence": "our internal logging system, Singer",
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "title": "MemQ: An efficient, scalable cloud native PubSub system",
+      "url": "https://raw.githubusercontent.com/pinterest/memq/main/README.md",
+      "date": null,
+      "uses": [
+        {
+          "component": "Обмен сообщениями",
+          "product": null,
+          "platform": null,
+          "purpose": "Передавать сообщения через Kafka, которую в инфраструктуре Pinterest дополняет MemQ.",
+          "tech": [
+            "Apache Kafka"
+          ],
+          "evidence": "MemQ is a new PubSub system that augments Kafka at Pinterest.",
+          "status": "documented"
+        }
+      ]
+    }
+  ]
+}

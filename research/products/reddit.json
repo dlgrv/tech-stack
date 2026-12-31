@@ -1,0 +1,290 @@
+{
+  "company": "Reddit",
+  "sources": [
+    {
+      "url": "https://android-developers.googleblog.com/2024/12/reddit-improved-app-startup-speed-using-baseline-profiles-r8.html",
+      "title": "Reddit improved app startup speed by over 50% using Baseline Profiles and R8",
+      "date": "2024-12-12",
+      "uses": [
+        {
+          "product": "Reddit",
+          "component": "Интерфейс ленты",
+          "platform": "Android",
+          "tech": ["Jetpack Compose"],
+          "purpose": "Переписать интерфейс ленты, чтобы упростить поддержку кода и исправление ошибок.",
+          "status": "documented",
+          "evidence": "One major example is Reddit’s feed rewrite using Compose"
+        },
+        {
+          "product": "Reddit",
+          "component": "Запуск и прокрутка ленты",
+          "platform": "Android",
+          "tech": ["Baseline Profiles"],
+          "purpose": "Ускорять запуск приложения и уменьшать число зависших кадров при прокрутке ленты за счёт профилей типовых действий.",
+          "status": "documented",
+          "evidence": "The team built Baseline Profiles for five critical user journeys"
+        },
+        {
+          "product": "Reddit",
+          "component": "Сборка приложения",
+          "platform": "Android",
+          "tech": ["R8"],
+          "purpose": "Оптимизировать байткод в полном режиме R8, чтобы ускорить холодный запуск приложения.",
+          "status": "documented",
+          "evidence": "enabled Android’s R8 compiler in full mode to maximize bytecode optimization"
+        }
+      ]
+    },
+    {
+      "url": "https://redditinc.com/news/building-the-feed-for-the-reddit-ios-app",
+      "title": "Building the Feed for the Reddit iOS App",
+      "date": "2017-06-08",
+      "uses": [
+        {
+          "product": "Reddit",
+          "component": "Загрузка ленты",
+          "platform": "iOS",
+          "tech": ["Objective-C"],
+          "purpose": "Вынести загрузку страниц ленты и разбор ответов API в отдельный класс, который сообщает контроллеру о новых данных через делегата.",
+          "status": "documented",
+          "evidence": "@interface ListingNetworkSource : NSObject"
+        },
+        {
+          "product": "Reddit",
+          "component": "Карточки публикаций",
+          "platform": "iOS",
+          "tech": ["UIKit"],
+          "purpose": "Размещать представления разных типов публикаций в универсальной ячейке, чтобы переиспользовать заголовок и панель комментариев.",
+          "status": "documented",
+          "evidence": "create a simple wrapper cell, and put a regular UIView inside of it"
+        }
+      ]
+    },
+    {
+      "url": "https://redditinc.com/news/making-gains-in-reddit-engineering",
+      "title": "Making GAINS in Reddit Engineering",
+      "date": "2020-07-06",
+      "uses": [
+        {
+          "product": "Reddit",
+          "component": "Библиотека веб-клиентов",
+          "platform": "Web",
+          "tech": ["GraphQL"],
+          "purpose": "Упростить подключение веб-клиентов Reddit к GraphQL через общую библиотеку.",
+          "status": "documented",
+          "evidence": "A library that allows any Reddit web client to painlessly integrate with GQL"
+        },
+        {
+          "product": "Reddit Ads",
+          "component": "Потоковая обработка данных",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Передавать актуальные данные рекламной системе в реальном времени.",
+          "status": "documented",
+          "evidence": "A Kafka streaming service to allow our ads to utilize real-time data"
+        },
+        {
+          "product": null,
+          "component": "Внутренняя панель состояния кластеров",
+          "platform": null,
+          "tech": ["Kubernetes"],
+          "purpose": "Показывать инженерам состояние их кластеров в распределённой инфраструктуре Reddit.",
+          "status": "documented",
+          "evidence": "allows any engineer to understand the state of their Kubernetes cluster"
+        }
+      ]
+    },
+    {
+      "url": "https://redditinc.com/news/the-search-for-better-search-at-reddit",
+      "title": "The Search for Better Search at Reddit",
+      "date": "2017-09-07",
+      "uses": [
+        {
+          "product": "Reddit Search",
+          "component": "Поисковый движок",
+          "platform": null,
+          "tech": ["Lucidworks Fusion", "Apache Solr"],
+          "purpose": "Обрабатывать запросы к индексу публикаций при высокой нагрузке после перехода с CloudSearch в 2017 году.",
+          "status": "documented",
+          "evidence": "Fusion, a Solr-based search stack that supports huge document scale and high query throughput"
+        },
+        {
+          "product": "Reddit Search",
+          "component": "Подготовка данных для индексации",
+          "platform": null,
+          "tech": ["Apache Hive"],
+          "purpose": "Собирать данные о публикациях для индекса четырьмя запросами вместо первоначальной сложной цепочки обработки.",
+          "status": "documented",
+          "evidence": "trim the entire pipeline to just four simpler and more accurate Hive queries"
+        },
+        {
+          "product": "Reddit Search",
+          "component": "Поисковый движок",
+          "platform": null,
+          "tech": ["Amazon CloudSearch"],
+          "purpose": "Обслуживать поисковые запросы до перехода на Lucidworks Fusion в 2017 году.",
+          "status": "historical",
+          "evidence": "Comparison of search result click positions between Fusion and CloudSearch stacks"
+        }
+      ]
+    },
+    {
+      "url": "https://redditinc.com/news/introducing-reddit-answers",
+      "title": "Introducing Reddit Answers",
+      "date": "2024-12-09",
+      "uses": [
+        {
+          "product": "Reddit Search",
+          "component": "Reddit Answers",
+          "platform": null,
+          "tech": ["Conversational AI"],
+          "purpose": "Отвечать на вопросы сводкой подходящих обсуждений со ссылками на сообщества и публикации, поддерживая уточняющие вопросы.",
+          "status": "documented",
+          "evidence": "redditors can ask questions and receive answers using a new, AI-powered conversational interface"
+        }
+      ]
+    },
+    {
+      "url": "https://business.reddit.com/advertise/reporting",
+      "title": "Reporting Tools | Reddit for Business",
+      "date": null,
+      "uses": [
+        {
+          "product": "Reddit Ads",
+          "component": "Reddit Pixel",
+          "platform": "Web",
+          "tech": ["JavaScript"],
+          "purpose": "Отслеживать действия посетителей на сайте рекламодателя для оценки конверсий рекламной кампании.",
+          "status": "documented",
+          "evidence": "The Reddit Pixel is a small piece of JavaScript code"
+        },
+        {
+          "product": "Reddit Ads",
+          "component": "Передача конверсий",
+          "platform": null,
+          "tech": ["Reddit Conversions API"],
+          "purpose": "Передавать события конверсий с сервера рекламодателя напрямую в Reddit, дополняя данные браузерного пикселя.",
+          "status": "documented",
+          "evidence": "a server-to-server solution for sharing web conversion data"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.reddit.com/docs/capabilities/devvit-web/devvit_web_overview",
+      "title": "Devvit Web | Reddit for Developers",
+      "date": null,
+      "uses": [
+        {
+          "product": "Devvit",
+          "component": "Devvit Web: обработка запросов",
+          "platform": null,
+          "tech": ["Node.js"],
+          "purpose": "Запускать серверный обработчик приложения на время выполнения запроса и отправки ответа.",
+          "status": "documented",
+          "evidence": "The node server will run just long enough to execute your endpoint function"
+        },
+        {
+          "product": "Devvit",
+          "component": "Devvit Web: серверный SDK",
+          "platform": null,
+          "tech": ["@devvit/server", "Reddit API"],
+          "purpose": "Предоставлять серверной части приложений доступ к API Reddit через SDK.",
+          "status": "documented",
+          "evidence": "Server capabilities, like Redis and Reddit API with the @devvit/server SDK"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.reddit.com/docs/capabilities/server/redis",
+      "title": "Redis | Reddit for Developers",
+      "date": null,
+      "uses": [
+        {
+          "product": "Devvit",
+          "component": "Хранилище приложений",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "Хранить состояние приложения отдельно для каждого сообщества, выделяя каждой установке своё пространство ключей.",
+          "status": "documented",
+          "evidence": "Redis data is siloed by subreddit"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/reddit/baseplate.py",
+      "title": "baseplate.py",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "Baseplate.py",
+          "platform": null,
+          "tech": ["Python", "Baseplate.py"],
+          "purpose": "Реализовать общий для сервисов Reddit подход к взаимодействию с серверной инфраструктурой на Python.",
+          "status": "documented",
+          "evidence": "This library, Baseplate.py, is the Python implementation of that specification"
+        },
+        {
+          "product": null,
+          "component": "Baseplate.py: метрики",
+          "platform": null,
+          "tech": ["StatsD"],
+          "purpose": "Собирать показатели длительности и частоты запросов в приложениях на Baseplate.py.",
+          "status": "documented",
+          "evidence": "Timing and request rate metrics using statsd"
+        },
+        {
+          "product": null,
+          "component": "Baseplate.py: трассировка",
+          "platform": null,
+          "tech": ["Zipkin"],
+          "purpose": "Прослеживать прохождение запросов между сервисами, использующими Baseplate.py.",
+          "status": "documented",
+          "evidence": "Distributed tracing with Zipkin"
+        },
+        {
+          "product": null,
+          "component": "Baseplate.py: ошибки",
+          "platform": null,
+          "tech": ["Sentry"],
+          "purpose": "Собирать и группировать сообщения об ошибках приложений на Baseplate.py.",
+          "status": "documented",
+          "evidence": "Error reporting and aggregation with Sentry"
+        }
+      ]
+    },
+    {
+      "url": "https://redditinc.com/news/how-we-built-rplace",
+      "title": "How We Built r/Place",
+      "date": "2017-04-13",
+      "uses": [
+        {
+          "product": "r/Place",
+          "component": "Холст 2017 года",
+          "platform": "Web",
+          "tech": ["Canvas API"],
+          "purpose": "Отрисовывать общее полотно размером 1000 на 1000 пикселей, выделяя каждой плитке один пиксель.",
+          "status": "documented",
+          "evidence": "a single 1000 x 1000 <canvas> element, drawing each tile as a single pixel"
+        },
+        {
+          "product": "r/Place",
+          "component": "Синхронизация холста 2017 года",
+          "platform": null,
+          "tech": ["WebSockets"],
+          "purpose": "Передавать подключённым клиентам изменения отдельных пикселей без повторной загрузки всего полотна.",
+          "status": "documented",
+          "evidence": "clients maintained a websocket connection to receive real-time tile placement updates"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Описание ленты iOS и реализации r/Place относится к 2017 году. Оно не подтверждает стек нынешнего приложения или последующих запусков r/Place.",
+    "Для веб-клиента Reddit подтверждена библиотека интеграции с GraphQL, но не фреймворк современного интерфейса всего сайта.",
+    "Публикация 2017 года описывает переход поиска на Fusion, но не подтверждает нынешний движок. Для Reddit Answers, включённого в общий поиск в 2026 году, модель не названа.",
+    "Kafka относится к конкретному сервису рекламных данных. Pixel и Conversions API описывают интеграцию с рекламодателем, а не внутренний стек аукциона.",
+    "Node.js и Redis описаны для приложений Devvit. Они не приписаны основному приложению Reddit.",
+    "Репозиторий Baseplate.py архивирован в 2025 году. Его интеграции не подтверждают использование этих инструментов во всех сервисах Reddit."
+  ]
+}

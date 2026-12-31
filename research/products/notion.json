@@ -1,0 +1,327 @@
+{
+  "company": "Notion",
+  "sources": [
+    {
+      "url": "https://www.notion.com/blog/data-model-behind-notion",
+      "title": "The data model behind Notion's flexibility",
+      "date": "2021-05-18",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Отображение страниц",
+          "platform": null,
+          "tech": ["React"],
+          "purpose": "Формировать разметку и отрисовывать страницу после загрузки данных её блоков в память.",
+          "status": "documented",
+          "evidence": "we lay out the page and render it using React"
+        },
+        {
+          "product": "Notion",
+          "component": "TransactionQueue",
+          "platform": null,
+          "tech": ["IndexedDB", "SQLite"],
+          "purpose": "Сохранять локальную очередь правок до ответа сервера, выбирая хранилище в зависимости от платформы.",
+          "status": "documented",
+          "evidence": "TransactionQueue stores transactions safely in IndexedDB or SQLite (depending on platform)"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/how-notion-handles-concurrent-editing-with-crdts",
+      "title": "How Notion handles concurrent editing with CRDTs",
+      "date": "2026-09-18",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Совместное редактирование текста",
+          "platform": null,
+          "tech": ["CRDT", "Replicated Growable Array"],
+          "purpose": "Объединять одновременные правки текста нескольких авторов с помощью структуры данных на основе Replicated Growable Array.",
+          "status": "documented",
+          "evidence": "based on a classic sequence CRDT called Replicated Growable Array"
+        },
+        {
+          "product": "Notion",
+          "component": "Форматирование текста",
+          "platform": null,
+          "tech": ["Peritext"],
+          "purpose": "Объединять изменения форматирования, например одновременное применение полужирного начертания и курсива, с помощью операций на основе Peritext.",
+          "status": "documented",
+          "evidence": "To support rich text, we introduced operations based on the Peritext algorithm."
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/how-we-made-notion-available-offline",
+      "title": "How we made Notion available offline",
+      "date": "2025-12-11",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Offline Mode",
+          "platform": null,
+          "tech": ["SQLite"],
+          "purpose": "Хранить список доступных без сети страниц и данные для их отображения, не полагаясь на временный кэш.",
+          "status": "documented",
+          "evidence": "we evolved our SQLite cache into a persistent storage layer"
+        },
+        {
+          "product": "Notion",
+          "component": "Синхронизация офлайн-правок",
+          "platform": null,
+          "tech": ["CRDT"],
+          "purpose": "Переводить выбранные для автономной работы страницы на модель данных, которая позволяет объединять конфликтующие правки после подключения к сети.",
+          "status": "documented",
+          "evidence": "dynamically migrated to our new CRDT data model for conflict-resolution"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/how-we-sped-up-notion-in-the-browser-with-wasm-sqlite",
+      "title": "How we sped up Notion in the browser with WASM SQLite",
+      "date": "2024-07-10",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Кэш страниц",
+          "platform": "macOS, Windows",
+          "tech": ["SQLite"],
+          "purpose": "Ускорять загрузку страниц в настольных приложениях за счёт локального кэширования данных.",
+          "status": "documented",
+          "evidence": "Mac and Windows by using a SQLite database to cache data on the client"
+        },
+        {
+          "product": "Notion",
+          "component": "Кэш страниц",
+          "platform": "Mobile",
+          "tech": ["SQLite"],
+          "purpose": "Кэшировать данные страниц в нативном мобильном приложении.",
+          "status": "documented",
+          "evidence": "We also use this SQLite caching in our native mobile application."
+        },
+        {
+          "product": "Notion",
+          "component": "Кэш страниц",
+          "platform": "Web",
+          "tech": ["WebAssembly", "SQLite"],
+          "purpose": "Выполнять SQLite в браузере, чтобы ускорить переходы между страницами.",
+          "status": "documented",
+          "evidence": "WebAssembly (WASM) implementation of sqlite3 to improve Notion’s performance in the browser"
+        },
+        {
+          "product": "Notion",
+          "component": "Хранение файла SQLite",
+          "platform": "Web",
+          "tech": ["Web Workers", "Origin Private File System (OPFS)"],
+          "purpose": "Создавать или открывать файл локальной базы данных в фоновом потоке и сохранять его между сеансами.",
+          "status": "documented",
+          "evidence": "Web Worker to either create a SQLite database file using OPFS"
+        },
+        {
+          "product": "Notion",
+          "component": "Доступ к SQLite из нескольких вкладок",
+          "platform": "Web",
+          "tech": ["SharedWorker"],
+          "purpose": "Направлять запросы всех вкладок в рабочий поток одной активной вкладки и выбирать другую после её закрытия.",
+          "status": "documented",
+          "evidence": "the SharedWorker, which redirects to the active tab’s dedicated Worker"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/rebuilding-notion-calendar-for-ios",
+      "title": "Rebuilding Notion Calendar for iOS",
+      "date": "2026-12-09",
+      "uses": [
+        {
+          "product": "Notion Calendar",
+          "component": "Интерфейс приложения",
+          "platform": "iOS",
+          "tech": ["SwiftUI"],
+          "purpose": "Строить интерфейс обновлённого календаря вокруг встроенной сетки на UIKit.",
+          "status": "documented",
+          "evidence": "embedded it in an otherwise SwiftUI app"
+        },
+        {
+          "product": "Notion Calendar",
+          "component": "Сетка календаря",
+          "platform": "iOS",
+          "tech": ["UIKit"],
+          "purpose": "Управлять прокруткой сетки и синхронизировать горизонтальное перемещение дней с заголовками дат и событиями на весь день.",
+          "status": "documented",
+          "evidence": "we built the grid in UIKit"
+        },
+        {
+          "product": "Notion Calendar",
+          "component": "Предыдущая версия приложения",
+          "platform": "iOS",
+          "tech": ["React Native"],
+          "purpose": "Реализовывать предыдущую версию клиента для iPhone до перехода на SwiftUI и UIKit.",
+          "status": "historical",
+          "evidence": "The previous version of Notion Calendar for iOS was built in React Native"
+        },
+        {
+          "product": "Notion Calendar",
+          "component": "Сетка календаря в предыдущей версии",
+          "platform": "iOS",
+          "tech": ["Skia"],
+          "purpose": "Рисовать сетку календаря в клиенте на React Native до замены сетки на реализацию с UIKit.",
+          "status": "historical",
+          "evidence": "The calendar grid was drawn with Skia"
+        },
+        {
+          "product": "Notion Calendar",
+          "component": "Жесты и анимация в предыдущей версии",
+          "platform": "iOS",
+          "tech": ["Reanimated"],
+          "purpose": "Настраивать жесты и анимацию прокрутки в прежней версии календаря на React Native.",
+          "status": "historical",
+          "evidence": "all gestures and scrolling animations were hand-tuned with Reanimated"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/introducing-notion-mail",
+      "title": "Introducing Notion Mail, a new inbox that thinks like you",
+      "date": "2025-04-15",
+      "uses": [
+        {
+          "product": "Notion Mail",
+          "component": "Подключение почтового ящика",
+          "platform": null,
+          "tech": ["Gmail"],
+          "purpose": "Подключать существующий ящик Gmail как источник писем в версии Notion Mail на момент запуска.",
+          "status": "documented",
+          "evidence": "simply connect your Gmail and get going"
+        },
+        {
+          "product": "Notion Mail",
+          "component": "Автоматическая разметка входящих",
+          "platform": null,
+          "tech": ["Notion AI"],
+          "purpose": "Присваивать входящим письмам ярлыки по описанию интересующих пользователя тем и отбирать их для отдельных представлений.",
+          "status": "documented",
+          "evidence": "Ask Notion AI for help, and it will auto-label incoming emails"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/rebuilding-notions-lexical-search-reindexer",
+      "title": "Rebuilding Notion’s lexical search reindexer",
+      "date": "2026-08-10",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Лексический поиск",
+          "platform": null,
+          "tech": ["Elasticsearch"],
+          "purpose": "Обновлять поисковый индекс по мере редактирования блоков, чтобы изменения можно было найти по тексту.",
+          "status": "documented",
+          "evidence": "an online indexing pipeline that updates the Elasticsearch cluster"
+        },
+        {
+          "product": "Notion",
+          "component": "Полная перестройка лексического индекса",
+          "platform": null,
+          "tech": ["Apache Spark", "Elasticsearch", "JVM"],
+          "purpose": "Распределять документы по шардам и собирать снимок индекса вне рабочего кластера, запуская узел Elasticsearch внутри каждой задачи Spark.",
+          "status": "documented",
+          "evidence": "Each Spark task spins up an embedded Elasticsearch node inside the JVM"
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/two-years-of-vector-search-at-notion",
+      "title": "Two years of vector search at Notion: 10x scale, 1/10th cost",
+      "date": "2026-02-19",
+      "uses": [
+        {
+          "product": "Notion AI",
+          "component": "Векторный поиск",
+          "platform": null,
+          "tech": ["turbopuffer"],
+          "purpose": "Хранить векторные индексы для поиска по смыслу и обслуживать каждое пространство имён как независимый индекс.",
+          "status": "documented",
+          "evidence": "turbopuffer treats each namespace as an independent index"
+        },
+        {
+          "product": "Notion AI",
+          "component": "Page State",
+          "platform": null,
+          "tech": ["Amazon DynamoDB"],
+          "purpose": "Сравнивать новое состояние фрагментов страницы с предыдущим, чтобы не пересчитывать векторные представления неизменившегося текста.",
+          "status": "documented",
+          "evidence": "get the previous state of the page from DynamoDB"
+        },
+        {
+          "product": "Notion AI",
+          "component": "Индексация векторных представлений",
+          "platform": null,
+          "tech": ["Ray", "Anyscale"],
+          "purpose": "В ходе поэтапной миграции объединять подготовку текста на CPU и вычисление векторных представлений на GPU в одном конвейере.",
+          "status": "documented",
+          "evidence": "migrating our near real-time embeddings pipeline to Ray running on Anyscale"
+        },
+        {
+          "product": "Notion AI",
+          "component": "Обработка поисковых запросов",
+          "platform": null,
+          "tech": ["Ray Serve"],
+          "purpose": "Обслуживать модели, которые преобразуют запросы пользователей и агентов в векторы перед обращением к поисковому индексу.",
+          "status": "documented",
+          "evidence": "Ray Serve provides most of this out-of-the-box."
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/blog/building-and-scaling-notions-data-lake",
+      "title": "Building and scaling Notion’s data lake",
+      "date": "2024-07-01",
+      "uses": [
+        {
+          "product": "Notion",
+          "component": "Хранилище блоков",
+          "platform": null,
+          "tech": ["PostgreSQL"],
+          "purpose": "Хранить страницы, строки баз данных, заголовки и другие элементы редактора в общей структуре блоков.",
+          "status": "documented",
+          "evidence": "modeled as a \"block\" entity in the back end and stored in the Postgres database"
+        },
+        {
+          "product": null,
+          "component": "Озеро данных: поток изменений",
+          "platform": null,
+          "tech": ["PostgreSQL", "Debezium", "Apache Kafka"],
+          "purpose": "Передавать изменения записей из PostgreSQL в Kafka без регулярной полной выгрузки базы.",
+          "status": "documented",
+          "evidence": "We ingest incrementally updated data from Postgres to Kafka using Debezium CDC connectors"
+        },
+        {
+          "product": null,
+          "component": "Озеро данных: запись обновлений",
+          "platform": null,
+          "tech": ["Apache Hudi", "Apache Kafka", "Amazon S3"],
+          "purpose": "Применять изменения из Kafka к данным в S3 с помощью Apache Hudi.",
+          "status": "documented",
+          "evidence": "to write these updates from Kafka to S3"
+        },
+        {
+          "product": null,
+          "component": "Озеро данных: преобразование записей",
+          "platform": null,
+          "tech": ["Apache Spark"],
+          "purpose": "Обходить дерево блоков и преобразовывать связанные записи в денормализованные данные для последующей обработки.",
+          "status": "documented",
+          "evidence": "We chose Spark as our main data processing engine"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Анонс Notion Mail описывает интеграцию с Gmail и автоматическую разметку на момент запуска, но не подтверждает текущую доступность сервиса, конкретную модель ИИ или внутренний стек почтового клиента.",
+    "Статья о переработке Notion Calendar относится только к iOS. Из неё нельзя установить технологии Android, веб-версии, настольных клиентов или сервера календаря.",
+    "Описание очереди правок не уточняет, какие платформы используют IndexedDB, а какие SQLite. Для мобильного кэша источник не разделяет iOS и Android.",
+    "В статье о векторном поиске перенос индексации на Ray ещё продолжался. Архитектура поиска Notion AI не подтверждает использование тех же технологий в лексическом поиске, Calendar или Mail.",
+    "Общее озеро данных Notion не раскрывает отдельные серверные хранилища Calendar и Mail."
+  ]
+}

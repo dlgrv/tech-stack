@@ -1,0 +1,88 @@
+{
+  "company": "Twitch",
+  "sources": [
+    {
+      "url": "https://dev.twitch.tv/docs/embed/video-and-clips/",
+      "title": "Video & Clips",
+      "date": null,
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Встраиваемый плеер эфиров и записей",
+          "platform": "Web",
+          "tech": [
+            "JavaScript",
+            "Twitch.Player"
+          ],
+          "purpose": "Переключать канал, видеозапись или коллекцию из кода страницы после создания интерактивного плеера.",
+          "status": "documented",
+          "evidence": "To change the channel or video later, use setChannel, setVideo, or setCollection"
+        },
+        {
+          "product": "Twitch",
+          "component": "Встраиваемый плеер — статистика эфира",
+          "platform": "Web",
+          "tech": [
+            "JavaScript",
+            "Twitch.Player"
+          ],
+          "purpose": "Получать через getPlaybackStats размер видеобуфера и текущую задержку относительно стримера в секундах.",
+          "status": "documented",
+          "evidence": "hlsLatencyBroadcaster number Current latency to the broadcaster in seconds"
+        }
+      ]
+    },
+    {
+      "url": "https://milehigh.hosting2.acm.org/files/mhv2018/pdf/day2/2_04_Shen.pdf",
+      "title": "Low-latency Live Streaming at Scale",
+      "date": "2018",
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Доставка видео с малой задержкой",
+          "platform": null,
+          "tech": [
+            "HTTP Chunked Transfer Encoding"
+          ],
+          "purpose": "Передавать плееру части ещё не завершённого сегмента через всю цепочку от транскодера до узла выдачи, сокращая задержку эфира.",
+          "status": "documented",
+          "evidence": "HTTP Chunked Transfer Encoding is utilized across transcoder, origin, replication/edge and player"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.twitch.tv/en/2017/10/23/live-video-transmuxing-transcoding-f-fmpeg-vs-twitch-transcoder-part-ii-4973f475f8a3/",
+      "title": "Live Video Transmuxing/Transcoding: FFmpeg vs TwitchTranscoder, Part II",
+      "date": "2017-10-23",
+      "uses": [
+        {
+          "product": "Twitch",
+          "component": "Серверное транскодирование эфиров",
+          "platform": "Backend",
+          "tech": [
+            "TwitchTranscoder"
+          ],
+          "purpose": "Выпускать несколько вариантов трансляции в одном процессе с собственной схемой распределения работы между потоками.",
+          "status": "documented",
+          "evidence": "custom designed threading model and outputs N variants in a single process"
+        },
+        {
+          "product": "Twitch",
+          "component": "Дополнительные материалы эфира",
+          "platform": "Backend",
+          "tech": [
+            "TwitchTranscoder"
+          ],
+          "purpose": "Одновременно с обработкой видеовариантов формировать поток только со звуком и миниатюры кадров.",
+          "status": "documented",
+          "evidence": "providing audio only transcoding, thumbnail generation"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "JavaScript API относится к интерактивной вставке эфиров и записей на сторонние страницы, а не к плееру клипов или нативным клиентам.",
+    "Доклад 2018 года подтверждает передачу сегментов частями, но не внедрение спецификации Apple LL-HLS и не современную задержку на всех устройствах.",
+    "Статья 2017 года описывает собственный TwitchTranscoder. Сравнение с FFmpeg не подтверждает использование его библиотек в рабочем транскодере или состав текущей реализации."
+  ]
+}

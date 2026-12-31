@@ -1,0 +1,195 @@
+{
+  "company": "Perplexity",
+  "sources": [
+    {
+      "url": "https://www.perplexity.ai/hub/blog/improving-perplexity-search-api",
+      "title": "Introducing the improved Perplexity Search API",
+      "date": "2026-12-21",
+      "uses": [
+        {
+          "product": "Perplexity Search API",
+          "component": "Обработка запроса и формирование выдачи",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Обрабатывать вызовы API, находить документы и извлекать фрагменты для выдачи без задержек прежнего цикла событий Python.",
+          "status": "documented",
+          "evidence": "we rewrote our Python API, retrieval, and snippet extraction services in Rust."
+        },
+        {
+          "product": "Perplexity Search API",
+          "component": "Подготовка веб-страниц к индексации",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Извлекать основной текст из HTML с помощью трансформера и выделять заголовки страниц с помощью модели градиентного бустинга.",
+          "status": "documented",
+          "evidence": "a Rust transformer extractor for HTML main-body text, and a Rust gradient-boosted decision tree model"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/cobbledb",
+      "title": "CobbleDB: Lower-Latency, Lower-Cost AI Search Storage",
+      "date": "2026-09-14",
+      "uses": [
+        {
+          "product": "Perplexity Search",
+          "component": "CobbleDB — ядро хранилища страниц",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Реализовать распределённое хранилище, которое по ключам возвращает содержимое страниц после ранжирования.",
+          "status": "documented",
+          "evidence": "CobbleDB’s core database alone is roughly 40,000 lines of Rust"
+        },
+        {
+          "product": "Perplexity Search",
+          "component": "CobbleDB — чтение на узлах хранения",
+          "platform": null,
+          "tech": ["RocksDB"],
+          "purpose": "Хранить на каждом узле его часть данных и за один вызов MultiGet читать сразу несколько страниц для поисковой выдачи.",
+          "status": "documented",
+          "evidence": "Each data node can fetch the page contents using MultiGet, a RocksDB batch-read API"
+        },
+        {
+          "product": "Perplexity Search",
+          "component": "Pillar — долговременное хранение документов",
+          "platform": null,
+          "tech": ["YTsaurus"],
+          "purpose": "Хранить метаданные страниц, фрагменты текста и их векторные представления в отдельных группах таблиц, сохраняя несколько версий данных.",
+          "status": "documented",
+          "evidence": "stores page components (such as metadata, chunks, and embeddings) in separate YTsaurus table families."
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/help-center/comet/en/articles/11583798-what-is-comet-s-browser-engine",
+      "title": "What is Comet’s Browser Engine?",
+      "date": null,
+      "uses": [
+        {
+          "product": "Comet",
+          "component": "Основа браузера",
+          "platform": null,
+          "tech": ["Chromium"],
+          "purpose": "Обеспечивать отображение сайтов и работу браузерных расширений в Comet.",
+          "status": "documented",
+          "evidence": "Comet is a Chromium-based browser"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/how-we-engineer-safer-agents",
+      "title": "How we engineer safer agents",
+      "date": "2026-09-29",
+      "uses": [
+        {
+          "product": "Comet",
+          "component": "Проверка содержимого страниц для ассистента",
+          "platform": null,
+          "tech": ["BrowseSafe"],
+          "purpose": "Выявлять в загруженном содержимом посторонние инструкции, способные заставить ассистента отклониться от задачи пользователя.",
+          "status": "documented",
+          "evidence": "BrowseSafe, the open-source detection model behind the first layer"
+        },
+        {
+          "product": "Perplexity Computer",
+          "component": "SPACE — изоляция облачных задач",
+          "platform": null,
+          "tech": ["Firecracker"],
+          "purpose": "Запускать каждую облачную задачу агента в отдельной временной микровиртуальной машине и хранить учётные данные за её пределами.",
+          "status": "documented",
+          "evidence": "SPACE: an ephemeral Firecracker microVM per task, credentials kept outside the sandbox"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster",
+      "title": "How Perplexity made sessions faster",
+      "date": "2026-12-23",
+      "uses": [
+        {
+          "product": "Perplexity",
+          "component": "Отображение истории сеанса при потоковой выдаче",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Показывать видимые сообщения, вызовы инструментов и их результаты без ожидания окончания потокового обновления, откладывая удаление элементов за пределами экрана.",
+          "status": "documented",
+          "evidence": "We also moved mounting visible content out of a React transition"
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/perplexity-computer-now-runs-fully-local-on-mac",
+      "title": "Perplexity Computer runs fully local on Mac",
+      "date": "2026-10-20",
+      "uses": [
+        {
+          "product": "Perplexity Computer",
+          "component": "Локальное выполнение задач на Mac с Apple silicon",
+          "platform": "macOS",
+          "tech": ["Qwen 3.6"],
+          "purpose": "Запускать модель на Mac для работы с локальными файлами и приложениями без отправки их содержимого в облако.",
+          "status": "documented",
+          "evidence": "It runs Qwen 3.6 or PPLX Pro, a post-trained version of Qwen."
+        }
+      ]
+    },
+    {
+      "url": "https://www.perplexity.ai/hub/blog/cutedsl-at-perplexity",
+      "title": "CuTeDSL at Perplexity",
+      "date": "2026-05-06",
+      "uses": [
+        {
+          "product": "Perplexity",
+          "component": "ROSE — вычислительные ядра для инференса",
+          "platform": null,
+          "tech": ["CuTeDSL", "Triton", "NVIDIA CUDA"],
+          "purpose": "Реализовывать на GPU вычисления для слоёв моделей в движке инференса. Основной средой разработки ядер команда называет CuTeDSL.",
+          "status": "documented",
+          "evidence": "wrapping GPU kernels built with CuTeDSL, Triton, CUDA, CUTLASS, and cuBLAS."
+        },
+        {
+          "product": "Perplexity",
+          "component": "ROSE — матричные операции и механизм внимания",
+          "platform": null,
+          "tech": ["CUTLASS", "cuBLAS"],
+          "purpose": "Выполнять умножение матриц и вычисления механизма внимания с помощью готовых ядер NVIDIA.",
+          "status": "documented",
+          "evidence": "we primarily rely on NVIDIA kernels from CUTLASS and cuBLAS."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2612.35149v1",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "date": "2026-12-21",
+      "uses": [
+        {
+          "product": "Perplexity Hydra",
+          "component": "Базовая модель для обучения агентов",
+          "platform": null,
+          "tech": ["GLM-5.3-Flash"],
+          "purpose": "Дообучать базовую модель с подкреплением на исследовательских задачах, где агенты ищут информацию в интернете и совместно готовят ответ.",
+          "status": "documented",
+          "evidence": "Our training involves asynchronous RL across 12,000 sandboxes on GLM-5.3-Flash"
+        },
+        {
+          "product": "Perplexity Hydra",
+          "component": "Изолированное выполнение кода исследовательских агентов",
+          "platform": null,
+          "tech": ["JavaScript", "QuickJS"],
+          "purpose": "Запускать код поиска и разбора веб-страниц в отдельной среде QuickJS для каждого вызова инструмента exec.",
+          "status": "documented",
+          "evidence": "Peers search and parse pages by running JavaScript inside a QuickJS sandbox"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В Search API Rust заменил Python в обработке запросов, а CobbleDB заменило DynamoDB при чтении страниц для выдачи. Эти миграции не описывают все сервисы Perplexity. Для передачи обновлений названо S3 без уточнения поставщика хранилища.",
+    "Документация Comet не разделяет браузерные движки по ОС. Применение Chromium не приписано каждой мобильной версии. Для BrowseSafe не указана точная версия модели, работающей в Comet.",
+    "React подтверждён для веб-интерфейса сеансов. Статья описывает оптимизации iOS и Android, но не называет языки или UI-фреймворки приложений. Требования вакансий к кандидатам это не подтверждают.",
+    "Qwen 3.6 — один из вариантов локального запуска на Mac, а не установленная основа облачного Computer. Firecracker подтверждён для облачных задач, не для выполнения на устройстве.",
+    "Библиотеки ROSE относятся к общему движку инференса, а не обязательно к каждой модели Sonar. Triton здесь служит для программирования GPU; совместимость интерфейса с NVIDIA Triton Inference Server не доказывает применение этого сервера.",
+    "Отчёт Hydra описывает обучение и среду исследовательских агентов. Он не устанавливает, что обычные запросы Perplexity Search выполняются через QuickJS или GLM-5.3-Flash."
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "company": "OpenAI",
+  "sources": [
+    {
+      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "date": "2026-12-18",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Intelligent UI — формат ответа",
+          "platform": null,
+          "tech": ["Markdown", "JavaScript", "JSX"],
+          "purpose": "Описывать текст, компоненты интерфейса и взаимодействия в одном ответе модели.",
+          "status": "documented",
+          "evidence": "A minimal Intelligent UI response can be composed from Markdown, JavaScript, and JSX."
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Intelligent UI — потоковый компилятор",
+          "platform": "Server",
+          "tech": ["JavaScript"],
+          "purpose": "Компилировать ответ в программу по мере поступления токенов, чтобы клиент мог отобразить ещё не законченные компоненты.",
+          "status": "documented",
+          "evidence": "our server compiles the model’s response into a JavaScript program"
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Intelligent UI — среда выполнения",
+          "platform": "Web",
+          "tech": ["JavaScript"],
+          "purpose": "Выполнять программу ответа и сохранять состояние элементов управления при поступлении следующих частей ответа.",
+          "status": "documented",
+          "evidence": "Each client ships with a JavaScript runtime to execute the compiled program"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/chatgpt-can-now-see-hear-and-speak/",
+      "title": "ChatGPT can now see, hear, and speak",
+      "date": "2023-09-25",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Голосовой диалог",
+          "platform": "iOS",
+          "tech": ["Whisper"],
+          "purpose": "Преобразовывать речь пользователя в текст в первой версии голосовых диалогов на iOS.",
+          "status": "documented",
+          "evidence": "use Whisper, our open-source speech recognition system, to transcribe your spoken words into text."
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Голосовой диалог",
+          "platform": "Android",
+          "tech": ["Whisper"],
+          "purpose": "Расшифровывать голосовые реплики в текст в первой версии голосовых диалогов на Android.",
+          "status": "documented",
+          "evidence": "use Whisper, our open-source speech recognition system, to transcribe your spoken words into text."
+        }
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/10119604-work-with-apps-on-macos",
+      "title": "Work with Apps on macOS",
+      "date": null,
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "ChatGPT Classic — Work with Apps",
+          "platform": "macOS",
+          "tech": ["macOS Accessibility API"],
+          "purpose": "Читать содержимое окон большинства поддерживаемых приложений и передавать контекст в чат.",
+          "status": "documented",
+          "evidence": "most compatible apps requires the macOS Accessibility API to query content"
+        },
+        {
+          "product": "ChatGPT",
+          "component": "ChatGPT Classic — Work with Apps для VS Code",
+          "platform": "macOS",
+          "tech": ["ChatGPT – Work with Code on macOS"],
+          "purpose": "Получать содержимое редактора VS Code через специальное расширение для ChatGPT Classic.",
+          "status": "documented",
+          "evidence": "work with VS Code requires installing a VS Code extension to query content."
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug/",
+      "title": "Core dump epidemiology: fixing an 18-year-old bug",
+      "date": "2026-06-30",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Поиск по диалогам",
+          "platform": null,
+          "tech": ["Rockset"],
+          "purpose": "Искать информацию в истории диалогов ChatGPT.",
+          "status": "documented",
+          "evidence": "key to many data plugins and to searching over conversations"
+        },
+        {
+          "product": "ChatGPT",
+          "component": "Синхронизация подключённых источников",
+          "platform": null,
+          "tech": ["Rockset"],
+          "purpose": "Обновлять поисковый индекс базы знаний рабочего пространства потоком изменений от коннекторов.",
+          "status": "documented",
+          "evidence": "Streaming updates are used to maintain an up-to-date index of a workspace’s knowledge base"
+        },
+        {
+          "product": null,
+          "component": "Rockset — движок выполнения запросов",
+          "platform": null,
+          "tech": ["C++"],
+          "purpose": "Выполнять запросы в Rockset с низкоуровневым контролем использования процессора.",
+          "status": "documented",
+          "evidence": "Rockset’s execution layer is written in C++."
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/building-chatgpt-atlas/",
+      "title": "How we built OWL, the new architecture behind our ChatGPT‑based browser, Atlas",
+      "date": "2025-10-30",
+      "uses": [
+        {
+          "product": "ChatGPT Atlas",
+          "component": "Интерфейс браузера",
+          "platform": "macOS",
+          "tech": ["SwiftUI", "AppKit", "Metal"],
+          "purpose": "Отрисовывать собственный интерфейс браузера с анимациями и визуальными эффектами, в том числе в режиме агента.",
+          "status": "documented",
+          "evidence": "the most modern native frameworks for our UI (SwiftUI, AppKit and Metal)"
+        },
+        {
+          "product": "ChatGPT Atlas",
+          "component": "OpenAI Web Layer (OWL) — хост",
+          "platform": "macOS",
+          "tech": ["Chromium"],
+          "purpose": "Запускать браузерный движок в отдельном процессе, не задерживая появление интерфейса Atlas.",
+          "status": "documented",
+          "evidence": "running Chromium’s browser process outside of the main Atlas app process"
+        },
+        {
+          "product": "ChatGPT Atlas",
+          "component": "OpenAI Web Layer (OWL) — связь между процессами",
+          "platform": "macOS",
+          "tech": ["Swift", "Mojo IPC"],
+          "purpose": "Вызывать из приложения на Swift интерфейсы процесса Chromium через систему обмена сообщениями Mojo.",
+          "status": "documented",
+          "evidence": "We wrote custom Swift (and even TypeScript) bindings for Mojo"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/shipping-sora-for-android-with-codex/",
+      "title": "How we used Codex to build Sora for Android in 28 days",
+      "date": "2025-12-12",
+      "uses": [
+        {
+          "product": "Sora",
+          "component": "Прикладная логика мобильного клиента",
+          "platform": "iOS",
+          "tech": ["Swift"],
+          "purpose": "Реализовать логику iOS-клиента, которую команда использовала как образец при переносе функций на Android.",
+          "status": "historical",
+          "evidence": "reading a Swift implementation and producing an equivalent in Kotlin that preserves semantics"
+        },
+        {
+          "product": "Sora",
+          "component": "Прикладная логика мобильного клиента",
+          "platform": "Android",
+          "tech": ["Kotlin"],
+          "purpose": "Воспроизвести на Android поведение моделей данных и сетевых вызовов из версии для iOS.",
+          "status": "historical",
+          "evidence": "producing an equivalent in Kotlin that preserves semantics"
+        },
+        {
+          "product": "Sora",
+          "component": "Разработка Android-приложения",
+          "platform": "Android",
+          "tech": ["Codex", "GPT-5.1-Codex"],
+          "purpose": "По коду iOS-клиента и бэкенда планировать и реализовывать функции Android-приложения при подготовке первого выпуска.",
+          "status": "historical",
+          "evidence": "we used an early version of the GPT‑5.1‑Codex model"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/speeding-up-agentic-workflows-with-websockets/",
+      "title": "Speeding up agentic workflows with WebSockets in the Responses API",
+      "date": "2026-04-22",
+      "uses": [
+        {
+          "product": "OpenAI API",
+          "component": "Responses API",
+          "platform": null,
+          "tech": ["WebSockets"],
+          "purpose": "Сохранять состояние предыдущего ответа в памяти на время соединения, чтобы не обрабатывать всю историю при каждом вызове.",
+          "status": "documented",
+          "evidence": "On a WebSocket connection, the server keeps a connection-scoped, in-memory cache of previous response state."
+        },
+        {
+          "product": "Codex",
+          "component": "Клиент Responses API",
+          "platform": null,
+          "tech": ["WebSockets"],
+          "purpose": "Сократить задержку между последовательными обращениями агента к модели через Responses API.",
+          "status": "documented",
+          "evidence": "Codex quickly ramped up the majority of their Responses API traffic onto WebSocket mode"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.83.0/codex-rs/README.md",
+      "title": "Codex CLI (Rust Implementation)",
+      "date": "2026-01-15",
+      "uses": [
+        {
+          "product": "Codex",
+          "component": "Codex CLI",
+          "platform": "CLI",
+          "tech": ["Rust"],
+          "purpose": "Поставлять клиент командной строки в виде самостоятельного нативного исполняемого файла.",
+          "status": "documented",
+          "evidence": "The Rust implementation is now the maintained Codex CLI and serves as the default experience."
+        },
+        {
+          "product": "Codex",
+          "component": "Полноэкранный интерфейс Codex CLI",
+          "platform": "CLI",
+          "tech": ["Ratatui"],
+          "purpose": "Отрисовывать интерактивный полноэкранный интерфейс агента в терминале.",
+          "status": "documented",
+          "evidence": "CLI that launches a fullscreen TUI built with Ratatui"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/unlocking-the-codex-harness/",
+      "title": "Unlocking the Codex harness: how we built the App Server",
+      "date": "2026-02-04",
+      "uses": [
+        {
+          "product": "Codex",
+          "component": "Расширение для IDE",
+          "platform": "VS Code",
+          "tech": ["JSON-RPC", "JSONL"],
+          "purpose": "Обмениваться запросами и событиями агента с локальным дочерним процессом App Server через стандартные потоки ввода и вывода.",
+          "status": "documented",
+          "evidence": "Across all three, the transport is JSON-RPC over stdio (JSONL)."
+        },
+        {
+          "product": "Codex",
+          "component": "Desktop App",
+          "platform": "macOS",
+          "tech": ["JSON-RPC"],
+          "purpose": "Управлять агентами через двусторонний канал связи со встроенным в поставку приложением App Server.",
+          "status": "documented",
+          "evidence": "keep a bidirectional stdio channel open for JSON-RPC"
+        },
+        {
+          "product": "Codex",
+          "component": "Веб-клиент",
+          "platform": "Web",
+          "tech": ["HTTP", "Server-Sent Events"],
+          "purpose": "Получать в браузере поток событий выполнения задачи от серверной части Codex.",
+          "status": "documented",
+          "evidence": "talks to the Codex backend over HTTP and SSE, which streams task events"
+        },
+        {
+          "product": "Codex",
+          "component": "App Server — описание протокола",
+          "platform": null,
+          "tech": ["Rust", "TypeScript"],
+          "purpose": "Генерировать определения типов для клиентов TypeScript из описания протокола на Rust.",
+          "status": "documented",
+          "evidence": "For TypeScript, you can generate definitions directly from the Rust protocol"
+        },
+        {
+          "product": "Codex",
+          "component": "Codex SDK",
+          "platform": null,
+          "tech": ["TypeScript"],
+          "purpose": "Управлять локальными агентами Codex из стороннего приложения через библиотеку.",
+          "status": "documented",
+          "evidence": "A TypeScript library for programmatically controlling local Codex agents from within your own application."
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale/",
+      "title": "How OpenAI delivers low-latency voice AI at scale",
+      "date": "2026-05-04",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Voice — передача аудио",
+          "platform": null,
+          "tech": ["WebRTC"],
+          "purpose": "Передавать голосовой поток между клиентом и сервисом, обслуживающим диалог с моделью.",
+          "status": "documented",
+          "evidence": "It powers ChatGPT voice, the Realtime API’s WebRTC endpoint"
+        },
+        {
+          "product": "OpenAI API",
+          "component": "Realtime API — медиасессии",
+          "platform": null,
+          "tech": ["WebRTC"],
+          "purpose": "Принимать подключения клиентских приложений для двусторонней передачи аудио в реальном времени.",
+          "status": "documented",
+          "evidence": "It powers ChatGPT voice, the Realtime API’s WebRTC endpoint"
+        },
+        {
+          "product": null,
+          "component": "Общая голосовая инфраструктура — первый медиасервис",
+          "platform": null,
+          "tech": ["Go", "Pion"],
+          "purpose": "Устанавливать соединение и принимать медиапоток WebRTC в одном сервисе до выделения отдельного ретранслятора.",
+          "status": "documented",
+          "evidence": "a single Go service built on Pion that handled both signaling and media termination"
+        },
+        {
+          "product": null,
+          "component": "Global Relay",
+          "platform": "Linux",
+          "tech": ["Go", "UDP"],
+          "purpose": "Перенаправлять входящие медиапакеты процессу, который обслуживает сессию WebRTC.",
+          "status": "documented",
+          "evidence": "We wrote the relay service in Go and kept the implementation narrow on purpose."
+        },
+        {
+          "product": null,
+          "component": "Развёртывание медиасервисов",
+          "platform": null,
+          "tech": ["Kubernetes", "WebRTC"],
+          "purpose": "Масштабировать медиасервисы при фиксированном количестве внешних UDP-портов вместо отдельного порта на сессию.",
+          "status": "documented",
+          "evidence": "run WebRTC media in Kubernetes without exposing thousands of UDP ports"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/scaling-postgresql/",
+      "title": "Scaling PostgreSQL to power 800 million ChatGPT users",
+      "date": "2026-01-22",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "Основная реляционная база данных",
+          "platform": null,
+          "tech": ["PostgreSQL"],
+          "purpose": "Обслуживать операции с данными ChatGPT, распределяя чтение между репликами базы данных.",
+          "status": "documented",
+          "evidence": "PostgreSQL has been one of the most critical, under-the-hood data systems powering core products"
+        },
+        {
+          "product": "OpenAI API",
+          "component": "Реляционное хранилище",
+          "platform": null,
+          "tech": ["PostgreSQL"],
+          "purpose": "Поддерживать транзакционные операции API в общей реляционной базе данных OpenAI.",
+          "status": "documented",
+          "evidence": "data systems powering core products like ChatGPT and OpenAI’s API"
+        },
+        {
+          "product": null,
+          "component": "Пулы подключений к репликам PostgreSQL",
+          "platform": null,
+          "tech": ["Kubernetes", "PgBouncer"],
+          "purpose": "Повторно использовать подключения к каждой реплике чтения через отдельную группу подов PgBouncer.",
+          "status": "documented",
+          "evidence": "Each read replica has its own Kubernetes deployment running multiple PgBouncer pods."
+        },
+        {
+          "product": null,
+          "component": "Миграция нагрузок с интенсивной записью",
+          "platform": null,
+          "tech": ["Azure Cosmos DB"],
+          "purpose": "Переносить данные, допускающие горизонтальное разделение, из PostgreSQL в распределённое хранилище для снижения нагрузки на основной узел.",
+          "status": "documented",
+          "evidence": "we’ve migrated shardable, write-heavy workloads to sharded systems such as Azure CosmosDB"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
+      "title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users",
+      "date": "2026-09-11",
+      "uses": [
+        {
+          "product": "ChatGPT",
+          "component": "GPTs — первая версия клиентской библиотеки Habitat",
+          "platform": "Server",
+          "tech": ["Python", "Azure Cosmos DB"],
+          "purpose": "Предоставить основному серверу ChatGPT доступ к данным GPTs через небольшой набор операций с базой данных.",
+          "status": "documented",
+          "evidence": "a small Python library that interacted with ChatGPT’s main server"
+        },
+        {
+          "product": null,
+          "component": "Habitat — сервис доступа к данным",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Обрабатывать запросы к хранилищу с меньшими затратами процессорного времени и памяти. На момент публикации на новую реализацию приходилось 95% рабочих запросов.",
+          "status": "documented",
+          "evidence": "This new Rust service is now handling 95% of our production requests"
+        },
+        {
+          "product": null,
+          "component": "Habitat — уровень кэширования",
+          "platform": null,
+          "tech": ["Valkey"],
+          "purpose": "Кэшировать данные между сервисом Habitat и постоянными хранилищами.",
+          "status": "documented",
+          "evidence": "Valkey Caches"
+        },
+        {
+          "product": null,
+          "component": "Habitat — вторичное представление данных",
+          "platform": null,
+          "tech": ["Rockset"],
+          "purpose": "Передавать изменения в отдельные экземпляры Rockset, чтобы сложные аналитические и поисковые запросы не нагружали основное хранилище.",
+          "status": "documented",
+          "evidence": "stream changes from the online storage out to isolated Rockset instances in near-real-time"
+        },
+        {
+          "product": null,
+          "component": "Общая сетевая инфраструктура OpenAI",
+          "platform": null,
+          "tech": ["Istio", "Envoy"],
+          "purpose": "Распределять запросы между серверами с учётом загрузки и повторно использовать сетевые соединения.",
+          "status": "documented",
+          "evidence": "Istio and Envoy to provide connection pooling and better server-load-aware balancing strategies"
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/scaling-kubernetes-to-7500-nodes/",
+      "title": "Scaling Kubernetes to 7,500 nodes",
+      "date": "2021-01-25",
+      "uses": [
+        {
+          "product": null,
+          "component": "Исследовательские кластеры машинного обучения",
+          "platform": null,
+          "tech": ["Kubernetes"],
+          "purpose": "Запускать многоузловые задания машинного обучения в кластерах до 7500 узлов, часто выделяя поду целый узел.",
+          "status": "documented",
+          "evidence": "We’ve scaled Kubernetes clusters to 7,500 nodes"
+        },
+        {
+          "product": null,
+          "component": "Межпроцессное взаимодействие в распределённых заданиях",
+          "platform": "Kubernetes",
+          "tech": ["MPI"],
+          "purpose": "Объединять все поды крупного задания в одну группу обмена сообщениями.",
+          "status": "documented",
+          "evidence": "all pods within the job are participating in a single MPI communicator"
+        },
+        {
+          "product": null,
+          "component": "Внутриузловой обмен между ускорителями",
+          "platform": null,
+          "tech": ["NVIDIA NVLink"],
+          "purpose": "Передавать данные напрямую между графическими процессорами на узле машинного обучения.",
+          "status": "documented",
+          "evidence": "This allows GPUs to cross-communicate directly using NVLink"
+        },
+        {
+          "product": null,
+          "component": "Мониторинг исследовательских кластеров",
+          "platform": "Kubernetes",
+          "tech": ["Prometheus", "Grafana"],
+          "purpose": "Собирать метрики кластера в виде временных рядов и отображать их на панелях с оповещениями.",
+          "status": "documented",
+          "evidence": "We use Prometheus to collect time-series metrics and Grafana for graphs, dashboards, and alerts."
+        },
+        {
+          "product": null,
+          "component": "Хранение событий кластера",
+          "platform": "Kubernetes",
+          "tech": ["etcd"],
+          "purpose": "Отделять поток событий Kubernetes от остальных данных управляющего контура в собственном кластере etcd.",
+          "status": "documented",
+          "evidence": "splitting out Kubernetes Events into their own etcd cluster"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2508.10925v1",
+      "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "date": "2025-08-08",
+      "uses": [
+        {
+          "product": "gpt-oss",
+          "component": "Предобучение моделей 120b и 20b",
+          "platform": "NVIDIA H100",
+          "tech": ["PyTorch", "Triton"],
+          "purpose": "Обучать обе модели на GPU в PyTorch с оптимизированными вычислительными ядрами Triton.",
+          "status": "documented",
+          "evidence": "trained on NVIDIA H100 GPUs using the PyTorch framework [19] with expert-optimized Triton"
+        },
+        {
+          "product": "gpt-oss",
+          "component": "Вычисление внимания при предобучении",
+          "platform": "NVIDIA H100",
+          "tech": ["FlashAttention"],
+          "purpose": "Снизить потребление памяти и ускорить обучение обеих моделей при вычислении внимания.",
+          "status": "documented",
+          "evidence": "Both models leverage the Flash Attention [21] algorithms to reduce the memory requirements"
+        },
+        {
+          "product": "gpt-oss",
+          "component": "Токенизация обучающих данных",
+          "platform": null,
+          "tech": ["o200k_harmony"],
+          "purpose": "Кодировать текст и специальные токены формата диалога Harmony на всех этапах обучения.",
+          "status": "documented",
+          "evidence": "Across all training stages, we utilize our o200k_harmony tokenizer"
+        },
+        {
+          "product": "gpt-oss",
+          "component": "Квантование весов экспертов при дообучении",
+          "platform": null,
+          "tech": ["MXFP4"],
+          "purpose": "Уменьшить объём памяти, необходимый для размещения весов экспертов, за счёт четырёхбитного формата.",
+          "status": "documented",
+          "evidence": "We post-trained the models with quantization of the MoE weights to MXFP4"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Для ChatGPT подтверждена среда выполнения интерактивных ответов, а не фреймворк всего сайта. Упоминание концепций React не доказывает использование самой библиотеки.",
+    "Для ChatGPT на iOS и Android подтверждено распознавание речи на момент запуска голосовых диалогов. Языки реализации мобильных клиентов и место выполнения Whisper не установлены.",
+    "Для ChatGPT Classic на macOS проверена интеграция с приложениями. Стек интерфейса ChatGPT для Windows и нового настольного клиента не установлен. Стек браузера Atlas учтён отдельно.",
+    "Публикация о Codex App Server описывает переход терминального клиента на новый протокол как план, поэтому он не приписан CLI.",
+    "Статья OpenAI о разработке Sora для Android содержит примечание о прекращении доступности продукта с 26 апреля 2026 года. Статус historical относится к мобильным приложениям, а не к модели или API."
+  ]
+}

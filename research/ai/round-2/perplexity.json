@@ -1,0 +1,248 @@
+{
+  "company": "Perplexity",
+  "sources": [
+    {
+      "url": "https://x.com/cifilter/status/2034366667711557914",
+      "title": "Comet for iOS — onboarding built with SwiftUI",
+      "date": "2026-03-18",
+      "uses": [
+        {
+          "product": "Comet",
+          "component": "Приветственные экраны при первом запуске",
+          "platform": "iOS",
+          "tech": ["SwiftUI"],
+          "purpose": "Показывать пользователю знакомство с браузером при первом запуске. По словам разработчика, почти весь этот интерфейс выполнен на SwiftUI.",
+          "status": "documented",
+          "evidence": "@comet iOS browser from scratch. (99.9% SwiftUI, by the way.)"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.gingerbeardman.com/2025/08/21/wormhole-for-perplexity-comet/",
+      "title": "Wormhole for Perplexity Comet",
+      "date": "2025-08-21",
+      "uses": [
+        {
+          "product": "Comet",
+          "component": "Встроенная игра Wormhole",
+          "platform": null,
+          "tech": ["JavaScript", "LittleJS"],
+          "purpose": "Реализовать в браузере игру, в которой игрок направляет комету к чёрной дыре с учётом притяжения и отталкивания планет.",
+          "status": "documented",
+          "evidence": "I ported the game to JavaScript using the LittleJS framework."
+        }
+      ]
+    },
+    {
+      "url": "https://www.threads.com/@perplexity/post/Dc4VZK1EqBP",
+      "title": "Perplexity exposes inference via standardized APIs",
+      "date": "2026-09-04",
+      "uses": [
+        {
+          "product": null,
+          "component": "Ivy — подготовка запросов к моделям",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "На центральном процессоре разбирать входящие запросы, выделять токены и подставлять данные в шаблоны перед передачей планировщику.",
+          "status": "documented",
+          "evidence": "Ivy (Rust HTTP) does CPU work—parsing, tokenization, templating—and translates to gRPC."
+        },
+        {
+          "product": null,
+          "component": "Tulip — планировщик инференса",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Планировать обработку пакетов запросов движком ROSE.",
+          "status": "documented",
+          "evidence": "Tulip (Rust gRPC) schedules batches for the ROSE engine."
+        },
+        {
+          "product": null,
+          "component": "ROSE — управление вычислениями модели",
+          "platform": null,
+          "tech": ["Python"],
+          "purpose": "Описывать прямой проход модели и управлять графами вычислений NVIDIA CUDA.",
+          "status": "documented",
+          "evidence": "ROSE (Python) implements forward passes and CUDA graph management."
+        }
+      ]
+    },
+    {
+      "url": "https://www.nvidia.com/assets/nvod/md/gtc26-s81701.md",
+      "title": "How Perplexity AI Scales Real-Time Search With Breakthrough Mixture-of-Experts Performance",
+      "date": null,
+      "uses": [
+        {
+          "product": null,
+          "component": "ROSE — вычисление внимания",
+          "platform": null,
+          "tech": ["FlashInfer"],
+          "purpose": "Выполнять операции механизма внимания готовыми вычислительными ядрами FlashInfer в собственном движке инференса.",
+          "status": "documented",
+          "evidence": "And we also use out-of-the-box attention kernels from FlashInfer."
+        }
+      ]
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "date": "2026-12-08",
+      "uses": [
+        {
+          "product": "Perplexity Portable Computer",
+          "component": "Изоляция действий локального агента",
+          "platform": "Windows",
+          "tech": ["NVIDIA OpenShell"],
+          "purpose": "Ограничивать доступ локального агента к файловой системе и сети согласно правилам изолированной среды выполнения.",
+          "status": "documented",
+          "evidence": "harnessing OpenShell secure runtime to enforce isolated sandbox execution and policy governance"
+        },
+        {
+          "product": "Perplexity Search",
+          "component": "Выбор модели для поисковой задачи",
+          "platform": null,
+          "tech": ["Nemotron 3.5 Super VL", "Nemotron 3 Ultra"],
+          "purpose": "Анализировать задачу и направлять её подходящей модели в поисковой системе.",
+          "status": "documented",
+          "evidence": "Nemotron 3.5 Super VL and Nemotron 3 Ultra are integrated into Perplexity Search"
+        },
+        {
+          "product": null,
+          "component": "Облачный инференс для поиска, веб-индекса и API",
+          "platform": null,
+          "tech": ["NVIDIA Dynamo"],
+          "purpose": "Оптимизировать выполнение запросов к моделям на облачных GPU для поискового движка, обновляемого веб-индекса и платформы API.",
+          "status": "documented",
+          "evidence": "run on NVIDIA GPUs in the cloud and are optimized with NVIDIA Dynamo"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/perplexityai/SPACE/blob/130db61fb9f5bdb3b8398c32f5047a10e873da73/docs/architecture.md",
+      "title": "SPACE: Architecture",
+      "date": "2026-12-23",
+      "uses": [
+        {
+          "product": "SPACE",
+          "component": "Хранение состояния изолированных сред",
+          "platform": null,
+          "tech": ["PostgreSQL"],
+          "purpose": "Записывать целевое состояние каждой среды и операции её жизненного цикла, чтобы контроллеры могли привести рабочие узлы к требуемому состоянию.",
+          "status": "documented",
+          "evidence": "The API records desired state in PostgreSQL."
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/perplexityai/SPACE/blob/7add305c9d068e20e210eb7c6f90a8894d2c1e21/docs/observability.md",
+      "title": "SPACE: Observability builds and selectors",
+      "date": "2026-12-22",
+      "uses": [
+        {
+          "product": "SPACE",
+          "component": "Экспорт метрик и трассировок",
+          "platform": null,
+          "tech": ["Rust", "Go"],
+          "purpose": "Реализовать единые правила выбора средств отправки метрик и трассировок в сервисах на Rust и адаптере среды выполнения на Go.",
+          "status": "documented",
+          "evidence": "same rules in the Rust services and the Go shim."
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/perplexityai/pplx-garden/blob/1ed972ed3f0bd5616c997c9507c25616c63394fc/README.md",
+      "title": "pplx-garden — Perplexity AI open source garden for inference technology",
+      "date": "2026-09-02",
+      "uses": [
+        {
+          "product": "Lily",
+          "component": "Открытый сервер локального инференса для Apple silicon",
+          "platform": "macOS",
+          "tech": ["Rust", "Metal"],
+          "purpose": "Генерировать текст моделью Qwen3.6-35B-A3B в локальном сервере на Rust с вычислительными ядрами Metal для GPU Apple.",
+          "status": "documented",
+          "evidence": "Rust and Metal inference server for Qwen3.6-35B-A3B on Apple Silicon."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2510.27656v2",
+      "title": "fabric-lib: RDMA Point-to-Point Communication for LLM Systems",
+      "date": "2026-04-13",
+      "uses": [
+        {
+          "product": null,
+          "component": "Передача кеша внимания при раздельном инференсе",
+          "platform": null,
+          "tech": ["fabric-lib"],
+          "purpose": "Передавать страницы кеша ключей и значений между узлами, которые обрабатывают входной текст, и узлами, которые генерируют ответ.",
+          "status": "documented",
+          "evidence": "We showcase fabric-lib through three production systems: (1) KvCache transfer for disaggregated inference"
+        },
+        {
+          "product": "fabric-lib",
+          "component": "Передача данных через AWS Elastic Fabric Adapter",
+          "platform": null,
+          "tech": ["libfabric"],
+          "purpose": "Управлять передачей данных через сетевые адаптеры AWS EFA, выделяя отдельный домен для каждого адаптера.",
+          "status": "documented",
+          "evidence": "We implement EFA support using libfabric"
+        },
+        {
+          "product": "fabric-lib",
+          "component": "Передача данных через NVIDIA ConnectX-7",
+          "platform": null,
+          "tech": ["libibverbs"],
+          "purpose": "Организовать прямой обмен данными между узлами через сетевые адаптеры ConnectX.",
+          "status": "documented",
+          "evidence": "We implement ConnectX support through libibverbs"
+        },
+        {
+          "product": "fabric-lib",
+          "component": "Синхронизация пересылки данных между экспертами модели",
+          "platform": null,
+          "tech": ["GDRCopy"],
+          "purpose": "Отслеживать с центрального процессора, когда GPU подготовил буферы для отправки данных экспертам модели.",
+          "status": "documented",
+          "evidence": "The host proxy uses GDRCopy to poll the GPU for progress"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "SwiftUI подтверждён для приветственных экранов Comet на iOS, но не для всего браузера или основного приложения Perplexity. Для Android не нашлось прямого подтверждения Kotlin и Jetpack Compose в коде конкретной функции. Браузерный движок на каждой мобильной ОС не установлен.",
+    "Автор Wormhole описывает итоговый перенос игры в JavaScript. LÖVE и синтез звука ZzFX относятся к ранним версиям. Платформы, на которых доступна встроенная игра, не уточнены.",
+    "Стек Lily относится к открытому серверу, а не обязательно к поставляемому приложению Perplexity для Mac. Сравнение с MLX-LM не доказывает, что через него выполняется инференс.",
+    "Для открытого SPACE подтверждена архитектура управления состоянием. Есть варианты с Kubernetes и без него; документация не указывает, какие средства оркестрации и телеметрии выбраны для облачного Computer.",
+    "В докладе GTC 2026 про FlashInfer проверена речь представителя Perplexity с отметки 15:49, а не автоматически составленное резюме. Использование готовых ядер не распространяется на все модели. Не удалось установить точную дату выступления.",
+    "Заявления о Dynamo и OpenShell относятся к конкретным сценариям из материала NVIDIA, а не к замене ROSE или Firecracker. Старые кейсы про Llama 2 и прежний сервер инференса не доказывают текущий стек."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com \"Perplexity\" \"SwiftUI\" our app iOS team; site:twitter.com \"Perplexity\" SwiftUI iOS app Kotlin", "result": "Поиск Grok недоступен без подписки в сессии. В веб-поиске найден пост разработчика Comet. Публичный X oEmbed подтвердил его текст, дату и автора, а также отдельное сообщение компании про Ivy."},
+    {"channel": "Threads", "query": "site:threads.com Perplexity app Swift SwiftUI Kotlin android iOS Perplexity_ai; site:threads.net Perplexity iOS swiftui app engineers Android Kotlin; \"Ivy\" \"Rust HTTP\" site:x.com/perplexity_ai OR site:threads.com/@perplexity/post", "result": "На обоих доменах найдены посты. В публичном HTML официальной публикации на www.threads.com прочитан текст о Rust и Python в трёх компонентах инференса; сверены также записи о Lily и Portable Computer."},
+    {"channel": "Reddit", "query": "site:reddit.com/r/perplexity_ai AMA Perplexity team stack app iOS SwiftUI Android kotlin browser engineer", "result": "Нашлись анонс AMA команды Labs и обсуждения клиентов. Публичная страница AMA вернула только заголовок Reddit, ответы не проверены. Пересказ советов инженеров по SwiftUI не принят за описание приложения."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com \"Comet\" \"SwiftUI\" onboarding iOS Perplexity engineer", "result": "Прочитан публичный пост того же разработчика о контрактной работе для Perplexity и точных границах применения SwiftUI."},
+    {"channel": "Bluesky", "query": "site:bsky.app Perplexity Comet built SwiftUI WebKit ios dev", "result": "Пост автора Wormhole вывел на подробный разбор разработки; итоговые технологии проверены по статье автора."},
+    {"channel": "Hacker News", "query": "site:news.ycombinator.com \"at Perplexity\" infrastructure we use Perplexity search Rust", "result": "В результатах преобладают пользовательские обсуждения; подтверждённых новых сведений инженеров о текущем стеке не найдено."},
+    {"channel": "YouTube и подкасты", "query": "site:youtube.com Perplexity engineer tech talk data infrastructure search engine Perplexity AI 2026; Perplexity podcast engineering infrastructure \"we use\" data stack Perplexity CTO 2026", "result": "Найдены доклад Search as Code и интервью Gradient Descent с техническим директором. По фрагментам выдачи новые технологии не приписаны; полный доклад по инференсу найден у NVIDIA."},
+    {"channel": "NVIDIA GTC и блог NVIDIA", "query": "\"Perplexity\" engineers customer story Perplexity infrastructure team site:coreweave.com OR site:together.ai OR site:cloudflare.com OR site:yt.tech OR site:nebius.com OR site:nvidia.com OR site:tailscale.com OR site:temporal.io", "result": "Прочитаны стенограммы GTC Paris 2025 и GTC 2026, а также декабрьский материал об облачной и локальной инфраструктуре. На сайте CoreWeave получен HTTP 403."},
+    {"channel": "AWS", "query": "site:aws.amazon.com Perplexity customer story models Kubernetes EKS Perplexity engineer 2026", "result": "В полном кейсе о HyperPod описана в том числе Llama 2. Для нынешней инфраструктуры обучения не найдено достаточно свежего подтверждения."},
+    {"channel": "Perplexity — блог, документация и форум API", "query": "site:perplexity.ai/hub/blog \"Rust\" \"Ivy\" \"Tulip\" embeddings; site:perplexity.ai \"Comet for Android\" \"Chromium\" \"WebKit\" native browser Android uses", "result": "Поиск дал статьи об инференсе и мобильных функциях. Часть блога вернула HTTP 403. В официальном форуме прочитан анонс Photon, но применение Rust для поиска уже отражено в первом раунде."},
+    {"channel": "Вакансии Perplexity", "query": "\"Perplexity\" \"Jetpack Compose\" \"our\" app android engineer Perplexity team Kotlin site:jobs.ashbyhq.com OR site:job-boards.greenhouse.io OR site:linkedin.com/posts", "result": "Во фрагменте вакансии Kotlin и Jetpack Compose перечислены как навыки кандидата. Доступ к открытой ленте Ashby вернул HTTP 403."},
+    {"channel": "GitHub", "query": "site:github.com \"at Perplexity\" iOS Swift OR Android OR \"our\" monorepo Bazel issues PerplexityAI", "result": "Проверены репозитории организации через публичный API, документация SPACE и pplx-garden на конкретных ревизиях. Форки, примеры для клиентов и сторонние issues не использованы для атрибуции."},
+    {"channel": "arXiv и MLSys", "query": "https://arxiv.org/abs/2510.27656", "result": "По ссылке из pplx-garden проверены авторство Perplexity и обе версии работы fabric-lib. Применения взяты из финальной версии для MLSys 2026."},
+    {"channel": "Google Play", "query": "site:play.google.com/store/apps/details Comet AI browser \"Chromium\" Perplexity adblock Android developer", "result": "В выдаче видны функции Android-версии Comet, а не техническое устройство клиента."}
+  ],
+  "leads": [
+    {"url": "https://x.com/perplexity_ai/status/2095984706798158023", "claim": "Ivy и Tulip написаны на Rust, а ROSE — на Python.", "reason": "В публикации Perplexity в X через oEmbed дословно найдены все три цитаты из Threads. Это дубликат сообщения компании, а не независимый источник или новое применение."},
+    {"url": "https://www.linkedin.com/posts/cifilter_over-the-last-few-months-i-had-the-privilege-activity-7440195071552995328-x_QV", "claim": "Почти весь интерфейс первого запуска Comet для iOS создан на SwiftUI.", "reason": "Прочитан публичный текст разработчика, подтверждающий авторство и границы тезиса из X. Это тот же проект и тот же автор, не отдельное применение."},
+    {"url": "https://bsky.app/profile/gingerbeardman.com/post/3lwwjuaa5is2l", "claim": "Для Comet разработана встроенная игра Wormhole.", "reason": "В Bluesky доступен поисковый фрагмент; использование LittleJS и JavaScript проверено в полной статье автора по ссылке из поста."},
+    {"url": "https://x.com/perplexity_ai/status/2095984773181391346", "claim": "Ivy подготавливает запросы на CPU и передаёт их Tulip.", "reason": "Прочитано через X oEmbed. Пост уточняет роль шлюза, а языки компонентов названы в официальном посте Threads."},
+    {"url": "https://www.threads.com/@perplexity/post/DczDcPTgVXq", "claim": "Lily предназначен для локальной части гибридных вычислений на Mac.", "reason": "Прочитан пост компании. Реализация открытого сервера подтверждена в pplx-garden, но пост не устанавливает полное совпадение с кодом приложения."},
+    {"url": "https://www.reddit.com/r/iOSProgramming/comments/1r0eber/i_asked_former_the_browser_company_ios_engineers/", "claim": "Инженеры Perplexity обсуждали принципы работы со SwiftUI.", "reason": "Только поисковый фрагмент чужого пересказа, без привязки к функции Perplexity. Прямое подтверждение для Comet получено из X и LinkedIn."},
+    {"url": "https://www.reddit.com/r/perplexity_ai/comments/1l006a1/ama_with_the_perplexity_labs_team_june_4th_10am_pt/", "claim": "В AMA команды Labs могли обсуждаться детали реализации сервиса.", "reason": "В поиске виден лишь анонс с участием руководителей и команды. Прочитать ответы через публичную страницу не удалось."},
+    {"url": "https://jobs.ashbyhq.com/perplexity/375f9fc9-392e-4d0b-9a10-4b2013e05ad4", "claim": "Возможное применение Kotlin и Jetpack Compose в Android-клиентах.", "reason": "Только поисковый фрагмент требований к кандидату на позицию Android-инженера, без указания на реализацию конкретного экрана."},
+    {"url": "https://aws.amazon.com/solutions/case-studies/perplexity-case-study/", "claim": "Perplexity применяла Amazon SageMaker HyperPod для распределённого обучения моделей.", "reason": "Прочитан кейс с комментарием сооснователя. Описано в том числе дообучение Llama 2; продолжение использования для текущих моделей не установлено."},
+    {"url": "https://community.perplexity.ai/t/introducing-fast-search-in-the-perplexity-search-api/6195", "claim": "В Fast Search за поиск и ранжирование отвечает Photon на Rust.", "reason": "Прочитано официальное объявление. Оно уточняет название компонента из уже изученной миграции поисковых сервисов на Rust, поэтому не учтено повторно."}
+  ]
+}

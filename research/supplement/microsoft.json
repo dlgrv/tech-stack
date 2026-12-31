@@ -1,0 +1,127 @@
+{
+  "company": "Microsoft",
+  "sources": [
+    {
+      "url": "https://github.com/microsoft/fluentui-contrib/blob/main/packages/react-chat/README.md",
+      "title": "@fluentui-contrib/react-chat",
+      "date": null,
+      "uses": [
+        {
+          "product": "Teams",
+          "component": "Интерфейс чата",
+          "platform": null,
+          "tech": [
+            "React",
+            "Fluent UI",
+            "@fluentui-contrib/react-chat"
+          ],
+          "purpose": "Отображать переписку в Teams с помощью компонента чата на базе Fluent UI для React.",
+          "status": "documented",
+          "evidence": "Chat component powered by Fluent UI and used in Microsoft Teams."
+        }
+      ]
+    },
+    {
+      "url": "https://developer.microsoft.com/en-us/reactor/events/12996/",
+      "title": "Fluent UI Series: Our Journey with Experimental @ Stream in Apollo Client",
+      "date": "2021-03-18",
+      "uses": [
+        {
+          "product": "Teams",
+          "component": "Асинхронная обработка списков",
+          "platform": null,
+          "tech": [
+            "GraphQL",
+            "Apollo Client"
+          ],
+          "purpose": "Асинхронно получать элементы списка с помощью экспериментальной директивы @stream в интеграции Teams, описанной в анонсе доклада 2021 года.",
+          "status": "documented",
+          "evidence": "We will share with you how we approached that way and integrated into MS Teams."
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/mso",
+      "title": "Mso C++ Library",
+      "date": null,
+      "uses": [
+        {
+          "product": "Office",
+          "component": "Общая библиотека приложений",
+          "platform": null,
+          "tech": [
+            "C++",
+            "Mso C++ Library"
+          ],
+          "purpose": "Повторно использовать общий кроссплатформенный код в приложениях Office.",
+          "status": "documented",
+          "evidence": "parts of C++ library which has been used extensively by Microsoft Office Apps"
+        }
+      ]
+    },
+    {
+      "url": "https://devblogs.microsoft.com/cppblog/integrating-c-header-units-into-office-using-msvc-3-n/",
+      "title": "Integrating C++ header units into Office using MSVC (3/n)",
+      "date": "2024-06-05",
+      "uses": [
+        {
+          "product": "Word",
+          "component": "Исходный код и сборка редактора",
+          "platform": null,
+          "tech": [
+            "C++",
+            "MSVC"
+          ],
+          "purpose": "Компилировать код Word и сравнивать скорость сборки примерно 6000 файлов C++ с предкомпилированными заголовками и модулями заголовков.",
+          "status": "documented",
+          "evidence": "all C++ files (roughly 6000) in Word were compiled"
+        },
+        {
+          "product": "Word",
+          "component": "Анализ сборки",
+          "platform": null,
+          "tech": [
+            "C++ Build Insights"
+          ],
+          "purpose": "Измерять вклад отдельных файлов во время компиляции, чтобы выбирать заголовки для включения в word_shared.",
+          "status": "documented",
+          "evidence": "Word used C++ Build Insights to measure each individual file’s contribution"
+        }
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/overview-new-outlook-windows",
+      "title": "Overview of the new Outlook for Windows",
+      "date": "2026-09-11",
+      "uses": [
+        {
+          "product": "Outlook",
+          "component": "Новый Outlook — оболочка приложения",
+          "platform": "Windows",
+          "tech": [
+            "Microsoft Edge WebView2"
+          ],
+          "purpose": "Встраивать веб-интерфейс Outlook в нативную оболочку нового клиента для Windows.",
+          "status": "documented",
+          "evidence": "new Outlook is a native application, based on WebView2"
+        },
+        {
+          "product": "Outlook",
+          "component": "Новый Outlook — интеграция с ОС",
+          "platform": "Windows",
+          "tech": [
+            "Native Windows Integration Component"
+          ],
+          "purpose": "Предоставлять веб-интерфейсу доступ к локальным файлам и расширенным уведомлениям Windows.",
+          "status": "documented",
+          "evidence": "given access to local machine resources through the Native Windows Integration Component"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Репозиторий Microsoft подтверждает React и Fluent UI для компонента чата Teams. Анонс доклада 2021 года описывает интеграцию экспериментальной директивы GraphQL @stream, но не подтверждает её применение во всём новом настольном клиенте или замену AngularJS и Electron.",
+    "Для Word подтверждены файлы C++ и работа со сборкой MSVC, а не язык всех модулей редактора. Тестирование модулей заголовков не доказывает полного перехода на них. На PowerPoint эти выводы не распространяются.",
+    "Сведения об оболочке Outlook относятся к новому клиенту Windows, а не к классической версии или мобильным приложениям."
+  ]
+}

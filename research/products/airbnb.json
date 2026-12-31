@@ -1,0 +1,94 @@
+{
+  "company": "Airbnb",
+  "sources": [
+    {
+      "url": "https://airbnb.tech/ai-ml/embedding-based-retrieval-for-airbnb-search/",
+      "title": "Embedding-based retrieval for Airbnb Search",
+      "date": "2025-04-01",
+      "uses": [
+        {"product":"Airbnb Homes","component":"Поиск жилья","platform":null,"tech":["Two-tower network"],"purpose":"Вычислять векторные представления запроса гостя и объявления для предварительного отбора жилья.","status":"documented","evidence":"The model architecture followed a traditional two-tower network design."},
+        {"product":"Airbnb Homes","component":"Поисковый индекс","platform":null,"tech":["Inverted File Index (IVF)"],"purpose":"Отбирать объявления из ближайших к запросу кластеров, используя номер кластера как фильтр поиска.","status":"documented","evidence":"we ultimately found that IVF offered the best trade-off between speed and performance"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/infrastructure/from-static-rate-limiting-to-adaptive-traffic-management-in-airbnbs-key-value-store/",
+      "title": "From static rate limiting to adaptive traffic management in Airbnb’s key-value store",
+      "date": "2026-02-25",
+      "uses": [
+        {"product":"Airbnb Homes","component":"Поиск жилья","platform":null,"tech":["Mussel"],"purpose":"Читать производные данные из общего хранилища по ключу при поиске жилья.","status":"documented","evidence":"stays, experiences, and services search to customer support inquiries ultimately hits Mussel"},
+        {"product":"Airbnb Experiences","component":"Поиск впечатлений","platform":null,"tech":["Mussel"],"purpose":"Получать производные данные для поиска впечатлений через общее хранилище по ключу.","status":"documented","evidence":"stays, experiences, and services search to customer support inquiries ultimately hits Mussel"},
+        {"product":"Airbnb Services","component":"Поиск услуг","platform":null,"tech":["Mussel"],"purpose":"Обращаться к общему хранилищу производных данных при поиске услуг.","status":"documented","evidence":"stays, experiences, and services search to customer support inquiries ultimately hits Mussel"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/",
+      "title": "Beyond the MLP: Sequence modeling for search filter ranking at Airbnb",
+      "date": "2026-12-15",
+      "uses": [
+        {"product":"Airbnb","component":"Ранжирование поисковых фильтров","platform":null,"tech":["SIFT (Search Intent-to-Filter Transformer)"],"purpose":"Подбирать гостю фильтры по истории поиска и бронирований, прогнозируя применение фильтра и вероятность бронирования.","status":"documented","evidence":"SIFT is the approach we are using today."}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/payments/pay-as-a-local/",
+      "title": "Pay as a Local",
+      "date": "2026-02-25",
+      "uses": [
+        {"product":"Airbnb","component":"Оркестрация платежей","platform":null,"tech":["Multi-Step Transactions (MST)"],"purpose":"Управлять многоэтапной оплатой, когда гость завершает действие во внешнем приложении или на сайте провайдера.","status":"documented","evidence":"we redesigned our payment orchestration — building on top of MST"},
+        {"product":"Airbnb","component":"Подключение местных способов оплаты","platform":null,"tech":["YAML"],"purpose":"Описывать правила доступности, поля формы и условия возврата в единой конфигурации способа оплаты.","status":"documented","evidence":"powered by a central YAML-based Payment Method Config"},
+        {"product":"Airbnb","component":"Подтверждение асинхронных платежей","platform":null,"tech":["Webhooks"],"purpose":"Получать от провайдера подтверждение оплаты вне Airbnb и обновлять статус платежа.","status":"documented","evidence":"Airbnb receives payment confirmation asynchronously via webhooks"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/web/improving-performance-with-http-streaming/",
+      "title": "Improving performance with HTTP streaming",
+      "date": "2023-05-17",
+      "uses": [
+        {"product":"Airbnb","component":"Серверный рендеринг страниц","platform":"Web","tech":["Express","Node.js","React"],"purpose":"Формировать HTML веб-страниц на сервере из компонентов React.","status":"documented","evidence":"Airbnb uses an Express-based NodeJS server to render web pages using React."},
+        {"product":"Airbnb","component":"Загрузка страниц","platform":"Web","tech":["HTTP Streaming"],"purpose":"Отправлять начало HTML с ресурсами страницы до завершения рендеринга остального документа.","status":"documented","evidence":"by sending that portion of the <head> tag first"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/mobile/unlocking-swiftui-at-airbnb/",
+      "title": "Unlocking SwiftUI at Airbnb",
+      "date": "2023-09-21",
+      "uses": [
+        {"product":"Airbnb","component":"Дизайн-система","platform":"iOS","tech":["SwiftUI"],"purpose":"Реализовать переиспользуемые компоненты интерфейса приложения в декларативном виде.","status":"documented","evidence":"we rebuilt the design system in SwiftUI"},
+        {"product":"Airbnb","component":"Обновление интерфейса","platform":"iOS","tech":["SwiftUI","ObservableObject"],"purpose":"Перерисовывать экран при изменении состояния в StateStore.","status":"documented","evidence":"we updated our StateStore to conform to ObservableObject"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/mobile/introducing-trio-part-i/",
+      "title": "Introducing Trio | Part I",
+      "date": "2024-03-28",
+      "uses": [
+        {"product":"Airbnb","component":"Архитектура экранов","platform":"Android","tech":["Trio","Jetpack Compose"],"purpose":"Строить экраны приложения на базе декларативного интерфейса Compose.","status":"documented","evidence":"an Android framework for Jetpack Compose screen architecture, which we call Trio"},
+        {"product":"Airbnb","component":"Состояние экранов Trio","platform":"Android","tech":["Mavericks"],"purpose":"Хранить состояние навигации и приложения в модели представления экрана.","status":"documented","evidence":"Mavericks, which it leverages to maintain both navigation and application state within the ViewModel"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/infrastructure/building-a-next-generation-key-value-store-at-airbnb/",
+      "title": "Building a next-generation key-value store at Airbnb",
+      "date": "2026-02-25",
+      "uses": [
+        {"product":null,"component":"Mussel v1 — управление узлами","platform":null,"tech":["Chef","Amazon EC2"],"purpose":"Масштабировать и заменять узлы с помощью сценариев Chef до перехода на манифесты Kubernetes в Mussel v2.","status":"historical","evidence":"Scaling or replacing nodes required multi-step Chef scripts on EC2"},
+        {"product":null,"component":"Mussel v2 — диспетчер запросов","platform":null,"tech":["Kubernetes"],"purpose":"Горизонтально масштабировать экземпляры диспетчера без локального состояния.","status":"documented","evidence":"the Dispatcher is a stateless, horizontally-scalable Kubernetes service"},
+        {"product":null,"component":"Mussel v2 — журнал записи","platform":null,"tech":["Apache Kafka"],"purpose":"Сохранять операции записи до последовательного применения изменений в хранилище.","status":"documented","evidence":"Writes are persisted in Kafka for durability first"},
+        {"product":null,"component":"Mussel v2 — пакетная загрузка","platform":null,"tech":["Apache Airflow","Amazon S3"],"purpose":"Подготавливать данные из аналитического хранилища в стандартном формате и загружать их в S3 для импорта.","status":"documented","evidence":"transforms warehouse data into a standardized format, uploading to S3 for ingestion"}
+      ]
+    },
+    {
+      "url": "https://airbnb.tech/infrastructure/skipper-building-airbnbs-embedded-workflow-engine/",
+      "title": "Skipper: building Airbnb’s embedded workflow engine",
+      "date": "2026-04-29",
+      "uses": [
+        {"product":null,"component":"Оркестрация инфраструктурных задач","platform":null,"tech":["Skipper","Apache Flink"],"purpose":"Управлять жизненным циклом заданий Flink с сохранением прогресса между перезапусками.","status":"documented","evidence":"Infrastructure teams rely on it for durable Flink job lifecycle management"},
+        {"product":null,"component":"Skipper — хранение состояния","platform":null,"tech":["MySQL","Unified Data Store"],"purpose":"Сохранять состояние процесса в уже используемой сервисом базе: MySQL либо внутреннем Unified Data Store.","status":"documented","evidence":"either MySQL or Airbnb’s internal Unified Data Store"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Для поиска Experiences и Services подтверждено обращение к Mussel, но не применение модели отбора жилья Homes или отдельный стек ранжирования.",
+    "Публикация о Mussel v2 называет класс СУБД NewSQL, но не конкретный движок.",
+    "Стек общих мобильных клиентов и платежной платформы не разбит по отдельным направлениям бронирования."
+  ]
+}

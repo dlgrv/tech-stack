@@ -1,0 +1,265 @@
+{
+  "company": "LinkedIn",
+  "sources": [
+    {
+      "url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "title": "Engineering the next generation of LinkedIn’s Feed",
+      "date": "2026-03-12",
+      "uses": [
+        {
+          "product": "LinkedIn Feed",
+          "component": "Подготовка векторных представлений",
+          "platform": null,
+          "tech": ["Large Language Models", "GPU"],
+          "purpose": "Преобразовывать обновлённые описания участников и публикаций в векторы для подбора материалов в ленту.",
+          "status": "documented",
+          "evidence": "Embedding generation feeds these fresh prompts through LLM inference servers running on clusters of GPUs"
+        },
+        {
+          "product": "LinkedIn Feed",
+          "component": "Первичный отбор публикаций",
+          "platform": null,
+          "tech": ["k-Nearest Neighbors"],
+          "purpose": "При открытии ленты находить в индексе публикации, наиболее близкие к вектору интересов участника.",
+          "status": "documented",
+          "evidence": "we fetch your member embedding and run k-nearest-neighbor search against this index"
+        },
+        {
+          "product": "LinkedIn Feed",
+          "component": "Последовательное ранжирование",
+          "platform": null,
+          "tech": ["Transformer"],
+          "purpose": "Учитывать порядок просмотренных публикаций и реакций участника, чтобы подстраивать выдачу под изменения интересов.",
+          "status": "documented",
+          "evidence": "The GR model uses industry leading transformer architecture with causal attention"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/ai/building-the-next-generation-of-job-search-at-linkedin",
+      "title": "Building the next generation of job search at LinkedIn",
+      "date": "2025-05-29",
+      "uses": [
+        {
+          "product": "LinkedIn Jobs",
+          "component": "AI Job Search: интерпретация запроса",
+          "platform": null,
+          "tech": ["Embedding-Based Retrieval"],
+          "purpose": "Передавать в поиск пожелания соискателя в виде вектора, отделяя их от обязательных условий, заданных фильтрами.",
+          "status": "documented",
+          "evidence": "non-strict criteria are captured and passed along in the form of a query embedding"
+        },
+        {
+          "product": "LinkedIn Jobs",
+          "component": "AI Job Search: обучение модели ранжирования",
+          "platform": null,
+          "tech": ["Knowledge Distillation"],
+          "purpose": "Обучать компактную модель сравнения запроса и вакансии на оценках большой модели, передавая не только готовые метки, но и значения до нормализации.",
+          "status": "documented",
+          "evidence": "provide all logits of the teacher model to the student model (SLM) during training"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/recommendations/ai-behind-linkedin-recruiter-search-and-recommendation-systems",
+      "title": "The AI Behind LinkedIn Recruiter search and recommendation systems",
+      "date": "2019-04-22",
+      "uses": [
+        {
+          "product": "LinkedIn Recruiter",
+          "component": "Recruiter Search: индекс кандидатов",
+          "platform": null,
+          "tech": ["Apache Lucene"],
+          "purpose": "Индексировать профили в поисковой системе Galene, чтобы по терминам запроса находить кандидатов и получать признаки для ранжирования.",
+          "status": "documented",
+          "evidence": "LinkedIn has built a search stack on top of Lucene called Galene"
+        },
+        {
+          "product": "LinkedIn Recruiter",
+          "component": "Recruiter Search: распределённый поиск",
+          "platform": null,
+          "tech": ["Galene"],
+          "purpose": "Направлять запрос рекрутера в несколько разделов индекса и собирать ранжированные списки кандидатов для повторной оценки.",
+          "status": "documented",
+          "evidence": "The Galene broker system fans out the search query request to multiple search index partitions"
+        },
+        {
+          "product": "LinkedIn Recruiter",
+          "component": "Recruiter Search: ранжирование кандидатов",
+          "platform": null,
+          "tech": ["Gradient Boosted Decision Trees"],
+          "purpose": "Попарно сравнивать кандидатов в рамках одного поискового запроса с учётом сочетаний признаков.",
+          "status": "documented",
+          "evidence": "we used GBDT models with a pairwise ranking objective"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/machine-learning/challenges-and-practical-lessons-from-building-a-deep-learning-b",
+      "title": "Challenges and practical lessons from building a deep-learning-based ads CTR prediction model",
+      "date": "2022-08-29",
+      "uses": [
+        {
+          "product": "LinkedIn Ads",
+          "component": "Прогноз CTR: глубокая ветвь модели",
+          "platform": null,
+          "tech": ["Multilayer Perceptron"],
+          "purpose": "Учитывать взаимодействия признаков участника, рекламодателя и контекста показа при оценке вероятности клика для рекламного аукциона.",
+          "status": "documented",
+          "evidence": "The deep tower is a vanilla multilayer perceptron (MLP)"
+        },
+        {
+          "product": "LinkedIn Ads",
+          "component": "Прогноз CTR: холодный старт",
+          "platform": null,
+          "tech": ["Apache Kafka", "HDFS"],
+          "purpose": "Собирать свежие события через Kafka и сохранять в HDFS рассчитанную по ним начальную поправку к прогнозу кликабельности.",
+          "status": "documented",
+          "evidence": "stored on HDFS as cold-start offset after they are collected from Kafka tracking events"
+        },
+        {
+          "product": "LinkedIn Ads",
+          "component": "Калибровка CTR",
+          "platform": null,
+          "tech": ["Isotonic Regression"],
+          "purpose": "После обучения корректировать прогнозы вероятности клика как у базовой модели GLMix, так и у глубокой нейросети.",
+          "status": "documented",
+          "evidence": "we use isotonic regression as a post-training calibration module"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/learning/course-recommendations-ai-part-two",
+      "title": "A closer look at the AI behind course recommendations on LinkedIn Learning, Part 2",
+      "date": "2020-07-01",
+      "uses": [
+        {
+          "product": "LinkedIn Learning",
+          "component": "Рекомендации курсов: нейронная коллаборативная фильтрация",
+          "platform": null,
+          "tech": ["TensorFlow"],
+          "purpose": "Обучать нейросеть подбирать курсы по истории просмотров слушателей с учётом давности и длительности просмотра.",
+          "status": "documented",
+          "evidence": "We used TensorFlow for implementation"
+        },
+        {
+          "product": "LinkedIn Learning",
+          "component": "Рекомендации курсов: Response Prediction",
+          "platform": null,
+          "tech": ["GLMix"],
+          "purpose": "Оценивать интерес к курсу, объединяя общий прогноз с поправками для конкретного слушателя и конкретного курса.",
+          "status": "documented",
+          "evidence": "The fundamental algorithm used by Response Prediction is a Generalized Linear Mixture Model (GLMix)"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin",
+      "title": "Scaling LLM-Based ranking systems with SGLang at LinkedIn",
+      "date": "2026-02-20",
+      "uses": [
+        {
+          "product": "LinkedIn Search",
+          "component": "Ранжирование результатов поиска людей и вакансий",
+          "platform": null,
+          "tech": ["SGLang"],
+          "purpose": "Оценивать сразу много профилей или вакансий для одного запроса с помощью языковой модели без генерации текста.",
+          "status": "documented",
+          "evidence": "We introduced a scoring-optimized execution path in SGLang"
+        },
+        {
+          "product": "LinkedIn Search",
+          "component": "Сервер запросов к модели ранжирования",
+          "platform": null,
+          "tech": ["Python", "gRPC"],
+          "purpose": "Принимать и предварительно обрабатывать запросы в нескольких процессах отдельно от процессов SGLang, выполняющих вычисления модели.",
+          "status": "documented",
+          "evidence": "SGLang runs behind a Python-based gRPC server that handles request parsing"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/messaging-notifications/unifying-messaging-experiences-across-linkedin",
+      "title": "Unifying Messaging Experiences across LinkedIn",
+      "date": "2023-01-26",
+      "uses": [
+        {
+          "product": "LinkedIn Messaging",
+          "component": "Messenger SDK: messenger-api",
+          "platform": null,
+          "tech": ["GraphQL"],
+          "purpose": "Предоставлять клиентским библиотекам схему и запросы для получения нужных данных переписки по требованию.",
+          "status": "documented",
+          "evidence": "The messenger-api exposes a GraphQL schema and implements a set of queries"
+        },
+        {
+          "product": "LinkedIn Messaging",
+          "component": "Messenger SDK: локальное хранилище переписки",
+          "platform": "iOS, Android",
+          "tech": ["SQLite"],
+          "purpose": "Сохранять локальную копию почтового ящика на мобильном устройстве между сеансами приложения.",
+          "status": "documented",
+          "evidence": "the store is implemented with a local database engine (SQLite) and is persistent across sessions"
+        },
+        {
+          "product": "LinkedIn Messaging",
+          "component": "Messenger SDK: состояние переписки",
+          "platform": "Web",
+          "tech": ["Redux"],
+          "purpose": "Хранить состояние почтового ящика в памяти браузера и обновлять его с помощью действий Redux.",
+          "status": "documented",
+          "evidence": "it’s managed by a state manager performing state transitions using actions (Redux)"
+        }
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/open-source/kafka-ecosystem-at-linkedin",
+      "title": "Kafka Ecosystem at LinkedIn",
+      "date": "2016-04-19",
+      "uses": [
+        {
+          "product": null,
+          "component": "Espresso: репликация данных",
+          "platform": null,
+          "tech": ["MySQL"],
+          "purpose": "Реплицировать данные Espresso до перехода на механизм репликации через Kafka.",
+          "status": "historical",
+          "evidence": "replacing MySQL replication in Espresso with Kafka-based replication"
+        },
+        {
+          "product": null,
+          "component": "Espresso: репликация данных",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Передавать изменения между репликами Espresso вместо встроенного механизма репликации MySQL.",
+          "status": "documented",
+          "evidence": "replacing MySQL replication in Espresso with Kafka-based replication"
+        },
+        {
+          "product": null,
+          "component": "Kafka push job",
+          "platform": null,
+          "tech": ["Apache Hadoop", "Apache Kafka"],
+          "purpose": "Выгружать обогащённые данные из Hadoop в Kafka, откуда их получают онлайн-сервисы.",
+          "status": "documented",
+          "evidence": "ship enriched data from Hadoop into Kafka for consumption by online services"
+        },
+        {
+          "product": null,
+          "component": "LiKafka producer",
+          "platform": null,
+          "tech": ["Apache Avro"],
+          "purpose": "Кодировать события перед отправкой в Kafka с регистрацией схемы в клиентской библиотеке LinkedIn.",
+          "status": "documented",
+          "evidence": "also does schema registration, Avro encoding, auditing and supports large messages"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Публикации описывают архитектуру на момент выхода. В частности, материалы о Recruiter, Learning и общих потоках данных не подтверждают, что эти реализации сохранились без изменений.",
+    "Для Feed, Jobs и поиска людей описаны отбор и ранжирование, но не полный стек интерфейсов и хранения публикаций, вакансий или профилей. Индекс Galene в Recruiter не приписан другим видам поиска.",
+    "Для Ads подтверждён прогноз кликабельности, но не инфраструктура списания рекламного бюджета. Для Learning подтверждены рекомендации, но не хранение и доставка видео.",
+    "SQLite и Redux относятся к клиентам Messaging, а не к серверному хранилищу сообщений. Описание общего конвейера Kafka не доказывает его применение в каждом продукте LinkedIn."
+  ]
+}

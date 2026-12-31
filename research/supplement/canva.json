@@ -1,0 +1,44 @@
+{
+  "company": "Canva",
+  "sources": [
+    {
+      "url": "https://www.electronjs.org/docs/latest/why-electron",
+      "title": "Why Electron",
+      "date": null,
+      "uses": [
+        {"product":"Canva","component":"Настольное приложение","platform":"Desktop","tech":["Electron"],"purpose":"Использовать Electron как платформу настольного клиента Canva.","status":"documented","evidence":"Canva, Notion, Docker, and countless other leading developers of software bet on Electron."}
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/how-we-built-the-canva-apps-sdk/",
+      "title": "How we built the Canva Apps SDK",
+      "date": "2023-07-28",
+      "uses": [
+        {"product":"Canva Editor","component":"Встроенные приложения","platform":"Web","tech":["JavaScript","iframe"],"purpose":"Загружать JavaScript-код приложения в отдельный фрейм внутри редактора.","status":"documented","evidence":"An app is a JavaScript bundle that loads inside a sandboxed IFrame."},
+        {"product":"Canva Editor","component":"Вызовы функций редактора из приложений","platform":"Web","tech":["Canva Apps SDK","Message Bus"],"purpose":"Передавать вызовы API по шине сообщений контроллеру, который отделяет интерфейс приложений от внутренней реализации функций редактора.","status":"documented","evidence":"We exposed an App controller to the message bus that wraps core product functionality."}
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/enabling-real-time-collaboration-with-rsocket/",
+      "title": "Enabling real-time collaboration with RSocket",
+      "date": "2021-05-27",
+      "uses": [
+        {"product":null,"component":"Общий канал совместной работы","platform":null,"tech":["RSocket","WebSockets"],"purpose":"Объединять потоки обновлений разных сервисов в одном соединении WebSocket, сохраняя отдельный канал для каждого потока.","status":"documented","evidence":"to solve the multiplexing challenge, and we chose RSocket"},
+        {"product":null,"component":"Клиентская обработка потоков обновлений","platform":"Client","tech":["JavaScript","RSocket-JS","RxJS"],"purpose":"Преобразовывать потоки Flowable из RSocket-JS в Observable для обработки средствами RxJS.","status":"documented","evidence":"At Canva, we use RxJS to keep RSocket-JS compatible"}
+      ]
+    },
+    {
+      "url": "https://www.canva.dev/blog/engineering/alpha-blending-and-webgl/",
+      "title": "Alpha Blending and WebGL",
+      "date": "2017-12-04",
+      "uses": [
+        {"product":"Canva","component":"Фильтры изображений","platform":"Web","tech":["WebGL"],"purpose":"Применять визуальные фильтры к изображениям в браузере.","status":"documented","evidence":"At Canva we use WebGL to provide image filters"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Документация Electron упоминает Canva, но не разделяет версии клиента для macOS и Windows и не описывает нативные модули.",
+    "Публикация о RSocket не устанавливает, какие каналы конкретных продуктов, в том числе Whiteboards и Docs, используют этот протокол.",
+    "Статья 2017 года подтверждает WebGL для фильтров изображений, а не для отрисовки всего дизайна или предпросмотра видео."
+  ]
+}

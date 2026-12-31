@@ -1,0 +1,194 @@
+{
+  "company": "ByteDance",
+  "sources": [
+    {
+      "url": "https://www.cloudwego.io/zh/docs/eino/overview/eino_open_source/",
+      "title": "大语言模型应用开发框架 —— Eino 正式开源！",
+      "date": "2025-12-01",
+      "uses": [
+        {
+          "product": "Doubao",
+          "component": "Прикладные сервисы на базе языковых моделей",
+          "platform": null,
+          "tech": ["Eino"],
+          "purpose": "Использовать Go-фреймворк Eino для разработки сервисов Doubao, работающих с языковыми моделями.",
+          "status": "documented",
+          "evidence": "已有包括豆包、抖音、扣子等多条业务线、数百个服务接入使用。"
+        },
+        {
+          "product": "Coze",
+          "component": "Прикладные сервисы на базе языковых моделей",
+          "platform": null,
+          "tech": ["Eino"],
+          "purpose": "Использовать Eino при разработке сервисов Coze, которые обращаются к языковым моделям.",
+          "status": "documented",
+          "evidence": "已有包括豆包、抖音、扣子等多条业务线、数百个服务接入使用。"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2506.09113v2",
+      "title": "Seedance 1.0: Exploring the Boundaries of Video Generation Models",
+      "date": "2025-06-28",
+      "uses": [
+        {
+          "product": "Seedance",
+          "component": "Seedance 1.0 — предварительное обучение видеомодели",
+          "platform": null,
+          "tech": ["PyTorch", "NVIDIA CUDA"],
+          "purpose": "Сочетать torch.compile с написанными вручную ядрами CUDA, чтобы ускорить операции позиционного кодирования и нормализации и сократить обращения к памяти GPU.",
+          "status": "documented",
+          "evidence": "we combined torch.compile with handcrafted CUDA kernels for performance-critical operators."
+        },
+        {
+          "product": "Seedance",
+          "component": "Seedance 1.0 — управление памятью при дообучении",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "С помощью обработчиков PyTorch переносить часть данных из видеопамяти в оперативную память при обучении с подкреплением и дистилляции.",
+          "status": "documented",
+          "evidence": "we utilized PyTorch hooks to implement CPU offloading"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2509.20427v3",
+      "title": "Seedream 4.0: Toward Next-generation Multimodal Image Generation",
+      "date": "2025-12-10",
+      "uses": [
+        {
+          "product": "Seedream",
+          "component": "Seedream 4.0 — предварительное обучение модели генерации изображений",
+          "platform": null,
+          "tech": ["PyTorch", "NVIDIA CUDA"],
+          "purpose": "Ускорять обучение и сокращать повторные обращения к памяти GPU за счёт компиляции через torch.compile, специализированных ядер CUDA и объединения операций.",
+          "status": "documented",
+          "evidence": "Performance-critical operations are accelerated by combining torch.compile with handcrafted CUDA kernels and operator fusion"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.trae.ai/ide/changelog",
+      "title": "Changelog — TRAE v2.8.0 (Feature Release)",
+      "date": "2025-10-14",
+      "uses": [
+        {
+          "product": "TRAE",
+          "component": "Ядро редактора кода",
+          "platform": "Desktop",
+          "tech": ["Visual Studio Code"],
+          "purpose": "Использовать ядро VS Code в качестве основы редактора TRAE IDE. В выпуске TRAE 2.8.0 команда обновила ядро до версии 1.104.",
+          "status": "documented",
+          "evidence": "Upgraded the VS Code kernel to 1.104."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coze-dev/coze-studio/v0.5.1/README.md",
+      "title": "Coze Studio v0.5.1 — README",
+      "date": "2026-02-05",
+      "uses": [
+        {
+          "product": "Coze Studio",
+          "component": "Серверная часть открытой версии",
+          "platform": null,
+          "tech": ["Go"],
+          "purpose": "Реализовать серверные микросервисы открытой платформы для создания и запуска ИИ-агентов.",
+          "status": "documented",
+          "evidence": "The backend of Coze Studio is developed using Golang"
+        },
+        {
+          "product": "Coze Studio",
+          "component": "Интерфейс открытой версии",
+          "platform": "Web",
+          "tech": ["React", "TypeScript"],
+          "purpose": "Разрабатывать веб-интерфейс для создания, отладки и публикации агентов.",
+          "status": "documented",
+          "evidence": "the frontend uses React + TypeScript"
+        },
+        {
+          "product": "Coze Studio",
+          "component": "Открытая версия — визуальный редактор процессов",
+          "platform": "Web",
+          "tech": ["FlowGram"],
+          "purpose": "Дать разработчикам возможность собирать рабочие процессы из узлов и связей на интерактивном холсте.",
+          "status": "documented",
+          "evidence": "providing a high-quality workflow building engine for Coze Studio's frontend workflow canvas editor"
+        },
+        {
+          "product": "Coze Studio",
+          "component": "Открытая версия — выполнение агентов и рабочих процессов",
+          "platform": null,
+          "tech": ["Eino"],
+          "purpose": "Выполнять агентов и рабочие процессы через единый программный интерфейс к моделям.",
+          "status": "documented",
+          "evidence": "providing powerful support for Coze Studio's agent and workflow runtime engines, model abstractions and implementations"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coze-dev/coze-studio/v0.5.1/backend/application/application.go",
+      "title": "Coze Studio v0.5.1 — backend/application/application.go",
+      "date": "2026-02-05",
+      "uses": [
+        {
+          "product": "Coze Studio",
+          "component": "Открытая версия — контрольные точки рабочих процессов",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "Подключать Redis к сервису рабочих процессов как хранилище промежуточного состояния выполнения.",
+          "status": "documented",
+          "evidence": "checkpoint.NewRedisStore(b.infra.CacheCli)"
+        },
+        {
+          "product": "Coze Studio",
+          "component": "Открытая версия — контрольные точки отдельного агента",
+          "platform": null,
+          "tech": ["Redis"],
+          "purpose": "Сохранять контрольные точки выполнения в Redis при работе сервиса одиночных агентов.",
+          "status": "documented",
+          "evidence": "checkpoint.NewRedisStore(p.infra.CacheCli)"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2508.19559v1",
+      "title": "Taming the Chaos: Coordinated Autoscaling for Heterogeneous and Disaggregated LLM Inference",
+      "date": "2025-08-27",
+      "uses": [
+        {
+          "product": "Seed Serving Platform",
+          "component": "Кластеры для обслуживания запросов к языковым моделям",
+          "platform": null,
+          "tech": ["Kubernetes"],
+          "purpose": "Управлять размещением сервисов инференса на тысячах GPU в нескольких центрах обработки данных ByteDance.",
+          "status": "documented",
+          "evidence": "ByteDance’s production LLM serving environment, a large-scale Kubernetes-based system managing thousands of GPUs"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2509.16293v4",
+      "title": "Robust LLM Training Infrastructure at ByteDance",
+      "date": "2025-10-20",
+      "uses": [
+        {
+          "product": null,
+          "component": "Диагностика сбоев GPU при обучении языковых моделей",
+          "platform": null,
+          "tech": ["NVIDIA Extended Utility Diagnostics (EUD)"],
+          "purpose": "При внутренней ошибке NCCL сначала проверять графические процессоры на аппаратные неисправности, а затем при необходимости тестировать связи между ними.",
+          "status": "documented",
+          "evidence": "It first runs NVIDIA Extended Utility Diagnostics (EUD)"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "CloudWeGo подтверждает внедрение Eino в командах Doubao и Coze, но не называет конкретные сервисы. Число подключённых сервисов указано суммарно по нескольким продуктам.",
+    "Отчёты об обучении Seedance 1.0 и Seedream 4.0 не описывают стек выдачи результатов пользователям. Применение тех же технологий в Seedance 1.5 Pro, Seedance 2.0 и других версиях Seedream не подтверждено.",
+    "Запись о TRAE 2.8.0 в журнале изменений (#3d40ea7c) подтверждает использование ядра VS Code в IDE, но не его текущую версию. Стек отдельного открытого проекта Trae Agent не приписан настольной IDE.",
+    "Стек и хранилища Coze Studio относятся к открытому релизу 0.5.1. Из его исходного кода нельзя установить устройство облачного Coze.",
+    "Отчёты о кластерах ByteDance подтверждают эксплуатацию Kubernetes для инференса и NVIDIA EUD для диагностики при обучении. Они не привязывают эти технологии к конкретным пользовательским продуктам."
+  ]
+}

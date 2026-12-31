@@ -1,0 +1,197 @@
+{
+  "company": "GitHub",
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+      "title": "GitHub-hosted runners",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Actions",
+          "component": "Пул управляемых исполнителей Linux",
+          "platform": "Linux",
+          "tech": [
+            "Amazon Web Services",
+            "Microsoft Azure"
+          ],
+          "purpose": "Автоматически распределять подходящие задания для двух- и четырёхъядерных исполнителей между двумя облаками в зависимости от доступных ресурсов.",
+          "status": "documented",
+          "evidence": "These jobs can run on either Amazon Web Services (AWS) or Microsoft Azure."
+        },
+        {
+          "product": "GitHub Actions",
+          "component": "Управляемые исполнители Windows",
+          "platform": "Windows",
+          "tech": [
+            "Azure Virtual Machines"
+          ],
+          "purpose": "Запускать задания Windows на виртуальных машинах Azure вне общего пула двух облаков для Linux.",
+          "status": "documented",
+          "evidence": "Windows runners and Linux runners that don't use multi-cloud compute on virtual machines in Azure."
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/infrastructure/how-github-reduced-testing-time-for-ios-apps-with-new-runner-features/",
+      "title": "How GitHub reduced testing time for iOS apps with new runner features",
+      "date": "2024-06-03",
+      "uses": [
+        {
+          "product": "GitHub Mobile",
+          "component": "Тестирование модулей приложения",
+          "platform": "iOS",
+          "tech": [
+            "GitHub Actions",
+            "macOS",
+            "Apple M1"
+          ],
+          "purpose": "Параллельно собирать и тестировать модули клиента iOS в отдельных заданиях на исполнителях macOS с процессорами M1.",
+          "status": "documented",
+          "evidence": "We switched to M1 macOS runners (macos-14-xlarge YAML label) on GitHub Actions"
+        },
+        {
+          "product": "GitHub Mobile",
+          "component": "Измерение времени сборки и тестов",
+          "platform": "iOS",
+          "tech": [
+            "xcodebuild"
+          ],
+          "purpose": "Выполнять сборку модулей и запуск тестов раздельно, чтобы выявлять медленные модульные тесты независимо от времени компиляции.",
+          "status": "documented",
+          "evidence": "using xcodebuild’s build-without-testing and test-without-building."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/github/CopilotForXcode/main/Copilot%20for%20Xcode/App.swift",
+      "title": "GitHub Copilot for Xcode — App.swift",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Copilot",
+          "component": "Окно настроек приложения Copilot for Xcode",
+          "platform": "macOS",
+          "tech": [
+            "Swift",
+            "SwiftUI"
+          ],
+          "purpose": "Описать окно настроек приложения для Xcode как сцену SwiftUI с контейнером вкладок.",
+          "status": "documented",
+          "evidence": "struct CopilotForXcodeApp: App {"
+        },
+        {
+          "product": "GitHub Copilot",
+          "component": "Фон окна настроек Copilot for Xcode",
+          "platform": "macOS",
+          "tech": [
+            "AppKit",
+            "SwiftUI"
+          ],
+          "purpose": "Встроить системное представление NSVisualEffectView в фон окна SwiftUI через NSViewRepresentable.",
+          "status": "documented",
+          "evidence": "func makeNSView(context: Self.Context) -> NSView { return NSVisualEffectView() }"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/github/CopilotForXcode/main/DEVELOPMENT.md",
+      "title": "Copilot for Xcode — Development",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Copilot",
+          "component": "Связь расширения редактора с фоновой службой",
+          "platform": "Xcode",
+          "tech": [
+            "XPC"
+          ],
+          "purpose": "Передавать содержимое редактора службе обработки и обновлять текст в Xcode по полученному ответу.",
+          "status": "documented",
+          "evidence": "forward editor content to the XPCService for processing, and update the editor"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/microsoft/vscode-copilot-chat/main/CONTRIBUTING.md",
+      "title": "GitHub Copilot Chat for VS Code — Developing Prompts",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Copilot",
+          "component": "Сборка запросов Copilot Chat",
+          "platform": "Visual Studio Code",
+          "tech": [
+            "TSX"
+          ],
+          "purpose": "Составлять сообщения из дерева компонентов и при превышении лимита токенов удалять сообщения с меньшим приоритетом.",
+          "status": "documented",
+          "evidence": "with TSX prompting, messages are represented as a tree of TSX components."
+        }
+      ]
+    },
+    {
+      "url": "https://cfahlbusch.com/primer-ios.html",
+      "title": "Primer iOS Case Study · Design System Infrastructure for GitHub Mobile · Christoph Fahlbusch",
+      "date": null,
+      "uses": [
+        {
+          "product": "GitHub Mobile",
+          "component": "Существующий интерфейс",
+          "platform": "iOS",
+          "tech": [
+            "UIKit"
+          ],
+          "purpose": "Строить часть экранов приложения. Автор отчёта о Primer указывает, что в клиенте остаётся много UIKit.",
+          "status": "documented",
+          "evidence": "GitHub Mobile for iOS still has a lot of UIKit."
+        },
+        {
+          "product": "GitHub Mobile",
+          "component": "Дизайн-система Primer iOS",
+          "platform": "iOS",
+          "tech": [
+            "SwiftUI",
+            "UIKit"
+          ],
+          "purpose": "Готовить пары визуальных компонентов для двух фреймворков. Описан пакет, а не переход всех экранов на SwiftUI.",
+          "status": "documented",
+          "evidence": "Primer iOS has three layers, shared tokens, SwiftUI components, and UIKit twins."
+        }
+      ]
+    },
+    {
+      "url": "https://github.blog/engineering/infrastructure/how-we-ship-github-mobile-every-week/",
+      "title": "How we ship GitHub Mobile every week",
+      "date": "2022-01-12",
+      "uses": [
+        {
+          "product": "GitHub Mobile",
+          "component": "Подготовка релиза",
+          "platform": "iOS",
+          "tech": [
+            "GitHub Actions"
+          ],
+          "purpose": "Автоматизировать этапы еженедельного выпуска приложения.",
+          "status": "documented",
+          "evidence": "We primarily use GitHub Actions to automate most of the steps"
+        },
+        {
+          "product": "GitHub Mobile",
+          "component": "Сборка и тесты",
+          "platform": "iOS",
+          "tech": [
+            "fastlane"
+          ],
+          "purpose": "Собирать, тестировать, архивировать и загружать тестовую версию в TestFlight.",
+          "status": "documented",
+          "evidence": "we run fastlane to build, test, archive, and upload."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В личном отчёте автора Primer подтверждён UIKit в GitHub Mobile для iOS. SwiftUI описан для пакета компонентов, а не для всех экранов. Окно Copilot for Xcode — другой продукт. Стек интерфейса Android не установлен.",
+    "Мультиоблачный пул GitHub Actions применим лишь к подходящим управляемым исполнителям Linux. Документация не подтверждает использование Actions Runner Controller внутри этого пула.",
+    "TSX относится к сборке запросов в расширении VS Code, а не к интерфейсу Copilot CLI или реализации общей среды агента."
+  ]
+}

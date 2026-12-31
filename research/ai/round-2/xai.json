@@ -1,0 +1,234 @@
+{
+  "company": "xAI",
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2103329761690865846",
+      "title": "Elon Musk — состав вычислительных кластеров Colossus 1 и 2",
+      "date": "2026-09-25",
+      "uses": [
+        {
+          "product": "Colossus II",
+          "component": "Вычислительные узлы второго кластера",
+          "platform": null,
+          "tech": ["NVIDIA GB200", "NVIDIA GB300"],
+          "purpose": "Выполнять вычисления во втором кластере Colossus. Маск указал обе модели ускорителей в составе уже работающего кластера отдельно от будущих поставок.",
+          "status": "documented",
+          "evidence": "Colossus 2 is 110k GB200 and 440k GB300."
+        }
+      ]
+    },
+    {
+      "url": "https://x.com/elonmusk/status/2136508265571721228",
+      "title": "Elon Musk — обучение модели с 3,6 трлн параметров на 220 тыс. GB300",
+      "date": "2026-12-25",
+      "uses": [
+        {
+          "product": null,
+          "component": "Распределённое обучение модели с 3,6 трлн параметров",
+          "platform": null,
+          "tech": ["NVIDIA GB300", "C", "C++"],
+          "purpose": "Обучать модель с повторным проходом через слои на 220 тысячах ускорителей GB300 с помощью собственной реализации на C и C++. Оценка длительности обучения принадлежит Маску, а не независимому тесту.",
+          "status": "documented",
+          "evidence": "on 220k GB300s. The efficiency of our first principles C/C++ stack is paying off."
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/spacex/jobs/8966709002",
+      "title": "Software Engineer, Infrastructure",
+      "date": "2026-12-01",
+      "uses": [
+        {
+          "product": null,
+          "component": "Вычислительная платформа — управление ресурсами",
+          "platform": null,
+          "tech": ["Kubernetes"],
+          "purpose": "Масштабировать вычислительную инфраструктуру SpaceXSI, для которой команда разрабатывает контроллеры Kubernetes и плагины проверки запросов к API кластера.",
+          "status": "documented",
+          "evidence": "Scale compute infrastructure on Kubernetes by building controllers, admission plugins, and supporting systems"
+        },
+        {
+          "product": null,
+          "component": "Сетевая инфраструктура — управление трафиком",
+          "platform": null,
+          "tech": ["Envoy"],
+          "purpose": "Регулировать трафик и распределять нагрузку между сервисами на платформе SpaceXSI.",
+          "status": "documented",
+          "evidence": "maintain one of the largest traffic shaping and load balancing deployments using Envoy"
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/spacex/jobs/8946346002",
+      "title": "Sr. Software Engineer, Data Platform",
+      "date": "2026-11-30",
+      "uses": [
+        {
+          "product": null,
+          "component": "Платформа данных — передача событий",
+          "platform": null,
+          "tech": ["Apache Kafka"],
+          "purpose": "Передавать потоки событий в реальном времени через общую инфраструктуру Kafka, обслуживающую несколько групп потребителей.",
+          "status": "documented",
+          "evidence": "Scale and optimize multi-tenant Kafka infrastructure supporting real-time workloads"
+        },
+        {
+          "product": null,
+          "component": "Платформа данных — распределённое хранение",
+          "platform": null,
+          "tech": ["HDFS"],
+          "purpose": "Хранить данные в распределённой файловой системе, которую эксплуатирует команда общей платформы обработки данных SpaceXSI.",
+          "status": "documented",
+          "evidence": "We own and manage core systems including Apache Kafka, HDFS, Spark, Flink, and Trino"
+        },
+        {
+          "product": null,
+          "component": "Платформа данных — обработка и анализ",
+          "platform": null,
+          "tech": ["Apache Spark", "Apache Flink", "Trino"],
+          "purpose": "Обрабатывать данные и выполнять запросы в рабочих конвейерах платформы. Команда адаптирует и настраивает все три движка под нагрузку.",
+          "status": "documented",
+          "evidence": "Extend and tune Spark, Flink, and Trino for demanding production pipelines"
+        }
+      ]
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/spacex/jobs/8946226002",
+      "title": "Software Engineer, Kernels/CUDA (C++)",
+      "date": "2026-11-30",
+      "uses": [
+        {
+          "product": null,
+          "component": "GPU-ядра для обучения и инференса",
+          "platform": null,
+          "tech": ["NVIDIA CUDA", "CUTLASS", "NVIDIA Nsight"],
+          "purpose": "Разрабатывать и оптимизировать ядра CUDA для матричного умножения и механизма внимания. Команда Compute Infrastructure использует CUTLASS для вычислений и Nsight для анализа производительности.",
+          "status": "documented",
+          "evidence": "CUDA kernels (GeMM, Attention, etc.), using CUTLASS, Tensor Cores, and Nsight for maximum performance"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/xai-sdk-python/v1.21.0/src/xai_sdk/aio/video.py",
+      "title": "xAI Python SDK v1.21.0 — асинхронный клиент Video API",
+      "date": "2026-10-23",
+      "uses": [
+        {
+          "product": "Grok API",
+          "component": "Python SDK — ожидание результата генерации видео",
+          "platform": null,
+          "tech": ["Python", "asyncio"],
+          "purpose": "В асинхронном клиенте отправлять запрос на создание или продление видео и опрашивать API до получения результата. Между проверками клиент приостанавливает текущую задачу, не блокируя цикл событий.",
+          "status": "documented",
+          "evidence": "await asyncio.sleep(timer.sleep_interval_or_raise())"
+        },
+        {
+          "product": "Grok API",
+          "component": "Python SDK — трассировка запросов Video API",
+          "platform": null,
+          "tech": ["OpenTelemetry"],
+          "purpose": "Создавать в клиентской библиотеке участки трассировки для операций генерации и продления видео, добавляя атрибуты запроса и ответа.",
+          "status": "documented",
+          "evidence": "from opentelemetry.trace import SpanKind"
+        }
+      ]
+    },
+    {
+      "url": "https://x.com/build/status/2135497703597772862",
+      "title": "Grok Build — как команда разработала приложение для Android",
+      "date": "2026-12-22",
+      "uses": [
+        {
+          "product": "Grok Build",
+          "component": "Разработка мобильного клиента",
+          "platform": "Android",
+          "tech": ["Grok Build Projects"],
+          "purpose": "Разделить разработку приложения между семью проектами с агентами. Изменения проходили непрерывную интеграцию, проверку отдельным агентом и тест в запущенном приложении.",
+          "status": "documented",
+          "evidence": "Two engineers built our Android app in one month with Grok Build Projects."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/build/agents-window/agent/security/run-modes.md",
+      "title": "Grok Build — Run modes: Auto-review classifier requirements",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok Build",
+          "component": "Agents Window — проверка вызовов инструментов",
+          "platform": "Desktop",
+          "tech": ["Gemini 3.5 Flash Lite", "Claude Haiku 4.5"],
+          "purpose": "В режиме Auto-review передавать на сервер потенциально рискованные вызовы инструментов для проверки перед исполнением. Основная модель классификатора — Gemini; если команда запрещает её использование, проверку выполняет Haiku.",
+          "status": "documented",
+          "evidence": "Today it uses [Gemini 3.5 Flash Lite](/build/agents-window/models/gemini-3-5-flash-lite), with Haiku as the fallback."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/macos.md",
+      "title": "Grok Build — macOS Cloud Agents",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok Build",
+          "component": "Cloud Agents — виртуальные машины для разработки под платформы Apple",
+          "platform": "macOS",
+          "tech": ["macOS", "Xcode", "iOS Simulator"],
+          "purpose": "Предоставлять каждому облачному агенту отдельную виртуальную машину с Xcode и симулятором iOS для сборки и тестирования приложений. Среда macOS доступна в бета-версии.",
+          "status": "documented",
+          "evidence": "Use macOS Cloud Agents to build and test Mac and iOS apps with Xcode"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/windows.md",
+      "title": "Grok Build — Windows Cloud Agents",
+      "date": null,
+      "uses": [
+        {
+          "product": "Grok Build",
+          "component": "Cloud Agents — среда исполнения команд",
+          "platform": "Windows",
+          "tech": ["Windows Server", "PowerShell"],
+          "purpose": "Запускать облачного агента в среде Windows Server 2022 Datacenter. По умолчанию агент выполняет команды настройки окружения и запуска сервисов в Windows PowerShell 5.1.",
+          "status": "documented",
+          "evidence": "Your `baseInstall`, `install`, `start`, and `terminals` commands run in Windows PowerShell 5.1 by default."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В источниках 2026 года xAI также называется SpaceXAI и SpaceXSI. Для вакансий взята местная дата first_published из Greenhouse. Указаны задачи команд SpaceXSI, а не стек всех подразделений SpaceX или X.",
+    "Ускорители Colossus II подтверждены без экстраполяции планов расширения. Заявление о модели с 3,6 трлн параметров не называет версию Grok, кластер и дату завершения обучения. Нельзя считать её той же моделью, что и варианты Grok 4.8 первого раунда.",
+    "Для видео подтверждена реализация асинхронного клиента, а не серверный стек Grok Imagine. FFmpeg в примерах для разработчиков и старое описание сети Colossus от NVIDIA не приняты за доказательства текущей реализации.",
+    "С 30 ноября 2026 года Grok Build объединяет продукты Cursor и xAI. Официальное сообщение о переходе: https://x.com/build/status/2127470306210312323. Не переносим прежние реализации Cursor и открытого терминального агента на новые версии без прямого подтверждения.",
+    "Grok Build Projects — инструмент разработки, доступный на платных планах с Cloud Agents (https://docs.grok.com/build/agents-window/agent/projects.md), а не зависимость приложения на устройстве. Языки основного Grok для iOS и Android и реализация интерфейса grok.com не установлены. Виртуальные машины Grok Build не описывают стек мобильных клиентов."
+  ],
+  "search": [
+    {"channel": "X", "query": "site:x.com Grok iOS app built SwiftUI xai team engineering; site:twitter.com Grok app Android Kotlin Jetpack Compose xai engineering; site:x.com/elonmusk/status GB300 trained Grok 4.8 Christmas 220000", "result": "Для x_search нет авторизации. Поисковый индекс и X oEmbed позволили проверить авторов, тексты и даты заявлений о Colossus II, обучении модели и создании Grok Build для Android."},
+    {"channel": "Threads", "query": "site:threads.net xAI Grok built React Native app Kotlin; site:threads.com xAI Grok app built React native SwiftUI", "result": "В выдаче — анонсы клиентов и обзоры интерфейса; реализации Grok от разработчиков не найдено."},
+    {"channel": "Reddit", "query": "site:reddit.com Grok Android native Kotlin SwiftUI xai app", "result": "API Reddit вернул HTTP 404, web_fetch заблокировал чтение страницы. В поисковой выдаче есть объявление о Compose и обзор кода Grok Build; работающая версия клиента не верифицирована."},
+    {"channel": "Hacker News", "query": "site:news.ycombinator.com Grok Build cli rewritten Rust xai Grok.com tech stack", "result": "Обсуждение вывело на опубликованный Rust-код. Более позднее сообщение команды о смене реализации агента ограничивает применимость этого снимка."},
+    {"channel": "Bluesky", "query": "site:bsky.app \"Grok\" xAI app Next.js Grok.com Kotlin SwiftUI", "result": "Найдены сторонняя реализация анимации и новость о виртуальных Mac. Второй тезис проверен по документации Grok Build."},
+    {"channel": "LinkedIn", "query": "site:linkedin.com Grok.com xAI engineer building mobile SwiftUI Kotlin Jetpack Compose", "result": "Прямой поиск дал сторонние профили. В выдаче по названию статьи об Android найден анонс Grok Build, не раскрывающий язык приложения."},
+    {"channel": "YouTube", "query": "site:youtube.com xAI engineer Grok Imagine video infrastructure presentation CUDA training kernels", "result": "В выдаче — запись xAI All Hands и интервью разработчика Grok Imagine. В доступных фрагментах нет подтверждения текущего стека генерации видео."},
+    {"channel": "Подкасты", "query": "podcast xAI engineering Imagine Grok video stack JAX training pytorch interview", "result": "Найден выпуск Latent Space с разработчиком первой версии Imagine. Страница транскрипта OpenNash вернула HTTP 403."},
+    {"channel": "Инженерный блог Grok", "query": "site:grok.com/news/how-we-built-grok-android \"Bringing order to agents\" engineering Kotlin Android", "result": "В сниппете есть Kotlin; статья вернула HTTP 403. В источники взято только то, что удалось подтвердить по тексту самого сообщения команды в X."},
+    {"channel": "Документация Grok", "query": "site:docs.grok.com build cloud agents browsers macos Xcode vm linux runtime", "result": "Проверены публичные Markdown-страницы о средах macOS и Windows, классификаторе Auto-review и доступности Projects. Примеры для пользователей API исключены."},
+    {"channel": "GitHub", "query": "site:github.com/xai-org/grok-build/issues v2 CLI 2.0 Rust source closed deprecated", "result": "Поиск по issues не дал подтверждений. Через API GitHub и исходники проверены снимок grok-build и последний опубликованный релиз xai-sdk-python, включая реализацию Video API."},
+    {"channel": "NVIDIA", "query": "site:nvidianews.nvidia.com NVIDIA Ethernet Networking Accelerates World’s Largest AI Supercomputer Built by xAI Colossus Spectrum-x gpu quote", "result": "Пресс-релиз описывает сеть первоначального кластера 2024 года; после расширения актуальность конфигурации не установлена."},
+    {"channel": "Greenhouse", "query": "https://boards-api.greenhouse.io/v1/boards/spacex/jobs?content=true", "result": "Отобраны объявления по Grok, Colossus и SpaceXSI. В описаниях команд подтверждены средства обработки данных, управления вычислениями, сетевым трафиком и оптимизации GPU-ядер."}
+  ],
+  "leads": [
+    {"url": "https://reddit.com/r/androiddev/comments/1j7fy21/opportunity_to_work_at_xai_on_grok_android_app", "claim": "Нативное приложение Grok для Android разрабатывали с Compose.", "reason": "Только сниппет объявления о найме. Не установлены авторство и состояние выпущенного приложения; вакансия Android в Greenhouse не подтверждает стек в обязанностях."},
+    {"url": "https://x.com/arkann1985/status/2002137983437451741", "claim": "При наборе Android-разработчиков упомянуты Kotlin, Jetpack Compose, KMP и Decompose.", "reason": "Проверено через X oEmbed. Поисковый контекст объединяет X и Grok, а сам текст не распределяет технологии между приложениями."},
+    {"url": "https://grok.com/news/how-we-built-grok-android", "claim": "Код Android-клиента Grok Build включает Kotlin.", "reason": "Только сниппет первоисточника, полный текст вернул HTTP 403. Проверенный пост @build подтверждает организацию разработки, но не называет язык."},
+    {"url": "https://bsky.app/profile/five-oclick-tech.bsky.social/post/3n4zyho6mgd2e", "claim": "Облачные агенты Grok Build получили виртуальные Mac с Xcode и симулятором iOS.", "reason": "Только сниппет стороннего сообщения. Проверено по macOS Cloud Agents в документации Grok Build."},
+    {"url": "https://news.ycombinator.com/item?id=48926590", "claim": "Публичный код Grok Build содержит написанные на Rust части терминального интерфейса.", "reason": "Сниппет обсуждения сверён с README репозитория. После смены исполнительного компонента в ноябре нельзя считать весь сентябрьский код актуальным."},
+    {"url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/README.md", "claim": "Сентябрьский снимок Grok Build содержит код агента и терминального интерфейса на Rust.", "reason": "README прочитан. 30 ноября команда сообщила в X, что в терминальном клиенте используется исполнительный компонент Cursor. Нет подтверждения соответствия снимка текущему дистрибутиву."},
+    {"url": "https://x.com/build/status/2127470306210312323", "claim": "После объединения продуктов терминальный интерфейс Grok Build запускает агентный компонент Cursor.", "reason": "Официальный пост проверен через X oEmbed. Подтверждает изменение архитектуры, но не язык новой реализации."},
+    {"url": "https://x.com/elonmusk/status/2123226994246828250", "claim": "Под названием Grok 4.8 тестировались разные варианты модели.", "reason": "Проверено через X oEmbed. Нельзя отождествлять декабрьскую модель на 3,6 трлн параметров с конкретной версией Grok 4.8 по одному сообщению об обучении."},
+    {"url": "https://nvidianews.nvidia.com/news/spectrum-x-ethernet-networking-xai-colossus", "claim": "Для сети Colossus из 100 тысяч GPU использовали NVIDIA Spectrum-X.", "reason": "Прочитан релиз поставщика от 28 октября 2024 года. Он не описывает актуальную сеть после расширения первого кластера и запуска второго."}
+  ]
+}

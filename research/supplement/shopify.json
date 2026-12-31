@@ -1,0 +1,54 @@
+{
+  "company": "Shopify",
+  "sources": [
+    {
+      "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/tap-to-pay-android",
+      "title": "Accepting Tap to Pay on Android payments with Shopify POS",
+      "date": null,
+      "uses": [
+        {"product":"Shopify POS","component":"Tap to Pay on Android","platform":"Android","tech":["NFC"],"purpose":"Принимать бесконтактные карты и цифровые кошельки на совместимом Android-устройстве без отдельного считывателя.","status":"documented","evidence":"Your Android device needs to have the NFC (Near Field Communication) setting turned on."},
+        {"product":"Shopify Payments","component":"Обработка платежей Tap to Pay в Shopify POS","platform":"Android","tech":["Stripe"],"purpose":"Обрабатывать платежи через Stripe в описанном Shopify сценарии приёма оплаты на Android.","status":"documented","evidence":"Stripe is the payment processor that Shopify Payments uses to process payments."}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/using-graphql-for-high-performing-mobile-applications",
+      "title": "Using GraphQL for High-Performing Mobile Applications",
+      "date": "2021-01-22",
+      "uses": [
+        {"product":"Shopify POS","component":"Позиции заказа и возврата","platform":null,"tech":["GraphQL"],"purpose":"Переиспользовать фрагмент orderLineItem в запросах экранов заказа и возврата, чтобы оба получали одинаковые поля товарной позиции.","status":"documented","evidence":"With GraphQL query we define orderLineItem as a fragment so it can be reusable"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/building-resilient-graphql-apis-using-idempotency",
+      "title": "Building Resilient GraphQL APIs Using Idempotency",
+      "date": "2019-08-27",
+      "uses": [
+        {"product":"Payment Service","component":"Платёжные мутации","platform":null,"tech":["GraphQL"],"purpose":"Принимать ключ идемпотентности как обязательный параметр мутации, чтобы различать новые запросы и повторные попытки списания.","status":"documented","evidence":"require the presence of the idempotency key using the same GraphQL parameter validation"},
+        {"product":"Payment Service","component":"Обработчики платёжных мутаций","platform":null,"tech":["Ruby"],"purpose":"Описывать во внутреннем языке на Ruby последовательность шагов обработки платежа и действия для возобновления прерванной операции.","status":"documented","evidence":"Ruby makes it easy to write an internal Domain Specific Language"}
+      ]
+    },
+    {
+      "url": "https://shopify.engineering/webmcp",
+      "title": "Shipping WebMCP tools in storefronts and Checkout",
+      "date": "2026-12-01",
+      "uses": [
+        {"product":"Checkout","component":"Совместное оформление заказа с браузерным агентом","platform":"Web","tech":["WebMCP"],"purpose":"Дать агенту возможность прочитать и изменить заказ в браузере, оставляя окончательное подтверждение покупателю.","status":"documented","evidence":"through checkout in co-browsing mode, with the buyer confirming the order."},
+        {"product":"Storefront","component":"Обновление корзины браузерным агентом","platform":"Web","tech":["WebMCP","UCP"],"purpose":"Передавать целевое состояние всей корзины через create_cart и update_cart вместо повторного добавления товара при дублировании вызова.","status":"documented","evidence":"with UCP’s create_cart and update_cart tools"}
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Shopify/checkout-kit/main/README.md",
+      "title": "Checkout Kit",
+      "date": null,
+      "uses": [
+        {"product":"Checkout Kit","component":"Мобильная обёртка SDK","platform":"iOS, Android","tech":["React Native"],"purpose":"Вызывать SDK оформления заказа для iOS и Android из React Native с включённой новой архитектурой.","status":"documented","evidence":"Use the iOS and Android SDKs from React Native. Requires the New Architecture."},
+        {"product":"Checkout Kit","component":"Кнопки ускоренной оплаты","platform":"iOS","tech":["SwiftUI","Shop Pay","Apple Pay"],"purpose":"Предоставлять приложениям на iOS 16 и новее кнопки быстрого оформления через Shop Pay и Apple Pay.","status":"documented","evidence":"For SwiftUI Shop Pay and Apple Pay buttons on iOS 16+"}
+      ]
+    }
+  ],
+  "gaps": [
+    "Описание Tap to Pay и экранов заказов не подтверждает завершение миграции Shopify POS на нативные клиенты.",
+    "Payment Service описан в 2019 году для части способов оплаты. Статья не устанавливает текущий стек всего Shopify Payments.",
+    "WebMCP подтверждён для страницы Checkout, а SwiftUI и React Native — для Checkout Kit. Фреймворк основного веб-интерфейса Checkout не установлен."
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "company": "DeepSeek",
+  "sources": [
+    {
+      "url": "https://cdn.deepseek.com/policies/en-US/cookies-policy.html",
+      "title": "DeepSeek Cookies Policy",
+      "date": "2026-07-16",
+      "uses": [
+        {
+          "product": "DeepSeek",
+          "component": "Защита веб-чата и платформы разработчиков",
+          "platform": "Web",
+          "tech": ["AWS WAF"],
+          "purpose": "Хранить в браузере защитный токен AWS WAF для обращений к chat.deepseek.com и platform.deepseek.com. Для этих доменов указан срок хранения в три дня.",
+          "status": "documented",
+          "evidence": "aws-waf-token"
+        }
+      ]
+    },
+    {
+      "url": "https://cdn.deepseek.com/policies/ko-KR/deepseek-privacy-policy.html",
+      "title": "DeepSeek 개인정보 처리방침",
+      "date": "2026-05-06",
+      "uses": [
+        {
+          "product": null,
+          "component": "Проверка пользователей и блокировка ботов",
+          "platform": null,
+          "tech": ["hCaptcha"],
+          "purpose": "Отличать пользователей от ботов по данным об устройстве, сети и действиях при обращении к сервису. Сценарий описан в политике для Южной Кореи.",
+          "status": "documented",
+          "evidence": "봇 차단 및 이용자 확인을 위한 hCaptcha 운용 목적"
+        },
+        {
+          "product": null,
+          "component": "Сетевая защита сервисов",
+          "platform": null,
+          "tech": ["Cloudflare"],
+          "purpose": "Предотвращать атаки и несанкционированный доступ с помощью межсетевых экранов и систем обнаружения вторжений. В корейской политике Cloudflare указан как один из поставщиков.",
+          "status": "documented",
+          "evidence": "Cloudflare, Inc. 등이 제공하는 방화벽 및 침입 탐지 시스템을 이용하여"
+        }
+      ]
+    },
+    {
+      "url": "https://flashduty.com/zh/now/blog/deepseek-statuspage-migration",
+      "title": "DeepSeek 为什么把状态页从 Atlassian 迁到 Flashduty",
+      "date": "2026-06-10",
+      "uses": [
+        {
+          "product": null,
+          "component": "Публичная страница состояния сервисов",
+          "platform": "Web",
+          "tech": ["Flashduty Statuspage"],
+          "purpose": "Публиковать доступность чата и API, историю сбоев и обновления для подписчиков на отдельной двуязычной странице status.deepseek.com.",
+          "status": "documented",
+          "evidence": "官方状态页是 status.deepseek.com，由 Flashduty Statuspage 提供。"
+        }
+      ]
+    },
+    {
+      "url": "https://api-docs.deepseek.com/",
+      "title": "Your First API Call | DeepSeek API Docs",
+      "date": null,
+      "uses": [
+        {
+          "product": "DeepSeek API",
+          "component": "Сайт документации для разработчиков",
+          "platform": "Web",
+          "tech": ["Docusaurus"],
+          "purpose": "Генерировать веб-страницы документации API с навигацией по руководствам и справочнику методов.",
+          "status": "documented",
+          "evidence": "<meta name=\"generator\" content=\"Docusaurus v3.1.0\">"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepInfer/fb8c0ad63f1abbe96f2a1da5a09170839694d119/doc/inference_deployment_qa.md",
+      "title": "DeepSeek V4.1 Flash Inference Deployment Q&A",
+      "date": "2026-12-10",
+      "uses": [
+        {
+          "product": "DeepSeek-V4.1-Flash",
+          "component": "Хранение KV-кэша при обслуживании запросов",
+          "platform": null,
+          "tech": ["3FS"],
+          "purpose": "Повторно использовать вычисления для совпадающих начальных частей запросов. Распределённая файловая система хранит кэш агентов трое суток, а кэш чата — семь суток и сама удаляет просроченные записи.",
+          "status": "documented",
+          "evidence": "The 3FS distributed file system provides roughly 100 PiB of SSD storage"
+        },
+        {
+          "product": "DeepSeek Recipe",
+          "component": "Подготовка запросов и разбор ответов модели",
+          "platform": null,
+          "tech": ["Rust"],
+          "purpose": "Приводить запросы разных API к общему представлению диалога, кодировать запрос для модели и разбирать поток токенов на текст, рассуждения и вызовы инструментов.",
+          "status": "documented",
+          "evidence": "Request conversion, prompt encoding, and output parsing are all implemented in Rust"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/a90ba792364ca7d306da154b4b7648d90d964b7b/docs/subsystems/web-client.md",
+      "title": "Web Client architecture",
+      "date": "2026-12-28",
+      "uses": [
+        {
+          "product": "DeepSeek Harness",
+          "component": "Запуск плагинов веб-клиента",
+          "platform": "Web",
+          "tech": ["Cordis"],
+          "purpose": "Собирать браузерное приложение из независимо загружаемых плагинов и активировать их по мере появления необходимых сервисов.",
+          "status": "documented",
+          "evidence": "The Web Client is a browser-side Cordis application assembled from independently loaded plugins."
+        },
+        {
+          "product": "DeepSeek Harness",
+          "component": "Отрисовка интерфейса веб-клиента",
+          "platform": "Web",
+          "tech": ["React"],
+          "purpose": "Связывать наблюдаемое состояние с компонентами через useSyncExternalStore и отрисовывать общее дерево интерфейса в модуле ui-renderer.",
+          "status": "documented",
+          "evidence": "owns React contexts, and renders the root tree."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/fc76fa5e1d644b386039eb59bf3f8c394f4219c7/apps/desktop/README.md",
+      "title": "DeepSeek Harness Desktop",
+      "date": "2026-12-24",
+      "uses": [
+        {
+          "product": "DeepSeek Harness",
+          "component": "Оболочка настольного клиента",
+          "platform": "Desktop",
+          "tech": ["Electron"],
+          "purpose": "Открывать локально упакованный веб-интерфейс в окне приложения и запускать обслуживающий его процесс в режиме RunAsNode.",
+          "status": "documented",
+          "evidence": "The desktop application is an Electron shell around the complete dsh Web application."
+        },
+        {
+          "product": "DeepSeek Harness",
+          "component": "Установка пакетов из приложения",
+          "platform": "Desktop",
+          "tech": ["pnpm"],
+          "purpose": "Запускать поставляемый с приложением менеджер пакетов из командной строки, режима создания плагинов и менеджера веб-плагинов без системной установки pnpm.",
+          "status": "documented",
+          "evidence": "package operations do not require pnpm on PATH."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/7882a9eb449cfc343789d8af4bc45a49d8e3596f/packages/session-search/session-search-sqlite/README.md",
+      "title": "@deepseek-ai/dsh-session-search-sqlite",
+      "date": "2026-12-24",
+      "uses": [
+        {
+          "product": "DeepSeek Harness",
+          "component": "Поисковый индекс истории сеансов",
+          "platform": null,
+          "tech": ["SQLite"],
+          "purpose": "Индексировать заголовки, сообщения и вызовы инструментов для поиска по фрагментам текста. Индекс хранится отдельно от самих диалогов и не зависит от способа их сохранения.",
+          "status": "documented",
+          "evidence": "The index lives in its own disposable SQLite database."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/d6042ca0d7f947f40c27c4b9eb2d606451e48e7a/packages/experimental/speech-to-text-sensevoice/README.md",
+      "title": "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
+      "date": "2026-10-09",
+      "uses": [
+        {
+          "product": "DeepSeek Harness",
+          "component": "Голосовой ввод — экспериментальный локальный модуль",
+          "platform": null,
+          "tech": ["SenseVoiceSmall", "Silero VAD"],
+          "purpose": "Выделять в аудиозаписи участки речи с помощью Silero VAD и распознавать их моделью SenseVoiceSmall на процессоре компьютера, где запущен Harness.",
+          "status": "documented",
+          "evidence": "This provider recognizes speech with SenseVoiceSmall ONNX and Silero VAD on the Host CPU."
+        },
+        {
+          "product": "DeepSeek Harness",
+          "component": "Голосовой ввод — среда исполнения локальных моделей",
+          "platform": null,
+          "tech": ["sherpa-onnx", "ONNX Runtime"],
+          "purpose": "Выполнять локальное распознавание в отдельном процессе Node.js с готовой для платформы библиотекой, не требуя от пользователя установки Python или конвертации весов.",
+          "status": "documented",
+          "evidence": "The platform-specific sherpa-onnx Node package includes ONNX Runtime"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/1f7dc5f48f0bf1c1830003100531103a1f8a3538/packages/experimental/speech-to-text-deepseek/README.md",
+      "title": "@deepseek-ai/dsh-speech-to-text-deepseek",
+      "date": "2026-12-25",
+      "uses": [
+        {
+          "product": "DeepSeek Harness",
+          "component": "Голосовой ввод — экспериментальный облачный модуль",
+          "platform": null,
+          "tech": ["DeepSeek ASR API"],
+          "purpose": "Отправлять завершённую запись на распознавание в /v1/tools/asr с авторизацией через аккаунт DeepSeek или ключ API. Это отдельная альтернатива локальной обработке.",
+          "status": "documented",
+          "evidence": "sends each complete recording to the DeepSeek speech recognition API"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Текущие языки и UI-фреймворки мобильного DeepSeek не подтверждены. Китайская таблица разрешений описывает доступ к камере, микрофону и фото, но не реализацию. Перечень SDK уже есть в первом раунде; на сторонние клиенты и зарубежные сборки его не переносим.",
+    "chat.deepseek.com и platform.deepseek.com при прямом обращении вернули HTTP 403. Архитектура Harness, разметка www.deepseek.com и исходники chat-demo не доказывают стек рабочего веб-чата.",
+    "Политика для Южной Кореи не разбивает hCaptcha и Cloudflare по доменам, приложениям и системам. Наличие aws-waf-token на двух веб-доменах не устанавливает топологию сетевой защиты или облако инференса.",
+    "Сведения о сроках хранения KV-кэша относятся к описанному развёртыванию V4.1 Flash. В документе от 10 декабря не подтверждена неизменность конфигурации для версии 1214. Rust относится к DeepSeek Recipe, а не ко всему серверу API.",
+    "Модули голосового ввода Harness экспериментальные. Они не подтверждают ни выбор движка по умолчанию для каждой сборки, ни способ распознавания в мобильном DeepSeek."
+  ],
+  "search": [
+    {"channel":"X","query":"site:x.com/deepseek_ai DeepInfer 3FS serving deployment V4.1 KV cache; site:twitter.com deepseek app iOS swift Flutter React frontend tech stack","result":"Grok недоступен без входа. Поиск по обоим доменам и oEmbed дали публикации DeepSeek о DeepInfer и функциях приложения. Для длинной статьи Harness доступны лишь ссылка и сниппет."},
+    {"channel":"Threads","query":"site:threads.com DeepSeek Harness electron 桌面端 插件 Cordis; site:threads.net DeepSeek official app Flutter built Swift React Native","result":"На threads.com найден сторонний разбор Cordis, на threads.net — сторонние клиенты, не сведения от команды."},
+    {"channel":"Reddit","query":"site:reddit.com DeepSeek app built with Flutter Swift React Native Android official website stack","result":"В r/reactnative спорят о реализации Android. При открытии — проверочная страница, в доступном сниппете нет подтверждения от DeepSeek."},
+    {"channel":"Hacker News","query":"site:news.ycombinator.com DeepSeek Harness web tech stack electron desktop","result":"Обсуждение Electron прочитано и проверено по документации Desktop."},
+    {"channel":"Bluesky","query":"site:bsky.app DeepSeek app web stack Harness Electron Cordis","result":"Стороннее описание плагинов Harness, нет новых сведений о мобильном приложении."},
+    {"channel":"LinkedIn","query":"site:linkedin.com DeepSeek Harness architecture react Cordis web DeepSeek team","result":"Для LinkedIn Keenable запросил ключ; резервный Bing не выдал релевантных материалов с площадки."},
+    {"channel":"YouTube","query":"site:youtube.com DeepSeek Harness engineer interview team Shigma 崔添翼 技术分享","result":"В выдаче сторонние видеоразборы, а не выступления разработчиков."},
+    {"channel":"Подкасты","query":"podcast Deepseek Harness 开发团队 访谈 崔添翼 Shigma 播客 架构","result":"Нашлись пересказы и биографические статьи, без первичной записи с описанием стека."},
+    {"channel":"Zhihu","query":"site:zhihu.com 崔添翼 DeepSeek 团队 我们 Harness 工程实践 Cordis","result":"Технические разборы Harness указывают на Cordis. Архитектура подтверждена документацией проекта, не авторством разборов."},
+    {"channel":"WeChat","query":"site:mp.weixin.qq.com DeepSeek 官方 团队 App 开发 技术栈 React 移动端 Markdown","result":"В выдаче сторонние оболочки. Прямая ссылка на статью Super-agent из обзоров ведёт на проверку окружения WeChat, её не проходил."},
+    {"channel":"Weibo","query":"site:weibo.com 深度求索 团队 DeepSeek APP 技术栈 前端框架","result":"Новость о демоверсии интерфейса проверена по официальному объявлению: это отдельный пример."},
+    {"channel":"Bilibili","query":"site:bilibili.com DeepSeek 团队 演讲 2026 技术分享 线上架构","result":"Ролики с пересказом отчёта об инференсе; проверен сам отчёт DeepSeek."},
+    {"channel":"V2EX","query":"site:v2ex.com DeepSeek 官方 App 技术栈 Android Swift React","result":"В выдаче порты и неофициальные клиенты Harness."},
+    {"channel":"掘金","query":"site:juejin.cn DeepSeek 官网 前端 技术栈 React 打包","result":"Найдены разборы chat-demo и Harness. Различие между демонстрацией и приложением подтверждено в новости DeepSeek."},
+    {"channel":"InfoQ","query":"site:infoq.cn DeepSeek 团队 演讲 工程实践 线上服务 2026","result":"Новости об открытии DeepInfer и доклады сторонних команд об обслуживании моделей; не переносил их стек в DeepSeek."},
+    {"channel":"GitHub","query":"site:github.com/deepseek-ai production blog DeepInfer V4.1 Flash deployment 155T cache technology","result":"Проверены исходные документы DeepInfer и Harness, история правок и файлы на SHA. README исследовательского прототипа отдельно ограничивает сопоставимость с внутренней версией."},
+    {"channel":"GitHub Issues","query":"repo:deepseek-ai/deepseek-harness electron is:issue","result":"Поиск через API не дал заявок по запросу, в поисковой выдаче — общая страница Issues. Использована документация Desktop."},
+    {"channel":"DeepSeek","query":"site:deepseek.com policies third party deepseek privacy cookies service Cloudflare mobile analytics crash SDK","result":"Прочитаны политики на английском, китайском и корейском, страница разрешений, сайт, документация и новости API. web_fetch блокировал адреса прокси, открытые документы прочитаны по HTTPS без авторизации."},
+    {"channel":"Flashduty","query":"site:flashduty.com deepseek 深度求索 状态页 FlashDuty 客户 案例","result":"Статья и кейс поставщика о миграции совпадают с подписью действующей страницы status.deepseek.com."},
+    {"channel":"AWS","query":"site:docs.aws.amazon.com aws-waf-token cookie AWS WAF","result":"Документация AWS подтверждает назначение имени cookie из политики DeepSeek."},
+    {"channel":"Cloudflare","query":"site:cloudflare.com DeepSeek customer case study WAF OR site:aws.amazon.com DeepSeek chatbot customer WAF","result":"Результаты о запуске чужих моделей на Cloudflare, не кейс DeepSeek; использована корейская политика компании."},
+    {"channel":"App Store","query":"site:apps.apple.com DeepSeek AI assistant iOS App Intents Siri shortcut share Apple Watch release notes widgets","result":"Официальная карточка для iPhone и iPad доступна, используемый фреймворк не назван."},
+    {"channel":"Huawei Developer","query":"DeepSeek App 华为 鸿蒙 原生版 ArkTS 技术 研发团队 官方 site:developer.huawei.com","result":"Материалы об интеграции DeepSeek другими приложениями, не разработке клиента DeepSeek."},
+    {"channel":"Feishu Jobs","query":"DeepSeek 深度求索 前端 技术栈 React iOS 工程师 site:deepseek.jobs.feishu.cn","result":"В выдаче нет описания текущего стека команды, среди вакансий другой работодатель."},
+    {"channel":"BOSS直聘","query":"DeepSeek 团队 iOS 移动端 技术栈 深度求索 Swift Objective-C site:zhipin.com","result":"Bing не вернул подходящих вакансий на этом сайте."}
+  ],
+  "leads": [
+    {"url":"https://x.com/deepseek_ai/status/2121247896918253875","claim":"Возможности поиска, обработки файлов и голоса в DeepSeek App стали доступны через API.","reason":"Авторство и текст проверены через oEmbed и новость DeepSeek от 13 ноября. Речь о функциях, а не об идентичности кода мобильного клиента и демоверсии."},
+    {"url":"https://x.com/deepseek_ai/status/2112476496283775135","claim":"DeepInfer обслуживает V4.1 Flash в промышленной эксплуатации.","reason":"Проверено через oEmbed; применение уже было в первом раунде. Новые сведения о 3FS взяты из отчёта команды."},
+    {"url":"https://x.com/DeepSeekHarness/article/2116857257245987236","claim":"Внутренний агент на Harness продолжает задачи между групповым чатом и GitHub и предлагает исправления через pull request.","reason":"Только сниппет статьи: страница требует JavaScript, oEmbed подтверждает автора, но не даёт тело. В открытом прототипе команда предупреждает об отличиях от внутренней версии."},
+    {"url":"https://mp.weixin.qq.com/s/zoS7GlReWPhfCjENGxXCdg","claim":"Китайское описание внутреннего Super-agent может уточнить, как команда автоматизирует работу с отзывами и кодом.","reason":"Ссылка найдена в стороннем пересказе. WeChat требует проверки среды; оригинал и авторство напрямую не проверены."},
+    {"url":"https://threads.com/@githubprojects/post/DcJvUH3CTm7/video-deep-seek-harness-is-an-agent-harness-where-every-component-is-a-plugin-built","claim":"Веб-клиент Harness собирается из плагинов Cordis.","reason":"Только сниппет неофициального аккаунта, проверен по Web Client architecture."},
+    {"url":"https://reddit.com/r/reactnative/comments/1j7btkg/does_anyone_know_what_was_used_to_build_the","claim":"В обсуждении предполагают использование Android Jetpack вместо React Native.","reason":"Только сниппет дискуссии за март 2025 года, без подтверждения от команды или привязки к текущей сборке."},
+    {"url":"https://news.ycombinator.com/item?id=49933469","claim":"Настольный Harness использует Electron для запуска веб-клиента.","reason":"В прочитанном обсуждении цитируют документацию, проверено по закреплённой редакции DeepSeek Harness Desktop."},
+    {"url":"https://juejin.cn/post/7709605428527038504","claim":"В открытом варианте интерфейса DeepSeek могут использоваться React и Zustand.","reason":"Только сниппет. Анонс DeepSeek указывает, что открытый chat-demo — специально написанная демонстрация API, не исходники chat.deepseek.com."},
+    {"url":"https://weibo.com/ttarticle/x/m/geoshow/id/2309405365322957062262?domain=digital","claim":"DeepSeek опубликовала демоверсию клиентского интерфейса вместе с API приложения.","reason":"Только сниппет Weibo, сверено с официальной китайской новостью. Не доказательство устройства штатного клиента."},
+    {"url":"https://api-docs.deepseek.com/zh-cn/news/news261113/","claim":"Веб-версия и приложение сочетают инференс с поиском, чтением ссылок и файлов, голосовыми функциями и проверкой безопасности.","reason":"Текст прочитан. Публичная доступность API не доказывает обращение самих мобильных клиентов к тем же конечным точкам. Конкретный вызов ASR найден у Harness."},
+    {"url":"https://www.deepseek.com/","claim":"Главная страница DeepSeek использует признаки сборки Next.js.","reason":"Проверены HTML, ссылки /_next/static/ и вызовы self.__next_f.push. Это признаки сборки отдельного сайта, а не документация о реализации чата."},
+    {"url":"https://status.deepseek.com/","claim":"Публичная страница состояния DeepSeek работает на Flashduty, не на Atlassian Statuspage.","reason":"Подпись и ссылка поставщика на действующей странице подтверждают миграцию, описанную в статье Flashduty."},
+    {"url":"https://docs.aws.amazon.com/waf/latest/developerguide/waf-tokens-details.html","claim":"Имя aws-waf-token соответствует токену AWS WAF.","reason":"Проверено по документации AWS. Привязку к веб-доменам DeepSeek даёт только политика cookies самого сервиса."}
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "company": "Spotify",
+  "sources": [
+    {
+      "url": "https://support.spotify.com/us/article/audio-quality/",
+      "title": "Audio quality",
+      "date": null,
+      "uses": [
+        {
+          "product": "Spotify",
+          "component": "Web Player — качество музыки",
+          "platform": "Web",
+          "tech": [
+            "AAC"
+          ],
+          "purpose": "Передавать музыку в браузере со скоростью 128 кбит/с на бесплатном тарифе и 256 кбит/с на Premium.",
+          "status": "documented",
+          "evidence": "Web player AAC 128kbit/s AAC 256kbit/s"
+        },
+        {
+          "product": "Spotify",
+          "component": "Воспроизведение музыки без потерь",
+          "platform": "Desktop",
+          "tech": [
+            "FLAC"
+          ],
+          "purpose": "Воспроизводить музыку на тарифе Premium в режиме Lossless с разрядностью до 24 бит и частотой 44,1 кГц.",
+          "status": "documented",
+          "evidence": "Lossless: Equivalent up to 24-bit/44.1kHz FLAC"
+        },
+        {
+          "product": "Spotify",
+          "component": "Воспроизведение музыки без потерь",
+          "platform": "Mobile",
+          "tech": [
+            "FLAC"
+          ],
+          "purpose": "Обеспечивать на телефонах и планшетах режим Lossless для подписчиков Premium с качеством до 24 бит при 44,1 кГц.",
+          "status": "documented",
+          "evidence": "Lossless: Equivalent up to 24-bit/44.1kHz FLAC"
+        }
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/introducing-voyager-spotifys-new-nearest-neighbor-search-library",
+      "title": "Introducing Voyager: Spotify’s New Nearest-Neighbor Search Library",
+      "date": "2023-10-25",
+      "uses": [
+        {
+          "product": "Spotify",
+          "component": "Discover Weekly и Home — поиск похожего контента",
+          "platform": null,
+          "tech": [
+            "Annoy"
+          ],
+          "purpose": "Находить похожие объекты методом приближённого поиска ближайших соседей для персональных рекомендаций.",
+          "status": "documented",
+          "evidence": "Annoy has served us extremely well, powering features like Discover Weekly, Home"
+        }
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2017/10/16/big-data-processing-at-spotify-the-road-to-scio-part-1",
+      "title": "Big Data Processing at Spotify: The Road to Scio (Part 1)",
+      "date": "2017-10-16",
+      "uses": [
+        {
+          "product": "Spotify",
+          "component": "Discover Weekly — обработка данных",
+          "platform": null,
+          "tech": [
+            "Scalding"
+          ],
+          "purpose": "Обрабатывать данные для формирования персонального еженедельного плейлиста в реализации, описанной в 2017 году.",
+          "status": "documented",
+          "evidence": "Discover Weekly, one of our very popular features, is powered by Scalding"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/spotify/HubFramework",
+      "title": "spotify/HubFramework: DEPRECATED – Spotify’s component-driven UI framework for iOS",
+      "date": null,
+      "uses": [
+        {
+          "product": "Spotify",
+          "component": "Нативный интерфейс",
+          "platform": "iOS",
+          "tech": [
+            "Hub Framework"
+          ],
+          "purpose": "Собирать нативные экраны приложения из компонентов до начала вывода фреймворка из эксплуатации.",
+          "status": "historical",
+          "evidence": "This framework is used in production in the Spotify iOS app"
+        }
+      ]
+    },
+    {
+      "url": "https://engineering.atspotify.com/2019/10/when-in-rome-how-spotify-halved-build-times-with-just-one-script",
+      "title": "When in Rome: How Spotify halved build times with just one script",
+      "date": "2019-10-23",
+      "uses": [
+        {
+          "product": "Spotify for Artists",
+          "component": "Код приложения",
+          "platform": "iOS",
+          "tech": [
+            "Swift"
+          ],
+          "purpose": "Разрабатывать приложение для артистов. Статья описывает сборку кода в 2019 году.",
+          "status": "documented",
+          "evidence": "building the Swift source code of the Spotify for Artists app"
+        },
+        {
+          "product": "Spotify for Artists",
+          "component": "Подключение зависимостей",
+          "platform": "iOS",
+          "tech": [
+            "Carthage"
+          ],
+          "purpose": "Подключать библиотеки в бинарном виде, чтобы сократить время сборки.",
+          "status": "documented",
+          "evidence": "we chose Carthage because it allows linking dependencies as binaries"
+        },
+        {
+          "product": "Spotify for Artists",
+          "component": "Кэш сборки",
+          "platform": "iOS",
+          "tech": [
+            "Rome",
+            "Bash"
+          ],
+          "purpose": "Вызывать сценарий для передачи и проверки готовых артефактов сборки.",
+          "status": "documented",
+          "evidence": "We wrote a 50-line Bash script that Rome invokes"
+        },
+        {
+          "product": "Spotify for Artists",
+          "component": "Хранилище артефактов",
+          "platform": "iOS",
+          "tech": [
+            "Artifactory"
+          ],
+          "purpose": "Повторно использовать скомпилированные библиотеки в CI и на рабочих машинах разработчиков.",
+          "status": "documented",
+          "evidence": "This enabled us to start caching Carthage dependencies in Artifactory."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "В статье о Voyager прямо названы функции, использовавшие Annoy. Переход именно Discover Weekly и Home на Voyager не подтверждён, как и сохранение Scalding в актуальной версии плейлиста.",
+    "Справка называет кодек веб-плеера и формат Lossless, но не кодеки остальных режимов мобильного клиента.",
+    "Репозиторий Hub Framework архивирован и сообщает об отказе от фреймворка. Замена в iOS-приложении не указана.",
+    "Swift и инструменты сборки Spotify for Artists описаны в 2019 году только для iOS. Они не доказывают стек Android или серверной аналитики артистов."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "company": "Z.ai (Zhipu AI)",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2602.15763v2",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+      "date": "2026-02-24",
+      "uses": [
+        {
+          "product": "GLM-5",
+          "component": "Инфраструктура обучения с подкреплением",
+          "platform": null,
+          "tech": ["slime"],
+          "purpose": "Отделять генерацию траекторий агентов от обновления весов модели и перенаправлять запросы при сбоях серверов генерации.",
+          "status": "documented",
+          "evidence": "We continue to use slime as the unified post-training infrastructure for GLM-5"
+        },
+        {
+          "product": "GLM-5",
+          "component": "Выбор токенов для разреженного внимания при обучении",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "Выбирать позиции с наибольшими оценками в индексаторе DSA с помощью torch.topk, чтобы стабилизировать обучение с подкреплением.",
+          "status": "documented",
+          "evidence": "we use torch.topk as the default top-k operator in the DSA Indexer"
+        },
+        {
+          "product": "GLM-5",
+          "component": "Адаптация движков инференса",
+          "platform": "Huawei Ascend Atlas",
+          "tech": ["vLLM-Ascend", "SGLang"],
+          "purpose": "Повысить загрузку ускорителей Ascend при генерации токенов. В частности, в vLLM команда совместила копирование результатов на хост с подготовкой следующего шага декодирования.",
+          "status": "documented",
+          "evidence": "We adapted two leading inference engines, vLLM-Ascend and SGLang, to maximize hardware utilization:"
+        },
+        {
+          "product": "GLM-5",
+          "component": "Оценка сгенерированных веб-приложений — сборка",
+          "platform": null,
+          "tech": ["Docker"],
+          "purpose": "Собирать каждый сгенерированный проект в отдельном контейнере и отсеивать проекты с ошибками сборки до интерактивных тестов.",
+          "status": "documented",
+          "evidence": "each generated project is deployed in a Docker container and built to verify static correctness."
+        },
+        {
+          "product": "GLM-5",
+          "component": "Оценка сгенерированных веб-приложений — проверка интерфейса",
+          "platform": "Web",
+          "tech": ["Playwright"],
+          "purpose": "Проверять работу собранных приложений через агента, который нажимает кнопки, вводит текст и делает снимки экрана в браузере.",
+          "status": "documented",
+          "evidence": "simulating user interactions via a GUI agent equipped with Playwright and bash tools."
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2603.10910v2",
+      "title": "GLM-OCR Technical Report",
+      "date": "2026-03-16",
+      "uses": [
+        {
+          "product": "GLM-OCR",
+          "component": "Анализ структуры страницы",
+          "platform": null,
+          "tech": ["PP-DocLayoutV3"],
+          "purpose": "Выделять на странице абзацы, таблицы и формулы, чтобы затем распознавать содержимое отдельных областей параллельно.",
+          "status": "documented",
+          "evidence": "Given a document image, the pipeline first performs layout analysis using PPDocLayoutV3"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/GLM-OCR/0288f96bb9e78cb439883eaa725eeae90bd177c5/apps/backend/README.md",
+      "title": "GLM OCR - 智能文档处理服务",
+      "date": null,
+      "uses": [
+        {
+          "product": "GLM-OCR",
+          "component": "Открытое приложение — обработка заданий распознавания",
+          "platform": "Backend",
+          "tech": ["FastAPI", "asyncio"],
+          "purpose": "Принимать задания на обработку документов через FastAPI и асинхронно выполнять их в фоновом обработчике.",
+          "status": "documented",
+          "evidence": "基于 FastAPI 和 asyncio 的高性能异步架构"
+        },
+        {
+          "product": "GLM-OCR",
+          "component": "Открытое приложение — хранилище заданий по умолчанию",
+          "platform": "Backend",
+          "tech": ["SQLite", "aiosqlite"],
+          "purpose": "Сохранять сведения о заданиях в локальной базе tasks.db и обращаться к ней асинхронно через aiosqlite.",
+          "status": "documented",
+          "evidence": "DATABASE_URL=sqlite+aiosqlite:///./tasks.db"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/adb/device.py",
+      "title": "Open-AutoGLM — phone_agent/adb/device.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "Open-AutoGLM",
+          "component": "Phone Agent — управление касаниями",
+          "platform": "Android",
+          "tech": ["Android Debug Bridge (ADB)"],
+          "purpose": "Передавать подключённому Android-устройству команду касания в координатах, которые выбрал агент.",
+          "status": "documented",
+          "evidence": "adb_prefix + [\"shell\", \"input\", \"tap\", str(x), str(y)]"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/hdc/device.py",
+      "title": "Open-AutoGLM — phone_agent/hdc/device.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "Open-AutoGLM",
+          "component": "Phone Agent — управление касаниями",
+          "platform": "HarmonyOS",
+          "tech": ["HarmonyOS Device Connector (HDC)"],
+          "purpose": "Выполнять касания на устройстве с HarmonyOS, передавая координаты команде uitest uiInput click через hdc.",
+          "status": "documented",
+          "evidence": "hdc_prefix + [\"shell\", \"uitest\", \"uiInput\", \"click\", str(x), str(y)]"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/xctest/screenshot.py",
+      "title": "Open-AutoGLM — phone_agent/xctest/screenshot.py",
+      "date": null,
+      "uses": [
+        {
+          "product": "Open-AutoGLM",
+          "component": "Phone Agent — снимки экрана",
+          "platform": "iOS",
+          "tech": ["WebDriverAgent", "libimobiledevice"],
+          "purpose": "Получать снимок экрана через WebDriverAgent, а при неудаче пробовать утилиту idevicescreenshot из libimobiledevice, если она установлена.",
+          "status": "documented",
+          "evidence": "Tries WebDriverAgent first, falls back to idevicescreenshot if available."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/ZCode/82a618d43999f50b22115cfba5d602ec2c6b9e8b/README.md",
+      "title": "ZCode",
+      "date": null,
+      "uses": [
+        {
+          "product": "ZCode",
+          "component": "Настольное приложение",
+          "platform": "Desktop",
+          "tech": ["Electron"],
+          "purpose": "Запускать основной процесс и процесс отрисовки настольного клиента агента в пакете packages/desktop.",
+          "status": "documented",
+          "evidence": "Electron Main、Host、Renderer 与桌面打包"
+        },
+        {
+          "product": "ZCode",
+          "component": "Общие компоненты интерфейса",
+          "platform": null,
+          "tech": ["React", "Zustand"],
+          "purpose": "Реализовать общие компоненты и хуки интерфейса в React и управлять их состоянием через Zustand в пакете packages/ui.",
+          "status": "documented",
+          "evidence": "共享 React 组件、hooks 与 Zustand 状态"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zai-org/ZCode/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/adapters/src/storage/session-store/sqlite-session-store.ts",
+      "title": "ZCode CLI — SqliteSessionStore",
+      "date": null,
+      "uses": [
+        {
+          "product": "ZCode",
+          "component": "Локальное хранилище сеансов агента",
+          "platform": "CLI",
+          "tech": ["Node.js", "SQLite"],
+          "purpose": "Создавать и читать сеансы агента в локальной базе SQLite через встроенный модуль node:sqlite.",
+          "status": "documented",
+          "evidence": "import { DatabaseSync } from \"node:sqlite\";"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Отчёт GLM-5 описывает обучение и оценку конкретной версии модели. Docker и Playwright применяются для проверки сгенерированных проектов, а не для обработки запросов пользователей.",
+    "Команда адаптировала vLLM-Ascend и SGLang для Huawei Ascend Atlas. Из этого не следует, что эти движки обслуживают публичный API Z.ai или что все модели GLM работают на Ascend.",
+    "Драйверы Open-AutoGLM управляют подключёнными устройствами. Они не раскрывают устройство коммерческого AutoGLM или язык разработки мобильных приложений Z.ai.",
+    "FastAPI и SQLite относятся к открытому приложению GLM-OCR, а не к облачному сервису распознавания. В ZCode Electron относится к настольному приложению, а не к автономному CLI.",
+    "Для отчётов указаны даты публикации процитированных версий v2. Ссылки на исходники закреплены на SHA; даты коммитов не приняты за даты публикации."
+  ]
+}

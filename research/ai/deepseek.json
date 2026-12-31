@@ -1,0 +1,229 @@
+{
+  "company": "DeepSeek",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2606.19348v1",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+      "date": "2026-04-26",
+      "uses": [
+        {
+          "product": "DeepSeek-V4",
+          "component": "Обучение — повторное вычисление активаций",
+          "platform": null,
+          "tech": ["PyTorch"],
+          "purpose": "Строить граф вычислений с помощью модуля FX и находить минимальный набор операций для восстановления выбранных тензоров перед расчётом градиентов.",
+          "status": "documented",
+          "evidence": "Our framework leverages TorchFX (Reed et al., 2022) to trace the full computation graph."
+        },
+        {
+          "product": "DeepSeek-V4",
+          "component": "Вычислительные ядра для обучения и инференса",
+          "platform": null,
+          "tech": ["TileLang"],
+          "purpose": "Объединять множество мелких операций ATen в одно ядро, чтобы сократить расходы на запуск отдельных операций при обучении и обработке запросов.",
+          "status": "documented",
+          "evidence": "We adopt TileLang (Wang et al., 2026) to develop a set of fused kernels"
+        },
+        {
+          "product": "DeepSeek-V4",
+          "component": "Компиляция ядер TileLang — проверка индексов",
+          "platform": null,
+          "tech": ["Z3"],
+          "purpose": "Проверять свойства целочисленных выражений для индексов тензоров при выборе раскладки данных, анализе границ и поиске конфликтов доступа к памяти.",
+          "status": "documented",
+          "evidence": "we integrate the Z3 SMT solver"
+        },
+        {
+          "product": "DeepSeek-V4",
+          "component": "Инференс — матричное умножение",
+          "platform": null,
+          "tech": ["DeepGEMM"],
+          "purpose": "Выполнять матричные умножения вместо cuBLAS, чтобы результаты не зависели от состава пакета запросов.",
+          "status": "documented",
+          "evidence": "Therefore, we replace it end-to-end with DeepGEMM"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2609.19969v1",
+      "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+      "date": "2026-09-17",
+      "uses": [
+        {
+          "product": "DeepSeek-V4.1-Flash",
+          "component": "Инференс — вычисление внимания",
+          "platform": null,
+          "tech": ["FlashMLA"],
+          "purpose": "Выполнять позиционные преобразования RoPE, расчёт внимания и приведение типа данных за один запуск ядра.",
+          "status": "documented",
+          "evidence": "the fused-RoPE-attention-RoPE-cast kernel in FlashMLA"
+        },
+        {
+          "product": "DeepSeek-V4.1-Flash",
+          "component": "Инференс — маршрутизация, связи между слоями и вычисления экспертов",
+          "platform": null,
+          "tech": ["DeepGEMM"],
+          "purpose": "Сокращать число запусков ядер в слоях трансформера за счёт объединения операций в Mega-Gate, Mega-mHC и Mega-MoE.",
+          "status": "documented",
+          "evidence": "the Mega-Gate, Mega-mHC, and Mega-MoE kernels in DeepGEMM"
+        },
+        {
+          "product": "DeepSeek-V4.1-Flash",
+          "component": "Инференс — выбор наибольших значений",
+          "platform": null,
+          "tech": ["DeepSelect"],
+          "purpose": "Отбирать k наибольших значений специализированным ядром TopK в ходе инференса модели.",
+          "status": "documented",
+          "evidence": "the TopK kernel in DeepSelect"
+        }
+      ]
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news261214",
+      "title": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort",
+      "date": "2026-12-14",
+      "uses": [
+        {
+          "product": "DeepSeek",
+          "component": "Обработка запросов в веб-версии, приложении и API",
+          "platform": null,
+          "tech": ["DeepSeek-V4.1-Flash-1214"],
+          "purpose": "Выполнять задачи пользователей с помощью версии модели, которая параллельно вызывает инструменты, чтобы сократить время ожидания результатов.",
+          "status": "documented",
+          "evidence": "Now live across Web, App & API, with stronger agentic capabilities and faster task completion."
+        }
+      ]
+    },
+    {
+      "url": "https://cdn.deepseek.com/policies/zh-CN/third-party-info-sharing-list.html",
+      "title": "第三方信息共享清单",
+      "date": null,
+      "uses": [
+        {
+          "product": "DeepSeek",
+          "component": "Мобильное приложение — защита при регистрации и входе",
+          "platform": null,
+          "tech": ["Shumei SM SDK"],
+          "purpose": "Собирать сведения об устройстве и сетевом подключении при регистрации и входе для оценки риска мошенничества.",
+          "status": "documented",
+          "evidence": "用于风险控制和反欺诈"
+        },
+        {
+          "product": "DeepSeek",
+          "component": "Мобильное приложение — диагностика сбоев",
+          "platform": null,
+          "tech": ["Volcengine APMPlus SDK"],
+          "purpose": "Определять состояние устройства и сети, собирать статистику по устройствам и диагностировать проблемы на отдельных устройствах.",
+          "status": "documented",
+          "evidence": "设备数统计以及单设备问题调试"
+        },
+        {
+          "product": "DeepSeek",
+          "component": "Мобильное приложение — разрешение доменных имён",
+          "platform": "Android",
+          "tech": ["Tencent Cloud HTTPDNS Android SDK"],
+          "purpose": "Предотвращать подмену адресов и ошибки разрешения доменных имён при работе через разные мобильные сети.",
+          "status": "documented",
+          "evidence": "劫持、跨网域名解析错误等问题"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepInfer/5393484725695547dbe5e84f28688ea5b11ea762/README.md",
+      "title": "DeepInfer",
+      "date": "2026-12-12",
+      "uses": [
+        {
+          "product": "DeepSeek",
+          "component": "Промышленные сервисы инференса",
+          "platform": null,
+          "tech": ["DeepInfer"],
+          "purpose": "Выполнять инференс моделей в работающих под высокой нагрузкой сервисах DeepSeek.",
+          "status": "documented",
+          "evidence": "DeepInfer is the high-performance inference framework that powers DeepSeek's large-scale production services."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepInfer/700814822b63fd04b73146b7deb346380cd90351/deepinfer/model_executor/models/v4_modules/mlp.py",
+      "title": "DeepInfer — DeepseekMoE (mlp.py)",
+      "date": "2026-12-01",
+      "uses": [
+        {
+          "product": "DeepInfer",
+          "component": "DeepseekMoE — выбор экспертов",
+          "platform": null,
+          "tech": ["DeepGEMM"],
+          "purpose": "Вычислять индексы выбранных экспертов и их веса для каждого токена с помощью ядра Mega-Gate.",
+          "status": "documented",
+          "evidence": "topk_idx, topk_weights = deep_gemm.bf16_mega_gate(hidden_states, self.gate.weight, **gate_kwargs)"
+        },
+        {
+          "product": "DeepInfer",
+          "component": "DeepseekMoE — обмен данными между экспертами",
+          "platform": null,
+          "tech": ["DeepEP"],
+          "purpose": "В ветке без Mega-MoE распределять токены по экспертам через EPBuffer.dispatch и объединять их результаты через EPBuffer.combine.",
+          "status": "documented",
+          "evidence": "event_overlap = self.ep_buffer.dispatch("
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepEP/091d508330867de3e77c00c2c1afda14bb6e1219/README.md",
+      "title": "DeepEP",
+      "date": "2026-11-27",
+      "uses": [
+        {
+          "product": "DeepEP",
+          "component": "Расширение для обмена данными между GPU",
+          "platform": null,
+          "tech": ["C++", "NVIDIA CUDA", "NCCL"],
+          "purpose": "При установке собирать расширение на C++ и связывать его с библиотеками CUDA и NCCL для организации обмена данными между GPU.",
+          "status": "documented",
+          "evidence": "Installation builds the host C++ extension against the CUDA and NCCL libraries."
+        },
+        {
+          "product": "DeepEP",
+          "component": "Компиляция ядер обмена данными",
+          "platform": null,
+          "tech": ["DeepJIT"],
+          "purpose": "Компилировать ядра обмена данными во время выполнения под конкретный GPU, не требуя его наличия при установке библиотеки.",
+          "status": "documented",
+          "evidence": "GPU kernels are compiled by DeepJIT for the current device at runtime"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/09e7d8e7edfb12b84042526bff814844b2c1dbbf/README.md",
+      "title": "DeepGEMM",
+      "date": "2026-11-26",
+      "uses": [
+        {
+          "product": "DeepGEMM",
+          "component": "Ядра матричных операций и вычислений MoE",
+          "platform": null,
+          "tech": ["NVIDIA CUDA"],
+          "purpose": "Реализовать в общей кодовой базе ядра матричного умножения, вычислений экспертов и расчёта оценок для механизма внимания.",
+          "status": "documented",
+          "evidence": "into a single, cohesive CUDA codebase."
+        },
+        {
+          "product": "DeepGEMM",
+          "component": "Компиляция вычислительных ядер",
+          "platform": null,
+          "tech": ["DeepJIT"],
+          "purpose": "Компилировать ядра во время выполнения, чтобы при установке библиотеки не требовалась компиляция CUDA-кода.",
+          "status": "documented",
+          "evidence": "All kernels are compiled at runtime through DeepJIT, requiring no CUDA compilation during installation."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Отчёт о DeepSeek-V4 описывает обучение и инференс этой серии. Отчёт о V4.1-Flash относится к сентябрьской версии. Декабрьский анонс подтверждает запуск модели 1214, но не неизменность её вычислительных ядер или стека обучения.",
+    "Китайский перечень раскрывает конкретные сценарии сбора данных через SDK. Он не устанавливает состав международных сборок. Из выбранных записей только Tencent Cloud HTTPDNS прямо называет Android. Языки и UI-фреймворки веб-версии и мобильных клиентов не установлены.",
+    "DeepSeek прямо подтверждает применение DeepInfer в промышленных сервисах, но публикует версию для офлайн-инференса без полной системы кэширования и балансировки нагрузки. Вызовы DeepEP и DeepGEMM в DeepseekMoE относятся к открытому коду, а не ко всем рабочим конфигурациям сервиса.",
+    "Состав DeepEP и DeepGEMM установлен для закреплённых ревизий веток с CUDA, а не для отдельных реализаций под Ascend. В DeepEP 2.6 не учитывается снятая зависимость от NVSHMEM из версии 1."
+  ]
+}
