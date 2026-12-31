@@ -34,6 +34,9 @@ test('Patched modules type-check and the UI Kit only ships reachable vendor file
   }
   host.readFile = file => overrides.get(resolve(file)) ?? read(file)
   const program = ts.createProgram([resolve('src/app/main.tsx')], options, host)
+  for (const file of program.getSourceFiles()) {
+    assert.doesNotMatch(file.fileName, /\/src\/app\/(?:data\/.*|featured|roles)\.json$/, 'Import snapshots must not enter the browser dependency graph')
+  }
   const errors = ts.getPreEmitDiagnostics(program)
   assert.equal(errors.length, 0, ts.formatDiagnostics(errors, host))
   for (const name of Object.keys(lock.sha256).filter(f => /\.tsx?$/.test(f))) {

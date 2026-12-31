@@ -4,6 +4,7 @@ import { Input } from '@ui-sdk/react/input'
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts'
 import { Search } from 'lucide-react'
 import { GlassInput } from '../vendor/liquid-glass/glass-input'
+import { useUiLabels } from './labels'
 
 type FieldProps = {
   label: string
@@ -13,10 +14,12 @@ type FieldProps = {
   className?: string
 }
 
-export function SearchField({ label, value, onValueChange, placeholder = label, className = '', variant = 'glass', shortcut }: FieldProps & {
+export function SearchField({ label, value, onValueChange, placeholder = label, className = '', variant = 'glass', shortcut, onSubmit }: FieldProps & {
+  onSubmit?: () => void
   variant?: 'glass' | 'plain'
   shortcut?: boolean
 }) {
+  const labels = useUiLabels()
   const input = useRef<HTMLInputElement>(null)
   const hint = useShortcutHint('mod+k')
   const focusSearch = () => input.current?.focus()
@@ -28,11 +31,19 @@ export function SearchField({ label, value, onValueChange, placeholder = label, 
     ref: input, value, placeholder, autoComplete: 'off',
     'aria-label': label, 'aria-keyshortcuts': shortcut ? 'Control+K Meta+K' : undefined,
     onValueChange: (next: string) => onValueChange(next),
+    onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.nativeEvent.isComposing) return
+      if (e.key === 'Escape' && value) {
+        e.preventDefault()
+        e.stopPropagation()
+        onValueChange('')
+      }
+      if (e.key === 'Enter') onSubmit?.()
+    },
   }
   if (variant === 'plain') return <Input {...props} className={`ui-field ${className}`} type="search" />
   return <GlassInput {...props} className={`ui-search w-full ${className}`} size="lg" start={<Search />}
-    end={shortcut && !value ? <kbd aria-hidden>{hint.text}</kbd> : null} clearLabel="Clear search"
-    onKeyDown={e => { if (e.key === 'Escape') onValueChange('') }} />
+    end={shortcut && !value ? <kbd aria-hidden>{hint.text}</kbd> : null} clearLabel={labels.clearSearch} />
 }
 
 export function ReadOnlyField({ label, value, className = '' }: { label: string, value: string, className?: string }) {

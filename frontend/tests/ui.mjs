@@ -1,5 +1,15 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const research = name => JSON.parse(readFileSync(new URL(`../../research/${name}.json`, import.meta.url), 'utf8'))
+const current = research('current')
+const { categories } = research('catalog')
+const sources = Object.values(current).flatMap(company => Object.values(company))
+const stacks = Object.values(current).map(company => new Set(Object.values(company).flatMap(source => Object.values(source).flat())))
+const usersOf = (...names) => stacks.filter(stack => names.every(name => stack.has(name))).length
+const technologies = Object.values(categories).flat().sort()
+const ai = categories['AI & ML'].slice().sort()
 
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
@@ -15,29 +25,44 @@ try {
   })
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
+  const requests = []
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (path.startsWith('/api/')) requests.push(path)
+  })
   page.setDefaultTimeout(4500)
   const button = name => page.getByRole('button', { name, exact: true })
   const radio = name => page.getByRole('radio', { name, exact: true })
   const search = page.locator('.search input')
   const count = async n => assert.equal(await page.locator('.card').count(), n)
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5178/', { waitUntil: 'networkidle' })
+  assert.deepEqual(requests, ['/api/v1/companies'], 'The catalog must not fetch profiles up front')
+  assert.equal(await page.locator('footer > span').textContent(), `${stacks.length} companies · ${technologies.length} technologies · ${sources.length} sources`)
   if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
   else await page.locator('.filterbutton[data-glass-ready]').waitFor()
   const checkTheme = async (mode, scheme) => {
     await page.waitForFunction(([mode, scheme]) => document.documentElement.dataset.preference === mode && getComputedStyle(document.documentElement).colorScheme === scheme, [mode, scheme])
-    const contrast = await page.locator('.toolbar small').evaluate(el => {
+    const contrast = await page.evaluate(() => {
       const luminance = rgb => {
         const [r, g, b] = rgb.match(/\d+/g).map(n => Number(n) / 255)
           .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
         return .2126 * r + .7152 * g + .0722 * b
       }
-      const style = getComputedStyle(el)
-      const fg = luminance(style.color), bg = luminance(style.backgroundColor)
-      return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)
+      const ratio = (a, b) => {
+        const fg = luminance(a), bg = luminance(b)
+        return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)
+      }
+      const counter = getComputedStyle(document.querySelector('.toolbar small'))
+      const track = document.querySelector('.navtabs')
+      const highlight = track.querySelector('[data-glass-highlight]')
+      return {
+        counter: ratio(counter.color, counter.backgroundColor),
+        tab: ratio(getComputedStyle(highlight).backgroundColor, getComputedStyle(track).backgroundColor),
+      }
     })
-    assert.ok(contrast >= 4.5, `${scheme} counter contrast: ${contrast}`)
+    assert.ok(contrast.counter >= 4.5, `${scheme} counter contrast: ${contrast.counter}`)
+    if (scheme === 'dark') assert.ok(contrast.tab >= 3, `Active tab contrast: ${contrast.tab}`)
   }
-  // Keep tracking the real popup after inert removes it from the accessibility tree.
   const menu = page.locator('[role=menu]')
   const openMenu = async name => {
     await button(name).click()
@@ -56,7 +81,6 @@ try {
           const root = document.documentElement
           const preference = root.dataset.preference
           const scheme = getComputedStyle(root).colorScheme
-          // Allow the renderer's RAF to run, then sample the glass itself, not just its CSS.
           requestAnimationFrame(() => {
             const canvas = el.querySelector('canvas')
             const box = canvas?.getBoundingClientRect()
@@ -80,13 +104,38 @@ try {
     await expectClosed()
   }
   await checkTheme('system', 'dark')
+  const singleRing = async control => assert.ok(await control.evaluate(el => {
+    const style = getComputedStyle(el)
+    return el.matches(':focus-visible') && style.outlineStyle === 'solid' && style.boxShadow === 'none'
+  }), 'Expected one keyboard focus outline, without a second shadow ring')
+  await page.locator('.wordmark').focus()
+  await page.keyboard.press('Tab')
+  await singleRing(radio('Companies'))
+  await page.keyboard.press('Tab')
+  await singleRing(button('Saved'))
+  const checkSearchFocus = async () => assert.ok(await search.evaluate(el => {
+    const host = el.closest('.ui-search')
+    const icon = getComputedStyle(host.querySelector('.lucide-search'))
+    return document.activeElement === el && getComputedStyle(host).outlineStyle === 'none' &&
+      icon.color === getComputedStyle(el).caretColor && icon.color !== getComputedStyle(host).color
+  }), 'Focus should accent the search icon, not surround the clear button')
+  await page.keyboard.press('Control+k')
+  await checkSearchFocus()
+  await search.click()
+  await page.keyboard.type('goo')
+  await checkSearchFocus()
+  await page.keyboard.press('Tab')
+  await singleRing(button('Clear search'))
+  await page.keyboard.press('Shift+Tab')
   await page.emulateMedia({ colorScheme: 'light' })
   await checkTheme('system', 'light')
+  await checkSearchFocus()
+  await page.keyboard.press('Escape')
   await choose('Dark')
   await checkTheme('dark', 'dark')
   await page.reload({ waitUntil: 'networkidle' })
   await checkTheme('dark', 'dark')
-  await button('About TechStack').click()
+  await button('About the data').click()
   const panel = page.locator('.glass-window')
   await panel.waitFor()
   assert.equal(await panel.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 28, 33)')
@@ -104,49 +153,94 @@ try {
   assert.equal(await button('Saved').locator('.ui-label').evaluate(el => getComputedStyle(el).display), 'none')
   await page.emulateMedia({ colorScheme: 'light' })
   await checkTheme('system', 'light')
+  const checkTiles = async () => {
+    const tiles = await page.locator('.icons .tile').evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect()
+      const logo = node.querySelector('img')?.getBoundingClientRect()
+      const centered = !logo || (Math.abs(logo.left + logo.right - box.left - box.right) < 1 &&
+        Math.abs(logo.top + logo.bottom - box.top - box.bottom) < 1)
+      return { label: node.ariaLabel || node.textContent, width: node.offsetWidth, height: node.offsetHeight, centered }
+    }))
+    assert.ok(tiles.length && tiles[0].width > 0)
+    for (const { label, width, height, centered } of tiles) {
+      assert.ok(centered, `${label}: logo not centered in tile`)
+      assert.equal(width, height, `${label}: expected a square tile`)
+      assert.ok(Math.abs(width - tiles[0].width) <= 1, `${label}: inconsistent tile size`)
+    }
+  }
+  const repo = page.getByRole('link', { name: 'GitHub repository' })
+  assert.equal(await repo.getAttribute('href'), 'https://github.com/dlgrv/tech-stack')
+  assert.equal(await repo.getAttribute('target'), '_blank')
+  assert.equal(await repo.getAttribute('rel'), 'noopener noreferrer')
   for (const width of [320, 390, 425, 768, 1024, 1366]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(450)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    const mark = await page.locator('.wordmark').boundingBox()
+    const saved = await page.locator('.tools .saved').boundingBox()
+    const github = await repo.boundingBox()
+    assert.ok(saved.x >= mark.x + mark.width, `Saved button at ${width}px`)
+    assert.ok(github.width === github.height && github.x >= saved.x + saved.width, `GitHub after Saved at ${width}px`)
+    await checkTiles()
+    const footers = await page.locator('.cardfoot').evaluateAll(nodes => nodes.map(node => node.offsetTop))
+    assert.ok(Math.max(...footers) - Math.min(...footers) <= 1, `Misaligned card footers at ${width}px`)
     if ([390, 1366].includes(width)) await page.screenshot({ path: `node_modules/preview${width}.png` })
   }
-  await count(13)
-  assert.equal(await page.locator('.card > button.stretched').count(), 13)
+  await count(25)
+  assert.equal(await page.locator('.card > button.stretched').count(), 25)
   assert.equal(await page.locator('button button, button a, a button, .card canvas').count(), 0)
-  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), '13')
+  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), '25')
   if (reducedMotion === 'reduce') {
     assert.equal(await page.locator('.card').first().evaluate(el => getComputedStyle(el).animationName), 'none')
   }
   await page.keyboard.press('Control+k')
   assert.ok(await search.evaluate(el => el === document.activeElement))
+  for (const removed of ['WebSockets', 'JSONL', 'Rockset', 'Scalding', 'codex-app-server-client']) {
+    await search.fill(removed)
+    await count(0)
+  }
   await search.fill('Go')
-  await count(3)
-  await search.fill('golang')
-  await count(3)
-  await search.fill('postgrés')
-  await count(2)
+  await button('View Google stack').waitFor()
+  assert.ok(await page.locator('.card').count() > usersOf('Go'))
+  for (const [technology, queries] of [
+    ['Go', ['gol', 'gola', 'golan', 'golang', '  GoLa  ']],
+    ['Kubernetes', ['k8', 'k8s']],
+    ['PostgreSQL', ['postgrés', 'postgres', 'postgresq', 'postgresql']],
+    ['Node.js', ['nodej', 'nodejs']],
+    ['React', ['reactj', 'reactjs', 'react.js']],
+  ]) {
+    for (const query of queries) {
+      await search.fill(query)
+      await count(usersOf(technology))
+    }
+  }
   await search.fill('PyTorch')
-  await count(1)
-  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), '1')
+  await count(usersOf('PyTorch'))
+  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), String(usersOf('PyTorch')))
   await button('Clear search').click()
-  await count(13)
+  await count(25)
   await button('Save OpenAI').click()
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI saved' }).waitFor()
   await page.reload({ waitUntil: 'networkidle' })
   await button('Saved (1)').click()
   await count(1)
   await radio('Companies').click()
-  await count(13)
+  await count(25)
   assert.equal(await page.locator('.tile canvas, .tile[data-glass-host]').count(), 0)
   await button('PostgreSQL at OpenAI').hover()
   const preview = page.locator('.tech-preview')
   await preview.waitFor()
   assert.match(await preview.textContent(), /DB & storage/)
-  await button('Explore technology').click()
-  await count(2)
+  const explore = preview.getByRole('button', { name: 'Explore technology' })
+  assert.equal(await explore.getAttribute('data-glass-host'), '')
+  assert.equal(await preview.locator('button').count(), 1)
+  if (!fallback) await explore.locator('canvas').first().waitFor()
+  await explore.click()
+  await preview.waitFor({ state: 'hidden' })
+  await count(usersOf('PostgreSQL'))
+  await page.locator('.filterbutton:focus').waitFor()
   await button('Remove PostgreSQL filter').click()
-  await count(13)
-  // A vivid page behind the opaque panel must not tint the actions' WebGL textures.
+  await count(25)
   if (!fallback) await page.evaluate(() => {
     const probe = document.createElement('div')
     probe.id = 'backdrop-probe'
@@ -155,11 +249,32 @@ try {
   })
   await button('View OpenAI stack').press('Enter')
   const dialog = page.locator('.glass-window[role=dialog]')
-  await dialog.waitFor()
+  const checkFilterScroll = async () => {
+    const sheet = dialog.locator('.sheet:has(.choices)')
+    const overflow = await sheet.evaluate(async el => {
+      const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
+      let max = 0
+      do {
+        await frame()
+        max = Math.max(max, el.scrollHeight - el.clientHeight, el.scrollWidth - el.clientWidth)
+      } while (el.parentElement.getAnimations().some(a => a.playState === 'running'))
+      return max
+    })
+    assert.equal(overflow, 0, 'Opening filters must not flash an outer scrollbar')
+    if (!fallback) await sheet.locator('.apply [data-glass-ready]').waitFor()
+    assert.ok(await sheet.evaluate(el => {
+      const list = el.querySelector('.choices')
+      list.scrollTop = list.scrollHeight
+      const scrolled = list.scrollTop > 0
+      list.scrollTop = 0
+      return scrolled && el.scrollHeight === el.clientHeight && el.scrollWidth === el.clientWidth
+    }), 'Only the technology list should scroll')
+  }
+  await page.getByRole('dialog', { name: 'OpenAI tech stack' }).waitFor()
   assert.ok(page.url().endsWith('#company/openai'))
   if (!fallback) {
     const actions = dialog.locator('.actions button[data-glass-ready]')
-    await actions.nth(1).waitFor()
+    await actions.nth(2).waitFor()
     await dialog.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
     const pixels = await actions.evaluateAll(buttons => buttons.map(button => {
       const canvas = button.querySelector('canvas')
@@ -168,7 +283,7 @@ try {
       const y = (host.y + host.height / 2 - rect.y) * canvas.height / rect.height
       return [...canvas.getContext('2d').getImageData(x, y, 1, 1).data]
     }))
-    assert.equal(pixels.length, 2)
+    assert.equal(pixels.length, 3, 'Language, Save and Copy link should all use glass surfaces')
     for (const [r, g, b, a] of pixels) {
       assert.ok(a > 0 && Math.min(r, g, b) > 220, `Page visible through dialog action: ${r},${g},${b},${a}`)
     }
@@ -177,10 +292,11 @@ try {
   await page.goBack()
   await dialog.waitFor({ state: 'hidden' })
   await button('Filters').click()
-  await page.locator('.choices').waitFor()
+  await checkFilterScroll()
   await page.goForward()
   await page.getByRole('dialog', { name: 'OpenAI tech stack' }).waitFor()
   assert.equal(await dialog.count(), 1, 'Forward must replace the filters, not stack dialogs')
+  assert.deepEqual(requests.filter(path => path.startsWith('/api/v1/companies/')), ['/api/v1/companies/openai'], 'Prefetch, opening and Forward share a single profile request')
   assert.equal(await page.locator('.choices').count(), 0)
   await page.waitForTimeout(750)
   assert.equal(await dialog.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)')
@@ -204,29 +320,70 @@ try {
   }
   await button('Saved').click()
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI removed from saved' }).waitFor()
+  assert.doesNotMatch(await dialog.innerText(), /Historical|Implementation details|первая версия клиентской библиотеки Habitat/i)
+  const profileSearch = dialog.getByRole('searchbox')
+  await profileSearch.fill('gola')
+  assert.deepEqual(await dialog.locator('.stack-groups .tech-name').allTextContents(), ['Go'])
+  await profileSearch.press('Escape')
+  const profileFrame = await dialog.boundingBox()
+  for (const name of ['ChatGPT', 'gpt-oss', 'All products', 'Codex']) {
+    await dialog.locator('.product-filters').getByRole('button', { name, exact: true }).click()
+    assert.deepEqual(await dialog.boundingBox(), profileFrame, `${name} should keep the profile size and position`)
+  }
+  const codex = Object.values(current.openai).flatMap(source => Object.entries(source)
+    .filter(([scope]) => scope.startsWith('Codex / ')).map(([, names]) => names))
+  const codexStack = [...new Set(codex.flat())].sort()
+  assert.ok(['Ratatui', 'Rust', 'TypeScript'].every(name => codexStack.includes(name)))
+  assert.deepEqual((await dialog.locator('.stack-groups .tech-name').allTextContents()).sort(), codexStack)
+  assert.equal(await dialog.locator('.application').count(), codex.length)
+  assert.doesNotMatch(await dialog.innerText(), /Historical|Implementation details|JSONL|JSON-RPC|Server-Sent Events|HTTP|codex-app-server-client/i)
+  const applied = (await dialog.locator('.application-tech').allTextContents()).flatMap(text => text.split(' · '))
+  assert.deepEqual([...new Set(applied)].sort(), codexStack)
   await button('Rust').click()
   await button('All companies using Rust').click()
   await dialog.waitFor({state:'hidden'})
-  assert.ok(await page.locator('.card').count() >= 4)
+  await count(usersOf('Rust'))
+  await page.locator('.filterbutton:focus').waitFor()
+  await page.keyboard.press('Tab')
+  assert.ok(await button('Sort results').evaluate(el => el === document.activeElement))
   if (checkFreeze) assert.ok(await pointerSweep() > 0, 'Filters must resume drawing when the modal closes')
   await button('Filters').click()
+  const chipLayout = () => dialog.locator('.choices button').evaluateAll(chips =>
+    chips.map(chip => [chip.offsetLeft, chip.offsetTop, chip.offsetWidth, chip.offsetHeight]))
+  const unselected = await chipLayout()
+  const chip = dialog.locator('.choices button').first()
+  await chip.click()
+  assert.deepEqual(await chipLayout(), unselected, 'Selecting a filter must not reflow any row')
+  await chip.click()
+  assert.deepEqual(await chipLayout(), unselected)
   const filterSearch = page.getByRole('searchbox', { name: 'Find a technology' })
   await filterSearch.focus()
   await page.keyboard.press('Control+k')
   assert.ok(await filterSearch.evaluate(el => el === document.activeElement))
+  await filterSearch.fill('go')
+  await button('Go').waitFor()
+  await button('Google Cloud').waitFor()
+  await filterSearch.fill('java')
+  await button('Java').waitFor()
+  await button('JavaScript').waitFor()
+  await filterSearch.fill('k8')
+  assert.deepEqual(await dialog.locator('.choices button').allTextContents(), ['Kubernetes'])
   await filterSearch.fill('PostgreSQL')
   assert.equal(await dialog.locator('.choices button').count(), 1)
   await button('PostgreSQL').click()
   assert.equal(await button('PostgreSQL').getAttribute('aria-pressed'), 'true')
   assert.equal(await dialog.locator('.choices canvas').count(), 0)
-  await button('Show 2 companies').click()
-  await count(2)
+  const matches = usersOf('Rust', 'PostgreSQL')
+  assert.ok(matches > 0)
+  await button(`Show ${matches} ${matches === 1 ? 'company' : 'companies'}`).click()
+  await count(matches)
   const firstCard = await page.locator('.card').first().elementHandle()
   await radio('List view').click()
   await page.locator('.cards.list').waitFor()
   assert.ok(await firstCard.evaluate(el => el === document.querySelector('.cards.list .card')))
   await firstCard.dispose()
   await button('Clear all').click()
+  await checkTiles()
   await openMenu('Sort results')
   await page.keyboard.press('Escape')
   await expectClosed()
@@ -236,22 +393,23 @@ try {
   await expectClosed()
   assert.equal(await page.locator('.card h3').first().textContent(), 'Airbnb')
   await radio('Technologies').click()
-  await count(58)
+  const checkDirectory = async expected => assert.deepEqual((await page.locator('.techcard strong').allTextContents()).sort(), expected)
+  await checkDirectory(technologies)
   await button('AI & ML').press('Space')
-  await count(3)
+  await checkDirectory(ai)
   await button('AI & ML').press('Enter')
   assert.equal(await button('All').getAttribute('aria-pressed'), 'true')
-  await count(58)
+  await checkDirectory(technologies)
   await button('AI & ML').click()
-  await count(3)
-  await page.getByRole('button', {name:'Python 1 company', exact:true}).click()
+  await checkDirectory(ai)
+  await button('DSPy 1 company').click()
   await count(1)
-  assert.equal(await page.locator('.card h3').textContent(), 'Google')
+  assert.equal(await page.locator('.card h3').textContent(), 'Dropbox')
   await button('Clear all').click()
-  await count(13)
+  await count(25)
   await radio('Technologies').click()
   await button('DB & storage').click()
-  await search.fill('MongoDB')
+  await search.fill('Apache Pinot')
   await count(1)
   await page.locator('.techcard').click()
   await count(1)
@@ -261,11 +419,18 @@ try {
   await page.keyboard.press('Escape')
   await dialog.waitFor({state:'hidden'})
   await button('Filters').click()
-  await page.locator('.choices').waitFor()
+  await checkFilterScroll()
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   await button('Clear all').click()
-  await count(13)
+  await count(25)
+  await radio('Technologies').click()
+  await page.locator('.techcard').filter({ hasText: 'Swift' }).first().click()
+  await page.waitForFunction(() => {
+    const first = document.querySelector('.cards .card:not(.techcard)')?.getBoundingClientRect()
+    return first && document.querySelector('.toolbar').getBoundingClientRect().top >= 0 && first.top >= 0 && first.bottom <= innerHeight
+  })
+  await button('Clear all').click()
   const base = new URL(page.url())
   base.searchParams.set('source', 'direct')
   const other = await page.context().newPage()
@@ -281,11 +446,51 @@ try {
     localStorage.setItem('techstack.saved', '{broken')
     localStorage.removeItem('techstack.theme')
   })
-  await other.close()
   await checkTheme('system', 'light')
   await button('Saved').waitFor()
 
-  // New visit from an external link, without clipboard or local storage access.
+  await radio('Technologies').click()
+  await button('AI & ML').click()
+  await other.evaluate(() => localStorage.setItem('techstack.language', 'ru'))
+  const selected = button('ИИ и машинное обучение')
+  await selected.waitFor()
+  assert.equal(await selected.getAttribute('aria-pressed'), 'true')
+  assert.ok(await selected.evaluate(el => {
+    const bar = el.closest('.category-bar').getBoundingClientRect(), item = el.getBoundingClientRect()
+    return item.left >= bar.left - 1 && item.right <= bar.right + 1
+  }), 'The selected category must remain visible')
+  await checkDirectory(ai)
+  await other.evaluate(() => localStorage.removeItem('techstack.language'))
+  await radio('Companies').click()
+  await other.close()
+
+  await search.fill('OpenAI')
+  await openMenu('Language')
+  const russian = page.getByRole('menuitem', { name: 'Русский', exact: true })
+  assert.equal(await russian.getAttribute('lang'), 'ru')
+  await russian.click()
+  await page.locator('html[lang=ru]').waitFor()
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.locator('.filterbutton').click()
+  await checkFilterScroll()
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden' })
+  await page.setViewportSize({ width: 390, height: 800 })
+  assert.equal(await search.inputValue(), 'OpenAI')
+  await count(1)
+  await button('Сохранить OpenAI').click()
+  const toastRu = page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI: добавлено в закладки' })
+  await toastRu.getByRole('button', { name: 'Закрыть', exact: true }).waitFor()
+  await page.reload({ waitUntil: 'networkidle' })
+  await button('Посмотреть стек OpenAI').click({ position: { x: 38, y: 38 } })
+  await dialog.locator('.application p[lang=ru]').first().waitFor()
+  assert.match(await dialog.locator('.application p').first().innerText(), /[а-яё]/i)
+  await dialog.getByRole('button', { name: 'Закрыть', exact: true }).click()
+  await dialog.waitFor({ state: 'hidden' })
+  await openMenu('Язык')
+  await page.getByRole('menuitem', { name: 'English', exact: true }).click()
+  await page.locator('html[lang=en]').waitFor()
+
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError') } })
     Object.defineProperty(navigator, 'clipboard', { value: undefined })

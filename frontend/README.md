@@ -1,12 +1,10 @@
-# TechStack
+# TechStack frontend
 
-TechStack is a directory of technologies that companies have publicly documented using. Search for a company, filter by one or more technologies, or open a company profile to see the sources behind each entry.
-
-For example, select **Rust** and **PostgreSQL** to find companies that use both. Open a profile and select a technology to see the engineering posts, repositories, or technical publications that mention it.
-
-A source may describe just one product or an earlier version of a system. The catalog is a collection of documented examples, not a live inventory of everything a company runs.
+Run the following commands from `frontend/`.
 
 ## Run locally
+
+Start the [Go API with a populated PostgreSQL database](../backend/README.md#local-development) in a separate terminal. Vite dev and preview proxy `/api/` to `http://127.0.0.1:8080`. For deployment, route `/api/` to Go on the same origin before the SPA fallback; `dist/` does not contain a server or a copy of the catalog.
 
 ```sh
 npm ci
@@ -15,25 +13,53 @@ npm run dev -- --host 127.0.0.1 --port 5178
 
 Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile](http://127.0.0.1:5178/#company/openai). Press `Ctrl+K` or `⌘K` to focus the search field.
 
+### Accounts
+
+The public catalog and guest bookmarks work without Auth. For [Google or GitHub](../backend/README.md#oauth-configuration), start GoTrue **before** the Go API and use `http://127.0.0.1:5178` consistently. Open **Sign in** in the header or visit [the sign-in page](http://127.0.0.1:5178/login). The browser checks `/auth/settings` before starting OAuth. Vite forwards `/auth/` to `http://127.0.0.1:9999/`, stripping the prefix. There is no Supabase gateway, anon key or frontend secret.
+
+[Auth client](src/lib/auth.ts) uses `@supabase/auth-js` with PKCE. The provider redirects to GoTrue, which returns a single-use code to `/login`. The browser clears the callback URL, exchanges the code and automatically refreshes the session. PKCE verifiers are tab-local. The SDK session in `techstack.auth` persists across reloads and tabs; provider tokens are excluded. Like any browser storage, this is readable by JavaScript on the origin. Use a dedicated trusted origin, HTTPS and a restrictive content security policy for deployment. Do not log callback query strings or Authorization headers.
+
+[Session state](src/app/auth.ts) uses the verified `/api/v1/me` response, not local profile fields. Profile and bookmark requests bypass the shared public query cache. **Log out** clears the browser session across tabs and requests server revocation for this device, not other devices.
+
 ## Project structure
 
 - [`src/app/`](src/app/) contains the entry point, catalog data, search rules, and navigation. Views import interactive components from `../ui`.
 - [`src/ui/`](src/ui/) defines the public component API in [`index.ts`](src/ui/index.ts), along with themes, styles, and behavior. This is the only application layer that imports Liquid Glass and UI SDK directly.
 - [`src/vendor/liquid-glass/`](src/vendor/liquid-glass/) contains unmodified source files from [Liquid Glass at commit `64e8148`](https://github.com/bilalgursen/liquid-glass/tree/64e81488d06060c6e5d3a4625a25d8fcf31afc0b/src/components/liquid-glass). The upstream code is licensed under the [MIT License](src/vendor/liquid-glass/LICENSE), © 2026 Bilal Abdullah Gürşen. The build also includes the license at `dist/liquid-glass.LICENSE.txt`.
 
+## API client
+
+[Orval](https://orval.dev/) reads the shared [OpenAPI contract](../backend/internal/transport/api/spec/api.yaml) and generates [TypeScript types, Fetch requests, query keys, and TanStack Query hooks](src/lib/api/generated/catalog.ts). Run `npm run gen:api` after changing the contract or [generator settings](orval.config.ts). Never edit the output manually. Use `npm run gen:api -- --outdated` to check for drift without writing files.
+
+`useListCompanies()` fetches one list with roles and source counts. The [catalog index](src/app/catalog.ts) supports local search, filters, previews and sorting without extra requests. Sources and detailed applications load separately with `useGetCompany(slug)`. Pressing a card starts prefetch with the same generated query key as the dialog. A direct link starts the profile independently of the list.
+
+[Query functions](src/app/queries.ts) use generated Fetch requests with cancellation, a 10-second deadline per attempt and response checks before caching. Queries stay fresh for 5 minutes and unused entries are collected after 15 minutes. Transient failures retry once; a missing profile has a separate state. The browser never imports `data/*.json`, `roles.json`, `featured.json` or the [research inputs](../research/). To publish changes to these files, follow the [import instructions](../backend/README.md#catalog-import), then reload the page.
+
 ## How it works
 
 ### Search and navigation
 
-The catalog and filter dialog use UI SDK’s `matchRanges` for text matching. The app handles aliases, exact matches for terms such as `Go`, and the rule that a company must match **all** selected technologies. React manages local UI state.
+The catalog, filter dialog and company profiles use UI SDK’s `matchRanges` for substring searches across names and aliases. For example, `go` matches both `Go` and `Google`, and `gola` matches `Go` via `golang`. Selected technology filters are exact: a company must use **all** selected technologies. React manages local UI state.
 
 Company profiles use Wouter’s `useLocationProperty` and `navigate`. The browser adapter preserves links such as `#company/openai`, whereas the hash adapter inserts a `/` after `#`. Closing a profile opened from the catalog goes back one history entry. Closing a direct link removes only the URL fragment.
+
+### Localization
+
+[i18next and react-i18next](src/i18n/index.ts) load all supported languages at startup. Switching languages preserves filters and open profiles, updates `html.lang` and syncs `techstack.language` across tabs. Use semantic keys in `common`, `catalog`, `profile`, `account` or `ui` instead of comparing language codes in components.
+
+To add a language:
+
+1. Add the five [dictionaries](src/i18n/locales/) including `common.nativeName` and the locale’s cardinal plural forms. Register the bundle in [resources.ts](src/i18n/resources.ts).
+2. Register the same tag in [locales.json](../research/translations/locales.json) and translate [catalog data](../research/translations/). Keep purpose keys (`company/purpose`, optionally `/tech_key`), component keys (`company/component_key`) and editorial note URLs stable. Leave `shared` names as-is. Derived notes use the translated components.
+3. Run `npm test` in `frontend` to check message keys, interpolation variables, plurals and locale agreement. From the repository root, run `make dry-run-import` before `make import-catalog`. The API returns additional fields under `translations[locale]`; missing or shared fields fall back to their English base individually. No schema change is needed for a new locale.
 
 ### Themes and bookmarks
 
 UI SDK’s `createColorScheme` and `usePreference` track the selected theme and the system color scheme. A short script in [`index.html`](index.html) applies the palette before React loads.
 
-`createLocalStorage` keeps `techstack.theme` and `techstack.saved` in sync across tabs without changing the storage format. If the browser blocks writes, changes stay in memory until the page reloads.
+`createLocalStorage` keeps guest bookmarks (`techstack.saved`) and theme (`techstack.theme`) in sync across tabs. Guest bookmarks still use the original array of company names. If the browser blocks writes, guest changes last until the page reloads.
+
+On sign-in, [bookmarks](src/app/bookmarks.ts) reserves those names for the verified account in `techstack.saved` before sending anything. While imports are pending, this key holds `{ guest, pending }`, with pending entries grouped by user ID. The catalog maps names to published slugs. A failed import can be retried by its owner; signing out does not expose those names to guests or the next account. The server list stays in memory and is refreshed when the tab regains focus. Changes are confirmed by the API before showing success.
 
 ### Components
 
@@ -54,6 +80,7 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 | [`dom-snapshot.ts.patch`](patches/liquid-glass/dom-snapshot.ts.patch) | Allow snapshot reuse after CSS animations finish. |
 | [`glass-layer.tsx.patch`](patches/liquid-glass/glass-layer.tsx.patch) | Ignore unrelated scroll events and excluded layers. Unless `backdrop` is explicit, limit refraction and reflections to the nearest `[data-glass-scope]`, falling back to the page. |
 | [`glass-popup.tsx.patch`](patches/liquid-glass/glass-popup.tsx.patch) | Respond to theme changes, ignore unrelated scrolling, and close menus in `quick` mode without replaying every animation frame in reverse. |
+| [`glass-toast.tsx.patch`](patches/liquid-glass/glass-toast.tsx.patch) | Use the current UI language for the accessible name of each toast’s close button. |
 
 ### Add or update a component
 
@@ -74,8 +101,10 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 | --- | --- |
 | `npm test` | Catalog data, module boundaries, upstream file integrity, whether the app uses every vendored module, and types after patching. |
 | `npm run build` | Type-checks the original sources and builds the production app with patches applied. |
-| `npm run test:ui` | Runs browser tests in Google Chrome against a running server. The default URL is `http://127.0.0.1:5178/`. |
+| `npm run test:ui` | Tests Google Chrome against Vite and the Go API loaded with the current snapshot, then checks delayed, failed and malformed responses using intercepted requests. Default URL: `http://127.0.0.1:5178/`. |
 
-Set `APP_URL` to test another server, `CSS_ONLY=1` to disable WebGL2, or `REDUCED_MOTION=1` to emulate a preference for reduced motion.
+From the repository root, `make test-auth-ui` checks sign-in and bookmark synchronization against a [disposable stack](../backend/README.md#oauth-configuration) with a simulated OAuth provider and real GoTrue sessions.
+
+For `npm run test:ui`, set `APP_URL` to test another server, `CSS_ONLY=1` to disable WebGL2, or `REDUCED_MOTION=1` to emulate a preference for reduced motion.
 
 See the [performance audit](audit/README.md) for benchmark results, methodology, and limitations.

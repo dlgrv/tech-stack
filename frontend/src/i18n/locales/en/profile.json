@@ -1,0 +1,18 @@
+{
+  "technologies": "Technologies",
+  "findTechnology": "Find a technology",
+  "noTechnologyFound": "No technology found",
+  "companiesUsing": "All companies using {{tech}}",
+  "clearSelection": "Clear {{tech}} selection",
+  "filterByProduct": "Filter by product",
+  "allProducts": "All products",
+  "productUnspecified": "Product not specified",
+  "stackDetails": "Stack details",
+  "applicationsTab": "Applications ({{total}})",
+  "sourcesTab": "Sources ({{total}})",
+  "noApplications": "No detailed applications recorded.",
+  "viewSources": "View sources",
+  "sources": "Sources",
+  "publicationDate": "Source publication date",
+  "quote": "Quote"
+}

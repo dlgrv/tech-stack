@@ -1,0 +1,18 @@
+{
+  "technologies": "Технологии",
+  "findTechnology": "Найти технологию",
+  "noTechnologyFound": "Технологии не найдены",
+  "companiesUsing": "Все компании, использующие {{tech}}",
+  "clearSelection": "Снять выделение {{tech}}",
+  "filterByProduct": "Фильтр по продукту",
+  "allProducts": "Все продукты",
+  "productUnspecified": "Продукт не указан",
+  "stackDetails": "Подробности о стеке",
+  "applicationsTab": "Применение ({{total}})",
+  "sourcesTab": "Источники ({{total}})",
+  "noApplications": "Нет подробных примеров применения.",
+  "viewSources": "Посмотреть источники",
+  "sources": "Источники",
+  "publicationDate": "Дата публикации источника",
+  "quote": "Цитата"
+}

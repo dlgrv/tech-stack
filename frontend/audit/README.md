@@ -127,7 +127,7 @@ Playwright intercepted Vite responses to add temporary counters without editing 
 
 ## Reproduce the measurements
 
-Run the commands below from the project root with dependencies and Google Chrome installed. Build the production app first with `npm run build`. For development measurements, also run Vite at `127.0.0.1:5178`. The benchmark starts and stops a separate Vite preview server. Use a fresh Chrome process for each run:
+Run the commands below from `frontend/` with dependencies and Google Chrome installed. Build the production app first with `npm run build`. For development measurements, also run Vite at `127.0.0.1:5178`. The benchmark starts and stops a separate Vite preview server. Use a fresh Chrome process for each run:
 
 ```sh
 for i in 1 2 3; do

@@ -1,159 +1,245 @@
-import { memo, useCallback, useEffect, useState } from 'react'
+import '@fontsource-variable/inter'
+import './style.css'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ActionCard, Button, Chip, ChoiceMenu, Counter, IconButton, Link, Modal, Popover, PopoverButton,
   PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, ReadOnlyField, SearchField,
-  Tabs, ThemeMenu, Toaster, toast,
+  StableLabel, Tabs, ThemeMenu, Toaster, toast, uiMetrics,
 } from '../ui'
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownUp, ArrowUpRight, Bookmark, Building2, ChevronRight, CircleHelp, ExternalLink, Layers, LayoutGrid, Link2, List, Search, SlidersHorizontal } from 'lucide-react'
-import { AppWindow, BrainCircuit, CodeXml, Database, Monitor, Server, Workflow, Cloud } from 'lucide-react'
-import { companies, technologies, countSources, matches, categories, type Category, type Company } from './catalog'
-import { useBookmarks } from './bookmarks'
-import { closeProfile, openProfile, useProfile } from './profile-route'
-import icons from './icons.json'
-import '@fontsource-variable/inter'
-import './style.css'
+import { ArrowDownUp, ArrowUpRight, Bookmark, Building2, ChevronRight, ExternalLink, Layers, LayoutGrid, Link2, List, Search, SlidersHorizontal } from 'lucide-react'
+import { getGetCompanyQueryOptions, useGetCompany, useListCompanies, type Company, type CompanySummary } from '../lib/api/generated/catalog'
+import { indexCatalog, matches, type CatalogIndex } from './catalog'
+import { CategoryLabel, Logo } from './labels'
+import { ProfileStack } from './profile-stack'
+import { navigate, usePathname } from 'wouter/use-browser-location'
+import { AccountMenu, LoginPage } from './account'
+import { useAuth, retryAuth } from './auth'
+import { useBookmarks, type BookmarkTarget } from './bookmarks'
+import { closeProfile, openProfile, useProfileSlug } from './profile-route'
+import { catalogQuery, profileQuery } from './queries'
+import { LanguageMenu, LanguageProvider, useLanguage } from './language'
+import { useTranslation } from 'react-i18next'
+import { localName } from './text'
+import { languages } from '../i18n'
 
-const iconPaths: Record<string, string> = icons
-const categoryIcons = {
-  Frontend: Monitor, Backend: Server, 'DB & storage': Database, Infrastructure: Cloud,
-  'AI & ML': BrainCircuit, 'Native apps & OS': AppWindow, 'Data pipelines': Workflow, 'Developer tools': CodeXml
+type NoticeKey = 'linkCopied' | 'bookmarkAdded' | 'bookmarkRemoved' | 'updateError'
+
+function Notice({ message, company }: { message: NoticeKey, company?: string }) {
+  const { t } = useTranslation('catalog')
+  return t(message, { company })
 }
 
-function CategoryLabel({ name }: { name: Category }) {
-  const Icon = categoryIcons[name]
-  return <><Icon size={16} />{name}</>
-}
-const options = [
-  { value: 'companies', label: 'Companies', icon: <Building2 /> },
-  { value: 'technologies', label: 'Technologies', icon: <Layers /> }
-] as const
-const layouts = [
-  { value: 'grid', label: '', 'aria-label': 'Grid view', icon: <LayoutGrid /> },
-  { value: 'list', label: '', 'aria-label': 'List view', icon: <List /> }
-] as const
-const companySorts = [{ value: 0, label: 'Featured' }, { value: 1, label: 'Name A–Z' }, { value: 2, label: 'Most technologies' }]
-const technologySorts = [{ value: 0, label: 'Most companies' }, companySorts[1]]
-
-function Logo({ name }: { name: string }) {
-  return iconPaths[name] ? <img src={iconPaths[name]} alt="" draggable={false} /> : <span className="initial">{name[0]}</span>
+function notify(message: NoticeKey, company?: string) {
+  toast.success(<Notice message={message} company={company} />, { id: 'catalog-action', duration: uiMetrics.noticeDuration })
 }
 
-function notify(title: string) {
-  toast.success(title, { id: 'catalog-action', duration: 2300 })
-}
+type BookmarkAction = { saved: boolean, disabled: boolean, toggle: (company: BookmarkTarget) => void }
 
-function Save({ active, name, toggle }: { active: boolean, name: string, toggle: () => void }) {
-  return <IconButton className="save" label={`Save ${name}`} aria-pressed={active} onClick={toggle}><Bookmark fill={active ? 'currentColor' : 'none'} /></IconButton>
-}
-
-function Profile({ company, close, save, saved, select }: { company: Company, close: () => void, save: () => void, saved: boolean, select: (s: string) => void }) {
-  const [manualLink, setManualLink] = useState('')
-  const [tech, setTech] = useState('')
-  const sources = company.sources.filter(s => !tech || s.tech.includes(tech))
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(location.href)
-      setManualLink('')
-      notify('Link copied')
-    } catch { setManualLink(location.href) }
-  }
-  return <Modal label={`${company.name} tech stack`} close={close}>
-    <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h2>{company.name}</h2><Link className="domain" href={`https://${company.domain}`} external>{company.domain} <ExternalLink size={12} /></Link></div></div>
-    <div className="actions"><Button size="sm" icon={<Bookmark fill={saved ? 'currentColor' : 'none'} />} onClick={save}>{saved ? 'Saved' : 'Save'}</Button><Button size="sm" icon={<Link2 />} onClick={copy}>Copy link</Button></div>
-    {manualLink && <ReadOnlyField className="manual-link" label="Copy this link" value={manualLink} />}
-    <h3>Technologies <small><Counter value={company.tech.length} follow /></small></h3>
-    <div className="stack-groups">
-      {categories.map(category => {
-        const entries = company.groups[category]
-        if (!entries?.length) return null
-        return <section className="stack-group" key={category} aria-label={category}>
-          <h4><CategoryLabel name={category} /></h4>
-          <div className="tags">
-            {entries.map(t => <Chip key={t} size="sm" selected={tech === t} onClick={() => setTech(tech === t ? '' : t)}><Logo name={t} />{t}</Chip>)}
-          </div>
-        </section>
-      })}
-    </div>
-    {tech && <Button variant="link" className="jump" onClick={() => select(tech)}>All companies using {tech} <ChevronRight size={15} /></Button>}
-    <h3>Sources <small><Counter value={sources.length} follow /></small></h3>
-    {sources.map(s => <Link key={s.url} className="source" href={s.url} external><strong>{s.title} <ArrowUpRight size={16} /></strong><p>{s.note}</p><span>{new URL(s.url).hostname}</span></Link>)}
-  </Modal>
+function RequestState({ message, retry }: { message: string, retry?: () => void }) {
+  const { t: text } = useTranslation('catalog')
+  return <div className="empty">
+    <p role={retry ? 'alert' : 'status'}>{message}</p>
+    {retry && <Button onClick={retry}>{text('retry')}</Button>}
+  </div>
 }
 
 type TechSelection = { select: (name: string) => void }
 
-function FilterChoices({ filters, toggleFilter }: { filters: string[], toggleFilter: (name: string) => void }) {
-  const [filterQuery, setFilterQuery] = useState('')
-  const choices = technologies.filter(t => matches(t, filterQuery))
+function Profile({ slug, isSaved, disabled, toggle, select }: TechSelection & {
+  slug: string, isSaved: (company: BookmarkTarget) => boolean, disabled: boolean, toggle: BookmarkAction['toggle']
+}) {
+  const { t: text } = useTranslation('catalog')
+  const query = profileQuery(slug)
+  const { data, error, isPaused, refetch } = useGetCompany(slug, { query: {
+    ...query,
+    retryOnMount: ({ state }) => Date.now() - state.errorUpdatedAt >= 1000,
+  } })
+  const missing = !query.enabled || error?.status === 404 || error?.status === 400
+  return <Modal label={data && !missing ? text('profileTitle', { company: data.name }) : text('profile')} close={closeProfile}>
+    <div className="company-profile">
+      {(missing || !data) && <LanguageMenu />}
+      {missing ? <RequestState message={text('notFound')} />
+        : data ? <ProfileDetails company={data} saved={isSaved(data)} disabled={disabled} toggle={toggle} select={select} />
+        : error ? <RequestState message={text('profileError')} retry={() => refetch()} />
+        : <RequestState message={isPaused ? text('offline') : text('profileLoading')} />}
+    </div>
+  </Modal>
+}
+
+function ProfileDetails({ company, toggle, saved, disabled, select }: TechSelection & BookmarkAction & { company: Company }) {
+  const { t: text } = useTranslation('catalog')
+  const [manualLink, setManualLink] = useState('')
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href)
+      setManualLink('')
+      notify('linkCopied')
+    } catch { setManualLink(location.href) }
+  }
   return <>
-    <SearchField className="find" variant="plain" label="Find a technology" value={filterQuery} onValueChange={setFilterQuery} />
+    <div className="profile-heading">
+      <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h2>{company.name}</h2><Link className="domain" href={`https://${company.domain}`} external>{company.domain} <ExternalLink size="var(--icon-xs)" /></Link></div></div>
+      <div className="actions">
+        <LanguageMenu />
+        <Button size="sm" icon={<Bookmark fill={saved ? 'currentColor' : 'none'} />} disabled={disabled} onClick={() => toggle(company)}>
+          <StableLabel reserve={[text('save'), text('saveState')]}>{saved ? text('saveState') : text('save')}</StableLabel>
+        </Button>
+        <Button size="sm" icon={<Link2 />} aria-label={text('copyLink')} title={text('copyLink')} onClick={copy}>
+          <span className="copy-label">{text('copyLink')}</span>
+        </Button>
+      </div>
+    </div>
+    {manualLink && <ReadOnlyField className="manual-link" label={text('copyManually')} value={manualLink} />}
+    <ProfileStack company={company} select={select} />
+  </>
+}
+
+function FilterChoices({ filters, toggleFilter, index }: { filters: string[], toggleFilter: (name: string) => void, index: CatalogIndex }) {
+  const { t: text } = useTranslation('catalog')
+  const [filterQuery, setFilterQuery] = useState('')
+  const choices = index.technologies.filter(t => matches(t, filterQuery))
+  return <>
+    <SearchField className="find" variant="plain" label={text('findTechnology')} value={filterQuery} onValueChange={setFilterQuery} />
     <div className="tags choices">
       {choices.map(t => <Chip key={t} selected={filters.includes(t)} onClick={() => toggleFilter(t)}>
         <Logo name={t} />{t}
       </Chip>)}
-      {!choices.length && <p>No technology found</p>}
+      {!choices.length && <p>{text('noTechnology')}</p>}
     </div>
   </>
 }
 
-const TechTile = memo(function TechTile({ company, name, matched, select }: TechSelection & { company: Company, name: string, matched: boolean }) {
+const TechTile = memo(function TechTile({ company, name, matched, select, index }: TechSelection & { company: CompanySummary, name: string, matched: boolean, index: CatalogIndex }) {
+  const { t: text } = useTranslation('catalog')
+  const lang = useLanguage()
+  const { categories, usersByTech } = index
   const roles = categories.filter(role => company.groups[role]?.includes(name))
-  const users = companies.filter(c => c.tech.includes(name)).map(c => c.name)
-  return <Popover openOnHover delay={110} closeDelay={100}>
-    <PopoverButton className="tile" data-match={matched} aria-label={`${name} at ${company.name}`}>
+  const users = usersByTech.get(name) ?? []
+  return <Popover openOnHover delay={uiMetrics.previewOpenDelay} closeDelay={uiMetrics.previewCloseDelay}>
+    <PopoverButton className="tile" data-match={matched} aria-label={text('atCompany', { name, company: company.name })}>
       <Logo name={name} />
     </PopoverButton>
-    <PopoverContent className="tech-preview" sideOffset={8}>
+    <PopoverContent className="tech-preview">
       <div className="preview-heading">
         <Logo name={name} />
-        <div><PopoverTitle>{name}</PopoverTitle><span>{roles.join(' · ')}</span></div>
+        <div><PopoverTitle>{name}</PopoverTitle><span>{roles.map(role => localName(role, lang)).join(' · ')}</span></div>
       </div>
-      <PopoverDescription>Used by {users.slice(0, 3).join(', ')}{users.length > 3 && ` and ${users.length - 3} more`}</PopoverDescription>
-      <PopoverClose onClick={() => select(name)}>Explore technology <ArrowUpRight /></PopoverClose>
+      <PopoverDescription>{text(users.length > 3 ? 'usedByMore' : 'usedBy', {
+        companies: users.slice(0, 3).map(c => c.name).join(', '), count: users.length - 3,
+      })}</PopoverDescription>
+      <PopoverClose onClick={() => select(name)}>{text('exploreTechnology')} <ArrowUpRight /></PopoverClose>
     </PopoverContent>
   </Popover>
 })
 
-const Card = memo(function Card({ company, saved, toggle, open, query, filters, select }: TechSelection & { company: Company, saved: boolean, toggle: (name: string) => void, open: (company: Company) => void, query: string, filters: string[] }) {
+const Card = memo(function Card({ company, saved, disabled, toggle, index, query, filters, select }: TechSelection & BookmarkAction & {
+  company: CompanySummary, index: CatalogIndex, query: string, filters: string[]
+}) {
+  const { t: text } = useTranslation('catalog')
+  const client = useQueryClient()
+  const prefetch = () => client.prefetchQuery(getGetCompanyQueryOptions(company.slug, { query: profileQuery(company.slug) }))
   const highlighted = (t: string) => filters.includes(t) || (query.trim() && matches(t, query))
   const tech = [...company.tech].sort((a, b) => Number(!!highlighted(b)) - Number(!!highlighted(a)))
-  return <ActionCard overlay className="card" onClick={() => open(company)} label={`View ${company.name} stack`}>
+  return <ActionCard overlay className="card" onIntent={prefetch} onClick={() => openProfile(company.slug)} label={text('viewStack', { company: company.name })}>
     <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h3>{company.name}</h3><span className="domain">{company.domain}</span></div></div>
-    <Save active={saved} name={company.name} toggle={() => toggle(company.name)} />
+    <IconButton className="save" label={text('saveCompany', { company: company.name })} aria-pressed={saved} disabled={disabled} onClick={() => toggle(company)}>
+      <Bookmark fill={saved ? 'currentColor' : 'none'} />
+    </IconButton>
     <div className="icons">
-      {tech.slice(0, 5).map(name => <TechTile key={name} name={name} company={company} matched={!!highlighted(name)} select={select} />)}
+      {tech.slice(0, 5).map(name => <TechTile index={index} key={name} name={name} company={company} matched={!!highlighted(name)} select={select} />)}
       {tech.length > 5 && <span className="tile more">+{tech.length - 5}</span>}
     </div>
-    <div className="cardfoot"><span>{tech.length} technologies</span><ArrowUpRight size={18} /></div>
+    <div className="cardfoot"><span>{text('technologyCount', { count: tech.length })}</span><ArrowUpRight size="var(--icon-lg)" /></div>
   </ActionCard>
 })
 
+const emptyCatalog: CompanySummary[] = []
+
 function App() {
+  const lang = useLanguage()
+  const { t: text } = useTranslation('catalog')
+  const { t: accountT } = useTranslation('account')
+  const options = [
+    { value: 'companies', label: text('companies'), icon: <Building2 /> },
+    { value: 'technologies', label: text('technologies'), icon: <Layers /> }
+  ] as const
+  const layouts = [
+    { value: 'grid', label: '', 'aria-label': text('gridView'), icon: <LayoutGrid /> },
+    { value: 'list', label: '', 'aria-label': text('listView'), icon: <List /> }
+  ] as const
+  const companySorts = [{ value: 0, label: text('featured') }, { value: 1, label: text('byName') }, { value: 2, label: text('mostTechnologies') }]
+  const technologySorts = [{ value: 0, label: text('mostCompanies') }, companySorts[1]]
+
+  const path = usePathname()
+  const login = path === '/login' || path === '/login/'
+  useEffect(() => {
+    if (!login) document.title = text('pageTitle')
+  }, [login, text])
+  const { data, error, refetch, isPaused } = useListCompanies({ query: { ...catalogQuery, enabled: !login } })
+  const companies = data ?? emptyCatalog
+  const index = useMemo(() => indexCatalog(companies), [companies])
+  const { technologies, categories, usersByTech, countSources } = index
   const [section, setSection] = useState<'companies' | 'technologies'>('companies')
   const [layout, setLayout] = useState<'grid' | 'list'>('grid')
-  const { saved, toggle } = useBookmarks()
+  const { auth, account } = useAuth()
+  const { isSaved, toggle, isPending, loading, error: syncError, retry } = useBookmarks(data, account)
+  const unavailable = auth.status === 'error' || syncError
+  const savingDisabled = loading || unavailable || auth.status === 'loading'
+  useEffect(() => {
+    if (login && auth.status === 'signed-in') navigate('/', { replace: true })
+  }, [login, auth.status])
   const [onlySaved, setOnlySaved] = useState(false)
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState(0)
   const [filters, setFilters] = useState<string[]>([])
   const [menu, setMenu] = useState<'about' | 'filters' | null>(null)
-  const company = useProfile()
+  const slug = useProfileSlug()
   const showCompanies = section === 'companies'
-  const [category, setCategory] = useState<Category | null>(null)
-  const [scope, setScope] = useState<{ tech: string, category: Category } | null>(null)
+  const [category, setCategory] = useState<string | null>(null)
+  const categoryBar = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const bar = categoryBar.current
+    const active = bar?.querySelector('[aria-pressed=true]')
+    if (!bar || !active) return
+    const item = active.getBoundingClientRect(), viewport = bar.getBoundingClientRect()
+    if (item.left < viewport.left || item.right > viewport.right) {
+      bar.scrollLeft += (item.left + item.right - viewport.left - viewport.right) / 2
+    }
+  }, [lang, category, categories, showCompanies])
+  const [scope, setScope] = useState<{ tech: string, category: string } | null>(null)
   const clearFilters = useCallback(() => { setFilters([]); setScope(null) }, [])
   const reset = useCallback(() => {
     setQuery(''); clearFilters(); setCategory(null); setOnlySaved(false); setMenu(null)
   }, [clearFilters])
   const changeSection = useCallback((view: typeof section) => { setSection(view); reset() }, [reset])
-  const toggleSave = useCallback((name: string) => {
-    notify(toggle(name) ? `${name} saved` : `${name} removed from saved`)
+  const toggleSave = useCallback(async (company: BookmarkTarget) => {
+    try {
+      const added = await toggle(company)
+      notify(added ? 'bookmarkAdded' : 'bookmarkRemoved', company.name)
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      toast.error(<Notice message="updateError" />, { id: 'catalog-action' })
+    }
   }, [toggle])
   useEffect(() => {
-    if (company) setMenu(null)
-  }, [company])
-  const select = useCallback((t: string, role?: Category | null) => {
+    if (slug !== null) setMenu(null)
+  }, [slug])
+  const catalog = useRef<HTMLElement>(null)
+  const filterButton = useRef<HTMLButtonElement>(null)
+  const revealResults = useRef(false)
+  useLayoutEffect(() => {
+    if (!revealResults.current || slug !== null) return
+    const frame = requestAnimationFrame(() => {
+      revealResults.current = false
+      filterButton.current?.focus({ preventScroll: true })
+      catalog.current?.scrollIntoView({ block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [filters, slug])
+  const select = useCallback((t: string, role?: string | null) => {
+    revealResults.current = true
     changeSection('companies')
     setFilters([t])
     if (role) setScope({ tech: t, category: role })
@@ -162,78 +248,115 @@ function App() {
     if (scope?.tech === t) setScope(null)
     setFilters(filters.includes(t) ? filters.filter(v => v !== t) : [...filters, t])
   }
-  const results = !showCompanies ? [] : companies.filter(c => (!onlySaved || saved.includes(c.name)) &&
+  if (login) return <LoginPage auth={auth} />
+  const results = !showCompanies ? [] : companies.filter(c => (!onlySaved || isSaved(c)) &&
     (!scope || c.groups[scope.category]?.includes(scope.tech)) &&
     filters.every(t => c.tech.includes(t)) &&
-    (!query || [c.name, c.domain, c.industry, ...c.tech].some(v => matches(v, query))))
+    (!query || [c.name, c.domain, c.industry, ...languages.map(locale => localName(c.industry, locale)), ...c.tech].some(v => matches(v, query))))
   if (sort) results.sort((a,b) => sort === 1 ? a.name.localeCompare(b.name) : b.tech.length - a.tech.length)
   const techResults = showCompanies ? [] : technologies.map(t => ({
-    name: t, users: companies.filter(c => category ? c.groups[category]?.includes(t) : c.tech.includes(t))
+    name: t, users: (usersByTech.get(t) ?? []).filter(c => !category || c.groups[category]?.includes(t))
   })).filter(t => t.users.length && (matches(t.name, query) || t.users.some(c => matches(c.name, query))))
   if (sort !== 1) techResults.sort((a, b) => b.users.length - a.users.length)
   const count = showCompanies ? results.length : techResults.length
-  const title = onlySaved ? 'Saved companies' : query.trim() || filters.length ? 'Results' : showCompanies ? 'All companies' : 'All technologies'
+  const allTitle = showCompanies ? text('allCompanies') : text('allTechnologies')
+  const title = category ? localName(category, lang) : onlySaved ? text('savedCompanies') :
+    <StableLabel reserve={allTitle}>{query.trim() || filters.length ? text('results') : allTitle}</StableLabel>
   const sorts = showCompanies ? companySorts : technologySorts
-  const savedLabel = saved.length ? `Saved (${saved.length})` : 'Saved'
+  const savedCount = companies.filter(isSaved).length
+  const savedHint = account === null ? text('localBookmarks') : text('accountBookmarks')
+  const savedLabel = savedCount ? text('savedCount', { count: savedCount }) : text('saved')
   return <>
     <header><div className="wrap top">
-      <Link href="./" className="wordmark"><img src="/stack.svg" alt="" />TechStack</Link>
-      <Tabs className="navtabs" aria-label="Directory" options={options} value={onlySaved ? null : section} onValueChange={changeSection} />
+      <Link href="./" className="wordmark"><Logo name="TechStack" />TechStack</Link>
+      <Tabs className="navtabs" aria-label={text('directory')} options={options} value={onlySaved ? null : section} onValueChange={changeSection} />
       <div className="tools">
         <Button className="saved" variant={onlySaved ? 'primary' : 'glass'} collapse="narrow"
           aria-label={savedLabel} aria-pressed={onlySaved} icon={<Bookmark fill={onlySaved ? 'currentColor' : 'none'} />}
-          onClick={() => { changeSection('companies'); setOnlySaved(!onlySaved) }}>{savedLabel}</Button>
+          onClick={() => { changeSection('companies'); setOnlySaved(!onlySaved) }}>
+          <StableLabel reserve={text('savedCount', { count: 0 })}>{savedLabel}</StableLabel>
+        </Button>
+        <Link external variant="glass-icon" href="https://github.com/dlgrv/tech-stack" aria-label={text('repository')} title={text('viewRepository')}>
+          <Logo name="GitHub" />
+        </Link>
+        <LanguageMenu />
         <ThemeMenu />
-        <IconButton size="sm" label="About TechStack" onClick={() => setMenu('about')}><CircleHelp size={21} /></IconButton>
+        <AccountMenu auth={auth} showSaved={() => { changeSection('companies'); setOnlySaved(true) }} />
       </div>
     </div></header>
     <main className="wrap">
       <section className="hero">
         <div className="intro">
-          <h1>{onlySaved ? 'Saved stacks' : showCompanies ? 'Company tech stacks' : 'Explore technologies'}</h1>
-          <p>{onlySaved ? 'Companies you’ve bookmarked on this device.' : showCompanies ? 'Discover the technologies behind leading companies.' : 'Find out which companies use each technology.'}</p>
+          <h1>{onlySaved ? text('savedStacks') : showCompanies ? text('companyStacks') : text('exploreTechnologies')}</h1>
+          <p>{onlySaved ? savedHint : showCompanies ? text('companiesIntro') : text('technologiesIntro')}</p>
           <div className="search">
-            <SearchField shortcut label="Search companies or technologies" placeholder="Search companies or technologies..."
+            <SearchField shortcut label={text('search')} placeholder={text('searchPlaceholder')}
               value={query} onValueChange={setQuery} />
           </div>
         </div>
       </section>
-      <section className="catalog" aria-label="Directory results">
-        <div className="toolbar"><h2 aria-live="polite">{title} <small><Counter value={count} follow /></small></h2>
+      <section ref={catalog} className="catalog" aria-label={text('directoryResults')}>
+        <div className="toolbar"><h2 aria-live="polite">{title} {data && <small><StableLabel reserve={String(showCompanies ? companies.length : technologies.length)}><Counter value={count} follow /></StableLabel></small>}</h2>
           <div className="controls">
-            {showCompanies && <Button className="filterbutton" collapse="phone" aria-label="Filters" icon={<SlidersHorizontal />} onClick={() => setMenu('filters')}>
-              {filters.length ? `Filters (${filters.length})` : 'Filters'}
+            {showCompanies && <Button ref={filterButton} disabled={!companies.length} className="filterbutton" collapse="phone" aria-label={text('filters')} icon={<SlidersHorizontal />} onClick={() => setMenu('filters')}>
+              <StableLabel reserve={text('filterCount', { count: 0 })}>
+                {filters.length ? text('filterCount', { count: filters.length }) : text('filters')}
+              </StableLabel>
             </Button>}
-            <ChoiceMenu className="sortbutton" label="Sort results" compactIcon={<ArrowDownUp />} options={sorts} value={sort} onChange={setSort} />
-            <i /><Tabs className="layouttabs" aria-label="Layout" value={layout} onValueChange={setLayout} options={layouts} />
+            <ChoiceMenu className="sortbutton" label={text('sort')} compactIcon={<ArrowDownUp />} options={sorts} value={sort} onChange={setSort} />
+            <Tabs className="layouttabs" aria-label={text('layout')} value={layout} onValueChange={setLayout} options={layouts} />
           </div>
         </div>
-        {!showCompanies && <div className="category-bar" role="group" aria-label="Filter technologies by role">
-          <Chip variant="category" selected={!category} onClick={() => setCategory(null)}>All</Chip>
+        {!showCompanies && <div ref={categoryBar} className="category-bar" role="group" aria-label={text('filterCategory')}>
+          <Chip variant="category" selected={!category} onClick={() => setCategory(null)}>{text('all')}</Chip>
           {categories.map(name => <Chip key={name} variant="category" selected={category === name} onClick={() => setCategory(category === name ? null : name)}><CategoryLabel name={name} /></Chip>)}
         </div>}
         {filters.length > 0 && <div className="chips tags">
-          {filters.map(t => <Chip key={t} variant="remove" aria-label={`Remove ${t} filter`} onClick={() => toggleFilter(t)}>
-            <Logo name={t} />{t}{scope?.tech === t && ` · ${scope.category}`}
+          {filters.map(t => <Chip key={t} variant="remove" aria-label={text('removeFilter', { tech: t })} onClick={() => toggleFilter(t)}>
+            <Logo name={t} />{t}{scope?.tech === t && ` · ${localName(scope.category, lang)}`}
           </Chip>)}
-          <Button variant="ghost" onClick={clearFilters}>Clear all</Button>
+          <Button variant="ghost" onClick={clearFilters}>{text('clear')}</Button>
         </div>}
+        {unavailable && <RequestState message={auth.message ? accountT(auth.message) : text('syncError')} retry={auth.status === 'error' ? retryAuth : retry} />}
+        {onlySaved && loading && !unavailable && <RequestState message={text('bookmarksLoading')} />}
         <div className={`cards ${layout}`} key={section}>
-          {showCompanies ? results.map(c => <Card key={c.name} company={c} select={select} saved={saved.includes(c.name)} toggle={toggleSave} open={openProfile} query={query} filters={filters} />) : techResults.map(({ name, users }) => <ActionCard className="techcard card" key={name} onClick={() => select(name, category)}>
-            <span className="brandmark"><Logo name={name} /></span><span><strong>{name}</strong><span className="domain">{users.length} {users.length === 1 ? 'company' : 'companies'}</span></span><ChevronRight size={17} /></ActionCard>)}
+          {showCompanies ? results.map(c => <Card key={c.slug} company={c} select={select} saved={isSaved(c)} disabled={savingDisabled || isPending(c)} toggle={toggleSave} index={index} query={query} filters={filters} />) : techResults.map(({ name, users }) => <ActionCard className="techcard card" key={name} onClick={() => select(name, category)}>
+            <span className="brandmark"><Logo name={name} /></span><span><strong>{name}</strong><span className="domain">{text('companyCount', { count: users.length })}</span></span><ChevronRight size="var(--icon-trailing)" /></ActionCard>)}
         </div>
-        {!count && <div className="empty">{onlySaved && !saved.length ? <><Bookmark /><h3>No saved companies yet</h3><p>Use the bookmark on a company to save its stack here.</p></> : <><Search /><h3>No matches found</h3><p>Try another name or remove a filter.</p></>}<Button onClick={reset}>{onlySaved ? 'Browse companies' : 'Clear search & filters'}</Button></div>}
+        {!data && (error ? <RequestState message={text('catalogError')} retry={() => refetch()} />
+          : <RequestState message={isPaused ? text('offline') : text('catalogLoading')} />)}
+        {data && !companies.length && <RequestState message={text('noCompanies')} />}
+        {!!companies.length && !count && !(onlySaved && savingDisabled) && <div className="empty">{onlySaved && !savedCount ? <><Bookmark /><h3>{text('noBookmarks')}</h3><p>{text('bookmarkHint')}</p></> : <><Search /><h3>{text('noMatches')}</h3><p>{text('searchHint')}</p></>}<Button onClick={reset}>{onlySaved ? text('browse') : text('reset')}</Button></div>}
       </section>
     </main>
-    <footer className="wrap"><span>{companies.length} companies · {technologies.length} technologies · {countSources} sources</span><Button variant="plain" onClick={() => setMenu('about')}>About the data <ArrowUpRight size={15} /></Button></footer>
+    <footer className="wrap">{data && <span>{text('companyCount', { count: companies.length })} · {text('technologyCount', { count: technologies.length })} · {text('sourceCount', { count: countSources })}</span>}<Button variant="plain" onClick={() => setMenu('about')}>{text('aboutData')} <ArrowUpRight size="var(--icon-link)" /></Button></footer>
     <Toaster className="notices" />
-    {company && <Profile key={company.name} company={company} close={closeProfile} saved={saved.includes(company.name)} save={() => toggleSave(company.name)} select={t => { closeProfile(); select(t) }} />}
-    {!company && menu === 'about' && <Modal label="About TechStack" close={() => setMenu(null)}><h2>About TechStack</h2><div className="prose"><p>TechStack is an independent directory of technologies that companies have documented in public.</p><h3>Where the data comes from</h3><p>Every entry links to an engineering article, project repository or technical publication. Select a technology inside a company profile to see the sources behind it.</p><h3>How to read a stack</h3><p>A technology may belong to just one product or an older version. This is a curated record of published examples, not a live inventory. We don’t infer server technologies from a company’s website.</p><p>Bookmarks stay in this browser. No account required.</p></div></Modal>}
-    {!company && menu === 'filters' && <Modal label="Technology filters" close={() => setMenu(null)}><h2>Filter by technology</h2><p className="sub">Match companies using all selected technologies.</p>
-      <FilterChoices filters={filters} toggleFilter={toggleFilter} />
-      <div className="apply"><Button variant="plain" onClick={clearFilters}>Clear all</Button><Button variant="primary" onClick={() => setMenu(null)}>Show {count} {count === 1 ? 'company' : 'companies'}</Button></div>
+    {slug !== null && <Profile key={slug} slug={slug} isSaved={isSaved} disabled={savingDisabled || isPending({ slug })} toggle={toggleSave} select={t => { closeProfile(); select(t) }} />}
+    {slug === null && menu === 'about' && <Modal label={text('aboutTitle')} close={() => setMenu(null)}><h2>{text('aboutTitle')}</h2><div className="prose"><p>{text('aboutIntro')}</p><h3>{text('sourceHeading')}</h3><p>{text('sourceDetails')}</p><h3>{text('stackHeading')}</h3><p>{text('stackDetails')}</p><p>{text('guestHint')}</p></div></Modal>}
+    {slug === null && menu === 'filters' && <Modal label={text('technologyFilters')} close={() => setMenu(null)}><h2>{text('filterHeading')}</h2><p className="sub">{text('matchSelected')}</p>
+      <FilterChoices index={index} filters={filters} toggleFilter={toggleFilter} />
+      <div className="apply">
+        <Button variant="plain" onClick={clearFilters}>{text('clear')}</Button>
+        <Button variant="primary" onClick={() => setMenu(null)}>
+          <StableLabel reserve={[text('show', { count: companies.length }), text('show', { count: 1 }), text('show', { count: 0 })]}>
+            {text('show', { count })}
+          </StableLabel>
+        </Button>
+      </div>
     </Modal>}
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60_000,
+      gcTime: 15 * 60_000,
+      retry: (failures, error) => failures < 1 && (!('status' in error) || Number(error.status) >= 500),
+      retryDelay: 500,
+    },
+  },
+})
+createRoot(document.getElementById('root')!).render(
+  <QueryClientProvider client={queryClient}><LanguageProvider><App /></LanguageProvider></QueryClientProvider>,
+)

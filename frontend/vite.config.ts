@@ -5,14 +5,13 @@ import { defineConfig, normalizePath, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// Patch only in memory, before TS/JSX processing, in both dev and production.
 function liquidGlass(): Plugin {
   const dir = resolve('patches/liquid-glass')
   const patches = new Map(readdirSync(dir).filter(f => f.endsWith('.patch')).map(f => [
     normalizePath(resolve('src/vendor/liquid-glass', f.slice(0, -6))), resolve(dir, f),
   ]))
   return {
-    name: 'techstack:liquid-glass',
+    name: 'tech-stack:liquid-glass',
     enforce: 'pre',
     load(id) {
       const patch = patches.get(id)
@@ -30,6 +29,12 @@ function liquidGlass(): Plugin {
 
 export default defineConfig({
   plugins: [liquidGlass(), react(), tailwindcss()],
+  server: {
+    proxy: {
+      '/api/': 'http://127.0.0.1:8080',
+      '/auth/': { target: 'http://127.0.0.1:9999', changeOrigin: true, rewrite: path => path.slice('/auth'.length) },
+    },
+  },
   build: { rollupOptions: { output: { manualChunks(id) {
     if (id.includes('/@ui-sdk/')) return 'ui-sdk'
     if (id.includes('/src/vendor/liquid-glass/')) return 'liquid-glass'
