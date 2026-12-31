@@ -1,15 +1,18 @@
 import { navigate, useLocationProperty } from 'wouter/use-browser-location'
-import { companies, type Company } from './catalog'
+import type { CompanySlug } from '../lib/api/generated/catalog'
 
-// Wouter's hash router writes #/company/…; published profile links use #company/….
-const profileHash = (company: Company) => `#company/${company.name.toLowerCase()}`
-export function useProfile() {
+const prefix = '#company/'
+export function useProfileSlug() {
   const hash = useLocationProperty(() => location.hash)
-  return companies.find(company => hash === profileHash(company))
+  return hash.startsWith(prefix) ? hash.slice(prefix.length) : null
 }
 
-export function openProfile(company: Company) {
-  navigate(profileHash(company), { state: { fromCatalog: true } })
+export function isCompanySlug(slug: string) {
+  return slug.length <= 96 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
+}
+
+export function openProfile(slug: CompanySlug) {
+  navigate(prefix + slug, { state: { fromCatalog: true } })
 }
 
 export function closeProfile() {

@@ -1,0 +1,28 @@
+{
+  "signIn": "Sign in",
+  "account": "Account",
+  "logOut": "Log out",
+  "retry": "Try again",
+  "saved": "Saved stacks",
+  "hint": "Sign in to access your saved stacks on any device.",
+  "restoring": "Restoring session",
+  "starting": "Starting sign-in…",
+  "signedIn": "Signed in",
+  "back": "Back to catalog",
+  "guest": "Continue as guest",
+  "provider": "Continue with {{name}}",
+  "errors": {
+    "logoutUnconfirmed": "Signed out here. Could not confirm server logout.",
+    "signOut": "Could not sign out. Please try again.",
+    "loadAccount": "Could not load your account. Please try again.",
+    "restoreSession": "Could not restore your session.",
+    "storageRequired": "Sign-in requires browser storage and a secure connection.",
+    "startSignIn": "Could not start sign-in. Please try again.",
+    "googleStartFailed": "Could not start Google sign-in. Please try again.",
+    "githubStartFailed": "Could not start GitHub sign-in. Please try again.",
+    "googleNotConfigured": "Google sign-in is not configured.",
+    "githubNotConfigured": "GitHub sign-in is not configured.",
+    "signInDenied": "Sign-in was cancelled or denied. Please try again.",
+    "completeSignIn": "Could not complete sign-in. Please try again."
+  }
+}

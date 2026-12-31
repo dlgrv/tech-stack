@@ -28,6 +28,16 @@
 +          const again = !!page.ctx && (recoloured || page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
            clearTimeout(page.timer)
            page.timer = 0
+@@ -990,3 +1004,3 @@
+             const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: at.left, top: at.top, right: at.left + at.width, bottom: at.top + at.height } }
+-            drawDom(pc, document.body, {
++            drawDom(pc, host?.closest('[data-glass-scope]') ?? document.body, {
+               origin: { left: box.L, top: box.T },
+@@ -1034,3 +1048,3 @@
+     paint: (around, reach) => {
+-      drawAround(around, document.body, { left: box.L, top: box.T, width: box.W, height: box.H }, reach, {
++      drawAround(around, host?.closest('[data-glass-scope]') ?? document.body, { left: box.L, top: box.T, width: box.W, height: box.H }, reach, {
+         skip: (el) => el === host || el === content || el.hasAttribute('data-glass-skip'),
 @@ -1173,5 +1187,6 @@
        // (MORPH.closeSoft: a morphing surface goes back in on a spring of its own instead, below.)
        const soft = morphs && MORPH.closeSoft > 0.5
