@@ -1,0 +1,2427 @@
+{
+  "name": "techstack",
+  "tables": [
+    {
+      "name": "catalog.categories",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "categories_name",
+          "def": "CREATE UNIQUE INDEX categories_name ON catalog.categories USING btree (lower(name))",
+          "table": "catalog.categories",
+          "columns": [
+            "lower"
+          ]
+        },
+        {
+          "name": "categories_pkey",
+          "def": "CREATE UNIQUE INDEX categories_pkey ON catalog.categories USING btree (id)",
+          "table": "catalog.categories",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "categories_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.categories",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "categories_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.categories",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.companies",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "domain",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "industry_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "companies_identity",
+          "def": "CREATE UNIQUE INDEX companies_identity ON catalog.companies USING btree (domain, lower(name))",
+          "table": "catalog.companies",
+          "columns": [
+            "domain",
+            "lower"
+          ]
+        },
+        {
+          "name": "companies_industry",
+          "def": "CREATE INDEX companies_industry ON catalog.companies USING btree (industry_id)",
+          "table": "catalog.companies",
+          "columns": [
+            "industry_id"
+          ]
+        },
+        {
+          "name": "companies_pkey",
+          "def": "CREATE UNIQUE INDEX companies_pkey ON catalog.companies USING btree (id)",
+          "table": "catalog.companies",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "companies_slug_key",
+          "def": "CREATE UNIQUE INDEX companies_slug_key ON catalog.companies USING btree (slug)",
+          "table": "catalog.companies",
+          "columns": [
+            "slug"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "companies_display_order_check",
+          "type": "CHECK",
+          "def": "CHECK ((display_order \u003e= 0))",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "display_order"
+          ]
+        },
+        {
+          "name": "companies_domain_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(domain) \u003c= 253) AND (domain ~ '^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?[.])+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$'::text)))",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "domain"
+          ]
+        },
+        {
+          "name": "companies_industry_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (industry_id) REFERENCES catalog.industries(id)",
+          "table": "catalog.companies",
+          "referenced_table": "catalog.industries",
+          "columns": [
+            "industry_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "companies_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "companies_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "companies_slug_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(slug) \u003c= 96) AND (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "companies_slug_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (slug)",
+          "table": "catalog.companies",
+          "referenced_table": "",
+          "columns": [
+            "slug"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.company_applications",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "component",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "component_translations",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "evidence",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "historical",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "platform",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "publication_date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "purpose_translations",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW company_applications AS (\n SELECT u.company_id,\n    p.name AS product,\n    c.name AS component,\n    platforms.platform,\n    detail.purpose,\n    (u.usage_status = 'historical'::text) AS historical,\n    s.canonical_url AS url,\n    us.evidence,\n    COALESCE(to_char((s.published_on)::timestamp with time zone, 'YYYY-MM-DD'::text), (s.published_year)::text) AS publication_date,\n    u.technology,\n    min(us.display_order) AS display_order,\n    (array_agg(detail.purpose_translations ORDER BY (detail.purpose_translations = '{}'::jsonb), us.display_order, u.usage_id))[1] AS purpose_translations,\n    COALESCE((array_agg(c.component_translations ORDER BY (c.component_translations = '{}'::jsonb), us.display_order, u.usage_id))[1], '{}'::jsonb) AS component_translations\n   FROM ((((((catalog.published_usages u\n     JOIN catalog.technology_usages detail ON ((detail.id = u.usage_id)))\n     JOIN catalog.usage_sources us ON ((us.usage_id = u.usage_id)))\n     JOIN catalog.sources s ON ((s.id = us.source_id)))\n     LEFT JOIN catalog.products p ON (((p.company_id = u.company_id) AND (p.product_key = u.product_key))))\n     LEFT JOIN catalog.components c ON (((c.company_id = u.company_id) AND (c.component_key = u.component_key))))\n     LEFT JOIN ( SELECT up.usage_id,\n            string_agg(pl.name, ', '::text ORDER BY pl.name) AS platform\n           FROM (catalog.usage_platforms up\n             JOIN catalog.platforms pl ON ((pl.id = up.platform_id)))\n          GROUP BY up.usage_id) platforms ON ((platforms.usage_id = u.usage_id)))\n  WHERE ((detail.purpose IS NOT NULL) AND (us.evidence IS NOT NULL))\n  GROUP BY u.company_id, p.name, c.name, platforms.platform, detail.purpose, (u.usage_status = 'historical'::text), s.canonical_url, us.evidence, s.published_on, s.published_year, u.technology\n)",
+      "referenced_tables": [
+        "catalog.published_usages",
+        "catalog.technology_usages",
+        "catalog.usage_sources",
+        "catalog.sources",
+        "catalog.products",
+        "catalog.components",
+        "catalog.usage_platforms",
+        "catalog.platforms"
+      ]
+    },
+    {
+      "name": "catalog.company_groups",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW company_groups AS (\n SELECT u.company_id,\n    c.name AS category,\n    u.technology,\n    min(uc.display_order) AS display_order\n   FROM ((catalog.stack_usages u\n     JOIN catalog.usage_categories uc ON ((uc.usage_id = u.usage_id)))\n     JOIN catalog.categories c ON ((c.id = uc.category_id)))\n  GROUP BY u.company_id, c.name, u.technology\n)",
+      "referenced_tables": [
+        "catalog.stack_usages",
+        "catalog.usage_categories",
+        "catalog.categories"
+      ]
+    },
+    {
+      "name": "catalog.company_highlights",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "company_highlights_company_id_position_key",
+          "def": "CREATE UNIQUE INDEX company_highlights_company_id_position_key ON catalog.company_highlights USING btree (company_id, \"position\")",
+          "table": "catalog.company_highlights",
+          "columns": [
+            "company_id",
+            "position"
+          ]
+        },
+        {
+          "name": "company_highlights_pkey",
+          "def": "CREATE UNIQUE INDEX company_highlights_pkey ON catalog.company_highlights USING btree (company_id, technology_id)",
+          "table": "catalog.company_highlights",
+          "columns": [
+            "company_id",
+            "technology_id"
+          ]
+        },
+        {
+          "name": "highlights_technology",
+          "def": "CREATE INDEX highlights_technology ON catalog.company_highlights USING btree (technology_id)",
+          "table": "catalog.company_highlights",
+          "columns": [
+            "technology_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "company_highlights_company_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)",
+          "table": "catalog.company_highlights",
+          "referenced_table": "catalog.companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "company_highlights_company_id_position_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (company_id, \"position\") DEFERRABLE",
+          "table": "catalog.company_highlights",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "position"
+          ]
+        },
+        {
+          "name": "company_highlights_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (company_id, technology_id)",
+          "table": "catalog.company_highlights",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "technology_id"
+          ]
+        },
+        {
+          "name": "company_highlights_position_check",
+          "type": "CHECK",
+          "def": "CHECK ((\"position\" \u003e 0))",
+          "table": "catalog.company_highlights",
+          "referenced_table": "",
+          "columns": [
+            "position"
+          ]
+        },
+        {
+          "name": "company_highlights_technology_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id)",
+          "table": "catalog.company_highlights",
+          "referenced_table": "catalog.technologies",
+          "columns": [
+            "technology_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.company_sources",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "note_translations",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW company_sources AS (\n SELECT u.company_id,\n    s.id AS source_id,\n    s.canonical_url AS url,\n    s.title,\n    s.note,\n    u.technology,\n    min(us.display_order) AS display_order,\n    s.note_translations\n   FROM ((catalog.published_usages u\n     JOIN catalog.usage_sources us ON ((us.usage_id = u.usage_id)))\n     JOIN catalog.sources s ON ((s.id = us.source_id)))\n  GROUP BY u.company_id, s.id, u.technology\n)",
+      "referenced_tables": [
+        "catalog.published_usages",
+        "catalog.usage_sources",
+        "catalog.sources"
+      ]
+    },
+    {
+      "name": "catalog.company_stack",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "highlight_position",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW company_stack AS (\n SELECT u.company_id,\n    u.technology_id,\n    u.technology,\n    h.\"position\" AS highlight_position,\n    min(us.display_order) AS display_order\n   FROM ((catalog.stack_usages u\n     JOIN catalog.usage_sources us ON ((us.usage_id = u.usage_id)))\n     LEFT JOIN catalog.company_highlights h ON (((h.company_id = u.company_id) AND (h.technology_id = u.technology_id))))\n  GROUP BY u.company_id, u.technology_id, u.technology, h.\"position\"\n)",
+      "referenced_tables": [
+        "catalog.stack_usages",
+        "catalog.usage_sources",
+        "catalog.company_highlights"
+      ]
+    },
+    {
+      "name": "catalog.components",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "component_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "component_translations",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "components_pkey",
+          "def": "CREATE UNIQUE INDEX components_pkey ON catalog.components USING btree (company_id, component_key)",
+          "table": "catalog.components",
+          "columns": [
+            "company_id",
+            "component_key"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "components_company_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)",
+          "table": "catalog.components",
+          "referenced_table": "catalog.companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "components_component_key_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(component_key) \u003c= 96) AND (component_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))",
+          "table": "catalog.components",
+          "referenced_table": "",
+          "columns": [
+            "component_key"
+          ]
+        },
+        {
+          "name": "components_component_translations_check",
+          "type": "CHECK",
+          "def": "CHECK (catalog.valid_translations(component_translations))",
+          "table": "catalog.components",
+          "referenced_table": "",
+          "columns": [
+            "component_translations"
+          ]
+        },
+        {
+          "name": "components_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.components",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "components_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (company_id, component_key)",
+          "table": "catalog.components",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "component_key"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.industries",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "industries_name",
+          "def": "CREATE UNIQUE INDEX industries_name ON catalog.industries USING btree (lower(name))",
+          "table": "catalog.industries",
+          "columns": [
+            "lower"
+          ]
+        },
+        {
+          "name": "industries_pkey",
+          "def": "CREATE UNIQUE INDEX industries_pkey ON catalog.industries USING btree (id)",
+          "table": "catalog.industries",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "industries_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.industries",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "industries_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.industries",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.platforms",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "platforms_name",
+          "def": "CREATE UNIQUE INDEX platforms_name ON catalog.platforms USING btree (lower(name))",
+          "table": "catalog.platforms",
+          "columns": [
+            "lower"
+          ]
+        },
+        {
+          "name": "platforms_pkey",
+          "def": "CREATE UNIQUE INDEX platforms_pkey ON catalog.platforms USING btree (id)",
+          "table": "catalog.platforms",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "platforms_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.platforms",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "platforms_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.platforms",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.product_components",
+      "type": "BASE TABLE",
+      "comment": "Topology, not evidence that a product uses every technology of a shared component.",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "component_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_components_component",
+          "def": "CREATE INDEX product_components_component ON catalog.product_components USING btree (company_id, component_key)",
+          "table": "catalog.product_components",
+          "columns": [
+            "company_id",
+            "component_key"
+          ]
+        },
+        {
+          "name": "product_components_pkey",
+          "def": "CREATE UNIQUE INDEX product_components_pkey ON catalog.product_components USING btree (company_id, product_key, component_key)",
+          "table": "catalog.product_components",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "product_components_company_id_component_key_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id, component_key) REFERENCES catalog.components(company_id, component_key)",
+          "table": "catalog.product_components",
+          "referenced_table": "catalog.components",
+          "columns": [
+            "company_id",
+            "component_key"
+          ],
+          "referenced_columns": [
+            "company_id",
+            "component_key"
+          ]
+        },
+        {
+          "name": "product_components_company_id_product_key_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id, product_key) REFERENCES catalog.products(company_id, product_key)",
+          "table": "catalog.product_components",
+          "referenced_table": "catalog.products",
+          "columns": [
+            "company_id",
+            "product_key"
+          ],
+          "referenced_columns": [
+            "company_id",
+            "product_key"
+          ]
+        },
+        {
+          "name": "product_components_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (company_id, product_key, component_key)",
+          "table": "catalog.product_components",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.product_stack",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW product_stack AS (\n SELECT DISTINCT company_id,\n    product_key,\n    technology_id,\n    technology\n   FROM catalog.stack_usages\n  WHERE (product_key IS NOT NULL)\n)",
+      "referenced_tables": [
+        "catalog.stack_usages"
+      ]
+    },
+    {
+      "name": "catalog.products",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "products_pkey",
+          "def": "CREATE UNIQUE INDEX products_pkey ON catalog.products USING btree (company_id, product_key)",
+          "table": "catalog.products",
+          "columns": [
+            "company_id",
+            "product_key"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "products_company_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)",
+          "table": "catalog.products",
+          "referenced_table": "catalog.companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "products_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.products",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "products_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (company_id, product_key)",
+          "table": "catalog.products",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "product_key"
+          ]
+        },
+        {
+          "name": "products_product_key_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(product_key) \u003c= 96) AND (product_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))",
+          "table": "catalog.products",
+          "referenced_table": "",
+          "columns": [
+            "product_key"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.published_companies",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "domain",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "industry",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW published_companies AS (\n SELECT c.id,\n    c.slug,\n    c.name,\n    c.domain,\n    i.name AS industry,\n    c.display_order\n   FROM (catalog.companies c\n     JOIN catalog.industries i ON ((i.id = c.industry_id)))\n  WHERE (EXISTS ( SELECT 1\n           FROM catalog.published_usages u\n          WHERE (u.company_id = c.id)))\n)",
+      "referenced_tables": [
+        "catalog.companies",
+        "catalog.industries",
+        "catalog.published_usages"
+      ]
+    },
+    {
+      "name": "catalog.published_usages",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "component_key",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "usage_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "usage_status",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW published_usages AS (\n SELECT u.id AS usage_id,\n    u.company_id,\n    u.product_key,\n    u.component_key,\n    u.technology_id,\n    n.name AS technology,\n    u.usage_status\n   FROM ((catalog.technology_usages u\n     JOIN catalog.technologies t ON ((t.id = u.technology_id)))\n     JOIN catalog.technology_names n ON (((n.technology_id = t.id) AND (n.id = t.primary_name_id))))\n  WHERE (u.publication_status = 'published'::text)\n)",
+      "referenced_tables": [
+        "catalog.technology_usages",
+        "catalog.technologies",
+        "catalog.technology_names"
+      ]
+    },
+    {
+      "name": "catalog.sources",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "canonical_url",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "last_checked_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "nullable": false,
+          "comment": "Public summary of the document, not a claim about an individual usage."
+        },
+        {
+          "name": "note_translations",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "published_on",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "published_year",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sources_canonical_url_key",
+          "def": "CREATE UNIQUE INDEX sources_canonical_url_key ON catalog.sources USING btree (canonical_url)",
+          "table": "catalog.sources",
+          "columns": [
+            "canonical_url"
+          ]
+        },
+        {
+          "name": "sources_pkey",
+          "def": "CREATE UNIQUE INDEX sources_pkey ON catalog.sources USING btree (id)",
+          "table": "catalog.sources",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "sources_canonical_url_check",
+          "type": "CHECK",
+          "def": "CHECK (((octet_length(canonical_url) \u003c= 2048) AND (canonical_url ~ '^https://[a-z0-9.-]+/[^#[:space:]]*$'::text)))",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "canonical_url"
+          ]
+        },
+        {
+          "name": "sources_canonical_url_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (canonical_url)",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "canonical_url"
+          ]
+        },
+        {
+          "name": "sources_check",
+          "type": "CHECK",
+          "def": "CHECK (((published_year IS NULL) OR (((published_year \u003e= 1000) AND (published_year \u003c= 9999)) AND (published_on IS NULL))))",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "published_year",
+            "published_on"
+          ]
+        },
+        {
+          "name": "sources_note_check",
+          "type": "CHECK",
+          "def": "CHECK ((note ~ '[^[:space:]]'::text))",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "note"
+          ]
+        },
+        {
+          "name": "sources_note_translations_check",
+          "type": "CHECK",
+          "def": "CHECK (catalog.valid_translations(note_translations))",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "note_translations"
+          ]
+        },
+        {
+          "name": "sources_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "sources_title_check",
+          "type": "CHECK",
+          "def": "CHECK ((title ~ '[^[:space:]]'::text))",
+          "table": "catalog.sources",
+          "referenced_table": "",
+          "columns": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.stack_usages",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "component_key",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "usage_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "usage_status",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW stack_usages AS (\n SELECT u.usage_id,\n    u.company_id,\n    u.product_key,\n    u.component_key,\n    u.technology_id,\n    u.technology,\n    u.usage_status\n   FROM (catalog.published_usages u\n     JOIN catalog.technologies t ON ((t.id = u.technology_id)))\n  WHERE (t.entry_kind = 'stack'::text)\n)",
+      "referenced_tables": [
+        "catalog.published_usages",
+        "catalog.technologies"
+      ]
+    },
+    {
+      "name": "catalog.technologies",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "entry_kind",
+          "type": "text",
+          "nullable": false,
+          "default": "'stack'::text"
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "primary_name_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "comment": "One name owned by this technology. All other names are search aliases."
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "technologies_pkey",
+          "def": "CREATE UNIQUE INDEX technologies_pkey ON catalog.technologies USING btree (id)",
+          "table": "catalog.technologies",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "technologies_slug_key",
+          "def": "CREATE UNIQUE INDEX technologies_slug_key ON catalog.technologies USING btree (slug)",
+          "table": "catalog.technologies",
+          "columns": [
+            "slug"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "stack_only",
+          "type": "CHECK",
+          "def": "CHECK ((entry_kind = 'stack'::text))",
+          "table": "catalog.technologies",
+          "referenced_table": "",
+          "columns": [
+            "entry_kind"
+          ]
+        },
+        {
+          "name": "technologies_entry_kind_check",
+          "type": "CHECK",
+          "def": "CHECK ((entry_kind = ANY (ARRAY['stack'::text, 'protocol'::text, 'format'::text, 'detail'::text])))",
+          "table": "catalog.technologies",
+          "referenced_table": "",
+          "columns": [
+            "entry_kind"
+          ]
+        },
+        {
+          "name": "technologies_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.technologies",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "technologies_slug_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(slug) \u003c= 96) AND (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))",
+          "table": "catalog.technologies",
+          "referenced_table": "",
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "technologies_slug_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (slug)",
+          "table": "catalog.technologies",
+          "referenced_table": "",
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "technology_primary_name",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (id, primary_name_id) REFERENCES catalog.technology_names(technology_id, id) DEFERRABLE INITIALLY DEFERRED",
+          "table": "catalog.technologies",
+          "referenced_table": "catalog.technology_names",
+          "columns": [
+            "id",
+            "primary_name_id"
+          ],
+          "referenced_columns": [
+            "technology_id",
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.technology_names",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "technology_names_lookup",
+          "def": "CREATE UNIQUE INDEX technology_names_lookup ON catalog.technology_names USING btree (lower(name))",
+          "table": "catalog.technology_names",
+          "columns": [
+            "lower"
+          ]
+        },
+        {
+          "name": "technology_names_pkey",
+          "def": "CREATE UNIQUE INDEX technology_names_pkey ON catalog.technology_names USING btree (technology_id, id)",
+          "table": "catalog.technology_names",
+          "columns": [
+            "technology_id",
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "technology_names_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((((octet_length(name) \u003e= 1) AND (octet_length(name) \u003c= 512)) AND (name !~ '(^[[:space:]]|[[:space:]]$|[[:cntrl:]]|  )'::text)))",
+          "table": "catalog.technology_names",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "technology_names_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (technology_id, id)",
+          "table": "catalog.technology_names",
+          "referenced_table": "",
+          "columns": [
+            "technology_id",
+            "id"
+          ]
+        },
+        {
+          "name": "technology_names_technology_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id) ON DELETE CASCADE",
+          "table": "catalog.technology_names",
+          "referenced_table": "catalog.technologies",
+          "columns": [
+            "technology_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.technology_usages",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "component_key",
+          "type": "text",
+          "nullable": true,
+          "comment": "Optional component within the same company; both keys require an explicit product-component edge."
+        },
+        {
+          "name": "ended_on",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "last_verified_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "primary_category_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "One of the assigned categories, required for a published usage to appear in the profile."
+        },
+        {
+          "name": "primary_source_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Designated evidence link. Reassign or clear when unpublishing before removing the link."
+        },
+        {
+          "name": "product_key",
+          "type": "text",
+          "nullable": true,
+          "comment": "NULL when use by a particular product is not documented."
+        },
+        {
+          "name": "publication_status",
+          "type": "text",
+          "nullable": false,
+          "default": "'draft'::text"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "nullable": true,
+          "comment": "Prose specific to this episode, not the definition of a global use case."
+        },
+        {
+          "name": "purpose_key",
+          "type": "text",
+          "nullable": false,
+          "comment": "Stable use case within a scope, independent of article, category, wording or version."
+        },
+        {
+          "name": "purpose_translations",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "rationale",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "started_on",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "technology_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "usage_status",
+          "type": "text",
+          "nullable": false,
+          "default": "'unknown'::text",
+          "comment": "Latest documented state, not inferred from source dates. Historical use may have incomplete dates."
+        },
+        {
+          "name": "version",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "technology_usages_pkey",
+          "def": "CREATE UNIQUE INDEX technology_usages_pkey ON catalog.technology_usages USING btree (id)",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_no_overlap",
+          "def": "CREATE INDEX usage_no_overlap ON catalog.technology_usages USING gist (company_id, COALESCE(product_key, ''::text), COALESCE(component_key, ''::text), technology_id, purpose_key, daterange(COALESCE(started_on, ended_on),\nCASE\n    WHEN (usage_status = 'active'::text) THEN NULL::date\n    ELSE COALESCE(ended_on, started_on)\nEND, '[]'::text)) WHERE ((started_on IS NOT NULL) OR (ended_on IS NOT NULL))",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "company_id",
+            "coalesce",
+            "coalesce1",
+            "technology_id",
+            "purpose_key",
+            "daterange"
+          ]
+        },
+        {
+          "name": "usage_one_open",
+          "def": "CREATE UNIQUE INDEX usage_one_open ON catalog.technology_usages USING btree (company_id, product_key, component_key, technology_id, purpose_key) NULLS NOT DISTINCT WHERE (usage_status \u003c\u003e 'historical'::text)",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key",
+            "technology_id",
+            "purpose_key"
+          ]
+        },
+        {
+          "name": "usage_undated_history",
+          "def": "CREATE UNIQUE INDEX usage_undated_history ON catalog.technology_usages USING btree (company_id, product_key, component_key, technology_id, purpose_key) NULLS NOT DISTINCT WHERE ((usage_status = 'historical'::text) AND (started_on IS NULL) AND (ended_on IS NULL))",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key",
+            "technology_id",
+            "purpose_key"
+          ]
+        },
+        {
+          "name": "usages_by_scope",
+          "def": "CREATE INDEX usages_by_scope ON catalog.technology_usages USING btree (company_id, product_key, component_key)",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key"
+          ]
+        },
+        {
+          "name": "usages_by_technology",
+          "def": "CREATE INDEX usages_by_technology ON catalog.technology_usages USING btree (technology_id, company_id)",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "technology_id",
+            "company_id"
+          ]
+        },
+        {
+          "name": "usages_component",
+          "def": "CREATE INDEX usages_component ON catalog.technology_usages USING btree (company_id, component_key) WHERE (component_key IS NOT NULL)",
+          "table": "catalog.technology_usages",
+          "columns": [
+            "company_id",
+            "component_key"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "current_only",
+          "type": "CHECK",
+          "def": "CHECK ((usage_status \u003c\u003e 'historical'::text))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "usage_status"
+          ]
+        },
+        {
+          "name": "published_requires_category",
+          "type": "CHECK",
+          "def": "CHECK (((publication_status \u003c\u003e 'published'::text) OR (primary_category_id IS NOT NULL)))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "publication_status",
+            "primary_category_id"
+          ]
+        },
+        {
+          "name": "published_requires_evidence",
+          "type": "CHECK",
+          "def": "CHECK (((publication_status \u003c\u003e 'published'::text) OR (primary_source_id IS NOT NULL)))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "publication_status",
+            "primary_source_id"
+          ]
+        },
+        {
+          "name": "technology_usages_check",
+          "type": "CHECK",
+          "def": "CHECK ((catalog.valid_translations(purpose_translations) AND ((purpose IS NOT NULL) OR (purpose_translations = '{}'::jsonb))))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "purpose_translations",
+            "purpose"
+          ]
+        },
+        {
+          "name": "technology_usages_company_id_component_key_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id, component_key) REFERENCES catalog.components(company_id, component_key)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.components",
+          "columns": [
+            "company_id",
+            "component_key"
+          ],
+          "referenced_columns": [
+            "company_id",
+            "component_key"
+          ]
+        },
+        {
+          "name": "technology_usages_company_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "technology_usages_company_id_product_key_component_key_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id, product_key, component_key) REFERENCES catalog.product_components(company_id, product_key, component_key)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.product_components",
+          "columns": [
+            "company_id",
+            "product_key",
+            "component_key"
+          ],
+          "referenced_columns": [
+            "company_id",
+            "product_key",
+            "component_key"
+          ]
+        },
+        {
+          "name": "technology_usages_company_id_product_key_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id, product_key) REFERENCES catalog.products(company_id, product_key)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.products",
+          "columns": [
+            "company_id",
+            "product_key"
+          ],
+          "referenced_columns": [
+            "company_id",
+            "product_key"
+          ]
+        },
+        {
+          "name": "technology_usages_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "technology_usages_publication_status_check",
+          "type": "CHECK",
+          "def": "CHECK ((publication_status = ANY (ARRAY['draft'::text, 'in_review'::text, 'published'::text, 'archived'::text])))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "publication_status"
+          ]
+        },
+        {
+          "name": "technology_usages_purpose_check",
+          "type": "CHECK",
+          "def": "CHECK ((purpose ~ '[^[:space:]]'::text))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "purpose"
+          ]
+        },
+        {
+          "name": "technology_usages_purpose_key_check",
+          "type": "CHECK",
+          "def": "CHECK (((length(purpose_key) \u003c= 96) AND (purpose_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "purpose_key"
+          ]
+        },
+        {
+          "name": "technology_usages_rationale_check",
+          "type": "CHECK",
+          "def": "CHECK ((rationale ~ '[^[:space:]]'::text))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "rationale"
+          ]
+        },
+        {
+          "name": "technology_usages_technology_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id)",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.technologies",
+          "columns": [
+            "technology_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "technology_usages_usage_status_check",
+          "type": "CHECK",
+          "def": "CHECK ((usage_status = ANY (ARRAY['unknown'::text, 'active'::text, 'historical'::text])))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "usage_status"
+          ]
+        },
+        {
+          "name": "technology_usages_version_check",
+          "type": "CHECK",
+          "def": "CHECK ((version ~ '[^[:space:]]'::text))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "version"
+          ]
+        },
+        {
+          "name": "usage_dates",
+          "type": "CHECK",
+          "def": "CHECK (((isfinite(started_on) IS NOT FALSE) AND (isfinite(ended_on) IS NOT FALSE) AND ((ended_on IS NULL) OR ((usage_status = 'historical'::text) AND ((started_on IS NULL) OR (ended_on \u003e= started_on))))))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "started_on",
+            "ended_on",
+            "usage_status"
+          ]
+        },
+        {
+          "name": "usage_no_overlap",
+          "type": "x",
+          "def": "EXCLUDE USING gist (company_id WITH =, COALESCE(product_key, ''::text) WITH =, COALESCE(component_key, ''::text) WITH =, technology_id WITH =, purpose_key WITH =, daterange(COALESCE(started_on, ended_on),\nCASE\n    WHEN (usage_status = 'active'::text) THEN NULL::date\n    ELSE COALESCE(ended_on, started_on)\nEND, '[]'::text) WITH \u0026\u0026) WHERE (((started_on IS NOT NULL) OR (ended_on IS NOT NULL)))",
+          "table": "catalog.technology_usages",
+          "referenced_table": "",
+          "columns": [
+            "company_id",
+            "technology_id",
+            "purpose_key"
+          ]
+        },
+        {
+          "name": "usage_primary_category",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (id, primary_category_id) REFERENCES catalog.usage_categories(usage_id, category_id) DEFERRABLE INITIALLY DEFERRED",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.usage_categories",
+          "columns": [
+            "id",
+            "primary_category_id"
+          ],
+          "referenced_columns": [
+            "usage_id",
+            "category_id"
+          ]
+        },
+        {
+          "name": "usage_primary_source",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (id, primary_source_id) REFERENCES catalog.usage_sources(usage_id, source_id) DEFERRABLE INITIALLY DEFERRED",
+          "table": "catalog.technology_usages",
+          "referenced_table": "catalog.usage_sources",
+          "columns": [
+            "id",
+            "primary_source_id"
+          ],
+          "referenced_columns": [
+            "usage_id",
+            "source_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.usage_categories",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true,
+          "comment": "Zero-based technology index within this company and category."
+        },
+        {
+          "name": "usage_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "usage_categories_category",
+          "def": "CREATE INDEX usage_categories_category ON catalog.usage_categories USING btree (category_id, usage_id)",
+          "table": "catalog.usage_categories",
+          "columns": [
+            "category_id",
+            "usage_id"
+          ]
+        },
+        {
+          "name": "usage_categories_pkey",
+          "def": "CREATE UNIQUE INDEX usage_categories_pkey ON catalog.usage_categories USING btree (usage_id, category_id)",
+          "table": "catalog.usage_categories",
+          "columns": [
+            "usage_id",
+            "category_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "usage_categories_category_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (category_id) REFERENCES catalog.categories(id)",
+          "table": "catalog.usage_categories",
+          "referenced_table": "catalog.categories",
+          "columns": [
+            "category_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_categories_display_order_check",
+          "type": "CHECK",
+          "def": "CHECK ((display_order \u003e= 0))",
+          "table": "catalog.usage_categories",
+          "referenced_table": "",
+          "columns": [
+            "display_order"
+          ]
+        },
+        {
+          "name": "usage_categories_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (usage_id, category_id)",
+          "table": "catalog.usage_categories",
+          "referenced_table": "",
+          "columns": [
+            "usage_id",
+            "category_id"
+          ]
+        },
+        {
+          "name": "usage_categories_usage_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE",
+          "table": "catalog.usage_categories",
+          "referenced_table": "catalog.technology_usages",
+          "columns": [
+            "usage_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.usage_platforms",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "platform_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "usage_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "usage_platforms_pkey",
+          "def": "CREATE UNIQUE INDEX usage_platforms_pkey ON catalog.usage_platforms USING btree (usage_id, platform_id)",
+          "table": "catalog.usage_platforms",
+          "columns": [
+            "usage_id",
+            "platform_id"
+          ]
+        },
+        {
+          "name": "usage_platforms_platform",
+          "def": "CREATE INDEX usage_platforms_platform ON catalog.usage_platforms USING btree (platform_id, usage_id)",
+          "table": "catalog.usage_platforms",
+          "columns": [
+            "platform_id",
+            "usage_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "usage_platforms_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (usage_id, platform_id)",
+          "table": "catalog.usage_platforms",
+          "referenced_table": "",
+          "columns": [
+            "usage_id",
+            "platform_id"
+          ]
+        },
+        {
+          "name": "usage_platforms_platform_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (platform_id) REFERENCES catalog.platforms(id)",
+          "table": "catalog.usage_platforms",
+          "referenced_table": "catalog.platforms",
+          "columns": [
+            "platform_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_platforms_usage_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE",
+          "table": "catalog.usage_platforms",
+          "referenced_table": "catalog.technology_usages",
+          "columns": [
+            "usage_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog.usage_sources",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "display_order",
+          "type": "integer",
+          "nullable": true,
+          "comment": "Zero-based mention within the company, traversing sources then technologies."
+        },
+        {
+          "name": "evidence",
+          "type": "text",
+          "nullable": true,
+          "comment": "What this source establishes for this particular usage."
+        },
+        {
+          "name": "locator",
+          "type": "text",
+          "nullable": true,
+          "comment": "Section, URL fragment or file location within the document."
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "usage_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "usage_sources_pkey",
+          "def": "CREATE UNIQUE INDEX usage_sources_pkey ON catalog.usage_sources USING btree (usage_id, source_id)",
+          "table": "catalog.usage_sources",
+          "columns": [
+            "usage_id",
+            "source_id"
+          ]
+        },
+        {
+          "name": "usage_sources_source",
+          "def": "CREATE INDEX usage_sources_source ON catalog.usage_sources USING btree (source_id, usage_id)",
+          "table": "catalog.usage_sources",
+          "columns": [
+            "source_id",
+            "usage_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "usage_sources_display_order_check",
+          "type": "CHECK",
+          "def": "CHECK ((display_order \u003e= 0))",
+          "table": "catalog.usage_sources",
+          "referenced_table": "",
+          "columns": [
+            "display_order"
+          ]
+        },
+        {
+          "name": "usage_sources_evidence_check",
+          "type": "CHECK",
+          "def": "CHECK ((evidence ~ '[^[:space:]]'::text))",
+          "table": "catalog.usage_sources",
+          "referenced_table": "",
+          "columns": [
+            "evidence"
+          ]
+        },
+        {
+          "name": "usage_sources_locator_check",
+          "type": "CHECK",
+          "def": "CHECK ((locator ~ '[^[:space:]]'::text))",
+          "table": "catalog.usage_sources",
+          "referenced_table": "",
+          "columns": [
+            "locator"
+          ]
+        },
+        {
+          "name": "usage_sources_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (usage_id, source_id)",
+          "table": "catalog.usage_sources",
+          "referenced_table": "",
+          "columns": [
+            "usage_id",
+            "source_id"
+          ]
+        },
+        {
+          "name": "usage_sources_source_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (source_id) REFERENCES catalog.sources(id)",
+          "table": "catalog.usage_sources",
+          "referenced_table": "catalog.sources",
+          "columns": [
+            "source_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "usage_sources_usage_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE",
+          "table": "catalog.usage_sources",
+          "referenced_table": "catalog.technology_usages",
+          "columns": [
+            "usage_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "catalog.companies",
+      "columns": [
+        "industry_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.industries",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (industry_id) REFERENCES catalog.industries(id)"
+    },
+    {
+      "table": "catalog.company_highlights",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.companies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)"
+    },
+    {
+      "table": "catalog.company_highlights",
+      "columns": [
+        "technology_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technologies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id)"
+    },
+    {
+      "table": "catalog.components",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.companies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)"
+    },
+    {
+      "table": "catalog.product_components",
+      "columns": [
+        "company_id",
+        "product_key"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.products",
+      "parent_columns": [
+        "company_id",
+        "product_key"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id, product_key) REFERENCES catalog.products(company_id, product_key)"
+    },
+    {
+      "table": "catalog.product_components",
+      "columns": [
+        "company_id",
+        "component_key"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.components",
+      "parent_columns": [
+        "company_id",
+        "component_key"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id, component_key) REFERENCES catalog.components(company_id, component_key)"
+    },
+    {
+      "table": "catalog.products",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.companies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)"
+    },
+    {
+      "table": "catalog.technologies",
+      "columns": [
+        "id",
+        "primary_name_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technology_names",
+      "parent_columns": [
+        "technology_id",
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (id, primary_name_id) REFERENCES catalog.technology_names(technology_id, id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table": "catalog.technology_names",
+      "columns": [
+        "technology_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technologies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.companies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id) REFERENCES catalog.companies(id)"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "company_id",
+        "product_key"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.products",
+      "parent_columns": [
+        "company_id",
+        "product_key"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id, product_key) REFERENCES catalog.products(company_id, product_key)"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "company_id",
+        "component_key"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.components",
+      "parent_columns": [
+        "company_id",
+        "component_key"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id, component_key) REFERENCES catalog.components(company_id, component_key)"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "company_id",
+        "product_key",
+        "component_key"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.product_components",
+      "parent_columns": [
+        "company_id",
+        "product_key",
+        "component_key"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id, product_key, component_key) REFERENCES catalog.product_components(company_id, product_key, component_key)"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "technology_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technologies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (technology_id) REFERENCES catalog.technologies(id)"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "id",
+        "primary_source_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.usage_sources",
+      "parent_columns": [
+        "usage_id",
+        "source_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (id, primary_source_id) REFERENCES catalog.usage_sources(usage_id, source_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table": "catalog.technology_usages",
+      "columns": [
+        "id",
+        "primary_category_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.usage_categories",
+      "parent_columns": [
+        "usage_id",
+        "category_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (id, primary_category_id) REFERENCES catalog.usage_categories(usage_id, category_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table": "catalog.usage_categories",
+      "columns": [
+        "category_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.categories",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (category_id) REFERENCES catalog.categories(id)"
+    },
+    {
+      "table": "catalog.usage_categories",
+      "columns": [
+        "usage_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technology_usages",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "catalog.usage_platforms",
+      "columns": [
+        "platform_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.platforms",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (platform_id) REFERENCES catalog.platforms(id)"
+    },
+    {
+      "table": "catalog.usage_platforms",
+      "columns": [
+        "usage_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technology_usages",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "catalog.usage_sources",
+      "columns": [
+        "source_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.sources",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (source_id) REFERENCES catalog.sources(id)"
+    },
+    {
+      "table": "catalog.usage_sources",
+      "columns": [
+        "usage_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "catalog.technology_usages",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (usage_id) REFERENCES catalog.technology_usages(id) ON DELETE CASCADE"
+    }
+  ],
+  "functions": [
+    {
+      "name": "catalog.valid_translations",
+      "return_type": "bool",
+      "arguments": "translations jsonb",
+      "type": "FUNCTION"
+    }
+  ],
+  "driver": {
+    "name": "postgres",
+    "database_version": "PostgreSQL 17.11 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "meta": {
+      "current_schema": "public",
+      "search_paths": [
+        "postgres",
+        "public"
+      ],
+      "dict": {
+        "Functions": "Stored procedures and functions"
+      }
+    }
+  }
+}

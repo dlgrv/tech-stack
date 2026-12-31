@@ -1,0 +1,55 @@
+name: tech-stack
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: techstack
+      POSTGRES_PASSWORD: ${TECHSTACK_DB_PASSWORD:?Run make up first}
+    ports:
+      - '127.0.0.1::5432'
+    volumes:
+      - catalog:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'techstack']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  auth:
+    profiles: [auth]
+    image: supabase/gotrue:v2.201.0@sha256:49df576762d43ec091612436171f39c22afc7f890252405f040541fbeaa3de0b
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${TECHSTACK_AUTH_PORT-9999}:9999'
+    env_file:
+      - backend/auth.defaults.env
+      - path: ${TECHSTACK_OAUTH_FILE:-backend/.env.oauth.local}
+        required: false
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: '9999'
+      API_EXTERNAL_URL: http://127.0.0.1:9999
+      GOTRUE_SITE_URL: http://127.0.0.1:5178
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_NAMESPACE: auth
+      GOTRUE_DB_DATABASE_URL: ${TECHSTACK_AUTH_DB_URL:-}
+      GOTRUE_JWT_SECRET: ${TECHSTACK_AUTH_SECRET:-}
+      GOTRUE_JWT_KEYS: ${TECHSTACK_AUTH_KEYS:-}
+      GOTRUE_JWT_ISSUER: http://127.0.0.1:9999
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: '900'
+      GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: 'true'
+      GOTRUE_SECURITY_REFRESH_TOKEN_REUSE_INTERVAL: '10'
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: 'false'
+      GOTRUE_EXTERNAL_PHONE_ENABLED: 'false'
+      GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: http://127.0.0.1:9999/callback
+      GOTRUE_EXTERNAL_GITHUB_REDIRECT_URI: http://127.0.0.1:9999/callback
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9999/health']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  catalog:

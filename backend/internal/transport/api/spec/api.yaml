@@ -1,0 +1,393 @@
+openapi: 3.0.3
+info:
+  title: TechStack API
+  version: 0.1.0
+paths:
+  /api/v1/companies:
+    get:
+      operationId: listCompanies
+      tags: [Companies]
+      summary: List published companies in catalog order
+      responses:
+        '200':
+          description: Company summaries with their documented technologies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompanySummary'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/companies/{slug}:
+    get:
+      operationId: getCompany
+      tags: [Companies]
+      summary: Get a published company and its sources
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CompanySlug'
+      responses:
+        '200':
+          description: Company profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+        '400':
+          description: Invalid company slug
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: No published company has this slug
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/me:
+    get:
+      operationId: getMe
+      tags: [Me]
+      summary: Get the current user's profile
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/me/bookmarks:
+    get:
+      operationId: listBookmarks
+      tags: [Bookmarks]
+      summary: List the current user's bookmarks
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: All bookmarked company slugs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bookmarks'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/me/bookmarks/{slug}:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/CompanySlug'
+    put:
+      operationId: putBookmark
+      tags: [Bookmarks]
+      summary: Bookmark a published company for the current user
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Bookmark added or already present
+        '400':
+          $ref: '#/components/responses/InvalidSlug'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: No published company has this slug
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+    delete:
+      operationId: deleteBookmark
+      tags: [Bookmarks]
+      summary: Remove a bookmark for the current user
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Bookmark removed or already absent
+        '400':
+          $ref: '#/components/responses/InvalidSlug'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/me/bookmarks/merge:
+    post:
+      operationId: mergeBookmarks
+      tags: [Bookmarks]
+      summary: Merge bookmarks into the current user's collection
+      description: Duplicate slugs are allowed. Unknown and unpublished companies are ignored.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeBookmarksInput'
+      responses:
+        '200':
+          description: All bookmarked company slugs after the merge
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bookmarks'
+        '400':
+          description: Invalid JSON, request structure or company slugs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: Request body too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '415':
+          description: Expected application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token
+      headers:
+        WWW-Authenticate:
+          required: true
+          schema:
+            type: string
+            enum: [Bearer]
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InvalidSlug:
+      description: Invalid company slug
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InternalError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Unavailable:
+      description: Catalog temporarily unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    Me:
+      type: object
+      required: [id, email, name, avatarUrl]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          description: Email address, or an empty string if unavailable
+        name:
+          type: string
+          description: Display name, or an empty string if unavailable
+        avatarUrl:
+          type: string
+          description: Avatar URL, or an empty string if unavailable
+    Bookmarks:
+      type: object
+      required: [slugs]
+      properties:
+        slugs:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanySlug'
+    MergeBookmarksInput:
+      type: object
+      additionalProperties: false
+      required: [slugs]
+      properties:
+        slugs:
+          type: array
+          maxItems: 500
+          items:
+            $ref: '#/components/schemas/CompanySlug'
+    CompanySlug:
+      type: string
+      maxLength: 96
+      pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+      example: openai
+    CompanySummary:
+      type: object
+      required: [slug, name, domain, industry, tech, groups, sourceCount]
+      properties:
+        slug:
+          $ref: '#/components/schemas/CompanySlug'
+        name:
+          type: string
+        domain:
+          type: string
+        industry:
+          type: string
+        tech:
+          description: Stack entries only, excluding context such as wire protocols and data formats
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        groups:
+          description: Technology names grouped by their role at the company
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        sourceCount:
+          description: Number of distinct sources in the company profile
+          type: integer
+          minimum: 0
+    Company:
+      allOf:
+        - $ref: '#/components/schemas/CompanySummary'
+        - type: object
+          required: [sources]
+          properties:
+            sources:
+              type: array
+              items:
+                $ref: '#/components/schemas/Source'
+            applications:
+              description: Published uses with supporting evidence, omitted when unavailable
+              type: array
+              items:
+                $ref: '#/components/schemas/Application'
+    ApplicationTranslation:
+      type: object
+      minProperties: 1
+      properties:
+        purpose:
+          type: string
+          minLength: 1
+        component:
+          type: string
+          minLength: 1
+    SourceTranslation:
+      type: object
+      minProperties: 1
+      properties:
+        note:
+          type: string
+          minLength: 1
+    Application:
+      type: object
+      required: [purpose, historical, url, tech, evidence]
+      properties:
+        product:
+          type: string
+        component:
+          description: English component or original name
+          type: string
+        platform:
+          description: Documented platforms in alphabetical order, separated by commas
+          type: string
+        purpose:
+          description: English purpose or original name
+          type: string
+        translations:
+          description: Additional text by locale code. Fall back to the English field for missing entries and shared names.
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ApplicationTranslation'
+        historical:
+          description: Compatibility flag, always false in the current catalog
+          type: boolean
+        url:
+          type: string
+          format: uri
+        tech:
+          description: Reviewed technologies in the company stack.
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        evidence:
+          type: string
+        date:
+          description: Publication date of the source (YYYY-MM-DD) or year (YYYY) when less precise
+          type: string
+          pattern: '^[0-9]{4}(-[0-9]{2}-[0-9]{2})?$'
+    Source:
+      type: object
+      required: [title, url, note, tech]
+      properties:
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+        note:
+          description: English note or original name
+          type: string
+        translations:
+          description: Additional text by locale code. Fall back to the English field for missing entries and shared names.
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/SourceTranslation'
+        tech:
+          description: Reviewed technologies in the company stack.
+          type: array
+          items:
+            type: string
+    ApiError:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
