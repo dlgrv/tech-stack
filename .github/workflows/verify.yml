@@ -69,3 +69,41 @@ jobs:
           web=$!
           curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:5178/api/v1/companies -o /dev/null
           npm --prefix frontend run test:ui
+
+      - name: Stage Linux binaries, migrations and reviewed catalog
+        env:
+          GOOS: linux
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+          GOTOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out/bin"
+          printf '%s\n' "$GITHUB_SHA" > "$out/REVISION"
+          git archive HEAD backend/internal/database/{migrations,reader.sql,importer.sql} \
+            frontend/src/app/{data,featured.json,roles.json} research | tar -xf - -C "$out"
+          go -C backend build -mod=readonly -trimpath -ldflags='-s -w' -o "$out/bin/" ./cmd/api ./cmd/import-catalog
+          GOBIN="$out/bin" go install -trimpath -ldflags='-s -w' \
+            -tags='no_clickhouse no_mssql no_mysql no_sqlite3 no_ydb no_libsql no_vertica no_duckdb no_azuresql' \
+            github.com/pressly/goose/v3/cmd/goose@v3.30.1
+          test -x "$out/bin/api"
+          test -x "$out/bin/import-catalog"
+          "$out/bin/goose" -env none -dir "$out/backend/internal/database/migrations" validate
+          test -z "$(find "$out" -type l -print -quit)"
+      - name: Upload backend
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: backend-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Upload frontend
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: frontend-${{ github.sha }}-${{ github.run_attempt }}
+          path: frontend/dist/
+          if-no-files-found: error
+          retention-days: 3

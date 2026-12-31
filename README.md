@@ -44,7 +44,7 @@ Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile
 
 ## Delivery
 
-[Production](https://techstack.dlgrv.com/) follows verified `main` commits. [Pull requests and pushes](.github/workflows/verify.yml) run on disposable GitHub-hosted VMs without production credentials. A separate private pipeline builds the exact public `main` revision on isolated Go and Node runners. The host verifies both artifacts, stages the database changes against a restored snapshot and checks the API and site before completing the release. A green application check alone does not confirm deployment.
+[Production](https://techstack.dlgrv.com/) follows verified `main` commits. [Pull requests and pushes](.github/workflows/verify.yml) run on disposable GitHub-hosted VMs without production credentials. The same job builds Linux binaries and static assets. Only pushes to `main` upload release artifacts, identified by commit and run attempt. The host verifies both artifacts, stages the database changes against a restored snapshot and checks the API and site before completing the release. A green application check alone does not confirm deployment.
 
 ## Development
 
