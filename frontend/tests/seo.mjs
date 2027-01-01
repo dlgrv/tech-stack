@@ -66,8 +66,10 @@ try {
     assert.equal(await app.title(), schema.name)
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
-      assert.deepEqual(schema.mainEntity.itemListElement.map(item => item.url), paths.map(path => siteOrigin + path))
-      // Keep the API order in JSON-LD, but show the same default sort before and after mount.
+      // The canonical ItemList must follow the visible default order before and after mount.
+      assert.deepEqual(schema.mainEntity.itemListElement, order.map(({ name, slug }, i) => ({
+        '@type': 'ListItem', position: i + 1, name, url: siteOrigin + companyPath(slug),
+      })))
       for (const links of [page.locator('main a'), app.locator('.card a.stretched')]) {
         const cards = await links.evaluateAll(nodes => nodes.map(a => [a.getAttribute('href'), a.innerText]))
         assert.deepEqual(cards.map(([href]) => href), directoryPaths)
