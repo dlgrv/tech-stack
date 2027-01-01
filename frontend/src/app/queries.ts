@@ -1,4 +1,5 @@
 import type { QueryFunctionContext } from '@tanstack/react-query'
+import { isRecord } from '../lib/record'
 import { languages } from '../i18n'
 import { getCompany, listCompanies, type Application, type CompanySummary, type Source } from '../lib/api/generated/catalog'
 import { isCompanySlug } from './profile-route'
@@ -31,15 +32,12 @@ function validApplication(a: Application, sources: Source[]) {
       s.url === a.url && a.tech.every(tech => s.tech.includes(tech)))
 }
 
-const record = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value)
-
 function translations<K extends string>(input: unknown, fields: K[]) {
-  if (!record(input)) return
+  if (!isRecord(input)) return
   const result: Record<string, Partial<Record<K, string>>> = {}
   for (const lang of languages) {
     const entry = input[lang]
-    if (lang === 'en' || !record(entry)) continue
+    if (lang === 'en' || !isRecord(entry)) continue
     const localized: Partial<Record<K, string>> = {}
     for (const field of fields) {
       const value = entry[field]

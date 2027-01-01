@@ -62,8 +62,7 @@ svg { stroke-width:1.8; flex-shrink:0; }
 .ui-search kbd { height:var(--key-height); display:flex; align-items:center; gap:var(--space-2); padding:0 var(--space-6); background:var(--subtle); border:var(--stroke) solid var(--line); border-radius:var(--radius-tag); font:500 var(--font-caption) var(--font-family-ui); color:var(--secondary); }
 
 .glass-backdrop { backdrop-filter:blur(var(--dialog-blur)); }
-.glass-window { font-size:var(--font-copy); background:var(--panel); color:var(--text); width:var(--dialog-width); max-height:min(var(--dialog-height),calc(100dvh - var(--dialog-gutter))); padding:0; gap:0; border-radius:var(--radius-dialog); }
-.glass-window {
+.glass-window { font-size:var(--font-copy); background:var(--panel); color:var(--text); width:var(--dialog-width); max-height:min(var(--dialog-height),calc(100dvh - var(--dialog-gutter))); padding:0; gap:0; border-radius:var(--radius-dialog);
   box-shadow:var(--shadow-dialog);
   transition:opacity var(--dialog-fade) ease-out, scale .26s linear(0,.094,.303,.54,.752,.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,.993,.991,.991,.993,.995,1);
 }

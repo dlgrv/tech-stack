@@ -71,8 +71,8 @@ function reset(owner?: Account) {
 export function signOut() {
   const token = currentToken
   reset()
-  if (token && !sessionMatches(token)) return restore()
-  return endSession()
+  if (token && !sessionMatches(token)) void restore()
+  else void endSession()
 }
 
 async function endSession() {

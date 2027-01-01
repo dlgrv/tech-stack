@@ -173,7 +173,7 @@ export function useBookmarks(companies: CompanySummary[] | undefined, account: A
     isPending: current?.isPending ?? (() => false),
     loading: current?.loading ?? true,
     error: current?.error ?? false,
-    setSaved: current?.setSaved ?? (async (): Promise<{ persisted: boolean }> => { throw new DOMException('Unavailable', 'AbortError') }),
+    setSaved: current?.setSaved ?? (() => Promise.reject(new DOMException('Unavailable', 'AbortError'))),
     retry: current?.retry ?? (() => {}),
   }
 }

@@ -37,7 +37,7 @@ function productSearch(): Plugin {
       try {
         companies = JSON.parse(execFileSync('go', ['run', './cmd/export-catalog'], {
           cwd: '../backend', encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
-        }))
+        })) as Profile[]
       } catch (error) {
         if (command !== 'serve' || (error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
         console.warn('Go unavailable: local search will not include product names.')

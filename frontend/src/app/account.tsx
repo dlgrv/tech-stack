@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bookmark, ChevronLeft, CircleAlert, LoaderCircle, LogIn, LogOut, RotateCw, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { isRecord } from '../lib/record'
 import { navigate } from 'wouter/use-browser-location'
 import type { Me } from '../lib/api/generated/catalog'
 import { ActionMenu, Button, IconButton, ThemeMenu } from '../ui'
@@ -15,7 +16,8 @@ function openLogin() {
 }
 
 function backToCatalog() {
-  if (history.state?.fromDirectory) history.back()
+  const state: unknown = history.state
+  if (isRecord(state) && state.fromDirectory === true) history.back()
   else navigate('/', { replace: true })
 }
 
@@ -91,7 +93,7 @@ function ProviderButtons({ message }: { message?: AuthMessage }) {
     <div className="login-actions">
       {providers.map(({ id, name }) => <Button key={id} disabled={pending}
         variant={id === 'github' ? 'primary' : 'glass'} icon={<Logo name={name} />}
-        onClick={() => start(id)}>{t('provider', { name })}</Button>)}
+        onClick={() => void start(id)}>{t('provider', { name })}</Button>)}
     </div>
     <p className="login-status" role="status">{pending ? t('starting') : status && t(status)}</p>
   </>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { uiMetrics } from '../ui'
 import { toggleTechFilter, type TechFilter } from './catalog-results'
 
@@ -28,9 +28,7 @@ export function useCatalogNavigation(slug: string | null, categories: readonly s
     changeSection('companies')
     setOnlySaved(next)
   }
-  useEffect(() => {
-    if (slug !== null) setMenu(null)
-  }, [slug])
+  if (slug !== null && menu !== null) setMenu(null)
   const catalog = useRef<HTMLElement>(null)
   const filterButton = useRef<HTMLButtonElement>(null)
   const revealResults = useRef(false)

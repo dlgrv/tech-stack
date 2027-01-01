@@ -2,7 +2,11 @@ import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const sets = Object.fromEntries(['logos', 'devicon', 'simple-icons'].map(key => [key, require(`@iconify-json/${key}/icons.json`)]))
+const sets = {
+  logos: require('@iconify-json/logos/icons.json'),
+  devicon: require('@iconify-json/devicon/icons.json'),
+  'simple-icons': require('@iconify-json/simple-icons/icons.json'),
+}
 const names = {
   OpenAI: 'openai-icon', Google: 'google-icon', Microsoft: 'microsoft-icon', Meta: 'meta-icon', SpaceX: 'simple-icons:spacex',
   Anthropic: 'anthropic-icon', DeepSeek: 'deepseek-icon', 'Moonshot AI': 'moonshot-ai-icon', 'Z.ai (Zhipu AI)': 'z-ai',

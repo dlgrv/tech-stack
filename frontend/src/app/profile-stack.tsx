@@ -10,6 +10,9 @@ import { useLanguage } from './language'
 import { localName } from './text'
 
 const shortStack = 6
+function revealProduct(event: React.FocusEvent<HTMLButtonElement>) {
+  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+}
 function useStackFocus(target: RefObject<HTMLButtonElement | null>) {
   const restore = useRef(false)
   return useCallback((node: HTMLDivElement | null) => {
@@ -106,10 +109,9 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
     setQuery('')
   }
   return <div ref={stackFocus} className="profile-research">
-    {products.length > 1 && <div className="product-filters" role="group" aria-label={t('filterByProduct')}
-      onFocus={e => e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' })}>
-      <Chip ref={allProducts} size="sm" variant="category" selected={product === null} onClick={() => changeProduct(null)}>{t('allProducts')}</Chip>
-      {products.map(name => <Chip key={name} size="sm" variant="category" selected={product === name}
+    {products.length > 1 && <div className="product-filters" role="group" aria-label={t('filterByProduct')}>
+      <Chip onFocus={revealProduct} ref={allProducts} size="sm" variant="category" selected={product === null} onClick={() => changeProduct(null)}>{t('allProducts')}</Chip>
+      {products.map(name => <Chip onFocus={revealProduct} key={name} size="sm" variant="category" selected={product === name}
         onClick={() => changeProduct(product === name ? null : name)}>{name || t('productUnspecified')}</Chip>)}
     </div>}
     <div className="profile-columns">

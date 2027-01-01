@@ -1,3 +1,4 @@
+import { isRecord } from '../lib/record'
 import { navigate, useLocationProperty } from 'wouter/use-browser-location'
 
 const pathPrefix = '/company/'
@@ -16,7 +17,8 @@ export function isCompanySlug(slug: string) {
 }
 
 export function closeProfile() {
-  if (history.state?.fromCatalog) history.back()
+  const state: unknown = history.state
+  if (isRecord(state) && state.fromCatalog === true) history.back()
   else {
     const catalog = location.pathname.startsWith(pathPrefix) ? '/' : location.pathname
     navigate(catalog + location.search, { replace: true })

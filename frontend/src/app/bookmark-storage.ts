@@ -1,4 +1,5 @@
 import type { CompanySummary } from '../lib/api/generated/catalog'
+import { isRecord } from '../lib/record'
 import { createLocalStorage } from '../ui/core'
 import { isCompanySlug } from './profile-route'
 
@@ -11,17 +12,20 @@ const temporary = new Map<string, boolean>()
 
 function entries(value: unknown): Entry[] {
   const unique = new Map<string, Entry>()
-  if (Array.isArray(value)) for (const item of value) {
+  if (!Array.isArray(value)) return []
+  const items: unknown[] = value
+  for (const item of items) {
     if (typeof item === 'string' && item) unique.set(`name:${item}`, item)
-    else if (typeof item?.slug === 'string' && isCompanySlug(item.slug)) unique.set(`slug:${item.slug}`, { slug: item.slug })
+    else if (isRecord(item) && typeof item.slug === 'string' && isCompanySlug(item.slug)) unique.set(`slug:${item.slug}`, { slug: item.slug })
   }
   return [...unique.values()]
 }
 
 export function readLocal(): Local {
   try {
-    const value = JSON.parse(storage.get() ?? '[]')
+    const value: unknown = JSON.parse(storage.get() ?? '[]')
     if (Array.isArray(value)) return { guest: entries(value), pending: {} }
+    if (!isRecord(value) || !isRecord(value.pending)) return { guest: [], pending: {} }
     const pending = Object.fromEntries(Object.entries(value.pending).map(([id, items]) => [id, entries(items)]))
     return { guest: entries(value.guest), pending }
   } catch { return { guest: [], pending: {} } }

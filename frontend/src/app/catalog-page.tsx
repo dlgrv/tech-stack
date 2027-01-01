@@ -134,7 +134,7 @@ export function CatalogPage() {
             : techResults.map(({ name, users }) => <TechnologyCard key={name} name={name} category={category}
               countLabel={text('companyCount', { count: users.length })} select={select} />)}
         </CatalogCards>}
-        {!data && error && <RequestState message={text('catalogError')} retry={() => refetch()} />}
+        {!data && error && <RequestState message={text('catalogError')} retry={() => void refetch()} />}
         {!data && !error && isPaused && <RequestState message={text('offline')} />}
         {data && !companies.length && <RequestState message={text('noCompanies')} />}
         {!!companies.length && !count && !(onlySaved && savingDisabled) &&

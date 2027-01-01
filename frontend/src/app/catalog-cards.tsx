@@ -49,7 +49,7 @@ export const CompanyCard = memo(function CompanyCard({ company, saved, disabled,
 }) {
   const { t: text } = useTranslation('catalog')
   const client = useQueryClient()
-  const prefetch = () => client.prefetchQuery(getGetCompanyQueryOptions(company.slug, { query: profileQuery(company.slug) }))
+  const prefetch = () => void client.prefetchQuery(getGetCompanyQueryOptions(company.slug, { query: profileQuery(company.slug) }))
   const highlighted = (t: string) => filters.some(filter => filter.tech === t) || (query.trim() && matches(t, query))
   const tech = [...company.tech].sort((a, b) => Number(!!highlighted(b)) - Number(!!highlighted(a)))
   const identity = <div className="identity">
@@ -88,7 +88,7 @@ export function useCatalogTransition(pending: boolean) {
 }
 
 function CatalogSkeletons({ companies, count = maxSkeletons }: { companies: boolean, count?: number }) {
-  const title = companies ? <h3 className="skeleton-line" /> : <strong className="skeleton-line" />
+  const title = companies ? <h3 aria-hidden="true" className="skeleton-line" /> : <strong className="skeleton-line" />
   const labels = <div>{title}<span className="domain skeleton-line" /></div>
   const logo = <span className="brandmark" />
   return Array.from({ length: Math.min(maxSkeletons, count) }, (_, i) => companies

@@ -4,7 +4,7 @@ import { GlassDropdownMenu, GlassDropdownMenuTrigger, GlassDropdownMenuContent, 
 import { StableLabel, useUiLabels } from './labels'
 import { uiMetrics } from './metrics'
 
-export type Choice<T extends string> = { value: T, label: string, icon?: ReactElement, lang?: string }
+type Choice<T extends string> = { value: T, label: string, icon?: ReactElement, lang?: string }
 type ChoiceMenuProps<T extends string> = {
   label: string
   value: NoInfer<T>

@@ -1,4 +1,3 @@
-import { companyPath } from '../../src/app/metadata.ts'
 import { escapeHTML } from './html.mjs'
 
 function page(content) {

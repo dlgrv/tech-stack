@@ -1,5 +1,5 @@
 export { Button, IconButton, Chip } from './controls'
-export { ActionMenu, ChoiceMenu, type Choice } from './menus'
+export { ActionMenu, ChoiceMenu } from './menus'
 export { Tabs, focusSelectedTab } from './tabs'
 export { StableLabel, UiLabelsProvider, type UiLabels } from './labels'
 export { Modal, useModalScrollRef } from './modal'

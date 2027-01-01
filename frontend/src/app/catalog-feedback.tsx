@@ -31,7 +31,7 @@ export function useBookmarkAction(account: Account | null | undefined, status: A
   useLayoutEffect(() => () => {
     toast.dismiss(bookmarkNotice)
   }, [account, status])
-  return useCallback(async (company: BookmarkTarget, added: boolean) => {
+  const save = useCallback(async (company: BookmarkTarget, added: boolean) => {
     try {
       const { persisted } = await setSaved(company, added)
       if (isCurrentAccount(account)) notify(!persisted ? 'bookmarkTemporary' : added ? 'bookmarkAdded' : 'bookmarkRemoved', company.name)
@@ -40,6 +40,7 @@ export function useBookmarkAction(account: Account | null | undefined, status: A
       toast.error(<Notice message="updateError" />, bookmarkNotice)
     }
   }, [setSaved, account])
+  return useCallback((company: BookmarkTarget, added: boolean) => void save(company, added), [save])
 }
 
 export function RequestState({ message, retry }: { message: string, retry?: () => void }) {

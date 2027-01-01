@@ -1,4 +1,5 @@
 import { AuthClient } from '@supabase/auth-js'
+import { isRecord } from './record'
 import { authRequest } from './api/private'
 
 const url = `${location.origin}/auth`
@@ -13,7 +14,8 @@ function browserStorage() {
       removeItem: (key: string) => (key === storageKey ? persistent : tab).removeItem(key),
       setItem(key: string, value: string) {
         if (key !== storageKey) return tab.setItem(key, value)
-        const session = JSON.parse(value)
+        const session: unknown = JSON.parse(value)
+        if (!isRecord(session)) throw new Error('Invalid auth session')
         delete session.provider_token
         delete session.provider_refresh_token
         persistent.setItem(key, JSON.stringify(session))
@@ -34,11 +36,15 @@ export const authClient = new AuthClient({
   fetch: (input, init) => fetch(input, { ...init, ...authRequest(init?.signal) }),
 })
 
-if (import.meta.hot) import.meta.hot.dispose(() => authClient.dispose())
+if (import.meta.hot) {
+  const hot: { dispose(cleanup: () => Promise<void>): void } = import.meta.hot
+  hot.dispose(() => authClient.dispose())
+}
 
 export function sessionMatches(token: string) {
   try {
-    return JSON.parse(storage?.getItem(storageKey) ?? 'null')?.access_token === token
+    const session: unknown = JSON.parse(storage?.getItem(storageKey) ?? 'null')
+    return isRecord(session) && session.access_token === token
   } catch {
     return false
   }
@@ -57,8 +63,9 @@ export async function signIn(provider: Provider, signal: AbortSignal) {
   try {
     const settings = await fetch(`${url}/settings`, authRequest(signal))
     if (!settings.ok) throw new Error()
-    const { external } = await settings.json()
-    if (external[provider] === true) {
+    const data: unknown = await settings.json()
+    if (!isRecord(data) || !isRecord(data.external)) throw new Error('Invalid provider settings')
+    if (data.external[provider] === true) {
       const { data, error } = await authClient.signInWithOAuth({
         provider, options: { redirectTo: `${location.origin}/login`, skipBrowserRedirect: true },
       })

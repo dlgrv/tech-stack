@@ -18,24 +18,14 @@
 :root {
   --dark-page:#101114; --dark-text:#f3f4f6; --dark-panel:#1b1c21; --dark-line:#32343b;
   --dark-muted:#a6a9b4; --dark-secondary:#c0c3cd; --dark-accent:#a5c2ff;
-  --layout-limit:theme(--bp-compact-layout);
+  --layout-limit:var(--bp-compact-layout);
   color-scheme:light;
   --text:#17181b; --page:#fff; --panel:#fff; --muted:#72757e; --line:#e6e7eb;
   --primary:#18181b; --on-primary:#fff; --accent:#3656a8; --focus:#4871d5;
   --secondary:#5d626c; --subtle:#f7f8fa; --hover:#f0f1f5;
   --selected:#f1f5ff; --selected-line:#b9c9f0; --field-bg:#ffffff70; --field-line:var(--line);
   --chip-selected-line:var(--accent);
-}
-:root.dark {
-  color-scheme:dark;
-  --text:var(--dark-text); --page:var(--dark-page); --panel:var(--dark-panel); --line:var(--dark-line); --muted:var(--dark-muted);
-  --secondary:var(--dark-secondary); --subtle:#25272e; --hover:#30333c;
-  --chip-selected-line:var(--selected-line); --selected-line:#7493cd; --quote-line:#47649c;
-  --field-bg:var(--subtle); --field-line:#707482; --chip-line:#3a3d46;
-  --primary:#3f3f46; --selected:#223251; --accent:var(--dark-accent); --focus:var(--accent);
-}
 
-:root {
   --space-1:1px; --space-2:2px; --space-3:3px; --space-4:4px; --space-5:5px;
   --space-6:6px; --space-7:7px; --space-8:8px; --space-9:9px; --space-10:10px;
   --space-11:11px; --space-12:12px; --space-13:13px; --space-14:14px; --space-15:15px; --space-16:16px;
@@ -93,9 +83,7 @@
   --brand-tech:35px; --brand-preview:32px; --avatar-size:36px;
   --tile-md:38px; --tile-sm:36px; --list-footer:153px;
   --login-width:22rem; --login-mark:96px; --login-compact:64px;
-}
 
-:root {
   --shadow-card:0 2px 5px #15193104,0 1px 2px #15193102;
   --shadow-card-hover:0 8px 23px #1519310a,0 1px 3px #15193105;
   --shadow-dialog:0 28px 70px rgb(0 0 0 / .16);
@@ -108,6 +96,13 @@
   --weight-emphasis:560; --weight-heading:620;
 }
 :root.dark {
+  color-scheme:dark;
+  --text:var(--dark-text); --page:var(--dark-page); --panel:var(--dark-panel); --line:var(--dark-line); --muted:var(--dark-muted);
+  --secondary:var(--dark-secondary); --subtle:#25272e; --hover:#30333c;
+  --chip-selected-line:var(--selected-line); --selected-line:#7493cd; --quote-line:#47649c;
+  --field-bg:var(--subtle); --field-line:#707482; --chip-line:#3a3d46;
+  --primary:#3f3f46; --selected:#223251; --accent:var(--dark-accent); --focus:var(--accent);
+
   --shadow-card-hover:0 8px 24px #0003;
   --shadow-tabs:inset 0 0 0 1px #ffffff0b;
   --tabs-bg:#22242a; --tabs-highlight:#6b6f78; --card-hover-line:#494c56;

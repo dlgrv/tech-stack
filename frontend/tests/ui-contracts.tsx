@@ -10,9 +10,9 @@ const action = { label: 'Retry', icon, onSelect: () => {} }
 export function checkContracts() {
   toast.dismiss({ id: 'shared', scope: 'items' })
 
-  return [
-    <ChoiceMenu {...menu} compactIcon={icon} />,
-    <Tabs {...tabs} value={null} onValueChange={() => {}} />,
-    <ActionMenu {...account} actions={[{ ...action, id: 'retry' }]} />,
-  ]
+  return <>
+    <ChoiceMenu {...menu} compactIcon={icon} />
+    <Tabs {...tabs} value={null} onValueChange={() => {}} />
+    <ActionMenu {...account} actions={[{ ...action, id: 'retry' }]} />
+  </>
 }
