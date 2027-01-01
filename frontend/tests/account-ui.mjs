@@ -60,15 +60,18 @@ try {
   await page.waitForURL(base.href)
   delayed.resolve()
   await aborted
-  await button('Save OpenAI').click()
   const search = page.locator('.search input')
   const expectCatalogSearch = async () => {
     await page.waitForURL(base.href)
     await page.waitForFunction(() => document.querySelector('.search input')?.value === 'OpenAI')
     await button('Clear search').waitFor()
   }
+  // Filter first so bookmarking doesn't scroll the mobile viewport far past the search field.
+  await search.click()
   await search.fill('OpenAI')
-  await button('Clear search').waitFor()
+  await expectCatalogSearch()
+  await button('Save OpenAI').click()
+  await button('Saved (1)').waitFor()
   await button('Sign in').click()
   await item('Sign in').waitFor()
   await page.keyboard.press('Escape')
