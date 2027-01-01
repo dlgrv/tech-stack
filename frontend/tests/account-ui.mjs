@@ -66,7 +66,6 @@ try {
     await page.waitForFunction(() => document.querySelector('.search input')?.value === 'OpenAI')
     await button('Clear search').waitFor()
   }
-  // Filter first so bookmarking doesn't scroll the mobile viewport far past the search field.
   await search.click()
   await search.fill('OpenAI')
   await expectCatalogSearch()

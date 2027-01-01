@@ -4,7 +4,6 @@
 .directory.snapshot .research h2 { font-size:var(--font-lead); }
 .directory .research .usage strong { color:var(--text); }
 .directory .wordmark img { height:auto; }
-/* Reserve the footer even if the HTML stream pauses after the logo tiles. */
 .directory .card {
   height:100%; display:grid; grid-template-columns:minmax(0,1fr);
   grid-template-rows:auto auto minmax(var(--icon-lg),auto); align-content:start;

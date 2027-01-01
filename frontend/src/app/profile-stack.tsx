@@ -10,8 +10,6 @@ import { useLanguage } from './language'
 import { localName } from './text'
 
 const shortStack = 6
-
-// A refresh can replace the entire research panel with a plain stack or vice versa.
 function useStackFocus(target: RefObject<HTMLButtonElement | null>) {
   const restore = useRef(false)
   return useCallback((node: HTMLDivElement | null) => {
@@ -33,7 +31,6 @@ function TechnologyGroups({ groups, visible, tech, toggle, focusTarget }: {
   const sections = visible.size <= shortStack ? [{ category: null, entries: [...visible] }]
     : orderedRoles(Object.keys(groups)).map(category => ({ category, entries: groups[category].filter(name => visible.has(name)) }))
       .filter(section => section.entries.length)
-  // A technology can appear under several roles. Focus its first visible occurrence.
   const target = sections.find(section => section.entries.includes(tech)) ?? sections[0]
   return <div className="stack-groups">
     {sections.map(section => {
@@ -69,7 +66,6 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
     .filter(a => !a.historical)
     .map(a => ({ ...a, tech: a.tech.filter(name => stack.has(name)) }))
     .filter(a => a.tech.length)
-  // A refresh can remove a selection or the very control that would clear it.
   const products = [...new Set(applications.map(a => a.product || ''))]
   const productRemoved = selectedProduct !== null && !products.includes(selectedProduct)
   const product = productRemoved || products.length < 2 ? null : selectedProduct

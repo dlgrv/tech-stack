@@ -3,12 +3,10 @@ import { createLocalStorage } from '../ui/core'
 import { isCompanySlug } from './profile-route'
 
 export type BookmarkTarget = Pick<CompanySummary, 'name' | 'slug'>
-// Plain strings in existing guest arrays and pending imports are company names.
 type Entry = string | { slug: string }
 type Local = { guest: Entry[], pending: Record<string, Entry[]> }
 
 const storage = createLocalStorage('techstack.saved')
-// Temporary changes belong to the guest view, never to a pending import.
 const temporary = new Map<string, boolean>()
 
 function entries(value: unknown): Entry[] {
@@ -43,7 +41,6 @@ async function updateLocal<T>(signal: AbortSignal, change: (local: Local) => T, 
     if (!navigator.locks) return update()
     return await navigator.locks.request(storage.id, { signal }, () => update())
   } catch (cause) {
-    // A denied lock must never turn into an unlocked write or import.
     if (guest && cause instanceof DOMException && cause.name === 'SecurityError') return update(true)
     throw cause
   }
@@ -75,9 +72,6 @@ export async function setGuest(company: BookmarkTarget, added: boolean, signal: 
   else temporary.set(company.slug, added)
   return change
 }
-
-// Separate lock: a slow merge must not block unrelated guest writes. Re-read
-// pending inside the lock, after the previous tab has acknowledged its merge.
 export async function withMigration<T>(id: string, signal: AbortSignal, action: () => Promise<T>) {
   const { guest, pending } = readLocal()
   if (!navigator.locks || (!guest.length && !pending[id]?.length)) return action()

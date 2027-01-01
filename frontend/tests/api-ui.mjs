@@ -93,7 +93,6 @@ try {
   await dialog.getByText('Company not found').waitFor()
   assert.equal(missingRequests, 1, 'Invalid slugs must not generate requests')
   await page.route(`**${api}`, route => route.fulfill({ json: [{ ...summary, slug: 'removed' }] }))
-  // Start with a fresh query cache and finish the failed prefetch before following the link.
   base.searchParams.set('source', 'removed')
   const replaced = page.waitForResponse(r => new URL(r.url()).pathname === api)
   await page.goto(base.href)

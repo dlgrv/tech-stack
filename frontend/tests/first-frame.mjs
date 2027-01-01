@@ -3,8 +3,6 @@ import { chromium } from 'playwright-core'
 
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
-
-// Start before the document is parsed. Sample every frame, including any gap at mount.
 function observe(lang) {
   localStorage.setItem('techstack.language', lang)
   const frames = window.catalogFrames = []
@@ -76,7 +74,6 @@ async function check(width, mode) {
     assert.equal(frame.heading, last.heading, at)
     assert.equal(frame.name, last.name, at)
     assert.ok(frame.boxes.every(Boolean), `Invisible element: ${at} ${frame.phase}`)
-    // Font swaps can change the intrinsic width of the name, but not its origin.
     assert.deepEqual(frame.boxes.slice(0, 5), last.boxes.slice(0, 5), `${at} ${frame.phase}`)
     assert.deepEqual(frame.boxes[5].slice(0, 2), last.boxes[5].slice(0, 2), at)
   }

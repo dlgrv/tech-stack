@@ -32,36 +32,26 @@ const names = {
   CSS: 'css', HTML: 'html-5', Redux: 'redux', 'React Router': 'react-router', esbuild: 'esbuild',
   Docker: 'docker-icon', Envoy: 'envoy-icon', Git: 'git-icon', 'GitHub Actions': 'github-actions', Bazel: 'bazel-icon',
   AWS: 'aws', 'Google Cloud': 'google-cloud', 'Microsoft Azure': 'microsoft-azure', Gemini: 'google-gemini-icon',
-
-  // Web and services
   'Apollo Client': 'devicon:apollographql', Docusaurus: 'docusaurus', MobX: 'mobx', Pinia: 'pinia',
   Preact: 'preact', ProseMirror: 'simple-icons:prosemirror', Remix: 'remix-icon', StyleX: 'stylex-icon',
   'Vue.js': 'vue', WebGPU: 'webgpu', Zustand: 'devicon:zustand', hCaptcha: 'hcaptcha-icon',
   'Amazon Chime SDK': 'amazon-chime', Bun: 'bun', C: 'devicon:c', Erlang: 'erlang', FastAPI: 'fastapi-icon',
   GORM: 'devicon:gorm', 'Microsoft Graph': 'devicon:microsoftgraph', Temporal: 'temporal-icon', Tokio: 'simple-icons:tokio',
-
-  // Storage and data pipelines
   ClickHouse: 'devicon:clickhouse', 'Apache Druid': 'simple-icons:apachedruid:29a1d7',
   'Apache Hive': 'simple-icons:apachehive:e5ad18', 'Google Cloud Storage': 'simple-icons:googlecloudstorage:4285f4',
   OpenSearch: 'opensearch-icon', RocksDB: 'rocksdb', Spanner: 'simple-icons:googlecloudspanner:4285f4',
   turbopuffer: 'turbopuffer', 'Amazon Kinesis': 'aws-kinesis', Databricks: 'databricks-icon',
   'Google Cloud Pub/Sub': 'simple-icons:googlepubsub:4285f4', RocketMQ: 'simple-icons:apacherocketmq:d77310',
   Trino: 'devicon:trino', dbt: 'dbt-icon', pandas: 'pandas-icon',
-
-  // Cloud and infrastructure
   'AWS Lambda': 'aws-lambda', 'AWS WAF': 'aws-waf', 'Amazon CloudWatch': 'aws-cloudwatch',
   'Amazon EC2': 'aws-ec2', 'Amazon EKS': 'aws-eks', 'Amazon EventBridge': 'aws-eventbridge', 'Amazon VPC': 'aws-vpc',
   'Alibaba Cloud': 'simple-icons:alibabacloud:ff6a00', 'Elastic Cloud on Kubernetes (ECK)': 'simple-icons:elasticcloud:0077a0',
   Grafana: 'grafana', 'Hyper-V': 'devicon:hyperv', Istio: 'devicon:istio', NGINX: 'nginx',
   OpenTelemetry: 'opentelemetry-icon', PagerDuty: 'pagerduty-icon', Prometheus: 'prometheus', QEMU: 'simple-icons:qemu:e86920',
   Terraform: 'terraform-icon', 'NVIDIA GPU': 'simple-icons:nvidia:76b900',
-
-  // AI and ML
   DSPy: 'dspy', 'Fireworks AI': 'fireworks-ai', 'Hermes Agent': 'hermes-agent', JAX: 'jax', OpenClaw: 'openclaw-icon',
   Ray: 'simple-icons:ray:028cf0', 'Hugging Face Transformers': 'hugging-face-icon', 'Claude Haiku 4.5': 'claude-icon',
   'Qwen 3.6': 'qwen-icon',
-
-  // Platforms, developer tools and graphics
   Android: 'android-icon', Debian: 'debian', Expo: 'expo-icon', FreeBSD: 'freebsd', 'Google Chrome': 'chrome',
   Linux: 'linux-tux', 'Material 3': 'simple-icons:materialdesign:6750a4', Tauri: 'tauri', macOS: 'macos-icon',
   'Microsoft Edge WebView2': 'microsoft-edge', 'Windows Server': 'microsoft-windows-icon',
@@ -75,9 +65,6 @@ const names = {
   'HarmonyOS Device Connector (HDC)': 'simple-icons:harmonyos', 'Agora RTC SDK': 'simple-icons:agora:099dfd',
   UIKit: 'apple',
 }
-
-// Use the product family where there is no separate mark. Do not infer from substrings:
-// e.g. Apple UIKit is unrelated to the CSS framework called UIkit.
 const families = {
   React: ['React Compiler'], Python: ['asyncio'], SQLite: ['aiosqlite'], 'Apache Hadoop': ['HDFS'],
   AWS: ['AWS SDK for Go', 'AWS Graviton', 'AWS Trainium'], Vercel: ['Vercel Sandbox'],
@@ -177,9 +164,6 @@ for (const [name, key] of Object.entries(names)) {
   writeFileSync(`public/icons/${file}`, svg)
   icons[name] = `/icons/${file}`
 }
-
-// Reviewed artwork outside Iconify is checked in alongside its source URL.
-// Keep generation offline: never fetch third-party images at build or render time.
 for (const [name, [file]] of Object.entries(require('./project-icons.json'))) {
   if (Object.hasOwn(icons, name)) throw Error(`Duplicate icon: ${name}`)
   icons[name] = `/icons/projects/${file}`

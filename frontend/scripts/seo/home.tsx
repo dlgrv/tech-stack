@@ -12,8 +12,6 @@ import type { Company } from '../../src/lib/api/generated/catalog'
 
 type PreviewProps = { slot: 'header' | 'search' | 'toolbar' }
 type DirectoryCompany = Pick<Company, 'slug' | 'name' | 'domain' | 'industry' | 'tech' | 'sources'>
-
-// Render the actual controls for layout, but only expose working links before mount.
 const noop = () => {}
 function Controls({ slot }: PreviewProps) {
   const { t } = useTranslation('catalog')

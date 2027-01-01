@@ -1,26 +1,25 @@
 --- a/glass-toast.tsx
 +++ b/glass-toast.tsx
-@@ -61,2 +61,2 @@
+@@ -61,2 +61,1 @@
 -  /** The words on the header's buttons, in the page's language (default `{ less: 'Show less', clear: 'Clear' }`). */
 -  labels?: { less?: string; clear?: string }
-+  /** The words on the header and toast buttons, in the page's language. */
 +  labels?: { less?: string; clear?: string; close?: string }
-@@ -236,2 +236,2 @@
+@@ -236,2 +235,2 @@
 -type Glass = { tint: number; blur: number; optics: GlassOptics; side: 'top' | 'bottom'; gather: boolean; moved: (host: HTMLElement | null) => void; seen: (region: HTMLElement) => void }
 +type Glass = { tint: number; blur: number; optics: GlassOptics; side: 'top' | 'bottom'; gather: boolean; closeLabel?: string; moved: (host: HTMLElement | null) => void; seen: (region: HTMLElement) => void }
  const GlassContext = createContext<Glass | null>(null)
-@@ -375,4 +375,5 @@
+@@ -375,4 +374,5 @@
        side,
        gather,
 +      closeLabel: labels?.close,
        moved,
        seen: setRegion,
-@@ -381,3 +382,3 @@
+@@ -381,3 +381,3 @@
      // (`moved` does the same for as long as the toaster lives; `line` reads only `optics`.)
 -    [tint, blur, side, gather, optics, panel, darkTint],
 +    [tint, blur, side, gather, labels?.close, optics, panel, darkTint],
    )
-@@ -749,4 +750,5 @@
+@@ -749,4 +749,5 @@
  function ToastCorner() {
 +  const glass = useContext(GlassContext)
    return (

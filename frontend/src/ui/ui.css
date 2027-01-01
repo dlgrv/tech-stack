@@ -68,7 +68,6 @@ svg { stroke-width:1.8; flex-shrink:0; }
   transition:opacity var(--dialog-fade) ease-out, scale .26s linear(0,.094,.303,.54,.752,.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,.993,.991,.991,.993,.995,1);
 }
 .glass-window[data-starting-style] { opacity:0; scale:.92; }
-/* The window and backdrop can lose data-ending-style separately before both unmount. */
 .glass-window[data-closed] { opacity:0; scale:.97; transition:opacity var(--dialog-fade) var(--dialog-exit-ease), scale var(--dialog-fade) var(--dialog-exit-ease); }
 @media (prefers-reduced-motion: reduce) { .glass-window:is([data-starting-style],[data-closed]) { scale:1; } }
 .dark .glass-window { border-color:#ffffff14; }

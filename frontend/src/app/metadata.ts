@@ -9,8 +9,6 @@ export function companyPath(slug: string) {
 
 type Profile = Pick<Company, 'name' | 'slug' | 'domain' | 'tech'> & { sources: { url: string, title: string }[] }
 type Directory = Pick<CompanySummary, 'name' | 'slug'>[]
-
-// The static build and client-side navigation describe the same public pages.
 export function pageMetadata(t: TFunction<'catalog'>, language: string, data: Directory | Profile) {
   const company = Array.isArray(data) ? null : data
   const url = siteOrigin + (company ? companyPath(company.slug) : '/')

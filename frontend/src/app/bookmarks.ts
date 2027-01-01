@@ -46,8 +46,6 @@ function connect(account: Account | null | undefined, publish: () => void) {
       error = false
       publish()
     }
-    // A new token revokes the right to reserve guest data even if this queue
-    // survives. The storage lock must also check the lease before writing.
     local = await claim(id, claimGuest, verification)
     claimGuest = false
     signal.throwIfAborted()
@@ -67,7 +65,6 @@ function connect(account: Account | null | undefined, publish: () => void) {
     if (slugs.some(slug => !next.has(slug))) throw new Error('Incomplete bookmark merge')
     if (targets.length) local = await acknowledge(id, targets, signal)
     signal.throwIfAborted()
-    // A completed merge still needs acknowledgement, but its list can be stale.
     if (verification.aborted) return
     saved = next
     loading = false
@@ -133,8 +130,6 @@ function connect(account: Account | null | undefined, publish: () => void) {
         })
       })
     } catch (cause) {
-      // Delay failure feedback until we know whether the same owner is still here.
-      // Never replay a mutation whose outcome might be unknown.
       if (account) await verifiedAccess(account, signal)
       throw cause
     } finally {
@@ -170,8 +165,6 @@ export function useBookmarks(companies: CompanySummary[] | undefined, account: A
   }, [account])
   useLayoutEffect(() => session?.catalog(companies), [companies, session])
   const current = auth.status !== 'loading' && session?.account === account ? session : undefined
-  // Every successful /me publishes a new auth state, even for the same owner.
-  // Refresh behind queued clicks rather than replacing the queue or replaying them.
   useLayoutEffect(() => {
     if (auth.status === 'signed-in') current?.retry()
   }, [current, auth])

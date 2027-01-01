@@ -26,18 +26,16 @@ try {
     const header = () => boxes('.navtabs, .saved, .filterbutton, .sortbutton')
     const loading = await header()
     const widths = [320, 390, 741, 921, 1440]
-    // Use viewport coordinates: the shimmer grid is a positioning context for its overlay.
     const cardRects = selector => page.locator(selector).evaluateAll(cards => cards.map(card => {
       const { x, y, width, height } = card.getBoundingClientRect()
       return [x, y, width, height]
     }))
     const firstCards = count => cardRects(`.cards > .card:nth-child(-n+${count})`)
     const placeholders = new Map()
-    // The default grid may already have HTML. A different sort needs live results.
     await page.locator('.sortbutton').click()
     await page.locator('[role=menuitem][aria-current=false]').first().click()
     await page.getByRole('menu').waitFor({ state: 'hidden' })
-    await page.mouse.move(0, 0) // Avoid measuring the card's hover lift after resizing.
+    await page.mouse.move(0, 0)
     await page.locator('.cards[data-loading=shimmer] .skeleton').first().waitFor()
     assert.doesNotMatch(await page.locator('main').innerText(), /Loading catalog|Загрузка каталога/)
     for (const width of widths) {
@@ -47,7 +45,6 @@ try {
       placeholders.set(width, cards)
     }
     await page.setViewportSize({ width: 921, height: 800 })
-    // Check a slow response with normal motion and with reduced motion.
     const animate = lang === 'en'
     if (animate) await page.emulateMedia({ reducedMotion: 'no-preference' })
     const grid = page.locator('.cards[role=group]')

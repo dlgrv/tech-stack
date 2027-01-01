@@ -7,8 +7,6 @@ import { byMarketCap } from '../../src/app/market-cap.ts'
 import { runnerImport } from 'vite'
 import { companyContent } from './content.mjs'
 import { escapeHTML } from './html.mjs'
-
-// Build from the same review rules as the database import, not from an API or a running server.
 const companies = JSON.parse(execFileSync('go', ['run', './cmd/export-catalog'], {
   cwd: '../backend', encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
 }))

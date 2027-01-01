@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict'
 import { siteOrigin } from '../src/app/metadata.ts'
-
-// Run against nginx or a deployed release, not the Vite SPA preview.
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5179/')
 async function get(path, status) {
   const response = await fetch(new URL(path, base), { redirect: 'manual' })

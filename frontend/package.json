@@ -3,15 +3,16 @@
   "version": "1.0.0",
   "description": "A source-backed directory of company technology stacks",
   "scripts": {
-    "test": "node --test tests/catalog.mjs tests/catalog-results.mjs tests/i18n.mjs tests/ui-boundary.mjs tests/vendor.mjs",
+    "test": "node --test tests/catalog.mjs tests/catalog-results.mjs tests/i18n.mjs tests/ui-boundary.mjs tests/ui-contracts.mjs tests/vendor.mjs",
     "gen:icons": "node scripts/icons.mjs && node tests/logos.mjs",
     "test:ui": "node tests/logos.mjs && node tests/ui.mjs && node tests/api-ui.mjs && node tests/account-ui.mjs && node --test tests/bookmarks-ui.mjs && node tests/profile-ui.mjs && node tests/geometry-ui.mjs",
     "test:seo": "node tests/seo.mjs && node tests/first-frame.mjs",
     "test:seo:routes": "node tests/seo-routes.mjs",
     "gen:api": "orval",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/seo/build.mjs",
-    "preview": "vite preview"
+    "build": "npm run typecheck && vite build && node scripts/seo/build.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && node --test tests/ui-contracts.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

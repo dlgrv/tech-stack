@@ -42,8 +42,6 @@ export function useAuth() {
 export function isCurrentAccount(owner: Account | null | undefined) {
   return snapshot.account === owner && (snapshot.auth.status === 'signed-in' || snapshot.auth.status === 'guest')
 }
-
-// A rotation keeps the queue, not the credentials. Only /me can renew the lease.
 export async function verifiedAccess(owner: Account, signal: AbortSignal) {
   while (snapshot.account === owner && snapshot.auth.status === 'loading') {
     signal.throwIfAborted()

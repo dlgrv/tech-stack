@@ -8,7 +8,6 @@ const { categories } = research('catalog')
 const sources = Object.values(current).flatMap(company => Object.values(company))
 const stacks = Object.values(current).map(company => new Set(Object.values(company).flatMap(source => Object.values(source).flat())))
 const usersOf = (...names) => stacks.filter(stack => names.every(name => stack.has(name))).length
-// Search is a substring match (e.g. AlloyDB for PostgreSQL); chips are exact.
 const usersMatching = text => stacks.filter(stack => [...stack].some(name => name.includes(text))).length
 const technologies = Object.values(categories).flat().sort()
 const ai = categories['AI & ML'].slice().sort()
@@ -20,7 +19,6 @@ if (smoke) assert.ok(!fallback && reducedMotion === 'no-preference', 'WebGL smok
 
 const browser = await chromium.launch({
   channel: 'chrome',
-  // Keep the page compositor off SwiftShader; only the WebGL surfaces need it.
   args: smoke ? ['--use-gl=angle', '--use-angle=swiftshader', '--disable-gpu-compositing'] : [],
 })
 try {
@@ -89,7 +87,6 @@ async function run() {
   if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
   else await glassFilter.waitFor()
   if (smoke) {
-    // Open the first card so the filter stays in the viewport under the dialog.
     await page.locator('.card > a.stretched').first().press('Enter')
     await readyActions()
     await expectFrozen()
@@ -622,7 +619,6 @@ async function run() {
   await dialog.waitFor({ state: 'hidden' })
   await page.setViewportSize({ width: 390, height: 800 })
   assert.equal(await search.inputValue(), 'OpenAI')
-  // Other companies use OpenAI Whisper and OpenAI Codex.
   await count(1 + usersMatching('OpenAI'))
   await button('Сохранить OpenAI').click()
   const toastRu = page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI: добавлено в закладки' })
@@ -657,8 +653,6 @@ async function run() {
   await button('Saved (1)').waitFor()
   await choose('Dark')
   await checkTheme('dark', 'dark')
-
-  // The last company using TypeScript for Developer tools disappears during the dialog.
   for (const active of [false, true]) {
     if (active) await page.reload({ waitUntil: 'networkidle' })
     await radio('Technologies').click()

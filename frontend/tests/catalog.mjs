@@ -80,7 +80,7 @@ test('Common and featured technologies use local marks, not initials', () => {
   for (const name of [...Object.keys(companies), ...Object.values(featured).flat()]) assert.ok(icons[name], name)
   assert.equal(icons.ClickHouse, '/icons/devicon-clickhouse.svg')
   assert.equal(icons.SpaceX, '/icons/simple-icons-spacex.svg')
-  assert.equal(icons.UIKit, '/icons/logos-apple.svg') // Not the unrelated CSS framework
+  assert.equal(icons.UIKit, '/icons/logos-apple.svg')
   for (const name of ['Vue.js', 'FastAPI', 'Terraform', 'OpenTelemetry', 'Apache Beam', 'Debian',
     'DSPy', 'vLLM', 'JAX', 'KVM', 'Visual Studio Code', 'OpenCV', 'PINRemoteImage']) {
     assert.ok(Object.hasOwn(icons, name), name)

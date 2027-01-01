@@ -8,8 +8,6 @@ type TabsProps<T extends string> = {
   'aria-label': string
   className?: string
 }
-
-// GlassTabs does not expose item refs. Keep its radio semantics inside the adapter.
 export function focusSelectedTab(container: HTMLElement | null) {
   container?.querySelector<HTMLElement>('.ui-tabs [role=radio][aria-checked=true]')?.focus()
 }

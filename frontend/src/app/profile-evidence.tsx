@@ -94,7 +94,6 @@ function Applications({ items, sources }: { items: readonly Application[], sourc
   for (const item of items) {
     const name = item.product || ''
     const group = byProduct.get(name) ?? []
-    // No application IDs: count duplicates without tying quote state to list order.
     const identity = JSON.stringify([name, item.url, item.component, item.platform, item.purpose, item.tech, item.date, item.evidence])
     const occurrence = occurrences.get(identity) ?? 0
     occurrences.set(identity, occurrence + 1)
@@ -133,14 +132,12 @@ export function ProfileEvidence({ scopedApplications, filteredSources, totalAppl
     focusSelectedTab(panel.current)
   }, [view])
   const viewSources = () => {
-    // The button that initiated this change disappears with the empty state.
     focusTab.current = true
     onViewChange('sources')
   }
   const items = scopedApplications.filter(a => !tech || a.tech.includes(tech))
   const urls = new Set(items.map(a => a.url))
   const references = product === null ? filteredSources : filteredSources.filter(s => urls.has(s.url))
-  // Some reviewed sources have a summary but no quotable application.
   const additional = references.filter(s => !urls.has(s.url))
   const tabs = [
     { value: 'applications', label: t('applicationsTab', { total: items.length }), reserve: t('applicationsTab', { total: totalApplications }) },

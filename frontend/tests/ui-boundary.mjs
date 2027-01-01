@@ -37,7 +37,6 @@ function moduleSpecifier(node) {
 }
 
 function targetOf(file, specifier) {
-  // Vite also accepts root-relative paths and resource queries.
   const path = specifier.replace(/[?#].*$/, '')
   const id = path.startsWith('/') ? resolve('.' + path) : path
   const resolved = ts.resolveModuleName(id, resolve(file), options, ts.sys).resolvedModule

@@ -193,7 +193,6 @@ try {
   const close = await dialog.locator('.close').boundingBox()
   assert.ok(close.y + close.height <= (await dialog.locator('.sheet').boundingBox()).y,
     'The close button must never cover the scrolling profile')
-  // On narrow screens the dialog scrolls instead of the results column.
   const sheet = dialog.locator('.sheet')
   const mobileQuote = list.locator('.application').last().locator('blockquote')
   await lastQuote.click()
@@ -236,13 +235,11 @@ try {
     for (const method of ['button', 'escape', 'outside']) {
       await page.locator('.card a.stretched').click()
       await tab('Applications (58)').waitFor()
-      // Opening transitions may not have started when the content first appears.
       await page.waitForFunction(() => ['[role=dialog]', '[data-slot=dialog-backdrop]'].every(selector => {
         const node = document.querySelector(selector)
         return node && !node.hasAttribute('data-starting-style') && getComputedStyle(node).opacity === '1'
           && node.getAnimations().every(a => a.playState === 'finished')
       }))
-      // Let one layer finish first, as when a child transition outlasts the dialog.
       await dialog.evaluate((el, method) => {
         const bg = document.querySelector('[data-slot=dialog-backdrop]')
         if (method === 'button') bg.style.transitionDuration = '300ms'
@@ -269,7 +266,6 @@ try {
       await page.locator('.card a.stretched:focus').waitFor()
       const at = `${width}px ${method}: ${JSON.stringify(frames)}`
       assert.ok(frames.length, at)
-      // The slow layer can unmount between rAF samples, before we observe its final zero.
       if (method === 'button') assert.ok(frames.some(([dialog, bg]) => dialog === 0 && bg > 0), at)
       if (method === 'escape') assert.ok(frames.some(([dialog, bg]) => bg === 0 && dialog > 0), at)
       for (const [i, frame] of frames.entries()) {
@@ -289,7 +285,6 @@ try {
     assert.equal((await refreshed).status(), 200)
   }
   await page.locator('.card a.stretched').click()
-  // Adjacent applications can share a product and URL, but not their expanded state.
   await first.getByRole('button', { name: 'Quote' }).click()
   await first.getByText('Evidence 0.0').waitFor()
   await refresh([applications[1], applications[0], ...applications.slice(2)])
@@ -298,7 +293,6 @@ try {
   await second.getByText('Evidence 0.0').waitFor()
   await refresh(applications)
   await first.getByText('Evidence 0.0').waitFor()
-  // Removing all applications unmounts the panel, not the selected technology or view.
   await search.fill('Rust')
   await button('Rust').click()
   await tab('Sources (1)').click()
@@ -316,7 +310,6 @@ try {
   assert.equal(await search.inputValue(), '')
   await tab('Applications (2)').click()
   await first.getByText('Task 1.0').waitFor()
-  // If only the selected product remains, its filter is redundant, not the technology or query.
   await button('Product 0').click()
   await search.fill('Tool 28')
   await button('Tool 28').click()
@@ -327,19 +320,16 @@ try {
   await refresh(applications)
   await bar.waitFor()
   assert.equal(await button('All products').getAttribute('aria-pressed'), 'true')
-  // A catalog refresh can remove both the selected product and the control to clear it.
   await button('Product not specified').click()
   await button('Rust').click()
   await refresh([applications[0]])
   await tab('Applications (1)').waitFor()
   await first.getByText('Task 0.0').waitFor()
   assert.equal(await dialog.locator('.product-filters, .profile-selection').count(), 0)
-  // A refresh must not steal focus from the persistent dialog controls.
   await dialog.locator('.close').focus()
   await refresh([])
   await dialog.locator('.profile-evidence').waitFor({ state: 'detached' })
   assert.ok(await dialog.locator('.close').evaluate(el => el === document.activeElement))
-  // With no selection, restore the first visible technology, not a product control.
   await dialog.locator('.source').first().focus()
   const repeated = { ...summary.groups, Frontend: [long, 'Rust'] }
   await refresh(applications, repeated)

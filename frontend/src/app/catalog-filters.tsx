@@ -66,7 +66,6 @@ export function FilterDialog({ filters, toggleFilter, index, clearFilters, count
 }) {
   const { t: text } = useTranslation('catalog')
   const lang = useLanguage()
-  // Keep roles across ordinary toggles, but not a reset or a removed catalog pairing.
   const [scoped, setScoped] = useState(() => filters.filter(filter => filter.category))
   const valid = scoped.filter(({ tech, category }) => category &&
     index.usersByTech.get(tech)?.some(company => company.groups[category]?.includes(tech)))

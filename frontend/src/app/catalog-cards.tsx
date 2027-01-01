@@ -77,8 +77,6 @@ export const TechnologyCard = memo(function TechnologyCard({ name, countLabel, c
     <ChevronRight size="var(--icon-trailing)" />
   </ActionCard>
 })
-
-// Never delay real results. Only keep the placeholders for a crossfade if they were visible.
 export function useCatalogTransition(pending: boolean) {
   const [visible, setVisible] = useState(false)
   useEffect(() => {

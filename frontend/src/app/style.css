@@ -103,7 +103,6 @@ small { display:inline-flex; justify-content:center; font-variant-numeric:tabula
 .techcard img { max-height:var(--brand-tech); }
 .techcard > svg { margin-left:auto; color:var(--muted); }
 .skeleton { pointer-events:none; }
-/* Keep five rows as the catalog changes column count. */
 .list .skeleton:nth-child(n+6) { display:none; }
 @media(max-width:theme(--bp-tablet)) {
   .grid .skeleton:nth-child(n+11) { display:none; }
@@ -118,12 +117,10 @@ small { display:inline-flex; justify-content:center; font-variant-numeric:tabula
 .skeleton .domain { width:6em; }
 .skeleton .cardfoot .skeleton-line { width:7em; }
 .skeleton-icon { width:var(--icon-lg); height:var(--icon-lg); }
-/* Reserve the grid immediately, but don't flash placeholders on a fast response. */
 .cards[data-loading], .snapshot[aria-busy=true] .cards { position:relative; }
 .cards[data-loading=waiting] { visibility:hidden; }
 .cards .skeleton-overlay { display:none; }
 @media (prefers-reduced-motion:no-preference) {
-  /* One highlight for the entire grid, not a separate animation per tile. */
   .cards[data-loading=shimmer]::after, .snapshot[aria-busy=true] .cards::after {
     content:''; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / 50%) 50%,transparent 65%) 100% 0 / 300% 100% no-repeat;
@@ -148,7 +145,6 @@ footer.wrap { margin-top:var(--space-55); padding:var(--space-25) 0 var(--space-
 .empty { padding:var(--space-66) 0; display:flex; align-items:center; flex-direction:column; text-align:center; gap:var(--space-12); }
 .empty p, .sub, .prose p { color:var(--muted); font-size:var(--font-copy); line-height:var(--leading-copy); }
 .empty p { margin-bottom:var(--space-10); }
-/* Keep retry reachable even with a full directory of fallback links. */
 .snapshot + .empty {
   position:sticky; bottom:var(--space-12); z-index:3; margin:var(--space-16) auto 0; width:fit-content;
   flex-direction:row; padding:var(--space-12) var(--space-16); background:var(--panel);

@@ -27,8 +27,6 @@ function liquidGlass(): Plugin {
     },
   }
 }
-
-// Only ship product names from reviewed applications, not research or full profiles.
 function productSearch(): Plugin {
   type Profile = { slug: string, sources: { uses?: { product?: string }[] }[] }
   return {

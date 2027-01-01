@@ -2,8 +2,6 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { companyPath, siteOrigin } from '../src/app/metadata.ts'
 import { byMarketCap } from '../src/app/market-cap.ts'
-
-// Run against preview or a deployed release. Only request public, same-origin paths.
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
 async function read(path, type) {
   const response = await fetch(new URL(path, base), { redirect: 'error' })
@@ -66,14 +64,12 @@ try {
     assert.equal(await app.title(), schema.name)
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
-      // Without JS, the preview controls are for layout only; real links must still work.
       const controls = page.locator('button, input, select, textarea, [role=button], [role=radio], [role=searchbox]')
       assert.ok(await controls.evaluateAll(nodes => nodes.length > 0 && nodes.every(node => node.closest('[inert]'))))
       const home = page.locator('header a[href="/"]')
       assert.equal(await home.count(), 1)
       assert.ok(await home.or(page.locator('main a')).evaluateAll(links =>
         links.every(link => !link.closest('[inert]') && link.checkVisibility({ visibilityProperty: true }))))
-      // The canonical ItemList must follow the visible default order before and after mount.
       assert.deepEqual(schema.mainEntity.itemListElement, order.map(({ name, slug }, i) => ({
         '@type': 'ListItem', position: i + 1, name, url: siteOrigin + companyPath(slug),
       })))
@@ -117,8 +113,6 @@ try {
     assert.equal(await page.locator('link[rel=canonical]').count(), 0)
   }
   console.log(`${urls.length} canonical pages with and without JS, ${sources} source links and ${applications} documented uses match the API.`)
-
-  // A transient failure must not erase a direct landing page or cause noindex.
   await app.route('**/api/v1/companies**', route => route.fulfill({ status: 503 }))
   for (const path of ['/', paths[0]]) {
     await app.goto(new URL(path, base).href)
@@ -136,8 +130,6 @@ try {
       assert.deepEqual(links, schema.citation.map(s => s.url))
     }
   }
-  // Navigate away from a failed direct profile and back without reloading.
-  // Neither the snapshot nor its metadata may leak to another profile.
   const other = paths[1]
   const gate = Promise.withResolvers()
   await app.route('**/api/v1/companies/*', async route => {

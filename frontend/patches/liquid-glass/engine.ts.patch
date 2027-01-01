@@ -17,10 +17,9 @@
 +  let around = layer(true)
    if (!around.ctx) return null
    /**
-@@ -3201,4 +3201,16 @@
+@@ -3201,4 +3201,15 @@
  
    const views = new Set<GlassView>()
-+  // Keep the last frame under a modal and refresh once the view becomes interactive again.
 +  const behindOverlay = (v: GlassView) => v.canvas.closest('[inert]:not([data-ending-style])')
 +  const frozen = new Set<GlassView>()
 +  const inertObserver = new MutationObserver(() => {
@@ -34,21 +33,21 @@
 +  inertObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['inert', 'data-ending-style'], subtree: true })
  
    /**
-@@ -3821,5 +3833,5 @@
+@@ -3821,5 +3832,5 @@
      const showing = new Set<GlassView>()
      for (const v of views) {
 -      if (v.button !== true || !v.visible) continue
 +      if (v.button !== true || !v.visible || frozen.has(v)) continue
        showing.add(v)
        let m = lensOf.get(v)
-@@ -3883,5 +3895,5 @@
+@@ -3883,5 +3894,5 @@
      // A button that has left the screen (or the page) melts into nothing any more.
      for (const v of [...nears.keys()]) {
 -      if (melted.has(v)) continue
 +      if (melted.has(v) || frozen.has(v)) continue
        nears.delete(v)
        changed.add(v)
-@@ -4276,6 +4288,7 @@
+@@ -4276,6 +4287,7 @@
          const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
          const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
 -        const glanced = over > 0 ? glanceOf(around.canvas) : null
@@ -58,14 +57,14 @@
 +        if (same && glanced && (!a.glance || unlike(glanced, a.glance)) && mixerOf()) {
            begun = true
            a.since = now
-@@ -4615,5 +4628,5 @@
+@@ -4615,5 +4627,5 @@
        strips.clear = layer()
        strips.face = layer()
 -      around = layer()
 +      around = layer(true)
        glance = document.createElement('canvas')
        glanceCtx = glance.getContext('2d', { willReadFrequently: true })
-@@ -4707,9 +4720,13 @@
+@@ -4707,9 +4719,13 @@
        if (moving || glowing) running = busy = true
        const melts = melting && v.button === true
 -      if (melts && v.visible !== shownButtons.has(v)) regroup = true
@@ -80,14 +79,14 @@
 +      if (melts && v.visible !== shownButtons.has(v)) regroup = true
        if (!v.visible) continue
        const again = v.repaint === true
-@@ -5106,4 +5123,6 @@
+@@ -5106,4 +5122,6 @@
      if (dead) return
      dead = true
 +    inertObserver.disconnect()
 +    frozen.clear()
      canRead = null
      for (const { v } of placed) delete (v.canvas as GlassCanvas).settle
-@@ -5146,4 +5165,5 @@
+@@ -5146,4 +5164,5 @@
        delete (v.canvas as GlassCanvas).shows
        views.delete(v)
 +      frozen.delete(v)

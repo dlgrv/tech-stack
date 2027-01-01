@@ -21,7 +21,6 @@ async function switchSession(page, token) {
 }
 
 async function waitForLock(page, name) {
-  // A Promise is truthy to waitForFunction even when it resolves to false.
   const deadline = Date.now() + 5000
   do {
     const waiting = await page.evaluate(async name => {
@@ -51,7 +50,6 @@ async function fixture(t, { guest = false, local = [], saved = [] } = {}) {
   function hold(suffix) {
     const path = suffix === '/me' ? '/api/v1/me' : endpoint + suffix
     const gate = Promise.withResolvers()
-    // Wait for the route to consume this gate before installing another for the same URL.
     const started = Promise.withResolvers()
     const timeout = setTimeout(() => started.reject(new Error(`No request for ${path}`)), 5000)
     gates.set(path, { start: req => { clearTimeout(timeout); started.resolve(req) }, response: gate.promise })
@@ -324,7 +322,6 @@ for (const token of ['refreshed', 'bob']) {
     const verification = hold('/me')
     await switchSession(page, token)
     await verification.started
-    // Finish the first mutation while the new identity is still unknown.
     const finished = page.waitForEvent('requestfinished', req => req.url().endsWith(`${endpoint}/demo`))
     put.release()
     await finished

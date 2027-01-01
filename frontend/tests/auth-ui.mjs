@@ -27,7 +27,6 @@ async function register(name) {
 
 const alice = await register('Alice')
 const bob = await register('Bob')
-// WebGL rendering is exercised separately; keep the multi-device auth flow CPU-light.
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
 const errors = []
 const button = (page, name) => page.getByRole('button', { name, exact: true })

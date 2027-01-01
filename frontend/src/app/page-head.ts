@@ -3,9 +3,6 @@ import { useTranslation } from 'react-i18next'
 import type { Company, CompanySummary } from '../lib/api/generated/catalog'
 import { byMarketCap } from './market-cap'
 import { pageMetadata, siteOrigin } from './metadata'
-
-// Keep the matching static metadata on slow requests, but never inherit a
-// different page's canonical, JSON-LD or noindex on client navigation.
 const originalTitle = document.title
 const originalTags = Array.from(document.head.querySelectorAll('[data-seo]'))
 const originalUrl = document.querySelector<HTMLLinkElement>('link[rel=canonical]')?.href
@@ -39,7 +36,6 @@ export function usePageHead(data: Company | CompanySummary[] | 'login' | 'notFou
       add('meta', { name: 'robots', content: 'noindex' })
       return
     }
-    // Describe the canonical directory, not the API order or a visitor's filters.
     const content = Array.isArray(data) ? [...data].sort(byMarketCap) : data
     const page = pageMetadata(t, i18n.resolvedLanguage ?? 'en', content)
     document.title = page.title
