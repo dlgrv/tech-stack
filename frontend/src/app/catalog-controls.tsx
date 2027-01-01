@@ -9,9 +9,9 @@ import type { CompanySort, TechnologySort } from './catalog-results'
 type Section = 'companies' | 'technologies'
 type Layout = 'grid' | 'list'
 
-export function HeaderControls({ section, changeSection, onlySaved, savedCount, setOnlySaved, children }: {
+export function HeaderControls({ section, changeSection, onlySaved, savedCount, showSaved, children }: {
   section: Section, changeSection: (view: Section) => void, onlySaved: boolean, savedCount: number,
-  setOnlySaved: (value: boolean) => void, children: ReactNode
+  showSaved: (value: boolean) => void, children: ReactNode
 }) {
   const { t: text } = useTranslation('catalog')
   const savedLabel = savedCount ? text('savedCount', { count: savedCount }) : text('saved')
@@ -24,7 +24,7 @@ export function HeaderControls({ section, changeSection, onlySaved, savedCount, 
     <div className="tools">
       <Button className="saved" variant={onlySaved ? 'primary' : 'glass'} collapse="narrow"
         aria-label={savedLabel} aria-pressed={onlySaved} icon={<Bookmark fill={onlySaved ? 'currentColor' : 'none'} />}
-        onClick={() => { changeSection('companies'); setOnlySaved(!onlySaved) }}>
+        onClick={() => showSaved(!onlySaved)}>
         <StableLabel reserve={text('savedCount', { count: 0 })}>{savedLabel}</StableLabel>
       </Button>
       <Link external variant="glass-icon" href="https://github.com/dlgrv/tech-stack" aria-label={text('repository')} title={text('viewRepository')}>

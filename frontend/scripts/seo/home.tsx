@@ -17,7 +17,7 @@ type DirectoryCompany = Pick<Company, 'slug' | 'name' | 'domain' | 'industry' | 
 const noop = () => {}
 function Controls({ slot }: PreviewProps) {
   const { t } = useTranslation('catalog')
-  if (slot === 'header') return <HeaderControls section="companies" changeSection={noop} onlySaved={false} savedCount={0} setOnlySaved={noop}>
+  if (slot === 'header') return <HeaderControls section="companies" changeSection={noop} onlySaved={false} savedCount={0} showSaved={noop}>
     <ActionMenu label="" icon={<User />} heading={null} actions={[]} />
   </HeaderControls>
   if (slot === 'search') return <SearchField label={t('search')} placeholder={t('searchPlaceholder')} value="" onValueChange={noop} />
