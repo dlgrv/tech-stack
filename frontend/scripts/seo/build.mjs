@@ -45,7 +45,8 @@ function publish(data, content) {
 
 copyFileSync('../docs/images/techstack-light.png', 'dist/techstack.png')
 const { module: { homeContent } } = await runnerImport('./scripts/seo/home.tsx', { configFile: false, esbuild: { jsx: 'automatic' } })
-const home = publish(companies, homeContent(companies.toSorted(byMarketCap)))
+const directory = companies.toSorted(byMarketCap)
+const home = publish(directory, homeContent(directory))
 const profiles = companies.map(company => publish(company, companyContent(company)))
 const login = render('<title>Sign in · TechStack</title>\n    <meta data-seo name="robots" content="noindex">', '')
 mkdirSync('dist/login', { recursive: true })

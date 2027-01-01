@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Company, CompanySummary } from '../lib/api/generated/catalog'
+import { byMarketCap } from './market-cap'
 import { pageMetadata, siteOrigin } from './metadata'
 
 // Keep the matching static metadata on slow requests, but never inherit a
@@ -38,7 +39,9 @@ export function usePageHead(data: Company | CompanySummary[] | 'login' | 'notFou
       add('meta', { name: 'robots', content: 'noindex' })
       return
     }
-    const page = pageMetadata(t, i18n.resolvedLanguage ?? 'en', data)
+    // Describe the canonical directory, not the API order or a visitor's filters.
+    const content = Array.isArray(data) ? [...data].sort(byMarketCap) : data
+    const page = pageMetadata(t, i18n.resolvedLanguage ?? 'en', content)
     document.title = page.title
     add('link', { rel: 'canonical', href: page.url })
     for (const [name, content] of Object.entries(page.names)) add('meta', { name, content })
