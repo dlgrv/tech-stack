@@ -16,5 +16,7 @@ export const uiMetrics = {
   previewGlassTint: metric('--preview-glass-tint', ''),
   previewOpenDelay: metric('--preview-open-delay', 'ms'),
   previewCloseDelay: metric('--preview-close-delay', 'ms'),
+  catalogShimmerDelay: metric('--catalog-shimmer-delay', 'ms'),
+  catalogRevealHold: metric('--catalog-reveal-hold', 'ms'),
   noticeDuration: metric('--notice-duration', 'ms'),
 }

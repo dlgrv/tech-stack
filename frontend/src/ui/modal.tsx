@@ -18,7 +18,7 @@ export function Modal({ label, children, close }: { label: string, children: Rea
   const layer = useRef<HTMLDivElement>(null)
   useShortcut('meta+.', () => { controller.close() }, { layer })
   return <GlassDialog controller={controller} defaultOpen onOpenChangeComplete={open => { if (!open) close() }}>
-    <DialogBackdrop data-glass-skip="" className="fixed inset-0 m-0 size-auto border-0 bg-black/20 p-0 glass-backdrop transition-opacity duration-100 ease-out data-[closed]:opacity-0 data-[starting-style]:opacity-0" />
+    <DialogBackdrop data-glass-skip="" className="fixed inset-0 m-0 size-auto border-0 bg-black/20 p-0 glass-backdrop transition-opacity duration-[var(--dialog-fade)] ease-out data-[closed]:opacity-0 data-[starting-style]:opacity-0" />
     <DialogContent ref={layer} data-glass-skip="" aria-label={label} className="glass-window fixed inset-0 isolate m-auto flex h-fit flex-col overflow-visible! border border-transparent outline-none">
       <GlassDialogClose className="close" aria-label={labels.close}><X /></GlassDialogClose>
       <div className="sheet" data-glass-scope="" ref={scrollRef}>

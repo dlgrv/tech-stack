@@ -15,6 +15,10 @@ import { companyPath } from './metadata'
 import { profileQuery } from './queries'
 import { localName } from './text'
 
+const previewCompanies = 3
+const visibleTech = 5
+const maxSkeletons = 15
+
 type TechSelection = { select: (name: string) => void }
 
 const TechTile = memo(function TechTile({ company, name, matched, select, index }: TechSelection & { company: CompanySummary, name: string, matched: boolean, index: CatalogIndex }) {
@@ -32,8 +36,8 @@ const TechTile = memo(function TechTile({ company, name, matched, select, index 
         <Logo name={name} />
         <div><PopoverTitle>{name}</PopoverTitle><span>{roles.map(role => localName(role, lang)).join(' · ')}</span></div>
       </div>
-      <PopoverDescription>{text(users.length > 3 ? 'usedByMore' : 'usedBy', {
-        companies: users.slice(0, 3).map(c => c.name).join(', '), count: users.length - 3,
+      <PopoverDescription>{text(users.length > previewCompanies ? 'usedByMore' : 'usedBy', {
+        companies: users.slice(0, previewCompanies).map(c => c.name).join(', '), count: users.length - previewCompanies,
       })}</PopoverDescription>
       <PopoverClose onClick={() => select(name)}>{text('exploreTechnology')} <ArrowUpRight /></PopoverClose>
     </PopoverContent>
@@ -57,8 +61,8 @@ export const CompanyCard = memo(function CompanyCard({ company, saved, disabled,
       <Bookmark fill={saved ? 'currentColor' : 'none'} />
     </IconButton>
     <div className="icons">
-      {tech.slice(0, 5).map(name => <TechTile index={index} key={name} name={name} company={company} matched={!!highlighted(name)} select={select} />)}
-      {tech.length > 5 && <span className="tile more">+{tech.length - 5}</span>}
+      {tech.slice(0, visibleTech).map(name => <TechTile index={index} key={name} name={name} company={company} matched={!!highlighted(name)} select={select} />)}
+      {tech.length > visibleTech && <span className="tile more">+{tech.length - visibleTech}</span>}
     </div>
     <div className="cardfoot"><span>{text('technologyCount', { count: tech.length })}</span><ArrowUpRight size="var(--icon-lg)" /></div>
   </ActionCard>
@@ -79,20 +83,20 @@ export function useCatalogTransition(pending: boolean) {
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     if (pending === visible) return
-    const timer = window.setTimeout(() => setVisible(pending), pending ? 150 : 220)
+    const timer = window.setTimeout(() => setVisible(pending), pending ? uiMetrics.catalogShimmerDelay : uiMetrics.catalogRevealHold)
     return () => window.clearTimeout(timer)
   }, [pending, visible])
   return visible
 }
 
-function CatalogSkeletons({ companies, count = 15 }: { companies: boolean, count?: number }) {
+function CatalogSkeletons({ companies, count = maxSkeletons }: { companies: boolean, count?: number }) {
   const title = companies ? <h3 className="skeleton-line" /> : <strong className="skeleton-line" />
   const labels = <div>{title}<span className="domain skeleton-line" /></div>
   const logo = <span className="brandmark" />
-  return Array.from({ length: Math.min(15, count) }, (_, i) => companies
+  return Array.from({ length: Math.min(maxSkeletons, count) }, (_, i) => companies
     ? <div key={i} className="ui-card card skeleton" aria-hidden="true">
         <div className="stretched"><div className="identity">{logo}{labels}</div></div>
-        <div className="icons">{Array.from({ length: 6 }, (_, j) => <span key={j} className="tile" />)}</div>
+        <div className="icons">{Array.from({ length: visibleTech + 1 }, (_, j) => <span key={j} className="tile" />)}</div>
         <div className="cardfoot"><span className="skeleton-line" /><span className="skeleton-icon" /></div>
       </div>
     : <div key={i} className="ui-card card techcard skeleton" aria-hidden="true">{logo}{labels}</div>)

@@ -16,6 +16,8 @@
 }
 
 :root {
+  --dark-page:#101114; --dark-text:#f3f4f6; --dark-panel:#1b1c21; --dark-line:#32343b;
+  --dark-muted:#a6a9b4; --dark-secondary:#c0c3cd; --dark-accent:#a5c2ff;
   --layout-limit:theme(--bp-compact-layout);
   color-scheme:light;
   --text:#17181b; --page:#fff; --panel:#fff; --muted:#72757e; --line:#e6e7eb;
@@ -26,11 +28,11 @@
 }
 :root.dark {
   color-scheme:dark;
-  --text:#f3f4f6; --page:#101114; --panel:#1b1c21; --line:#32343b; --muted:#a6a9b4;
-  --secondary:#c0c3cd; --subtle:#25272e; --hover:#30333c;
+  --text:var(--dark-text); --page:var(--dark-page); --panel:var(--dark-panel); --line:var(--dark-line); --muted:var(--dark-muted);
+  --secondary:var(--dark-secondary); --subtle:#25272e; --hover:#30333c;
   --chip-selected-line:var(--selected-line); --selected-line:#7493cd; --quote-line:#47649c;
   --field-bg:var(--subtle); --field-line:#707482; --chip-line:#3a3d46;
-  --primary:#3f3f46; --selected:#223251; --accent:#a5c2ff; --focus:var(--accent);
+  --primary:#3f3f46; --selected:#223251; --accent:var(--dark-accent); --focus:var(--accent);
 }
 
 :root {
@@ -57,12 +59,19 @@
   --icon-xs:12px; --icon-sm:14px; --icon-link:15px; --icon-md:16px; --icon-trailing:17px;
   --icon-lg:18px; --icon-action:19px; --icon-repository:20px;
 
+  --font-family-ui:'Inter Variable',sans-serif; --tracking-base:-.02em;
+  --leading-compact:1.45; --leading-body:1.5; --leading-copy:1.55;
+  --weight-strong:600; --weight-title:610;
   --font-caption:12px; --font-small:13px; --font-body:14px; --font-copy:15px;
   --font-input:15.5px; --font-base:16px; --font-lead:17px; --font-section:18px;
   --font-heading-sm:19px; --font-card:20px; --font-wordmark:21px; --font-heading:23px;
   --font-dialog:27px; --font-hero:clamp(32px,3.3vw,42px); --font-login:clamp(32px,5vw,42px);
   --font-hero-sm:clamp(29px,5vw,36px); --font-hero-xs:clamp(26px,7.4vw,32px);
 
+  --control-color-duration:180ms; --card-surface-duration:220ms;
+  --dialog-fade:100ms; --dialog-exit-ease:cubic-bezier(.23,1,.32,1);
+  --catalog-shimmer-delay:150ms; --catalog-reveal-hold:220ms;
+  --catalog-logo-duration:200ms; --catalog-logo-blur:2px;
   --overlay-offset:var(--space-8); --notice-offset:var(--space-24);
   --preview-blur:14px; --preview-glass-tint:.72;
   --preview-open-delay:110ms; --preview-close-delay:100ms; --notice-duration:2300ms;
