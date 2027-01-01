@@ -25,3 +25,11 @@ export function UiLabelsProvider({ labels, children }: { labels: Partial<UiLabel
   const value = useMemo(() => ({ ...inherited, ...labels }), [inherited, labels])
   return <LabelsContext.Provider value={value}>{children}</LabelsContext.Provider>
 }
+
+export function StableLabel({ reserve, children }: { reserve: string | string[], children: ReactNode }) {
+  const labels = typeof reserve === 'string' ? [reserve] : reserve
+  return <span className="ui-stable-label">
+    {labels.map((label, index) => <span key={index} aria-hidden data-reserve={label} />)}
+    <span>{children}</span>
+  </span>
+}

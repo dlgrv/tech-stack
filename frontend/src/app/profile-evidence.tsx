@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import type { Application, Source } from '../lib/api/generated/catalog'
-import { Button, Chip, Link, StableLabel, Tabs } from '../ui'
+import { Button, Chip, focusSelectedTab, Link, StableLabel, Tabs, useModalScrollRef } from '../ui'
 import { useLanguage } from './language'
 import { localName } from './text'
 
@@ -19,12 +19,15 @@ export function Sources({ sources }: { sources: readonly Source[] }) {
 }
 
 function useQuoteAnchor() {
+  const modalScroll = useModalScrollRef()
   const release = useRef<(() => void) | undefined>(undefined)
   const lang = useLanguage()
   useLayoutEffect(() => () => release.current?.(), [lang])
   return (button: HTMLElement) => {
-    const results = button.closest<HTMLElement>('.profile-results')!
-    const scroller = getComputedStyle(results).overflowY === 'auto' ? results : results.closest<HTMLElement>('.sheet')!
+    const results = button.closest<HTMLElement>('.profile-results')
+    if (!results) return
+    const scroller = getComputedStyle(results).overflowY === 'auto' ? results : modalScroll?.current
+    if (!scroller) return
     const top = scroller.scrollTop
     return () => {
       release.current?.()
@@ -127,7 +130,7 @@ export function ProfileEvidence({ scopedApplications, filteredSources, totalAppl
   useLayoutEffect(() => {
     if (!focusTab.current) return
     focusTab.current = false
-    panel.current?.querySelector<HTMLElement>('[role=radio][aria-checked=true]')?.focus()
+    focusSelectedTab(panel.current)
   }, [view])
   const viewSources = () => {
     // The button that initiated this change disappears with the empty state.

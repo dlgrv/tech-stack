@@ -193,6 +193,17 @@ try {
   const close = await dialog.locator('.close').boundingBox()
   assert.ok(close.y + close.height <= (await dialog.locator('.sheet').boundingBox()).y,
     'The close button must never cover the scrolling profile')
+  // On narrow screens the dialog scrolls instead of the results column.
+  const sheet = dialog.locator('.sheet')
+  const mobileQuote = list.locator('.application').last().locator('blockquote')
+  await lastQuote.click()
+  await mobileQuote.waitFor()
+  await sheet.evaluate(el => { el.scrollTop = el.scrollHeight })
+  const mobileQuoteBox = await lastQuote.boundingBox()
+  await lastQuote.click()
+  assert.equal(await lastQuote.getAttribute('aria-expanded'), 'false')
+  assert.equal(await mobileQuote.count(), 0)
+  assert.deepEqual(await lastQuote.boundingBox(), mobileQuoteBox, 'Collapsing the final quote must not move its button on mobile')
   await button('All products').focus()
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Tab')
@@ -267,9 +278,9 @@ try {
     }
   }
   let now = Date.now()
-  const refresh = async items => {
+  const refresh = async (items, groups = summary.groups) => {
     await page.route('**/api/v1/companies/example', route => route.fulfill({
-      json: { ...summary, sources, applications: items },
+      json: { ...summary, groups, sources, applications: items },
     }), { times: 1 })
     const refreshed = page.waitForResponse('**/api/v1/companies/example')
     now += 6 * 60_000
@@ -328,6 +339,22 @@ try {
   await refresh([])
   await dialog.locator('.profile-evidence').waitFor({ state: 'detached' })
   assert.ok(await dialog.locator('.close').evaluate(el => el === document.activeElement))
+  // With no selection, restore the first visible technology, not a product control.
+  await dialog.locator('.source').first().focus()
+  const repeated = { ...summary.groups, Frontend: [long, 'Rust'] }
+  await refresh(applications, repeated)
+  await tab('Applications (58)').waitFor()
+  const rust = button('Rust')
+  assert.equal(await rust.count(), 2)
+  assert.ok(await button(long).first().evaluate(el => el === document.activeElement))
+  await rust.last().click()
+  await button('Clear Rust selection').press('Enter')
+  assert.ok(await rust.first().evaluate(el => el === document.activeElement))
+  await rust.last().click()
+  await tab('Sources (1)').click()
+  await refresh([], repeated)
+  await dialog.locator('.profile-evidence').waitFor({ state: 'detached' })
+  assert.ok(await rust.first().evaluate(el => el === document.activeElement))
   assert.deepEqual(errors, [])
   console.log('Company profile layout, product/technology filters, sources, evidence and mobile navigation passed.')
 } finally {

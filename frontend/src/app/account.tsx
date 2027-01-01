@@ -49,15 +49,15 @@ export function AccountMenu({ auth, showSaved }: { auth: AuthState, showSaved: (
   const message = auth.message && t(auth.message)
   if (auth.status === 'loading') return <IconButton label={t('restoring')} disabled aria-busy="true"><LoaderCircle /></IconButton>
   if (auth.status === 'guest') return <ActionMenu className="account-menu" label={t('signIn')} icon={message ? <CircleAlert /> : <User />}
-    heading={message || t('hint')} actions={[{ label: t('signIn'), icon: <LogIn />, onSelect: openLogin }]} />
+    heading={message || t('hint')} actions={[{ id: 'signIn', label: t('signIn'), icon: <LogIn />, onSelect: openLogin }]} />
 
-  const logout = { label: t('logOut'), icon: <LogOut />, onSelect: signOut }
+  const logout = { id: 'logOut', label: t('logOut'), icon: <LogOut />, onSelect: signOut }
   if (auth.status === 'signed-in') return <ActionMenu className="account-menu" label={t('account')} icon={<User />}
     heading={<AccountHeading user={auth.user} />}
-    actions={[{ label: t('saved'), icon: <Bookmark />, onSelect: showSaved }, logout]} />
+    actions={[{ id: 'saved', label: t('saved'), icon: <Bookmark />, onSelect: showSaved }, logout]} />
   return <ActionMenu className="account-menu" label={t('account')} icon={<CircleAlert />}
     heading={message}
-    actions={[{ label: t('retry'), icon: <RotateCw />, onSelect: retryAuth }, logout]} />
+    actions={[{ id: 'retry', label: t('retry'), icon: <RotateCw />, onSelect: retryAuth }, logout]} />
 }
 
 function ProviderButtons({ message }: { message?: AuthMessage }) {

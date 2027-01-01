@@ -1,5 +1,5 @@
 import type { CompanySummary } from '../lib/api/generated/catalog'
-import { matchRanges } from '../ui'
+import { matchRanges } from '../ui/core'
 
 const roleOrder = ['Frontend', 'Backend', 'DB & storage', 'Infrastructure', 'AI & ML', 'Native apps & OS', 'Data pipelines', 'Developer tools']
 export function orderedRoles(names: string[]) {

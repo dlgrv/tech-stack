@@ -1,5 +1,5 @@
 import type { CompanySummary } from '../lib/api/generated/catalog'
-import { createLocalStorage } from '../ui'
+import { createLocalStorage } from '../ui/core'
 import { isCompanySlug } from './profile-route'
 
 export type BookmarkTarget = Pick<CompanySummary, 'name' | 'slug'>

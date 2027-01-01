@@ -14,13 +14,14 @@ export function CategoryBar({ category, categories, setCategory, loading }: {
   const lang = useLanguage()
   const categoryBar = useRef<HTMLDivElement>(null)
   const allCategories = useRef<HTMLButtonElement>(null)
+  const selectedCategory = useRef<HTMLButtonElement>(null)
   const toggleCategory = (name: string) => {
     if (category === name) allCategories.current?.focus({ preventScroll: true })
     setCategory(category === name ? null : name)
   }
   useLayoutEffect(() => {
     const bar = categoryBar.current
-    const active = bar?.querySelector('[aria-pressed=true]')
+    const active = category ? selectedCategory.current : allCategories.current
     if (!bar || !active) return
     const reveal = () => {
       const item = active.getBoundingClientRect(), viewport = bar.getBoundingClientRect()
@@ -38,7 +39,7 @@ export function CategoryBar({ category, categories, setCategory, loading }: {
     {loading && knownCategories.map(name => <span key={name} className="ui-chip category-skeleton" data-variant="category" aria-hidden="true">
       <CategoryLabel name={name} />
     </span>)}
-    {categories.map(name => <Chip key={name} variant="category" selected={category === name}
+    {categories.map(name => <Chip key={name} ref={category === name ? selectedCategory : undefined} variant="category" selected={category === name}
       onClick={() => toggleCategory(name)}><CategoryLabel name={name} /></Chip>)}
   </div>
 }

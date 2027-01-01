@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, toast, uiMetrics } from '../ui'
+import { Button, toast } from '../ui'
 import { isCurrentAccount, type Account, type AuthState } from './auth'
 import type { BookmarkTarget, useBookmarks } from './bookmarks'
 
@@ -11,10 +11,12 @@ function Notice({ message, company }: { message: NoticeKey, company?: string }) 
   return t(message, { company })
 }
 
+const noticeId = 'catalog-action'
+const bookmarkNotice = { id: noticeId, scope: 'bookmark' }
+
 function notify(message: NoticeKey, company?: string) {
-  toast.success(<Notice message={message} company={company} />, {
-    id: 'catalog-action', duration: uiMetrics.noticeDuration, data: message === 'linkCopied' ? 'link' : 'bookmark',
-  })
+  toast.success(<Notice message={message} company={company} />,
+    message === 'linkCopied' ? { id: noticeId, scope: 'link' } : bookmarkNotice)
 }
 
 export function notifyLinkCopied() {
@@ -27,7 +29,7 @@ export type BookmarkAction = {
 
 export function useBookmarkAction(account: Account | null | undefined, status: AuthState['status'], setSaved: ReturnType<typeof useBookmarks>['setSaved']) {
   useLayoutEffect(() => () => {
-    if (toast.toasts().some(item => item.data === 'bookmark')) toast.dismiss('catalog-action')
+    toast.dismiss(bookmarkNotice)
   }, [account, status])
   return useCallback(async (company: BookmarkTarget, added: boolean) => {
     try {
@@ -35,7 +37,7 @@ export function useBookmarkAction(account: Account | null | undefined, status: A
       if (isCurrentAccount(account)) notify(!persisted ? 'bookmarkTemporary' : added ? 'bookmarkAdded' : 'bookmarkRemoved', company.name)
     } catch (error) {
       if (!isCurrentAccount(account) || (error instanceof DOMException && error.name === 'AbortError')) return
-      toast.error(<Notice message="updateError" />, { id: 'catalog-action', data: 'bookmark' })
+      toast.error(<Notice message="updateError" />, bookmarkNotice)
     }
   }, [setSaved, account])
 }

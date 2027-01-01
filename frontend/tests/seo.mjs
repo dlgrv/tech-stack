@@ -66,6 +66,13 @@ try {
     assert.equal(await app.title(), schema.name)
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
+      // Without JS, the preview controls are for layout only; real links must still work.
+      const controls = page.locator('button, input, select, textarea, [role=button], [role=radio], [role=searchbox]')
+      assert.ok(await controls.evaluateAll(nodes => nodes.length > 0 && nodes.every(node => node.closest('[inert]'))))
+      const home = page.locator('header a[href="/"]')
+      assert.equal(await home.count(), 1)
+      assert.ok(await home.or(page.locator('main a')).evaluateAll(links =>
+        links.every(link => !link.closest('[inert]') && link.checkVisibility({ visibilityProperty: true }))))
       // The canonical ItemList must follow the visible default order before and after mount.
       assert.deepEqual(schema.mainEntity.itemListElement, order.map(({ name, slug }, i) => ({
         '@type': 'ListItem', position: i + 1, name, url: siteOrigin + companyPath(slug),

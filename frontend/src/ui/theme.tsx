@@ -2,7 +2,7 @@ import { memo, useLayoutEffect } from 'react'
 import { createColorScheme, createLocalStorage } from '@ui-sdk/core'
 import { usePreference } from '@ui-sdk/react/preferences'
 import { Monitor, Moon, Sun } from 'lucide-react'
-import { ChoiceMenu } from './controls'
+import { ChoiceMenu } from './menus'
 import { useUiLabels } from './labels'
 
 const theme = createColorScheme({ storage: createLocalStorage('techstack.theme') })

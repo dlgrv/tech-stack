@@ -272,6 +272,26 @@ test('An existing bookmark notice closes while the next account is being verifie
   await save(page).waitFor()
 })
 
+test('Switching accounts preserves a link notice that replaced a bookmark notice', async t => {
+  const { page, companies } = await fixture(t)
+  const source = { url: 'https://example.test/go', title: 'Go', note: 'Demo', tech: ['Go'] }
+  await page.route('**/api/v1/companies/demo', route => route.fulfill({ json: { ...companies[0], sources: [source] } }))
+  await page.addInitScript(() => { navigator.clipboard.writeText = async () => {} })
+  await page.goto(new URL('/company/demo/', base).href)
+  const dialog = page.getByRole('dialog')
+  const action = name => dialog.getByRole('button', { name, exact: true })
+  await action('Save').click()
+  await notice(page).getByText('Demo saved').waitFor()
+  await action('Saved').waitFor()
+  await action('Copy link').click()
+  await notice(page).getByText('Link copied').waitFor()
+  const bookmarks = page.waitForResponse(r => r.url() === base.origin + endpoint && r.request().headers().authorization === 'Bearer bob')
+  await switchSession(page, 'bob')
+  assert.equal((await bookmarks).status(), 200)
+  await action('Save').and(dialog.locator('button:enabled')).waitFor()
+  assert.match(await page.locator('[data-glass-toast]:not([data-ending-style])').innerText(), /Link copied/)
+})
+
 for (const token of ['refreshed', 'bob']) {
   test(`A failed click is reported only to its owner after switching to ${token}`, async t => {
     const { page, hold } = await fixture(t)
