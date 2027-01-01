@@ -116,7 +116,7 @@ try {
   await button(page, 'Save Stripe').click()
   await page.getByText('Could not update bookmarks. Please try again.').first().waitFor()
   await saved(page, 'Stripe', true)
-  await button(page, 'View Stripe stack').click()
+  await page.getByRole('link', { name: 'View Stripe stack' }).click()
   const dialog = page.getByRole('dialog', { name: 'Stripe tech stack' })
   await button(dialog, 'Saved').click()
   await button(dialog, 'Save').waitFor()

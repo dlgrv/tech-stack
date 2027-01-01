@@ -46,6 +46,17 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run build
+      - name: Check static HTTP routes with nginx
+        working-directory: frontend
+        run: |
+          nginx=$(docker run --rm -d -p 127.0.0.1:5179:5179 \
+            -v "$PWD/dist:/usr/share/nginx/html:ro" \
+            -v "$PWD/nginx-public.conf:/etc/nginx/nginx-public.conf:ro" \
+            -v "$PWD/tests/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+            nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce)
+          trap 'docker stop "$nginx"' EXIT
+          curl -fsS --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:5179/ -o /dev/null
+          npm run test:seo:routes
       - name: PostgreSQL integration and migration tests
         run: make test-db
       - name: Browser tests against a fresh catalog and local API
@@ -69,6 +80,7 @@ jobs:
           web=$!
           curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:5178/api/v1/companies -o /dev/null
           npm --prefix frontend run test:ui
+          npm --prefix frontend run test:seo
 
       - name: Stage Linux binaries, migrations and reviewed catalog
         env:

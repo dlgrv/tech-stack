@@ -4,14 +4,14 @@ Run the following commands from `frontend/`.
 
 ## Run locally
 
-Start the [Go API with a populated PostgreSQL database](../backend/README.md#local-development) in a separate terminal. Vite dev and preview proxy `/api/` to `http://127.0.0.1:8080`. For deployment, route `/api/` to Go on the same origin before the SPA fallback; `dist/` does not contain a server or a copy of the catalog.
+Start the [Go API with a populated PostgreSQL database](../backend/README.md#local-development) in a separate terminal. Vite dev and preview proxy `/api/` to `http://127.0.0.1:8080`. For deployment, route `/api/` to Go on the same origin before serving static pages. See [public pages](#public-pages) for the HTML routes.
 
 ```sh
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5178
 ```
 
-Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile](http://127.0.0.1:5178/#company/openai). Press `Ctrl+K` or `⌘K` to focus the search field.
+Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile](http://127.0.0.1:5178/company/openai/). Press `Ctrl+K` or `⌘K` to focus the search field.
 
 ### Accounts
 
@@ -33,7 +33,26 @@ The public catalog and guest bookmarks work without Auth. For [Google or GitHub]
 
 `useListCompanies()` fetches one list with roles and source counts. The [catalog index](src/app/catalog.ts) supports local search, filters, previews and sorting without extra requests. Sources and detailed applications load separately with `useGetCompany(slug)`. Pressing a card starts prefetch with the same generated query key as the dialog. A direct link starts the profile independently of the list.
 
-[Query functions](src/app/queries.ts) use generated Fetch requests with cancellation, a 10-second deadline per attempt and response checks before caching. Queries stay fresh for 5 minutes and unused entries are collected after 15 minutes. Transient failures retry once; a missing profile has a separate state. The browser never imports `data/*.json`, `roles.json`, `featured.json` or the [research inputs](../research/). To publish changes to these files, follow the [import instructions](../backend/README.md#catalog-import), then reload the page.
+[Query functions](src/app/queries.ts) use generated Fetch requests with cancellation, a 10-second deadline per attempt and response checks before caching. Queries stay fresh for 5 minutes and unused entries are collected after 15 minutes. Transient failures retry once; a missing profile has a separate state. The browser never imports `data/*.json`, `roles.json`, `featured.json` or the [research inputs](../research/). To publish changes to these files, follow the [import instructions](../backend/README.md#catalog-import) and rebuild the frontend from the same revision.
+
+## Public pages
+
+`npm run build` requires Node 22.19+ and the Go version in [go.mod](../backend/go.mod). [The build script](scripts/seo/build.mjs) runs the [catalog exporter](../backend/cmd/export-catalog/) without database credentials. It writes English HTML for `/` and `/company/<slug>/`, using the same reviewed data as the API. Both people and crawlers get the same HTML, including links from each technology list to supporting documents. React replaces this content with the interactive application and updates the [page metadata](src/app/metadata.ts) on navigation and language changes. The Russian UI uses the same URLs; it is not a separate set of indexed pages.
+
+Serve `dist/` at the site root. Keep `/api/` and `/auth/` proxies separate. Replace the generic SPA fallback with the [public nginx locations](nginx-public.conf) inside `server {}`. The snippet is configuration, **not** part of `dist/`; install it separately. Do not keep a second `location /` or an `error_page 404` pointing to the catalog. See the [test server](tests/nginx.conf) for the static part. If TLS terminates upstream, ensure redirects preserve the public HTTPS origin (for example, `absolute_redirect off;` for relative redirects).
+
+The explicit profile file lookup avoids redirect loops from internal `index` requests. Preserve OAuth query strings on `/login` and avoid logging them. Return a real HTTP 404 on unknown company paths, rather than the catalog HTML. Keep HTML and discovery files revalidatable, and return the appropriate MIME types for XML and plain text.
+
+After a release, run both checks from this directory:
+
+```sh
+APP_URL=https://techstack.dlgrv.com/ npm run test:seo:routes
+APP_URL=https://techstack.dlgrv.com/ npm run test:seo
+```
+
+The route check exercises HTTP status codes and redirects without following them. The second check compares HTML, metadata and source links with the API before and after JavaScript runs. It simulates failures in Chrome only, verifying that direct visits retain their static content on a temporary outage and drop it on a confirmed missing profile.
+
+Submit `https://techstack.dlgrv.com/sitemap.xml` in Google Search Console, Bing Webmaster Tools and Yandex Webmaster. Inspect a profile’s rendered content and selected canonical. Verify that search crawlers such as OAI-SearchBot are not blocked at the CDN. `llms.txt` is an optional directory, not an indexing requirement or a guarantee of citations. Track search impressions, referrals and actual linked answers separately.
 
 ## How it works
 
@@ -41,7 +60,7 @@ The public catalog and guest bookmarks work without Auth. For [Google or GitHub]
 
 The catalog, filter dialog and company profiles use UI SDK’s `matchRanges` for substring searches across names and aliases. For example, `go` matches both `Go` and `Google`, and `gola` matches `Go` via `golang`. Selected technology filters are exact: a company must use **all** selected technologies. React manages local UI state.
 
-Company profiles use Wouter’s `useLocationProperty` and `navigate`. The browser adapter preserves links such as `#company/openai`, whereas the hash adapter inserts a `/` after `#`. Closing a profile opened from the catalog goes back one history entry. Closing a direct link removes only the URL fragment.
+Company cards and the copy action use `/company/openai/`-style URLs. Wouter still recognizes legacy links such as `#company/openai`. Closing a profile opened from the catalog goes back one history entry. Closing a direct link returns to the catalog, preserving the query string.
 
 ### Localization
 
@@ -63,7 +82,7 @@ On sign-in, [bookmarks](src/app/bookmarks.ts) reserves those names for the verif
 
 ### Components
 
-- **Cards and links:** Company cards use a UI SDK `Button` for the main action and Liquid Glass’s `data-glass-in` for the entrance animation. The `.stretched` button sits alongside the bookmark and preview controls rather than wrapping them. Links use `Button` with `render={<a ... />}`. Neither cards nor preview triggers need their own canvas.
+- **Cards and links:** Company cards use a UI SDK `Button` for the main action and Liquid Glass’s `data-glass-in` for the entrance animation. The `.stretched` Wouter link sits alongside the bookmark and preview controls rather than wrapping them. Links use `Button` with `render={<a ... />}`. Neither cards nor preview triggers need their own canvas.
 - **Controls:** Filters, categories, and bookmarks use `Toggle`. Other actions use `Button`, and fields use `Input` and `FieldLabel`. `useShortcut` handles the search shortcuts and `⌘.` to close a dialog. Heading counters use `GlassCounter` without WebGL.
 - **Dialogs:** [`modal.tsx`](src/ui/modal.tsx) uses `GlassDialog` and `GlassDialogClose` with UI SDK’s `DialogContent`. The opaque panel needs no canvas. Glass buttons sample only the contents of the dialog, so the page behind it does not show through.
 - **Previews and notifications:** In [`popover.tsx`](src/ui/popover.tsx), a lightweight UI SDK trigger opens a `GlassCard` with a title, description, and action. Toasts use `gather={false}` to avoid distorting the page.
@@ -100,7 +119,9 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 | Command | What it checks |
 | --- | --- |
 | `npm test` | Catalog data, module boundaries, upstream file integrity, whether the app uses every vendored module, and types after patching. |
-| `npm run build` | Type-checks the original sources and builds the production app with patches applied. |
+| `npm run build` | Type-checks the original sources and builds the production app with patches applied, public HTML and discovery files. |
+| `npm run test:seo` | Checks a production build served by `npm run preview -- --host 127.0.0.1 --port 5178` against the public API in Chrome with and without JavaScript. |
+| `npm run test:seo:routes` | Checks the static server, not Vite. Defaults to nginx at `http://127.0.0.1:5179/` as configured in [CI](../.github/workflows/verify.yml). |
 | `npm run test:ui` | Tests Google Chrome against Vite and the Go API loaded with the current snapshot, then checks delayed, failed and malformed responses using intercepted requests. Default URL: `http://127.0.0.1:5178/`. |
 
 From the repository root, `make test-auth-ui` checks sign-in and bookmark synchronization against a [disposable stack](../backend/README.md#oauth-configuration) with a simulated OAuth provider and real GoTrue sessions.

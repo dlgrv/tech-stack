@@ -17,7 +17,10 @@ import { navigate, usePathname } from 'wouter/use-browser-location'
 import { AccountMenu, LoginPage } from './account'
 import { useAuth, retryAuth } from './auth'
 import { useBookmarks, type BookmarkTarget } from './bookmarks'
-import { closeProfile, openProfile, useProfileSlug } from './profile-route'
+import { companyPath } from './metadata'
+import { usePageHead } from './page-head'
+import { StaticContent } from './static-content'
+import { closeProfile, useProfileSlug } from './profile-route'
 import { catalogQuery, profileQuery } from './queries'
 import { LanguageMenu, LanguageProvider, useLanguage } from './language'
 import { useTranslation } from 'react-i18next'
@@ -57,6 +60,7 @@ function Profile({ slug, isSaved, disabled, toggle, select }: TechSelection & {
     retryOnMount: ({ state }) => Date.now() - state.errorUpdatedAt >= 1000,
   } })
   const missing = !query.enabled || error?.status === 404 || error?.status === 400
+  usePageHead(missing ? 'notFound' : data, companyPath(slug))
   return <Modal label={data && !missing ? text('profileTitle', { company: data.name }) : text('profile')} close={closeProfile}>
     <div className="company-profile">
       {(missing || !data) && <LanguageMenu />}
@@ -64,6 +68,7 @@ function Profile({ slug, isSaved, disabled, toggle, select }: TechSelection & {
         : data ? <ProfileDetails company={data} saved={isSaved(data)} disabled={disabled} toggle={toggle} select={select} />
         : error ? <RequestState message={text('profileError')} retry={() => refetch()} />
         : <RequestState message={isPaused ? text('offline') : text('profileLoading')} />}
+      {!missing && !data && <StaticContent slug={slug} />}
     </div>
   </Modal>
 }
@@ -72,15 +77,16 @@ function ProfileDetails({ company, toggle, saved, disabled, select }: TechSelect
   const { t: text } = useTranslation('catalog')
   const [manualLink, setManualLink] = useState('')
   const copy = async () => {
+    const url = new URL(companyPath(company.slug), location.origin).href
     try {
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(url)
       setManualLink('')
       notify('linkCopied')
-    } catch { setManualLink(location.href) }
+    } catch { setManualLink(url) }
   }
   return <>
     <div className="profile-heading">
-      <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h2>{company.name}</h2><Link className="domain" href={`https://${company.domain}`} external>{company.domain} <ExternalLink size="var(--icon-xs)" /></Link></div></div>
+      <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h1>{text('profileTitle', { company: company.name })}</h1><Link className="domain" href={`https://${company.domain}`} external>{company.domain} <ExternalLink size="var(--icon-xs)" /></Link></div></div>
       <div className="actions">
         <LanguageMenu />
         <Button size="sm" icon={<Bookmark fill={saved ? 'currentColor' : 'none'} />} disabled={disabled} onClick={() => toggle(company)}>
@@ -142,8 +148,8 @@ const Card = memo(function Card({ company, saved, disabled, toggle, index, query
   const prefetch = () => client.prefetchQuery(getGetCompanyQueryOptions(company.slug, { query: profileQuery(company.slug) }))
   const highlighted = (t: string) => filters.includes(t) || (query.trim() && matches(t, query))
   const tech = [...company.tech].sort((a, b) => Number(!!highlighted(b)) - Number(!!highlighted(a)))
-  return <ActionCard overlay className="card" onIntent={prefetch} onClick={() => openProfile(company.slug)} label={text('viewStack', { company: company.name })}>
-    <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h3>{company.name}</h3><span className="domain">{company.domain}</span></div></div>
+  const identity = <div className="identity"><div className="brandmark"><Logo name={company.name} /></div><div><h3>{company.name}</h3><span className="domain">{company.domain}</span></div></div>
+  return <ActionCard className="card" href={companyPath(company.slug)} state={{ fromCatalog: true }} onIntent={prefetch} identity={identity} label={text('viewStack', { company: company.name })}>
     <IconButton className="save" label={text('saveCompany', { company: company.name })} aria-pressed={saved} disabled={disabled} onClick={() => toggle(company)}>
       <Bookmark fill={saved ? 'currentColor' : 'none'} />
     </IconButton>
@@ -173,10 +179,7 @@ function App() {
   const technologySorts = [{ value: 0, label: text('mostCompanies') }, companySorts[1]]
 
   const path = usePathname()
-  const login = path === '/login' || path === '/login/'
-  useEffect(() => {
-    if (!login) document.title = text('pageTitle')
-  }, [login, text])
+  const login = path === '/login' || path === '/login/' || path === '/login.html' || path === '/login/index.html'
   const { data, error, refetch, isPaused } = useListCompanies({ query: { ...catalogQuery, enabled: !login } })
   const companies = data ?? emptyCatalog
   const index = useMemo(() => indexCatalog(companies), [companies])
@@ -196,6 +199,8 @@ function App() {
   const [filters, setFilters] = useState<string[]>([])
   const [menu, setMenu] = useState<'about' | 'filters' | null>(null)
   const slug = useProfileSlug()
+  usePageHead(login ? 'login' : slug === null ? data : undefined, slug === null ? '/' : undefined)
+  const CatalogHeading = slug === null ? 'h1' : 'div'
   const showCompanies = section === 'companies'
   const [category, setCategory] = useState<string | null>(null)
   const categoryBar = useRef<HTMLDivElement>(null)
@@ -268,7 +273,7 @@ function App() {
   const savedLabel = savedCount ? text('savedCount', { count: savedCount }) : text('saved')
   return <>
     <header><div className="wrap top">
-      <Link href="./" className="wordmark"><Logo name="TechStack" />TechStack</Link>
+      <Link href="/" className="wordmark"><Logo name="TechStack" />TechStack</Link>
       <Tabs className="navtabs" aria-label={text('directory')} options={options} value={onlySaved ? null : section} onValueChange={changeSection} />
       <div className="tools">
         <Button className="saved" variant={onlySaved ? 'primary' : 'glass'} collapse="narrow"
@@ -287,7 +292,7 @@ function App() {
     <main className="wrap">
       <section className="hero">
         <div className="intro">
-          <h1>{onlySaved ? text('savedStacks') : showCompanies ? text('companyStacks') : text('exploreTechnologies')}</h1>
+          <CatalogHeading className="catalog-heading">{onlySaved ? text('savedStacks') : showCompanies ? text('companyStacks') : text('exploreTechnologies')}</CatalogHeading>
           <p>{onlySaved ? savedHint : showCompanies ? text('companiesIntro') : text('technologiesIntro')}</p>
           <div className="search">
             <SearchField shortcut label={text('search')} placeholder={text('searchPlaceholder')}
@@ -325,6 +330,7 @@ function App() {
         </div>
         {!data && (error ? <RequestState message={text('catalogError')} retry={() => refetch()} />
           : <RequestState message={isPaused ? text('offline') : text('catalogLoading')} />)}
+        {!data && slug === null && showCompanies && !onlySaved && !query && !filters.length && <StaticContent />}
         {data && !companies.length && <RequestState message={text('noCompanies')} />}
         {!!companies.length && !count && !(onlySaved && savingDisabled) && <div className="empty">{onlySaved && !savedCount ? <><Bookmark /><h3>{text('noBookmarks')}</h3><p>{text('bookmarkHint')}</p></> : <><Search /><h3>{text('noMatches')}</h3><p>{text('searchHint')}</p></>}<Button onClick={reset}>{onlySaved ? text('browse') : text('reset')}</Button></div>}
       </section>

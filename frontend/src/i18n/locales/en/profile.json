@@ -13,6 +13,7 @@
   "noApplications": "No detailed applications recorded.",
   "viewSources": "View sources",
   "sources": "Sources",
-  "publicationDate": "Source publication date",
+  "additionalSources": "Additional sources",
+  "publicationDate": "Source publication or update date",
   "quote": "Quote"
 }

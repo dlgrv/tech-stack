@@ -1,5 +1,6 @@
 import { Button } from '@ui-sdk/react/button'
 import type { ComponentProps, ReactNode } from 'react'
+import { Link as RouterLink } from 'wouter'
 import { GlassButton } from '../vendor/liquid-glass/glass-button'
 import { useUiLabels } from './labels'
 
@@ -17,23 +18,23 @@ export function Link({ external, variant, className = '', children, ...props }: 
 type CardActionProps = {
   children: ReactNode
   className?: string
-  onClick: () => void
-  onIntent?: () => void
 } & (
-  | { overlay?: false, label?: string }
-  | { overlay: true, label: string }
+  | { href?: never, label?: string, onClick: () => void }
+  | { href: string, label: string, identity: ReactNode, state?: unknown, onIntent?: () => void }
 )
 
-export function ActionCard({ overlay, label, onClick, onIntent, children, className = '' }: CardActionProps) {
+function modified(e: React.PointerEvent | React.KeyboardEvent) {
+  return e.ctrlKey || e.metaKey || e.shiftKey || e.altKey
+}
+
+export function ActionCard({ label, children, className = '', ...action }: CardActionProps) {
   const labels = useUiLabels()
-  const intent = onIntent && {
-    onPointerDown: (e: React.PointerEvent) => { if (e.isPrimary && e.button === 0 && e.pointerType !== 'touch') onIntent() },
-    onKeyDown: (e: React.KeyboardEvent) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) onIntent() },
-  }
   const classes = `ui-card ${className}`
-  if (overlay) return <article data-glass-in="" className={classes}>
-    <Button className="stretched" {...intent} onClick={onClick} aria-label={label} pendingAnnouncement={labels.loading} />
+  if (action.href !== undefined) return <article data-glass-in="" className={classes}>
+    <Button className="stretched" aria-label={label} render={<RouterLink href={action.href} state={action.state} />}
+      onPointerDown={e => { if (!modified(e) && e.isPrimary && e.button === 0 && e.pointerType !== 'touch') action.onIntent?.() }}
+      onKeyDown={e => { if (!modified(e) && !e.repeat && e.key === 'Enter') action.onIntent?.() }}>{action.identity}</Button>
     {children}
   </article>
-  return <Button data-glass-in="" className={classes} {...intent} onClick={onClick} aria-label={label} pendingAnnouncement={labels.loading}>{children}</Button>
+  return <Button data-glass-in="" className={classes} onClick={action.onClick} aria-label={label} pendingAnnouncement={labels.loading}>{children}</Button>
 }

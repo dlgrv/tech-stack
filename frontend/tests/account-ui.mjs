@@ -38,6 +38,8 @@ try {
   await page.getByRole('status').filter({ hasText: 'Вход через GitHub не настроен.' }).waitFor()
   await button('Войти через Google').waitFor()
   assert.equal(await page.title(), 'Войти · TechStack')
+  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex')
+  assert.equal(await page.locator('link[rel=canonical]').count(), 0)
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   await button('Язык').click()
   await item('English').click()

@@ -52,7 +52,7 @@ try {
   const noOverflow = async () => assert.deepEqual(await dialog.locator('.sheet, .profile-results, .stack-groups, .ui-chip').evaluateAll(els =>
     els.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className)), [])
 
-  await page.goto(`${base}#company/example`)
+  await page.goto(new URL('/company/example/', base).href)
   await tab('Applications (58)').waitFor()
   const frame = await dialog.boundingBox()
   assert.equal(frame.width, 1060)
@@ -63,6 +63,7 @@ try {
   const fullTabs = await tabLayout()
   assert.equal(await dialog.locator('.stack-group button').count(), 130)
   assert.equal(await dialog.locator('.product-group').count(), 18)
+  assert.equal(await dialog.locator('.additional-sources a').getAttribute('href'), sources[29].url)
   assert.equal(await dialog.locator('.application p[lang=en]').count(), 58)
   const checkSpacing = async (selector, gap) => {
     const spacing = await dialog.locator(`${selector} + ${selector}`).first().evaluate(row => {
@@ -90,7 +91,7 @@ try {
   await list.evaluate(el => { el.scrollTop = el.scrollHeight })
   await lastQuote.click()
   assert.ok(await list.evaluate(el => {
-    const quote = el.querySelector('.product-group:last-child .application:last-child blockquote')
+    const quote = el.querySelector('.application:last-child blockquote')
     return quote.getBoundingClientRect().top + parseFloat(getComputedStyle(quote).lineHeight) <= el.getBoundingClientRect().bottom
   }), 'Opening the final quote must reveal the first line')
   await list.evaluate(el => { el.scrollTop = el.scrollHeight })
@@ -139,11 +140,11 @@ try {
   await chooseLanguage('Language', 'Русский', 'ru')
   assert.equal(await button('Продукт не указан').getAttribute('aria-pressed'), 'true')
   assert.equal(await button('Rust').getAttribute('aria-pressed'), 'true')
-  assert.equal(await first.locator('h5[lang=ru]').innerText(), 'Модуль 0')
+  assert.equal(await first.locator('h4[lang=ru]').innerText(), 'Модуль 0')
   assert.equal(await first.locator('p[lang=ru]').innerText(), 'Задача 1.0')
   assert.equal(await first.locator('blockquote[lang=en]').innerText(), 'Evidence 1.0')
   const second = dialog.locator('.application').nth(1)
-  assert.equal(await second.locator('h5[lang=en]').innerText(), 'Module 1')
+  assert.equal(await second.locator('h4[lang=en]').innerText(), 'Module 1')
   assert.equal(await second.locator('p[lang=en]').innerText(), 'Task 1.1')
   await tab('Источники (1)').click()
   assert.equal(await dialog.locator('.source p[lang=ru]').innerText(), 'Описание компонента')
@@ -168,9 +169,9 @@ try {
   assert.equal(await dialog.getByRole('searchbox', { name: 'Найти технологию' }).inputValue(), 'Tool 27')
   assert.deepEqual(await dialog.locator('.source p[lang=en]').allTextContents(), Array(5).fill('Component description'))
   await tab('Применение (58)').click()
-  assert.equal(await first.locator('h5[lang=en]').innerText(), 'Module 0')
+  assert.equal(await first.locator('h4[lang=en]').innerText(), 'Module 0')
   assert.equal(await first.locator('p[lang=ru]').innerText(), 'Задача 0.0')
-  assert.equal(await second.locator('h5[lang=ru]').innerText(), 'Модуль 1')
+  assert.equal(await second.locator('h4[lang=ru]').innerText(), 'Модуль 1')
   assert.equal(await second.locator('p[lang=en]').innerText(), 'Task 0.1')
   await chooseLanguage('Язык', 'English', 'en')
   await tab('Applications (58)').click()

@@ -14,7 +14,7 @@ The catalog lists publicly available technologies, including paid services. Each
 ## Project structure
 
 - [Frontend](frontend/) — React and Vite application, catalog data, tests, and [performance audit](frontend/audit/README.md).
-- [Backend](backend/) — [OpenAPI contract](backend/internal/transport/api/spec/api.yaml), [PostgreSQL model](backend/docs/data-model.md) and [generated schema](backend/docs/schema/README.md). The browser reads from the Go API. The JSON snapshot is used for imports and tests only.
+- [Backend](backend/) — [OpenAPI contract](backend/internal/transport/api/spec/api.yaml), [PostgreSQL model](backend/docs/data-model.md) and [generated schema](backend/docs/schema/README.md). The interactive catalog reads from the Go API. The static HTML build and the database import both use the same reviewed snapshot.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5178
 ```
 
-Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile](http://127.0.0.1:5178/#company/openai). Press `Ctrl+K` or `⌘K` to focus the search field.
+Open [the catalog](http://127.0.0.1:5178/) or go straight to [OpenAI’s profile](http://127.0.0.1:5178/company/openai/). Press `Ctrl+K` or `⌘K` to focus the search field.
 
 [Local Supabase Auth](backend/README.md#local-supabase-auth) is optional. After `make migrate`, run `make auth-up` **before** `make dev-api` to enable the [profile and bookmarks API](backend/README.md#profile-and-bookmarks). The catalog is public. Guests can save companies in the browser. [Configure Google or GitHub](backend/README.md#oauth-configuration) to enable [sign-in](http://127.0.0.1:5178/login) and merge guest bookmarks into an account. New installations have all providers disabled.
 

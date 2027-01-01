@@ -25,7 +25,7 @@ function TechnologyGroups({ groups, visible, tech, toggle }: {
       const entries = groups[category].filter(name => visible.has(name))
       if (!entries.length) return null
       return <section className="stack-group" key={category} aria-label={localName(category, lang)}>
-        <h4><CategoryLabel name={category} /></h4>
+        <h3><CategoryLabel name={category} /></h3>
         {chips(entries)}
       </section>
     })}
@@ -92,7 +92,7 @@ function ApplicationRow({ item, title, anchor }: { item: Application, title?: st
   }, [expanded])
   return <article className="application">
     <div className="application-heading">
-      {(component || item.component) && <h5 lang={component ? lang : 'en'}>{component ?? item.component}</h5>}
+      {(component || item.component) && <h4 lang={component ? lang : 'en'}>{component ?? item.component}</h4>}
       {item.platform && <span className="platform">{localName(item.platform, lang)}</span>}
     </div>
     <div className="application-tech">{item.tech.join(' · ')}</div>
@@ -121,7 +121,7 @@ function Applications({ items, sources }: { items: Application[], sources: Sourc
     else byProduct.set(name, [item])
   }
   return [...byProduct].map(([product, entries]) => <section key={product} className="product-group" aria-label={product || t('productUnspecified')}>
-    <h4>{product || t('productUnspecified')} <small>{entries.length}</small></h4>
+    <h3>{product || t('productUnspecified')} <small>{entries.length}</small></h3>
     {entries.map((item, i) => <ApplicationRow anchor={anchor} key={i} item={item} title={titles.get(item.url)} />)}
   </section>)
 }
@@ -142,10 +142,10 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
   const jump = tech && <Button variant="link" className="jump" onClick={() => select(tech)}>{t('companiesUsing', { tech })} <ChevronRight size="var(--icon-link)" /></Button>
   const sources = company.sources.filter(s => tech ? s.tech.includes(tech) : s.tech.some(name => stack.has(name)))
   if (!applications.length) return <>
-    <h3>{t('technologies')} <small><Counter value={stack.size} follow /></small></h3>
+    <h2 className="profile-section">{t('technologies')} <small><Counter value={stack.size} follow /></small></h2>
     <TechnologyGroups groups={company.groups} visible={stack} tech={tech} toggle={setTech} />
     {jump}
-    <h3>{t('sources')} <small><StableLabel reserve={String(company.sources.length)}><Counter value={sources.length} follow /></StableLabel></small></h3>
+    <h2 className="profile-section">{t('sources')} <small><StableLabel reserve={String(company.sources.length)}><Counter value={sources.length} follow /></StableLabel></small></h2>
     <Sources sources={sources} />
   </>
 
@@ -164,6 +164,8 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
   const items = scoped.filter(a => !tech || a.tech.includes(tech))
   const urls = new Set(items.map(a => a.url))
   const references = product === null ? sources : sources.filter(s => urls.has(s.url))
+  // Some reviewed sources have a summary but no quotable application.
+  const additional = references.filter(s => !urls.has(s.url))
   const changeProduct = (next: string | null) => {
     if (next === null) allProducts.current?.focus()
     setProduct(next)
@@ -183,16 +185,17 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
     </div>}
     <div className="profile-columns">
       <div className="profile-technologies" ref={technologies}>
-        <h3>{t('technologies')} <small>
+        <h2 className="profile-section">{t('technologies')} <small>
           <StableLabel reserve={stack.size > shortStack ? `${stack.size} / ${stack.size}` : String(stack.size)}>
             {query.trim() ? `${visible.size} / ${names.length}` : <Counter value={names.length} follow />}
           </StableLabel>
-        </small></h3>
+        </small></h2>
         {names.length > shortStack && <SearchField variant="plain" label={t('findTechnology')} value={query} onValueChange={changeQuery}
           onSubmit={() => { if (visible.size === 1) setTech([...visible][0]) }} />}
         <TechnologyGroups key={product} groups={company.groups} visible={visible} tech={tech} toggle={setTech} />
       </div>
       <div className="profile-evidence">
+        <h2 className="sr-only">{t('stackDetails')}</h2>
         <span role="status" className="sr-only">{tabs.map(tab => tab.label).join(' · ')}</span>
         <Tabs aria-label={t('stackDetails')} value={view} onValueChange={setView}
           options={tabs.map(({ value, label, reserve }) => ({ value, label: <StableLabel reserve={reserve}>{label}</StableLabel> }))} />
@@ -202,7 +205,13 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
         </div>}
         <div className="profile-results" key={JSON.stringify([product, tech, view])}>
           {view === 'sources' ? <Sources sources={references} />
-            : items.length ? <Applications items={items} sources={references} />
+            : items.length ? <>
+              <Applications items={items} sources={references} />
+              {additional.length > 0 && <section className="additional-sources">
+                <h2 className="profile-section">{t('additionalSources')}</h2>
+                <Sources sources={additional} />
+              </section>}
+            </>
             : <p className="sub">{t('noApplications')} <Button variant="link" onClick={() => setView('sources')}>{t('viewSources')}</Button></p>}
         </div>
       </div>

@@ -32,6 +32,7 @@ try {
   })
   page.setDefaultTimeout(4500)
   const button = name => page.getByRole('button', { name, exact: true })
+  const link = name => page.getByRole('link', { name, exact: true })
   const radio = name => page.getByRole('radio', { name, exact: true })
   const search = page.locator('.search input')
   const count = async n => assert.equal(await page.locator('.card').count(), n)
@@ -187,7 +188,24 @@ try {
     if ([390, 1366].includes(width)) await page.screenshot({ path: `node_modules/preview${width}.png` })
   }
   await count(25)
-  assert.equal(await page.locator('.card > button.stretched').count(), 25)
+  const profileLinks = page.locator('.card > a.stretched[href]')
+  assert.equal(await profileLinks.count(), 25)
+  for (const href of await profileLinks.evaluateAll(nodes => nodes.map(a => a.getAttribute('href')))) {
+    assert.match(href, /^\/company\/[a-z0-9-]+\/$/)
+  }
+  const openAI = link('View OpenAI stack')
+  assert.equal(await openAI.getAttribute('href'), '/company/openai/')
+  const openAIUrl = new URL('/company/openai/', page.url()).href
+  const catalogUrl = page.url()
+  const [tab] = await Promise.all([
+    context.waitForEvent('page', { timeout: 6000 }),
+    openAI.click({ modifiers: ['ControlOrMeta'], position: { x: 38, y: 38 } }),
+  ])
+  tab.setDefaultTimeout(6000)
+  await tab.waitForURL(openAIUrl)
+  await tab.getByRole('dialog', { name: 'OpenAI tech stack' }).waitFor()
+  await tab.close()
+  assert.equal(page.url(), catalogUrl, 'A modified click must not open the profile in the original tab')
   assert.equal(await page.locator('button button, button a, a button, .card canvas').count(), 0)
   assert.equal(await page.locator('.toolbar small .sr-only').textContent(), '25')
   if (reducedMotion === 'reduce') {
@@ -200,7 +218,7 @@ try {
     await count(0)
   }
   await search.fill('Go')
-  await button('View Google stack').waitFor()
+  await link('View Google stack').waitFor()
   assert.ok(await page.locator('.card').count() > usersOf('Go'))
   for (const [technology, queries] of [
     ['Go', ['gol', 'gola', 'golan', 'golang', '  GoLa  ']],
@@ -247,7 +265,7 @@ try {
     probe.style.cssText = 'position:fixed;inset:0;background:#ff0080;pointer-events:none'
     document.body.append(probe)
   })
-  await button('View OpenAI stack').press('Enter')
+  await openAI.press('Enter')
   const dialog = page.locator('.glass-window[role=dialog]')
   const checkFilterScroll = async () => {
     const sheet = dialog.locator('.sheet:has(.choices)')
@@ -271,7 +289,13 @@ try {
     }), 'Only the technology list should scroll')
   }
   await page.getByRole('dialog', { name: 'OpenAI tech stack' }).waitFor()
-  assert.ok(page.url().endsWith('#company/openai'))
+  assert.equal(page.url(), openAIUrl)
+  const canonical = page.locator('link[rel=canonical]')
+  assert.equal(await canonical.getAttribute('href'), 'https://techstack.dlgrv.com/company/openai/')
+  assert.equal(await page.title(), 'OpenAI tech stack | TechStack')
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+  assert.equal(schema.url, await canonical.getAttribute('href'))
+  assert.equal(schema.about.name, 'OpenAI')
   if (!fallback) {
     const actions = dialog.locator('.actions button[data-glass-ready]')
     await actions.nth(2).waitFor()
@@ -414,7 +438,7 @@ try {
   await page.locator('.techcard').click()
   await count(1)
   await page.setViewportSize({ width: 390, height: 800 })
-  await button('View Stripe stack').click({ position: { x: 38, y: 38 } })
+  await link('View Stripe stack').click({ position: { x: 38, y: 38 } })
   await dialog.waitFor()
   await page.keyboard.press('Escape')
   await dialog.waitFor({state:'hidden'})
@@ -482,9 +506,10 @@ try {
   const toastRu = page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI: добавлено в закладки' })
   await toastRu.getByRole('button', { name: 'Закрыть', exact: true }).waitFor()
   await page.reload({ waitUntil: 'networkidle' })
-  await button('Посмотреть стек OpenAI').click({ position: { x: 38, y: 38 } })
+  await link('Посмотреть стек OpenAI').click({ position: { x: 38, y: 38 } })
   await dialog.locator('.application p[lang=ru]').first().waitFor()
   assert.match(await dialog.locator('.application p').first().innerText(), /[а-яё]/i)
+  assert.equal(await page.title(), 'Стек OpenAI | TechStack')
   await dialog.getByRole('button', { name: 'Закрыть', exact: true }).click()
   await dialog.waitFor({ state: 'hidden' })
   await openMenu('Язык')
@@ -499,12 +524,13 @@ try {
   await dialog.waitFor()
   await button('Copy link').click()
   const manual = page.getByLabel('Copy this link', { exact: true })
-  assert.equal(await manual.inputValue(), page.url())
+  assert.equal(await manual.inputValue(), openAIUrl)
   await manual.focus()
   assert.ok(await manual.evaluate(el => el.readOnly && el.selectionStart === 0 && el.selectionEnd === el.value.length))
   await page.keyboard.press('Meta+.')
   await dialog.waitFor({ state: 'hidden' })
   await page.waitForURL(base.href)
+  assert.equal(await canonical.getAttribute('href'), 'https://techstack.dlgrv.com/')
   await button('Save OpenAI').press('Space')
   await button('Saved (1)').waitFor()
   await choose('Dark')
