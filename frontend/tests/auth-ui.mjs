@@ -27,7 +27,8 @@ async function register(name) {
 
 const alice = await register('Alice')
 const bob = await register('Bob')
-const browser = await chromium.launch({ channel: 'chrome' })
+// WebGL rendering is exercised separately; keep the multi-device auth flow CPU-light.
+const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
 const errors = []
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const item = (page, name) => page.getByRole('menuitem', { name, exact: true })
@@ -143,8 +144,16 @@ try {
   await saved(page, 'Stripe', false)
 
   const other = await device()
-  await other.goto(base.href)
+  const [catalog] = await Promise.all([
+    other.waitForResponse(new URL('/api/v1/companies', base).href, { timeout: 20000 }),
+    other.goto(base.href, { timeout: 20000 }),
+  ])
+  assert.equal(catalog.status(), 200)
+  assert.ok((await catalog.json()).some(company => company.slug === 'openai'))
+  await other.locator('.search input').fill('OpenAI')
   await button(other, 'Save OpenAI').click()
+  await saved(other, 'OpenAI', true)
+  await button(other, 'Clear search').click()
   await signIn(other, 'Google', await alice())
   await button(other, 'Saved (2)').waitFor()
   await saved(other, 'GitHub', true)
