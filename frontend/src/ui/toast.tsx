@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+
 import { GlassToaster, toast as queue } from '../vendor/liquid-glass/glass-toast'
 import { useUiLabels } from './labels'
 import { uiMetrics } from './metrics'
 
-type NoticeOptions = { id: string, scope: string }
+type NoticeOptions = { id: string; scope: string }
 
 export const toast = {
   success(message: ReactNode, { id, scope }: NoticeOptions) {
@@ -20,6 +21,16 @@ export const toast = {
 export function Toaster({ className }: { className?: string }) {
   const ui = useUiLabels()
   const labels = { less: ui.showLess, clear: ui.clear, close: ui.close }
-  return <GlassToaster side="bottom" align="center" offset={uiMetrics.noticeOffset} gather={false}
-    aria-label={ui.notifications} pendingAnnouncement={ui.loading} className={className} labels={labels} />
+  return (
+    <GlassToaster
+      side="bottom"
+      align="center"
+      offset={uiMetrics.noticeOffset}
+      gather={false}
+      aria-label={ui.notifications}
+      pendingAnnouncement={ui.loading}
+      className={className}
+      labels={labels}
+    />
+  )
 }

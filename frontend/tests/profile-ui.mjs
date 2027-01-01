@@ -1,23 +1,40 @@
 import assert from 'node:assert/strict'
+
 import { chromium } from 'playwright-core'
 
 const base = process.env.APP_URL || 'http://127.0.0.1:5178/'
 const long = 'LongTechnologyNameWithoutBreaks'.repeat(2)
 const tech = [long, 'Rust', ...Array.from({ length: 128 }, (_, i) => `Tool ${i}`)]
 const summary = {
-  slug: 'example', name: 'Example', industry: 'Testing', domain: 'example.org',
-  sourceCount: 30, tech, groups: { Backend: tech.slice(0, 55), 'Media & graphics': tech.slice(55) },
+  slug: 'example',
+  name: 'Example',
+  industry: 'Testing',
+  domain: 'example.org',
+  sourceCount: 30,
+  tech,
+  groups: { Backend: tech.slice(0, 55), 'Media & graphics': tech.slice(55) },
 }
 const sources = Array.from({ length: 30 }, (_, i) => ({
-  url: `https://example.org/source/${i}`, title: `Source ${i}`, note: 'Component description',
-  translations: { ru: { note: 'Описание компонента' } }, tech: tech.filter((_, j) => j % 30 === i),
+  url: `https://example.org/source/${i}`,
+  title: `Source ${i}`,
+  note: 'Component description',
+  translations: { ru: { note: 'Описание компонента' } },
+  tech: tech.filter((_, j) => j % 30 === i),
 }))
-const applications = sources.slice(0, -1).flatMap((s, i) => [0, 1].map(n => ({
-  product: i === 1 ? undefined : `Product ${i % 17}`, component: `Module ${n}`, platform: 'Android, iOS',
-  purpose: `Task ${i}.${n}`, translations: { ru: { component: `Модуль ${n}`, purpose: `Задача ${i}.${n}` } },
-  historical: false, url: s.url, tech: i === 1 ? s.tech.slice(0, 3) : s.tech,
-  date: n ? '2025-01-02' : '2025', evidence: `Evidence ${i}.${n}`,
-})))
+const applications = sources.slice(0, -1).flatMap((s, i) =>
+  [0, 1].map(n => ({
+    product: i === 1 ? undefined : `Product ${i % 17}`,
+    component: `Module ${n}`,
+    platform: 'Android, iOS',
+    purpose: `Task ${i}.${n}`,
+    translations: { ru: { component: `Модуль ${n}`, purpose: `Задача ${i}.${n}` } },
+    historical: false,
+    url: s.url,
+    tech: i === 1 ? s.tech.slice(0, 3) : s.tech,
+    date: n ? '2025-01-02' : '2025',
+    evidence: `Evidence ${i}.${n}`,
+  })),
+)
 applications[0].translations.ru.component = { invalid: true }
 applications[1].translations.ru.purpose = '   '
 applications[3].translations = { ru: { component: '', purpose: ['invalid'] } }
@@ -42,15 +59,22 @@ try {
   page.setDefaultTimeout(6000)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.route('**/api/v1/companies**', route => route.fulfill({
-    json: route.request().url().endsWith('/example') ? { ...summary, sources, applications } : [summary],
-  }))
+  await page.route('**/api/v1/companies**', route =>
+    route.fulfill({
+      json: route.request().url().endsWith('/example') ? { ...summary, sources, applications } : [summary],
+    }),
+  )
   const dialog = page.getByRole('dialog')
   const button = name => dialog.getByRole('button', { name, exact: true })
   const tab = name => dialog.getByRole('radio', { name, exact: true })
   const search = dialog.getByRole('searchbox', { name: 'Find a technology' })
-  const noOverflow = async () => assert.deepEqual(await dialog.locator('.sheet, .profile-results, .stack-groups, .ui-chip').evaluateAll(els =>
-    els.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className)), [])
+  const noOverflow = async () =>
+    assert.deepEqual(
+      await dialog
+        .locator('.sheet, .profile-results, .stack-groups, .ui-chip')
+        .evaluateAll(els => els.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className)),
+      [],
+    )
 
   await page.goto(new URL('/company/example/', base).href)
   await tab('Applications (58)').waitFor()
@@ -59,21 +83,30 @@ try {
   const backdrop = page.locator('[data-slot=dialog-backdrop]')
   assert.equal(await backdrop.evaluate(el => getComputedStyle(el).backdropFilter), 'blur(10px)')
   const columns = await dialog.locator('.profile-evidence').boundingBox()
-  const tabLayout = () => dialog.getByRole('radio').evaluateAll(tabs => tabs.map(tab => [tab.offsetLeft, tab.offsetWidth, tab.offsetHeight]))
+  const tabLayout = () =>
+    dialog.getByRole('radio').evaluateAll(tabs => tabs.map(tab => [tab.offsetLeft, tab.offsetWidth, tab.offsetHeight]))
   const fullTabs = await tabLayout()
   assert.equal(await dialog.locator('.stack-group button').count(), 130)
   assert.equal(await dialog.locator('.product-group').count(), 18)
   assert.equal(await dialog.locator('.additional-sources a').getAttribute('href'), sources[29].url)
   assert.equal(await dialog.locator('.application p[lang=en]').count(), 58)
   const checkSpacing = async (selector, gap) => {
-    const spacing = await dialog.locator(`${selector} + ${selector}`).first().evaluate(row => {
-      const prev = row.previousElementSibling
-      const before = getComputedStyle(prev)
-      const after = getComputedStyle(row)
-      return [before.borderBottomWidth, after.borderTopWidth,
-        row.getBoundingClientRect().top - prev.getBoundingClientRect().bottom +
-        parseFloat(before.paddingBottom) + parseFloat(after.paddingTop)]
-    })
+    const spacing = await dialog
+      .locator(`${selector} + ${selector}`)
+      .first()
+      .evaluate(row => {
+        const prev = row.previousElementSibling
+        const before = getComputedStyle(prev)
+        const after = getComputedStyle(row)
+        return [
+          before.borderBottomWidth,
+          after.borderTopWidth,
+          row.getBoundingClientRect().top -
+            prev.getBoundingClientRect().bottom +
+            parseFloat(before.paddingBottom) +
+            parseFloat(after.paddingTop),
+        ]
+      })
     assert.deepEqual(spacing, ['0px', '0px', gap], selector)
   }
   await checkSpacing('.product-group', 32)
@@ -88,13 +121,23 @@ try {
   assert.equal(await first.locator('a').getAttribute('href'), sources[0].url)
   const lastQuote = dialog.locator('.citation button').last()
   const list = dialog.locator('.profile-results')
-  await list.evaluate(el => { el.scrollTop = el.scrollHeight })
+  await list.evaluate(el => {
+    el.scrollTop = el.scrollHeight
+  })
   await lastQuote.click()
-  assert.ok(await list.evaluate(el => {
-    const quote = el.querySelector('.application:last-child blockquote')
-    return quote.getBoundingClientRect().top + parseFloat(getComputedStyle(quote).lineHeight) <= el.getBoundingClientRect().bottom
-  }), 'Opening the final quote must reveal the first line')
-  await list.evaluate(el => { el.scrollTop = el.scrollHeight })
+  assert.ok(
+    await list.evaluate(el => {
+      const quote = el.querySelector('.application:last-child blockquote')
+      return (
+        quote.getBoundingClientRect().top + parseFloat(getComputedStyle(quote).lineHeight) <=
+        el.getBoundingClientRect().bottom
+      )
+    }),
+    'Opening the final quote must reveal the first line',
+  )
+  await list.evaluate(el => {
+    el.scrollTop = el.scrollHeight
+  })
   const quoteBox = await lastQuote.boundingBox()
   await lastQuote.click()
   assert.equal(await lastQuote.getAttribute('aria-expanded'), 'false')
@@ -107,11 +150,17 @@ try {
   await lastQuote.focus()
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Shift+Tab')
-    assert.ok(await page.evaluate(() => {
-      const target = document.activeElement
-      const rect = target.getBoundingClientRect()
-      return target.closest('.citation') && target.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
-    }), `Sticky product heading must not hide keyboard focus at step ${i}`)
+    assert.ok(
+      await page.evaluate(() => {
+        const target = document.activeElement
+        const rect = target.getBoundingClientRect()
+        return (
+          target.closest('.citation') &&
+          target.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+        )
+      }),
+      `Sticky product heading must not hide keyboard focus at step ${i}`,
+    )
   }
   await page.setViewportSize(viewport)
   await button('Tool 127').scrollIntoViewIfNeeded()
@@ -179,7 +228,10 @@ try {
   await search.press('Enter')
   await button('View sources').press('Enter')
   assert.equal(await dialog.locator('.source').getAttribute('href'), sources[29].url)
-  assert.ok(await tab('Sources (1)').evaluate(el => el === document.activeElement), 'View sources must focus the selected tab')
+  assert.ok(
+    await tab('Sources (1)').evaluate(el => el === document.activeElement),
+    'View sources must focus the selected tab',
+  )
   await page.keyboard.press('Tab')
   assert.ok(await button('Clear Tool 27 selection').evaluate(el => el === document.activeElement))
   await page.keyboard.press('Enter')
@@ -191,25 +243,37 @@ try {
   const mobileFrame = await dialog.boundingBox()
   const bar = dialog.locator('.product-filters')
   const close = await dialog.locator('.close').boundingBox()
-  assert.ok(close.y + close.height <= (await dialog.locator('.sheet').boundingBox()).y,
-    'The close button must never cover the scrolling profile')
+  assert.ok(
+    close.y + close.height <= (await dialog.locator('.sheet').boundingBox()).y,
+    'The close button must never cover the scrolling profile',
+  )
   const sheet = dialog.locator('.sheet')
   const mobileQuote = list.locator('.application').last().locator('blockquote')
   await lastQuote.click()
   await mobileQuote.waitFor()
-  await sheet.evaluate(el => { el.scrollTop = el.scrollHeight })
+  await sheet.evaluate(el => {
+    el.scrollTop = el.scrollHeight
+  })
   const mobileQuoteBox = await lastQuote.boundingBox()
   await lastQuote.click()
   assert.equal(await lastQuote.getAttribute('aria-expanded'), 'false')
   assert.equal(await mobileQuote.count(), 0)
-  assert.deepEqual(await lastQuote.boundingBox(), mobileQuoteBox, 'Collapsing the final quote must not move its button on mobile')
+  assert.deepEqual(
+    await lastQuote.boundingBox(),
+    mobileQuoteBox,
+    'Collapsing the final quote must not move its button on mobile',
+  )
   await button('All products').focus()
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Tab')
-    assert.ok(await bar.evaluate(el => {
-      const rect = document.activeElement.getBoundingClientRect(), bounds = el.getBoundingClientRect()
-      return el.contains(document.activeElement) && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
-    }), 'The focused product should be fully visible')
+    assert.ok(
+      await bar.evaluate(el => {
+        const rect = document.activeElement.getBoundingClientRect(),
+          bounds = el.getBoundingClientRect()
+        return el.contains(document.activeElement) && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
+      }),
+      'The focused product should be fully visible',
+    )
   }
   await button('Product not specified').click()
   assert.deepEqual(await dialog.boundingBox(), mobileFrame)
@@ -235,11 +299,17 @@ try {
     for (const method of ['button', 'escape', 'outside']) {
       await page.locator('.card a.stretched').click()
       await tab('Applications (58)').waitFor()
-      await page.waitForFunction(() => ['[role=dialog]', '[data-slot=dialog-backdrop]'].every(selector => {
-        const node = document.querySelector(selector)
-        return node && !node.hasAttribute('data-starting-style') && getComputedStyle(node).opacity === '1'
-          && node.getAnimations().every(a => a.playState === 'finished')
-      }))
+      await page.waitForFunction(() =>
+        ['[role=dialog]', '[data-slot=dialog-backdrop]'].every(selector => {
+          const node = document.querySelector(selector)
+          return (
+            node &&
+            !node.hasAttribute('data-starting-style') &&
+            getComputedStyle(node).opacity === '1' &&
+            node.getAnimations().every(a => a.playState === 'finished')
+          )
+        }),
+      )
       await dialog.evaluate((el, method) => {
         const bg = document.querySelector('[data-slot=dialog-backdrop]')
         if (method === 'button') bg.style.transitionDuration = '300ms'
@@ -252,7 +322,7 @@ try {
             return
           }
           if (frames.length || el.hasAttribute('data-closed')) {
-            frames.push([el, bg].map(node => node.checkVisibility() ? Number(getComputedStyle(node).opacity) : 0))
+            frames.push([el, bg].map(node => (node.checkVisibility() ? Number(getComputedStyle(node).opacity) : 0)))
           }
           requestAnimationFrame(sample)
         }
@@ -266,18 +336,35 @@ try {
       await page.locator('.card a.stretched:focus').waitFor()
       const at = `${width}px ${method}: ${JSON.stringify(frames)}`
       assert.ok(frames.length, at)
-      if (method === 'button') assert.ok(frames.some(([dialog, bg]) => dialog === 0 && bg > 0), at)
-      if (method === 'escape') assert.ok(frames.some(([dialog, bg]) => bg === 0 && dialog > 0), at)
+      if (method === 'button')
+        assert.ok(
+          frames.some(([dialog, bg]) => dialog === 0 && bg > 0),
+          at,
+        )
+      if (method === 'escape')
+        assert.ok(
+          frames.some(([dialog, bg]) => bg === 0 && dialog > 0),
+          at,
+        )
       for (const [i, frame] of frames.entries()) {
-        if (i) assert.ok(frame.every((value, j) => value <= frames[i - 1][j]), at)
+        if (i)
+          assert.ok(
+            frame.every((value, j) => value <= frames[i - 1][j]),
+            at,
+          )
       }
     }
   }
   let now = Date.now()
   const refresh = async (items, groups = summary.groups) => {
-    await page.route('**/api/v1/companies/example', route => route.fulfill({
-      json: { ...summary, groups, sources, applications: items },
-    }), { times: 1 })
+    await page.route(
+      '**/api/v1/companies/example',
+      route =>
+        route.fulfill({
+          json: { ...summary, groups, sources, applications: items },
+        }),
+      { times: 1 },
+    )
     const refreshed = page.waitForResponse('**/api/v1/companies/example')
     now += 6 * 60_000
     await page.clock.setFixedTime(new Date(now))
@@ -336,7 +423,11 @@ try {
   await tab('Applications (58)').waitFor()
   const rust = button('Rust')
   assert.equal(await rust.count(), 2)
-  assert.ok(await button(long).first().evaluate(el => el === document.activeElement))
+  assert.ok(
+    await button(long)
+      .first()
+      .evaluate(el => el === document.activeElement),
+  )
   await rust.last().click()
   await button('Clear Rust selection').press('Enter')
   assert.ok(await rust.first().evaluate(el => el === document.activeElement))

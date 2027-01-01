@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
+
 import { chromium } from 'playwright-core'
 
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
@@ -7,17 +8,24 @@ assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Bookmark
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
 after(() => browser.close())
 const endpoint = '/api/v1/me/bookmarks'
-const session = (id, token = id) => JSON.stringify({
-  access_token: token, refresh_token: 'fixture', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id },
-})
+const session = (id, token = id) =>
+  JSON.stringify({
+    access_token: token,
+    refresh_token: 'fixture',
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: { id },
+  })
 const save = (page, name = 'Demo') => page.locator(`button[aria-label="Save ${name}"]:enabled`)
 const notice = page => page.locator('[data-glass-toast]').first()
 
 async function switchSession(page, token) {
-  await page.evaluate(value => {
-    localStorage.setItem('techstack.auth', value)
-    window.dispatchEvent(new Event('pageshow'))
-  }, session(token === 'bob' ? 'bob' : 'alice', token))
+  await page.evaluate(
+    value => {
+      localStorage.setItem('techstack.auth', value)
+      window.dispatchEvent(new Event('pageshow'))
+    },
+    session(token === 'bob' ? 'bob' : 'alice', token),
+  )
 }
 
 async function waitForLock(page, name) {
@@ -34,17 +42,34 @@ async function waitForLock(page, name) {
 }
 
 async function fixture(t, { guest = false, local = [], saved = [] } = {}) {
-  const ctx = await browser.newContext({ reducedMotion: 'reduce', storageState: { cookies: [], origins: [{
-    origin: base.origin, localStorage: [
-      { name: 'techstack.saved', value: JSON.stringify(local) },
-      ...guest ? [] : [{ name: 'techstack.auth', value: session('alice') }],
-    ],
-  }] } })
+  const ctx = await browser.newContext({
+    reducedMotion: 'reduce',
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: base.origin,
+          localStorage: [
+            { name: 'techstack.saved', value: JSON.stringify(local) },
+            ...(guest ? [] : [{ name: 'techstack.auth', value: session('alice') }]),
+          ],
+        },
+      ],
+    },
+  })
   ctx.setDefaultTimeout(5000)
   t.after(() => ctx.close())
-  const alice = new Set(saved), bob = new Set(), writes = []
+  const alice = new Set(saved),
+    bob = new Set(),
+    writes = []
   const companies = ['Demo', 'Sample'].map(name => ({
-    name, slug: name.toLowerCase(), domain: 'example.test', industry: 'Test', tech: ['Go'], groups: { Backend: ['Go'] }, sourceCount: 1,
+    name,
+    slug: name.toLowerCase(),
+    domain: 'example.test',
+    industry: 'Test',
+    tech: ['Go'],
+    groups: { Backend: ['Go'] },
+    sourceCount: 1,
   }))
   const gates = new Map()
   function hold(suffix) {
@@ -52,11 +77,18 @@ async function fixture(t, { guest = false, local = [], saved = [] } = {}) {
     const gate = Promise.withResolvers()
     const started = Promise.withResolvers()
     const timeout = setTimeout(() => started.reject(new Error(`No request for ${path}`)), 5000)
-    gates.set(path, { start: req => { clearTimeout(timeout); started.resolve(req) }, response: gate.promise })
+    gates.set(path, {
+      start: req => {
+        clearTimeout(timeout)
+        started.resolve(req)
+      },
+      response: gate.promise,
+    })
     return { started: started.promise, release: gate.resolve }
   }
   await ctx.route('**/*', async route => {
-    const req = route.request(), { origin, pathname } = new URL(req.url())
+    const req = route.request(),
+      { origin, pathname } = new URL(req.url())
     if (origin !== base.origin || pathname.startsWith('/auth/')) return route.abort()
     if (pathname === '/api/v1/companies') return route.fulfill({ json: companies })
     const token = req.headers().authorization?.slice('Bearer '.length)
@@ -67,9 +99,15 @@ async function fixture(t, { guest = false, local = [], saved = [] } = {}) {
       const response = await gate.response
       if (response) return route.fulfill(response)
     }
-    if (pathname === '/api/v1/me') return route.fulfill({ json: {
-      id: token === 'bob' ? 'bob' : 'alice', name: 'Test', email: 'test@example.test', avatarUrl: '',
-    } })
+    if (pathname === '/api/v1/me')
+      return route.fulfill({
+        json: {
+          id: token === 'bob' ? 'bob' : 'alice',
+          name: 'Test',
+          email: 'test@example.test',
+          avatarUrl: '',
+        },
+      })
     if (!pathname.startsWith(endpoint)) return pathname.startsWith('/api/') ? route.abort() : route.continue()
     const slugs = token === 'bob' ? bob : alice
     if (req.method() !== 'GET') writes.push([req.method(), pathname.slice(endpoint.length + 1), token])
@@ -119,7 +157,10 @@ test('Two tabs migrate the same legacy guest entry only once', async t => {
   assert.equal(await save(tab).getAttribute('aria-pressed'), 'true')
   await save(tab).click()
   await notice(tab).waitFor()
-  assert.deepEqual(writes.map(([method]) => method), ['POST', 'DELETE'])
+  assert.deepEqual(
+    writes.map(([method]) => method),
+    ['POST', 'DELETE'],
+  )
   assert.equal(slugs.size, 0)
 })
 
@@ -179,7 +220,9 @@ test('Legacy names in pending do not match another company’s slug', async t =>
 test('Blocked storage and denied locks still allow temporary guest saves', async t => {
   const { page } = await fixture(t, { guest: true })
   await page.addInitScript(() => {
-    const denied = () => { throw new DOMException('Blocked', 'SecurityError') }
+    const denied = () => {
+      throw new DOMException('Blocked', 'SecurityError')
+    }
     Object.defineProperty(window, 'localStorage', { get: denied })
     navigator.locks.request = async () => denied()
   })
@@ -192,7 +235,9 @@ test('Blocked storage and denied locks still allow temporary guest saves', async
 test('Temporary guest edits survive tab updates but never block or enter account sync', async t => {
   const { page, writes } = await fixture(t, { guest: true, saved: ['sample'] })
   await page.addInitScript(() => {
-    navigator.locks.request = async () => { throw new DOMException('Blocked', 'SecurityError') }
+    navigator.locks.request = async () => {
+      throw new DOMException('Blocked', 'SecurityError')
+    }
   })
   await page.goto(base.href)
   await save(page).click()
@@ -274,7 +319,9 @@ test('Switching accounts preserves a link notice that replaced a bookmark notice
   const { page, companies } = await fixture(t)
   const source = { url: 'https://example.test/go', title: 'Go', note: 'Demo', tech: ['Go'] }
   await page.route('**/api/v1/companies/demo', route => route.fulfill({ json: { ...companies[0], sources: [source] } }))
-  await page.addInitScript(() => { navigator.clipboard.writeText = async () => {} })
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = async () => {}
+  })
   await page.goto(new URL('/company/demo/', base).href)
   const dialog = page.getByRole('dialog')
   const action = name => dialog.getByRole('button', { name, exact: true })
@@ -283,7 +330,9 @@ test('Switching accounts preserves a link notice that replaced a bookmark notice
   await action('Saved').waitFor()
   await action('Copy link').click()
   await notice(page).getByText('Link copied').waitFor()
-  const bookmarks = page.waitForResponse(r => r.url() === base.origin + endpoint && r.request().headers().authorization === 'Bearer bob')
+  const bookmarks = page.waitForResponse(
+    r => r.url() === base.origin + endpoint && r.request().headers().authorization === 'Bearer bob',
+  )
   await switchSession(page, 'bob')
   assert.equal((await bookmarks).status(), 200)
   await action('Save').and(dialog.locator('button:enabled')).waitFor()
@@ -337,6 +386,9 @@ for (const token of ['refreshed', 'bob']) {
     } else {
       await page.locator('[data-glass-toast]').filter({ hasText: 'Sample' }).waitFor()
     }
-    assert.deepEqual(writes.filter(([, slug]) => slug === 'sample'), token === 'bob' ? [] : [['PUT', 'sample', token]])
+    assert.deepEqual(
+      writes.filter(([, slug]) => slug === 'sample'),
+      token === 'bob' ? [] : [['PUT', 'sample', token]],
+    )
   })
 }

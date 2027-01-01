@@ -1,20 +1,24 @@
 import assert from 'node:assert/strict'
+
 import { chromium } from 'playwright-core'
 
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await browser.newPage({
-    colorScheme: 'dark', viewport: { width: 320, height: 568 },
+    colorScheme: 'dark',
+    viewport: { width: 320, height: 568 },
     reducedMotion: process.env.REDUCED_MOTION === '1' ? 'reduce' : 'no-preference',
   })
-  if (process.env.CSS_ONLY === '1') await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
-      return kind === 'webgl2' ? null : original.call(this, kind, ...args)
-    }
-  })
-  const errors = [], requests = []
+  if (process.env.CSS_ONLY === '1')
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind === 'webgl2' ? null : original.call(this, kind, ...args)
+      }
+    })
+  const errors = [],
+    requests = []
   page.on('pageerror', e => errors.push(e.message))
   const settings = new URL('/auth/settings', base)
   await page.route(settings.href, route => route.fulfill({ json: { external: { google: false, github: false } } }))
@@ -31,7 +35,10 @@ try {
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark')
   for (const provider of ['Google', 'GitHub']) {
     await button(`Continue with ${provider}`).click()
-    await page.getByRole('status').filter({ hasText: `${provider} sign-in is not configured.` }).waitFor()
+    await page
+      .getByRole('status')
+      .filter({ hasText: `${provider} sign-in is not configured.` })
+      .waitFor()
   }
   await button('Language').click()
   await item('Русский').click()
@@ -44,14 +51,20 @@ try {
   await button('Язык').click()
   await item('English').click()
   await page.getByRole('status').filter({ hasText: 'GitHub sign-in is not configured.' }).waitFor()
-  assert.ok(requests.length > 0 && requests.every(request => request === `GET ${settings.href}`),
-    'Disabled providers must only fetch auth settings, not the catalog or OAuth endpoints')
+  assert.ok(
+    requests.length > 0 && requests.every(request => request === `GET ${settings.href}`),
+    'Disabled providers must only fetch auth settings, not the catalog or OAuth endpoints',
+  )
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   const delayed = Promise.withResolvers()
-  await page.route(settings.href, async route => {
-    await delayed.promise
-    await route.fulfill({ json: { external: { google: true } } })
-  }, { times: 1 })
+  await page.route(
+    settings.href,
+    async route => {
+      await delayed.promise
+      await route.fulfill({ json: { external: { google: true } } })
+    },
+    { times: 1 },
+  )
   const started = page.waitForRequest(settings.href)
   const aborted = page.waitForEvent('requestfailed', r => r.url() === settings.href)
   await button('Continue with Google').click()

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
+
 import { GlassTabs } from '../vendor/liquid-glass/glass-tabs'
 
 type TabsProps<T extends string> = {
-  options: readonly { value: T, label: ReactNode, icon?: ReactNode, 'aria-label'?: string }[]
+  options: readonly { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string }[]
   value: NoInfer<T> | null
   onValueChange: (value: NoInfer<T>) => void
   'aria-label': string

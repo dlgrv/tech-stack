@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
+
 import type account from '../i18n/locales/en/account.json'
-import { authClient, finishSignIn, sessionMatches, SignInError } from '../lib/auth'
 import { getMe, type Me } from '../lib/api/generated/catalog'
 import { privateRequest } from '../lib/api/private'
+import { authClient, finishSignIn, sessionMatches, SignInError } from '../lib/auth'
 
 export { signIn } from '../lib/auth'
 
@@ -13,12 +14,12 @@ export function signInErrorKey(error: unknown): AuthMessage {
 }
 
 export type AuthState =
-  | { status: 'guest' | 'loading', user?: undefined, message?: AuthMessage }
-  | { status: 'error', user?: undefined, message: AuthMessage }
-  | { status: 'signed-in', user: Me, message?: undefined }
+  | { status: 'guest' | 'loading'; user?: undefined; message?: AuthMessage }
+  | { status: 'error'; user?: undefined; message: AuthMessage }
+  | { status: 'signed-in'; user: Me; message?: undefined }
 
 export type Account = { id: string }
-type Snapshot = { auth: AuthState, account?: Account | null }
+type Snapshot = { auth: AuthState; account?: Account | null }
 
 const listeners = new Set<() => void>()
 let snapshot: Snapshot = { auth: { status: 'loading' } }
@@ -92,7 +93,7 @@ export function rejectSession(token: string) {
 
 async function verify(token?: string, message?: AuthMessage) {
   if (token && token === currentToken) return
-  const owner = token ? snapshot.account ?? undefined : undefined
+  const owner = token ? (snapshot.account ?? undefined) : undefined
   reset(owner)
   if (!token) return publish({ status: 'guest', message }, null)
   currentToken = token
@@ -137,18 +138,23 @@ async function restore(message?: AuthMessage, endingToken?: string) {
 
 async function start() {
   const failure = await finishSignIn()
-  const { data: { subscription } } = authClient.onAuthStateChange(event => {
+  const {
+    data: { subscription },
+  } = authClient.onAuthStateChange(event => {
     if (event !== 'INITIAL_SESSION') void restore()
   })
   const events = new AbortController()
-  const checkSession = () => { if (!document.hidden) void restore() }
+  const checkSession = () => {
+    if (!document.hidden) void restore()
+  }
   document.addEventListener('visibilitychange', checkSession, { signal: events.signal })
   window.addEventListener('pageshow', checkSession, { signal: events.signal })
-  if (import.meta.hot) import.meta.hot.dispose(() => {
-    events.abort()
-    subscription.unsubscribe()
-    request?.abort()
-  })
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      events.abort()
+      subscription.unsubscribe()
+      request?.abort()
+    })
   await restore(failure ? `errors.${failure}` : undefined)
 }
 

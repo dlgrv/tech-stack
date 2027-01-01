@@ -1,23 +1,58 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+
 import { runnerImport } from 'vite'
 
-const { module: { indexCatalog } } = await runnerImport('./src/app/catalog.ts', { configFile: false })
-const { module: { companyResults, technologyResults, toggleTechFilter } } =
-  await runnerImport('./src/app/catalog-results.ts', { configFile: false })
+const {
+  module: { indexCatalog },
+} = await runnerImport('./src/app/catalog.ts', { configFile: false })
+const {
+  module: { companyResults, technologyResults, toggleTechFilter },
+} = await runnerImport('./src/app/catalog-results.ts', { configFile: false })
 
 const companies = Object.freeze([
-  { name: 'Delta', slug: 'delta', domain: 'd.test', industry: 'Travel', sourceCount: 1, tech: ['React'], groups: { Frontend: ['React'] } },
-  { name: 'Beta', slug: 'beta', domain: 'b.test', industry: 'Design', sourceCount: 1, tech: ['React', 'Go', 'Rust'],
-    groups: { Frontend: ['React'], Backend: ['Go', 'Rust'] } },
-  { name: 'Google', slug: 'google', domain: 'g.test', industry: 'Software', sourceCount: 1, tech: ['Go', 'React'], groups: { Backend: ['Go', 'React'] } },
+  {
+    name: 'Delta',
+    slug: 'delta',
+    domain: 'd.test',
+    industry: 'Travel',
+    sourceCount: 1,
+    tech: ['React'],
+    groups: { Frontend: ['React'] },
+  },
+  {
+    name: 'Beta',
+    slug: 'beta',
+    domain: 'b.test',
+    industry: 'Design',
+    sourceCount: 1,
+    tech: ['React', 'Go', 'Rust'],
+    groups: { Frontend: ['React'], Backend: ['Go', 'Rust'] },
+  },
+  {
+    name: 'Google',
+    slug: 'google',
+    domain: 'g.test',
+    industry: 'Software',
+    sourceCount: 1,
+    tech: ['Go', 'React'],
+    groups: { Backend: ['Go', 'React'] },
+  },
 ])
 const index = indexCatalog(companies)
 const names = entries => entries.map(entry => entry.name)
-const findCompanies = options => names(companyResults(companies, {
-  query: '', filters: [], sort: 'featured', onlySaved: false, isSaved: company => company.slug === 'google',
-  companyProducts: new Map([['google', ['Gmail']]]), ...options,
-}))
+const findCompanies = options =>
+  names(
+    companyResults(companies, {
+      query: '',
+      filters: [],
+      sort: 'featured',
+      onlySaved: false,
+      isSaved: company => company.slug === 'google',
+      companyProducts: new Map([['google', ['Gmail']]]),
+      ...options,
+    }),
+  )
 const findTech = options => technologyResults(index, { category: null, query: '', sort: 'name', ...options })
 
 test('A role restricts only its own filter and disappears when that filter is removed', () => {

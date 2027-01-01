@@ -15,7 +15,9 @@ function usage({ product, component, platform, purpose, tech }) {
 function source({ url, title, note, date, tech, uses = [] }) {
   const { protocol, hostname } = new URL(url)
   if (protocol !== 'https:') throw new Error(`Expected an HTTPS source: ${url}`)
-  const published = date ? ` · Published or updated <time datetime="${escapeHTML(date)}">${escapeHTML(date)}</time>` : ''
+  const published = date
+    ? ` · Published or updated <time datetime="${escapeHTML(date)}">${escapeHTML(date)}</time>`
+    : ''
   return `<li>
     <h3><a href="${escapeHTML(url)}">${escapeHTML(title)}</a></h3>
     <p class="origin">${escapeHTML(hostname)}${published}</p>

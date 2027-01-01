@@ -1,6 +1,7 @@
 import { AuthClient } from '@supabase/auth-js'
-import { isRecord } from './record'
+
 import { authRequest } from './api/private'
+import { isRecord } from './record'
 
 const url = `${location.origin}/auth`
 const storageKey = 'techstack.auth'
@@ -28,7 +29,9 @@ function browserStorage() {
 
 const storage = browserStorage()
 export const authClient = new AuthClient({
-  url, storage, storageKey,
+  url,
+  storage,
+  storageKey,
   flowType: 'pkce',
   detectSessionInUrl: false,
   autoRefreshToken: true,
@@ -67,7 +70,8 @@ export async function signIn(provider: Provider, signal: AbortSignal) {
     if (!isRecord(data) || !isRecord(data.external)) throw new Error('Invalid provider settings')
     if (data.external[provider] === true) {
       const { data, error } = await authClient.signInWithOAuth({
-        provider, options: { redirectTo: `${location.origin}/login`, skipBrowserRedirect: true },
+        provider,
+        options: { redirectTo: `${location.origin}/login`, skipBrowserRedirect: true },
       })
       if (error) throw error
       signal.throwIfAborted()

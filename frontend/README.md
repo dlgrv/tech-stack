@@ -2,6 +2,12 @@
 
 Run the following commands from `frontend/`.
 
+## Quality checks
+
+Use Node 22.22.2 or newer in the 22.x line and run `npm ci` before checking a checkout. `npm run quality` is the CI gate: it checks Orval output, types and UI contracts, ESLint, Oxlint, Stylelint, source policy, unused code (Knip), duplicates (jscpd) and formatting. Warnings fail lint. Run `npm run format` to apply ESLint fixes, Oxfmt for scripts and Prettier for CSS, HTML, translations and configuration. Review the diff, especially side-effect imports. Run `npm test` and the browser suites separately.
+
+Keep rationale in [frontend invariants](../docs/frontend.md), not comments or suppression directives. This applies to owned frontend sources, tests, scripts, configuration and added patch lines. Do not edit third-party sources, licenses, generated clients or data snapshots to satisfy the formatters.
+
 ## Run locally
 
 Start the [Go API with a populated PostgreSQL database](../backend/README.md#local-development) in a separate terminal. Vite dev and preview proxy `/api/` to `http://127.0.0.1:8080`. For deployment, route `/api/` to Go on the same origin before serving static pages. See [public pages](#public-pages) for the HTML routes.
@@ -37,7 +43,7 @@ The public catalog and guest bookmarks work without Auth. For [Google or GitHub]
 
 ## Public pages
 
-`npm run build` requires Node 22.19+ and the Go version in [go.mod](../backend/go.mod). [The build script](scripts/seo/build.mjs) runs the [catalog exporter](../backend/cmd/export-catalog/) without database credentials. It writes English HTML for `/` and `/company/<slug>/`, using the same reviewed data as the API. Both people and crawlers get the same HTML, including links from each technology list to supporting documents. React replaces this content with the interactive application and updates the [page metadata](src/app/metadata.ts) on navigation and language changes. The Russian UI uses the same URLs; it is not a separate set of indexed pages.
+`npm run build` requires Node 22.22.2+ and the Go version in [go.mod](../backend/go.mod). [The build script](scripts/seo/build.mjs) runs the [catalog exporter](../backend/cmd/export-catalog/) without database credentials. It writes English HTML for `/` and `/company/<slug>/`, using the same reviewed data as the API. Both people and crawlers get the same HTML, including links from each technology list to supporting documents. React replaces this content with the interactive application and updates the [page metadata](src/app/metadata.ts) on navigation and language changes. The Russian UI uses the same URLs; it is not a separate set of indexed pages.
 
 Serve `dist/` at the site root. Keep `/api/` and `/auth/` proxies separate. Replace the generic SPA fallback with the [public nginx locations](nginx-public.conf) inside `server {}`. The snippet is configuration, **not** part of `dist/`; install it separately. Do not keep a second `location /` or an `error_page 404` pointing to the catalog. See the [test server](tests/nginx.conf) for the static part. If TLS terminates upstream, ensure redirects preserve the public HTTPS origin (for example, `absolute_redirect off;` for relative redirects).
 

@@ -1,24 +1,36 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import { defaultLanguage, languageOf, languages, resources, type Language } from './resources'
 
-export { languages, resources, type Language }
+import { defaultLanguage, type Language, languageOf, languages, resources } from './resources'
+
+export { type Language, languages, resources }
 const storageKey = 'techstack.language'
 
 function readLanguage() {
-  try { return languageOf(localStorage.getItem(storageKey)) } catch { return defaultLanguage }
+  try {
+    return languageOf(localStorage.getItem(storageKey))
+  } catch {
+    return defaultLanguage
+  }
 }
 
 void i18n.use(initReactI18next).init({
-  resources, lng: readLanguage(), fallbackLng: defaultLanguage, supportedLngs: languages,
-  ns: Object.keys(resources.en), defaultNS: 'common', initAsync: false,
+  resources,
+  lng: readLanguage(),
+  fallbackLng: defaultLanguage,
+  supportedLngs: languages,
+  ns: Object.keys(resources.en),
+  defaultNS: 'common',
+  initAsync: false,
   interpolation: { escapeValue: false },
   returnEmptyString: false,
 })
 
 export function changeLanguage(next: Language) {
   void i18n.changeLanguage(next)
-  try { localStorage.setItem(storageKey, next) } catch {}
+  try {
+    localStorage.setItem(storageKey, next)
+  } catch {}
 }
 
 export function syncLanguage() {

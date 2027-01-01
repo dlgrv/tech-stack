@@ -6,19 +6,33 @@
     <meta name="referrer" content="no-referrer" />
     <script>
       (() => {
-        let mode
-        try { mode = localStorage.getItem('techstack.theme') } catch {}
-        const root = document.documentElement
-        if (mode !== 'dark' && mode !== 'light') mode = 'system'
+        let mode;
         try {
-          if (location.pathname === '/' && localStorage.getItem('techstack.language') === 'ru') root.lang = 'ru'
+          mode = localStorage.getItem("techstack.theme");
         } catch {}
-        root.dataset.preference = mode
-        root.classList.toggle('dark', mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
-      })()
+        const root = document.documentElement;
+        if (mode !== "dark" && mode !== "light") mode = "system";
+        try {
+          if (
+            location.pathname === "/" &&
+            localStorage.getItem("techstack.language") === "ru"
+          )
+            root.lang = "ru";
+        } catch {}
+        root.dataset.preference = mode;
+        root.classList.toggle(
+          "dark",
+          mode === "dark" ||
+            (mode === "system" &&
+              matchMedia("(prefers-color-scheme: dark)").matches),
+        );
+      })();
     </script>
     <link rel="icon" href="/stack.svg" />
     <title>TechStack — Explore company tech stacks</title>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/app/main.tsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
 </html>

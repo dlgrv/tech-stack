@@ -1,4 +1,4 @@
-import { resources, type Language } from '../i18n'
+import { type Language, resources } from '../i18n'
 
 const names = resources.en.catalog.names
 const keys = new Map((Object.keys(names) as (keyof typeof names)[]).map(key => [names[key], key]))

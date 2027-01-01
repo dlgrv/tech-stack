@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/main.tsx",
+    "tests/{auth-server.mjs,auth-ui.mjs,ui-contracts.tsx}",
+    "audit/{aggregate,bench,probes}.mjs",
+    "scripts/seo/{build.mjs,home.tsx}"
+  ],
+  "project": [
+    "{src,tests,audit,scripts/seo}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}",
+    "src/**/*.css",
+    "*.config.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+  ],
+  "ignore": ["src/vendor/**", "src/lib/api/generated/**"],
+  "ignoreBinaries": ["go"]
+}

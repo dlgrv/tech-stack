@@ -1,14 +1,20 @@
-import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+
 import { runnerImport } from 'vite'
 
 test('Market cap ranks listed companies first and keeps the remaining order', async () => {
-  const { module: { byMarketCap } } = await runnerImport('./src/app/market-cap.ts', { configFile: false })
-  const entries = ['unlisted', 'figma', 'anthropic', 'github', 'spacex', 'microsoft', 'stripe', 'google'].map(slug => ({ slug }))
-  assert.deepEqual(entries.sort(byMarketCap).map(c => c.slug), [
-    'google', 'microsoft', 'spacex', 'anthropic', 'figma', 'unlisted', 'github', 'stripe',
-  ])
+  const {
+    module: { byMarketCap },
+  } = await runnerImport('./src/app/market-cap.ts', { configFile: false })
+  const entries = ['unlisted', 'figma', 'anthropic', 'github', 'spacex', 'microsoft', 'stripe', 'google'].map(slug => ({
+    slug,
+  }))
+  assert.deepEqual(
+    entries.sort(byMarketCap).map(c => c.slug),
+    ['google', 'microsoft', 'spacex', 'anthropic', 'figma', 'unlisted', 'github', 'stripe'],
+  )
 })
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
@@ -18,9 +24,29 @@ const icons = read('src/app/icons.json')
 test('Approved stacks exclude implementation dependencies', () => {
   const { categories, featured } = read('../research/catalog.json')
   const approved = read('../research/current.json')
-  const dependencies = new Set(['asyncio', 'aiosqlite', 'GORM', 'Zustand', 'Pinia', 'node-pty', 'libimobiledevice',
-    'DeepEP', 'CUTLASS', 'cuBLAS', 'NCCL', 'Hugging Face Transformers', 'Tokio', 'Ratatui', 'pandas', 'Scio',
-    'Kotlin Coroutines', 'PINRemoteImage', 'DashMap', 'OpenTelemetry Rust SDK', 'AWS SDK for Go'])
+  const dependencies = new Set([
+    'asyncio',
+    'aiosqlite',
+    'GORM',
+    'Zustand',
+    'Pinia',
+    'node-pty',
+    'libimobiledevice',
+    'DeepEP',
+    'CUTLASS',
+    'cuBLAS',
+    'NCCL',
+    'Hugging Face Transformers',
+    'Tokio',
+    'Ratatui',
+    'pandas',
+    'Scio',
+    'Kotlin Coroutines',
+    'PINRemoteImage',
+    'DashMap',
+    'OpenTelemetry Rust SDK',
+    'AWS SDK for Go',
+  ])
   const check = names => {
     assert.ok(names.length)
     for (const name of names) assert.ok(!dependencies.has(name), name)
@@ -33,20 +59,25 @@ test('Approved stacks exclude implementation dependencies', () => {
 
 test('Reviewed applications preserve team scope and distinguish citations from the stack', () => {
   const { spacex, zai } = read('../research/current.json')
-  const has = (scope, tech) => Object.values(spacex).some(doc => Object.entries(doc)
-    .some(([key, names]) => key.startsWith(scope) && names.includes(tech)))
+  const has = (scope, tech) =>
+    Object.values(spacex).some(doc =>
+      Object.entries(doc).some(([key, names]) => key.startsWith(scope) && names.includes(tech)),
+    )
   assert.ok(has('Grok / Grok Voice — ', 'JAX'))
   assert.ok(has('Grok Build (Cursor) / Cursor — ', 'Electron'))
   assert.ok(has('Grok Build (Cursor) / Grok Build — ', 'Xcode'))
   assert.ok(has('Colossus / Colossus II — ', 'NVIDIA GB300'))
   assert.ok(has('xAI — ', 'Apache Kafka'))
   for (const [team, docs, product, expected] of [
-    ['zai', zai, 'GLM-OCR', 'FastAPI'], ['xai', spacex, 'Grok API', 'Python'],
+    ['zai', zai, 'GLM-OCR', 'FastAPI'],
+    ['xai', spacex, 'Grok API', 'Python'],
   ]) {
     const sources = ['ai', 'ai/round-2'].flatMap(dir => read(`../research/${dir}/${team}.json`).sources)
-    const quotes = sources.flatMap(({ url, uses }) => uses
-      .filter(u => u.product === product && u.evidence.includes('asyncio'))
-      .map(u => docs[url][[u.product, u.component, u.platform].filter(Boolean).join(' / ')]))
+    const quotes = sources.flatMap(({ url, uses }) =>
+      uses
+        .filter(u => u.product === product && u.evidence.includes('asyncio'))
+        .map(u => docs[url][[u.product, u.component, u.platform].filter(Boolean).join(' / ')]),
+    )
     assert.deepEqual(quotes, [[expected]], product)
   }
 })
@@ -81,8 +112,21 @@ test('Common and featured technologies use local marks, not initials', () => {
   assert.equal(icons.ClickHouse, '/icons/devicon-clickhouse.svg')
   assert.equal(icons.SpaceX, '/icons/simple-icons-spacex.svg')
   assert.equal(icons.UIKit, '/icons/logos-apple.svg')
-  for (const name of ['Vue.js', 'FastAPI', 'Terraform', 'OpenTelemetry', 'Apache Beam', 'Debian',
-    'DSPy', 'vLLM', 'JAX', 'KVM', 'Visual Studio Code', 'OpenCV', 'PINRemoteImage']) {
+  for (const name of [
+    'Vue.js',
+    'FastAPI',
+    'Terraform',
+    'OpenTelemetry',
+    'Apache Beam',
+    'Debian',
+    'DSPy',
+    'vLLM',
+    'JAX',
+    'KVM',
+    'Visual Studio Code',
+    'OpenCV',
+    'PINRemoteImage',
+  ]) {
     assert.ok(Object.hasOwn(icons, name), name)
   }
 })
@@ -109,7 +153,11 @@ test('Mapped logos are local, self-contained SVGs or PNGs', () => {
     } else {
       const svg = data.toString('utf8')
       assert.match(svg, /^<svg\b[^>]*\bviewBox=/, file)
-      assert.doesNotMatch(svg, /<(?:script|foreignObject|image|iframe|animate|set)\b|@import|\son\w+\s*=|href\s*=\s*["'](?!#)|url\((?!#)/i, file)
+      assert.doesNotMatch(
+        svg,
+        /<(?:script|foreignObject|image|iframe|animate|set)\b|@import|\son\w+\s*=|href\s*=\s*["'](?!#)|url\((?!#)/i,
+        file,
+      )
     }
   }
 })

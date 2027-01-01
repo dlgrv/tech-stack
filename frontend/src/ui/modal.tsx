@@ -1,7 +1,8 @@
-import { createContext, useContext, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createDialogController, DialogBackdrop, DialogContent } from '@ui-sdk/react/dialog'
 import { useShortcut } from '@ui-sdk/react/shortcuts'
 import { X } from 'lucide-react'
+import { createContext, type ReactNode, type RefObject, useContext, useRef, useState } from 'react'
+
 import { GlassDialog, GlassDialogClose } from '../vendor/liquid-glass/glass-dialog'
 import { useUiLabels } from './labels'
 
@@ -11,19 +12,43 @@ export function useModalScrollRef() {
   return useContext(ModalScroll)
 }
 
-export function Modal({ label, children, close }: { label: string, children: ReactNode, close: () => void }) {
+export function Modal({ label, children, close }: { label: string; children: ReactNode; close: () => void }) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const labels = useUiLabels()
   const [controller] = useState(() => createDialogController())
   const layer = useRef<HTMLDivElement>(null)
-  useShortcut('meta+.', () => { controller.close() }, { layer })
-  return <GlassDialog controller={controller} defaultOpen onOpenChangeComplete={open => { if (!open) close() }}>
-    <DialogBackdrop data-glass-skip="" className="fixed inset-0 m-0 size-auto border-0 bg-black/20 p-0 glass-backdrop transition-opacity duration-[var(--dialog-fade)] ease-out data-[closed]:opacity-0 data-[starting-style]:opacity-0" />
-    <DialogContent ref={layer} data-glass-skip="" aria-label={label} className="glass-window fixed inset-0 isolate m-auto flex h-fit flex-col overflow-visible! border border-transparent outline-none">
-      <GlassDialogClose className="close" aria-label={labels.close}><X /></GlassDialogClose>
-      <div className="sheet" data-glass-scope="" ref={scrollRef}>
-        <ModalScroll value={scrollRef}>{children}</ModalScroll>
-      </div>
-    </DialogContent>
-  </GlassDialog>
+  useShortcut(
+    'meta+.',
+    () => {
+      controller.close()
+    },
+    { layer },
+  )
+  return (
+    <GlassDialog
+      controller={controller}
+      defaultOpen
+      onOpenChangeComplete={open => {
+        if (!open) close()
+      }}
+    >
+      <DialogBackdrop
+        data-glass-skip=""
+        className="fixed inset-0 m-0 size-auto border-0 bg-black/20 p-0 glass-backdrop transition-opacity duration-[var(--dialog-fade)] ease-out data-[closed]:opacity-0 data-[starting-style]:opacity-0"
+      />
+      <DialogContent
+        ref={layer}
+        data-glass-skip=""
+        aria-label={label}
+        className="glass-window fixed inset-0 isolate m-auto flex h-fit flex-col overflow-visible! border border-transparent outline-none"
+      >
+        <GlassDialogClose className="close" aria-label={labels.close}>
+          <X />
+        </GlassDialogClose>
+        <div className="sheet" data-glass-scope="" ref={scrollRef}>
+          <ModalScroll value={scrollRef}>{children}</ModalScroll>
+        </div>
+      </DialogContent>
+    </GlassDialog>
+  )
 }

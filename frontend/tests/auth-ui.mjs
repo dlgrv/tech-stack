@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
+
 import { chromium } from 'playwright-core'
 
 const base = new URL(process.env.APP_URL)
@@ -13,7 +14,10 @@ assert.ok(settings.external.email && !settings.disable_signup && !settings.exter
 
 async function issue(path, body) {
   const response = await fetch(`http://${auth}/${path}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), redirect: 'error',
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    redirect: 'error',
   })
   assert.equal(response.status, 200, path)
   return response.json()
@@ -21,7 +25,10 @@ async function issue(path, body) {
 
 async function register(name) {
   const credentials = { email: `${name.toLowerCase()}@example.test`, password: randomBytes(24).toString('hex') }
-  await issue('signup', { ...credentials, data: { full_name: name, avatar_url: 'https://avatars.githubusercontent.com/u/1234' } })
+  await issue('signup', {
+    ...credentials,
+    data: { full_name: name, avatar_url: 'https://avatars.githubusercontent.com/u/1234' },
+  })
   return () => issue('token?grant_type=password', credentials)
 }
 
@@ -40,40 +47,58 @@ async function device() {
   context.setDefaultTimeout(8000)
   context.on('weberror', e => errors.push(e.error().name))
   context.on('request', request => {
-    if (new URL(request.url()).pathname.startsWith('/api/v1/companies') && request.headers().authorization) errors.push('Public bearer')
+    if (new URL(request.url()).pathname.startsWith('/api/v1/companies') && request.headers().authorization)
+      errors.push('Public bearer')
   })
   await context.route('https://avatars.githubusercontent.com/**', route => route.abort())
-  await context.route('**/auth/settings', route => route.fulfill({ json: { external: { google: true, github: true } } }))
+  await context.route('**/auth/settings', route =>
+    route.fulfill({ json: { external: { google: true, github: true } } }),
+  )
   return context.newPage()
 }
 
 async function signIn(page, name, session) {
   const code = randomUUID()
-  let challenge, exchanged = false
-  await page.route('**/auth/authorize?*', route => {
-    const params = new URL(route.request().url()).searchParams
-    assert.equal(params.get('provider'), name.toLowerCase())
-    assert.equal(params.get('redirect_to'), login)
-    assert.equal(params.get('code_challenge_method').toLowerCase(), 's256')
-    challenge = params.get('code_challenge')
-    return route.fulfill({ status: 302, headers: { location: `${login}?code=${code}` } })
-  }, { times: 1 })
-  await page.route('**/auth/token?grant_type=pkce', route => {
-    const body = route.request().postDataJSON()
-    assert.ok(body.auth_code === code && challenge === createHash('sha256').update(body.code_verifier).digest('base64url'))
-    exchanged = true
-    return route.fulfill({ json: { ...session, provider_token: 'not-for-storage', provider_refresh_token: 'not-for-storage' } })
-  }, { times: 1 })
+  let challenge,
+    exchanged = false
+  await page.route(
+    '**/auth/authorize?*',
+    route => {
+      const params = new URL(route.request().url()).searchParams
+      assert.equal(params.get('provider'), name.toLowerCase())
+      assert.equal(params.get('redirect_to'), login)
+      assert.equal(params.get('code_challenge_method').toLowerCase(), 's256')
+      challenge = params.get('code_challenge')
+      return route.fulfill({ status: 302, headers: { location: `${login}?code=${code}` } })
+    },
+    { times: 1 },
+  )
+  await page.route(
+    '**/auth/token?grant_type=pkce',
+    route => {
+      const body = route.request().postDataJSON()
+      assert.ok(
+        body.auth_code === code && challenge === createHash('sha256').update(body.code_verifier).digest('base64url'),
+      )
+      exchanged = true
+      return route.fulfill({
+        json: { ...session, provider_token: 'not-for-storage', provider_refresh_token: 'not-for-storage' },
+      })
+    },
+    { times: 1 },
+  )
   await button(page, 'Sign in').click()
   await item(page, 'Sign in').click()
   await button(page, `Continue with ${name}`).click()
   await page.waitForURL(base.href)
   await button(page, 'Account').waitFor()
   assert.ok(exchanged)
-  assert.ok(await page.evaluate(key => {
-    const saved = JSON.parse(localStorage.getItem(key))
-    return !!saved?.access_token && !saved.provider_token && !saved.provider_refresh_token
-  }, sessionKey))
+  assert.ok(
+    await page.evaluate(key => {
+      const saved = JSON.parse(localStorage.getItem(key))
+      return !!saved?.access_token && !saved.provider_token && !saved.provider_refresh_token
+    }, sessionKey),
+  )
 }
 
 async function signOut(page) {
@@ -131,12 +156,21 @@ try {
   await page.reload()
   assert.equal((await refresh).status(), 200)
   await saved(page, 'GitHub', true)
-  assert.ok(await page.evaluate(([key, old]) => JSON.parse(localStorage.getItem(key)).refresh_token !== old, [sessionKey, original.refresh_token]))
+  assert.ok(
+    await page.evaluate(
+      ([key, old]) => JSON.parse(localStorage.getItem(key)).refresh_token !== old,
+      [sessionKey, original.refresh_token],
+    ),
+  )
   const rotated = await alice()
-  await page.route(`**${bookmarks}/stripe`, async route => {
-    await page.evaluate(([key, value]) => localStorage.setItem(key, JSON.stringify(value)), [sessionKey, rotated])
-    await route.fulfill({ status: 401, json: {} })
-  }, { times: 1 })
+  await page.route(
+    `**${bookmarks}/stripe`,
+    async route => {
+      await page.evaluate(([key, value]) => localStorage.setItem(key, JSON.stringify(value)), [sessionKey, rotated])
+      await route.fulfill({ status: 401, json: {} })
+    },
+    { times: 1 },
+  )
   const verified = page.waitForResponse(r => r.url().endsWith('/api/v1/me') && r.status() === 200)
   await button(page, 'Save Stripe').click()
   await verified
@@ -195,7 +229,9 @@ try {
   await saved(page, 'Stripe', false)
   await signOut(page)
   assert.deepEqual(errors, [])
-  console.log('PKCE handoff, verified profiles, refresh, logout, guest merge/retry, mutations and account isolation passed.')
+  console.log(
+    'PKCE handoff, verified profiles, refresh, logout, guest merge/retry, mutations and account isolation passed.',
+  )
 } finally {
   await browser.close()
 }

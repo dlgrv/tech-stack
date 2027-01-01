@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict'
+
 import { chromium } from 'playwright-core'
 
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
 const api = '/api/v1/companies'
 const summary = {
-  name: 'Example', slug: 'stable-id', industry: 'Testing', domain: 'example.org',
-  tech: ['Kubernetes'], groups: { Infrastructure: ['Kubernetes'] }, sourceCount: 1,
+  name: 'Example',
+  slug: 'stable-id',
+  industry: 'Testing',
+  domain: 'example.org',
+  tech: ['Kubernetes'],
+  groups: { Infrastructure: ['Kubernetes'] },
+  sourceCount: 1,
 }
-const profile = { ...summary, sources: [{ title: 'First source', url: 'https://example.org/doc', note: 'Example note', tech: summary.tech }] }
+const profile = {
+  ...summary,
+  sources: [{ title: 'First source', url: 'https://example.org/doc', note: 'Example note', tech: summary.tech }],
+}
 const browser = await chromium.launch({
   channel: 'chrome',
   args: process.env.CSS_ONLY === '1' ? ['--disable-webgl'] : [],
@@ -21,7 +30,9 @@ try {
   const dialog = page.getByRole('dialog')
   const listGate = Promise.withResolvers()
   const profileGate = Promise.withResolvers()
-  let listRequests = 0, profileRequests = 0, missingRequests = 0
+  let listRequests = 0,
+    profileRequests = 0,
+    missingRequests = 0
   const unavailable = { status: 503, json: { message: 'private server details' } }
   await page.route(`**${api}**`, async route => {
     switch (new URL(route.request().url()).pathname) {
@@ -48,7 +59,10 @@ try {
   assert.equal(await page.getByText('No matches found').count(), 0)
   profileGate.resolve()
   await dialog.getByText('Could not load this profile.').waitFor()
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://techstack.dlgrv.com/company/stable-id/')
+  assert.equal(
+    await page.locator('link[rel=canonical]').getAttribute('href'),
+    'https://techstack.dlgrv.com/company/stable-id/',
+  )
   assert.equal(await page.locator('script[type="application/ld+json"], meta[name=robots], .snapshot').count(), 0)
   await dialog.getByRole('button', { name: 'Language' }).click()
   await page.getByRole('menuitem', { name: 'Русский' }).click()
@@ -61,7 +75,13 @@ try {
   await dialog.getByText('First source').waitFor()
   await dialog.getByRole('button', { name: 'Saved', exact: true }).waitFor()
   await page.evaluate(() => {
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async url => { window.copiedUrl = url } } })
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async url => {
+          window.copiedUrl = url
+        },
+      },
+    })
   })
   await button('Copy link').click()
   assert.equal(await page.evaluate(() => window.copiedUrl), profileUrl)
@@ -107,9 +127,11 @@ try {
   await page.waitForURL(base.href)
   assert.equal(missingRequests, 2, 'Opening must not repeat a just-failed prefetch')
   await page.route(`**${api}`, route => route.fulfill({ status: 204 }))
-  await page.route(`**${api}/stable-id`, route => route.fulfill({
-    json: { ...profile, sources: [{ ...profile.sources[0], url: 'not a URL' }] },
-  }))
+  await page.route(`**${api}/stable-id`, route =>
+    route.fulfill({
+      json: { ...profile, sources: [{ ...profile.sources[0], url: 'not a URL' }] },
+    }),
+  )
   await page.goto(`${base.href}#company/stable-id`)
   await page.reload()
   await page.getByText('Could not load the catalog.').waitFor()

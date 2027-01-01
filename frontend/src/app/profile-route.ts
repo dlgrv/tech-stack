@@ -1,5 +1,6 @@
-import { isRecord } from '../lib/record'
 import { navigate, useLocationProperty } from 'wouter/use-browser-location'
+
+import { isRecord } from '../lib/record'
 
 const pathPrefix = '/company/'
 const legacyPrefix = '#company/'

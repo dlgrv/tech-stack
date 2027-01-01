@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+
 import { chromium } from 'playwright-core'
 
 const base = process.env.APP_URL || 'http://127.0.0.1:5178/'
@@ -11,14 +12,20 @@ try {
     const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: lang === 'ru' ? 'dark' : 'light' })
     page.setDefaultTimeout(5000)
     await page.addInitScript(lang => localStorage.setItem('techstack.language', lang), lang)
-    const boxes = selector => page.locator(selector).evaluateAll(nodes => nodes.map(node =>
-      [node.offsetLeft, node.offsetTop, node.offsetWidth, node.offsetHeight]))
+    const boxes = selector =>
+      page
+        .locator(selector)
+        .evaluateAll(nodes => nodes.map(node => [node.offsetLeft, node.offsetTop, node.offsetWidth, node.offsetHeight]))
     const toolbar = () => boxes('.toolbar small, .filterbutton, .sortbutton, .layouttabs')
     const catalog = Promise.withResolvers()
-    await page.route('**/api/v1/companies', async route => {
-      await catalog.promise
-      await route.continue()
-    }, { times: 1 })
+    await page.route(
+      '**/api/v1/companies',
+      async route => {
+        await catalog.promise
+        await route.continue()
+      },
+      { times: 1 },
+    )
     await page.setViewportSize({ width: 921, height: 800 })
     await page.goto(base)
     await page.locator(`html[lang=${lang}] .filterbutton`).waitFor()
@@ -26,10 +33,13 @@ try {
     const header = () => boxes('.navtabs, .saved, .filterbutton, .sortbutton')
     const loading = await header()
     const widths = [320, 390, 741, 921, 1440]
-    const cardRects = selector => page.locator(selector).evaluateAll(cards => cards.map(card => {
-      const { x, y, width, height } = card.getBoundingClientRect()
-      return [x, y, width, height]
-    }))
+    const cardRects = selector =>
+      page.locator(selector).evaluateAll(cards =>
+        cards.map(card => {
+          const { x, y, width, height } = card.getBoundingClientRect()
+          return [x, y, width, height]
+        }),
+      )
     const firstCards = count => cardRects(`.cards > .card:nth-child(-n+${count})`)
     const placeholders = new Map()
     await page.locator('.sortbutton').click()
@@ -48,18 +58,25 @@ try {
     const animate = lang === 'en'
     if (animate) await page.emulateMedia({ reducedMotion: 'no-preference' })
     const grid = page.locator('.cards[role=group]')
-    assert.equal(await grid.evaluate(el => getComputedStyle(el, '::after').animationName), animate ? 'catalog-shimmer' : 'none')
+    assert.equal(
+      await grid.evaluate(el => getComputedStyle(el, '::after').animationName),
+      animate ? 'catalog-shimmer' : 'none',
+    )
     await page.evaluate(() => {
       window.catalogAnimations = []
-      document.querySelector('.cards[role=group]').addEventListener('animationstart', event => window.catalogAnimations.push(event.animationName))
+      document
+        .querySelector('.cards[role=group]')
+        .addEventListener('animationstart', event => window.catalogAnimations.push(event.animationName))
     })
     catalog.resolve()
     await page.locator('.cards[aria-busy=false] .card a.stretched').first().waitFor()
     await page.locator('.skeleton').first().waitFor({ state: 'detached' })
     const effects = await page.evaluate(() => window.catalogAnimations)
-    for (const effect of ['placeholder-out', 'content-in', 'logo-in']) assert.equal(effects.includes(effect), animate, effect)
-    const entrances = await page.locator('.cards > .card').evaluateAll(cards =>
-      cards.map(card => getComputedStyle(card).animationName).filter(name => name !== 'none'))
+    for (const effect of ['placeholder-out', 'content-in', 'logo-in'])
+      assert.equal(effects.includes(effect), animate, effect)
+    const entrances = await page
+      .locator('.cards > .card')
+      .evaluateAll(cards => cards.map(card => getComputedStyle(card).animationName).filter(name => name !== 'none'))
     assert.deepEqual(entrances, [], `Cards must replace skeletons without animating: ${lang}`)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.deepEqual(await header(), loading, `Loading catalog: ${lang}`)
@@ -103,7 +120,10 @@ try {
       await page.locator('.profile-technologies input').fill('gola')
       assert.deepEqual(await boxes('.profile-technologies small'), count, `Searching technologies: ${at}`)
       await bookmark.click()
-      await page.waitForFunction(label => document.querySelector('.saved')?.getAttribute('aria-label') === label, emptyLabel)
+      await page.waitForFunction(
+        label => document.querySelector('.saved')?.getAttribute('aria-label') === label,
+        emptyLabel,
+      )
       assert.deepEqual(await boxes('.actions button'), actions, `Removing bookmark: ${at}`)
       await page.locator('.close').click()
       await page.locator('.company-profile').waitFor({ state: 'hidden' })

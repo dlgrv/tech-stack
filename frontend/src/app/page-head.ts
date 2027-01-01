@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import type { Company, CompanySummary } from '../lib/api/generated/catalog'
 import { byMarketCap } from './market-cap'
 import { pageMetadata, siteOrigin } from './metadata'

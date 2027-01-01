@@ -1,17 +1,40 @@
 import type { CompanySummary } from '../lib/api/generated/catalog'
 import { matchRanges } from '../ui/core'
 
-const roleOrder = ['Frontend', 'Backend', 'DB & storage', 'Infrastructure', 'AI & ML', 'Native apps & OS', 'Data pipelines', 'Developer tools']
+const roleOrder = [
+  'Frontend',
+  'Backend',
+  'DB & storage',
+  'Infrastructure',
+  'AI & ML',
+  'Native apps & OS',
+  'Data pipelines',
+  'Developer tools',
+]
 export function orderedRoles(names: string[]) {
   const roles = new Set(names)
   return [...roleOrder.filter(name => roles.has(name)), ...[...roles].filter(name => !roleOrder.includes(name)).sort()]
 }
 
 const aliases = new Map<string, string[]>([
-  ['SpaceX', [
-    'xAI', 'x.ai', 'SpaceXSI', 'SpaceX Super Intelligence', 'Anysphere', 'cursor.com',
-    'Grok Build (Cursor)', 'Grok API', 'Grok Bot', 'Grok Voice', 'Grok 4.8', 'Colossus I', 'Colossus II',
-  ]],
+  [
+    'SpaceX',
+    [
+      'xAI',
+      'x.ai',
+      'SpaceXSI',
+      'SpaceX Super Intelligence',
+      'Anysphere',
+      'cursor.com',
+      'Grok Build (Cursor)',
+      'Grok API',
+      'Grok Bot',
+      'Grok Voice',
+      'Grok 4.8',
+      'Colossus I',
+      'Colossus II',
+    ],
+  ],
   ['Go', ['golang']],
   ['Kubernetes', ['k8s']],
   ['Node.js', ['nodejs']],

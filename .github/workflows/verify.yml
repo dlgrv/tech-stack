@@ -44,6 +44,7 @@ jobs:
         working-directory: frontend
         run: |
           npm ci --no-audit --no-fund
+          npm run quality
           npm test
           npm run build
       - name: Check static HTTP routes with nginx

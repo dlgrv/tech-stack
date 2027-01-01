@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+
 import { uiMetrics } from '../ui'
-import { toggleTechFilter, type TechFilter } from './catalog-results'
+import { type TechFilter, toggleTechFilter } from './catalog-results'
 
 const compactLayout = matchMedia(`(max-width: ${uiMetrics.compactLayout}px)`)
 function subscribeLayout(onChange: () => void) {
@@ -21,9 +22,19 @@ export function useCatalogNavigation(slug: string | null, categories: readonly s
   if (categories && category && !categories.includes(category)) setCategory(null)
   const clearFilters = useCallback(() => setFilters([]), [])
   const reset = useCallback(() => {
-    setQuery(''); clearFilters(); setCategory(null); setOnlySaved(false); setMenu(null)
+    setQuery('')
+    clearFilters()
+    setCategory(null)
+    setOnlySaved(false)
+    setMenu(null)
   }, [clearFilters])
-  const changeSection = useCallback((view: typeof section) => { setSection(view); reset() }, [reset])
+  const changeSection = useCallback(
+    (view: typeof section) => {
+      setSection(view)
+      reset()
+    },
+    [reset],
+  )
   const showSaved = (next: boolean) => {
     changeSection('companies')
     setOnlySaved(next)
@@ -41,14 +52,34 @@ export function useCatalogNavigation(slug: string | null, categories: readonly s
     })
     return () => cancelAnimationFrame(frame)
   }, [filters, slug])
-  const select = useCallback((t: string, role?: string | null) => {
-    revealResults.current = true
-    changeSection('companies')
-    setFilters([{ tech: t, category: role ?? undefined }])
-  }, [changeSection])
+  const select = useCallback(
+    (t: string, role?: string | null) => {
+      revealResults.current = true
+      changeSection('companies')
+      setFilters([{ tech: t, category: role ?? undefined }])
+    },
+    [changeSection],
+  )
   const toggleFilter = (choice: TechFilter) => setFilters(current => toggleTechFilter(current, choice))
   return {
-    section, changeSection, layout, setLayout, onlySaved, showSaved, query, setQuery,
-    filters, toggleFilter, clearFilters, category, setCategory, menu, setMenu, reset, select, catalog, filterButton,
+    section,
+    changeSection,
+    layout,
+    setLayout,
+    onlySaved,
+    showSaved,
+    query,
+    setQuery,
+    filters,
+    toggleFilter,
+    clearFilters,
+    category,
+    setCategory,
+    menu,
+    setMenu,
+    reset,
+    select,
+    catalog,
+    filterButton,
   }
 }

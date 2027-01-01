@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import type { Application, Source } from '../lib/api/generated/catalog'
 import { Button, Chip, focusSelectedTab, Link, StableLabel, Tabs, useModalScrollRef } from '../ui'
 import { useLanguage } from './language'
@@ -10,11 +11,15 @@ export function Sources({ sources }: { sources: readonly Source[] }) {
   const lang = useLanguage()
   return sources.map(s => {
     const note = s.translations?.[lang]?.note
-    return <Link key={s.url} className="source" href={s.url} external>
-      <strong lang="en">{s.title} <ArrowUpRight size="var(--icon-md)" /></strong>
-      <p lang={note ? lang : 'en'}>{note ?? s.note}</p>
-      <span>{new URL(s.url).hostname}</span>
-    </Link>
+    return (
+      <Link key={s.url} className="source" href={s.url} external>
+        <strong lang="en">
+          {s.title} <ArrowUpRight size="var(--icon-md)" />
+        </strong>
+        <p lang={note ? lang : 'en'}>{note ?? s.note}</p>
+        <span>{new URL(s.url).hostname}</span>
+      </Link>
+    )
   })
 }
 
@@ -56,7 +61,15 @@ function useQuoteAnchor() {
   }
 }
 
-function ApplicationRow({ item, title, anchor }: { item: Application, title?: string, anchor: ReturnType<typeof useQuoteAnchor> }) {
+function ApplicationRow({
+  item,
+  title,
+  anchor,
+}: {
+  item: Application
+  title?: string
+  anchor: ReturnType<typeof useQuoteAnchor>
+}) {
   const lang = useLanguage()
   const { t } = useTranslation('profile')
   const { component, purpose } = item.translations?.[lang] ?? {}
@@ -66,26 +79,44 @@ function ApplicationRow({ item, title, anchor }: { item: Application, title?: st
     restore.current?.()
     restore.current = undefined
   }, [expanded])
-  return <article className="application">
-    <div className="application-heading">
-      {(component || item.component) && <h4 lang={component ? lang : 'en'}>{component ?? item.component}</h4>}
-      {item.platform && <span className="platform">{localName(item.platform, lang)}</span>}
-    </div>
-    <div className="application-tech">{item.tech.join(' · ')}</div>
-    <p lang={purpose ? lang : 'en'}>{purpose ?? item.purpose}</p>
-    <div className="citation">
-      <Link href={item.url} external title={title} aria-label={title}>{new URL(item.url).hostname} <ArrowUpRight size="var(--icon-sm)" /></Link>
-      {item.date && <time dateTime={item.date} title={t('publicationDate')}>{item.date}</time>}
-      <Button variant="plain" aria-expanded={expanded} onClick={event => {
-        restore.current = anchor(event.currentTarget)
-        setExpanded(!expanded)
-      }}>{t('quote')} <ChevronDown size="var(--icon-sm)" /></Button>
-    </div>
-    {expanded && <blockquote lang="en" cite={item.url}>{item.evidence}</blockquote>}
-  </article>
+  return (
+    <article className="application">
+      <div className="application-heading">
+        {(component || item.component) && <h4 lang={component ? lang : 'en'}>{component ?? item.component}</h4>}
+        {item.platform && <span className="platform">{localName(item.platform, lang)}</span>}
+      </div>
+      <div className="application-tech">{item.tech.join(' · ')}</div>
+      <p lang={purpose ? lang : 'en'}>{purpose ?? item.purpose}</p>
+      <div className="citation">
+        <Link href={item.url} external title={title} aria-label={title}>
+          {new URL(item.url).hostname} <ArrowUpRight size="var(--icon-sm)" />
+        </Link>
+        {item.date && (
+          <time dateTime={item.date} title={t('publicationDate')}>
+            {item.date}
+          </time>
+        )}
+        <Button
+          variant="plain"
+          aria-expanded={expanded}
+          onClick={event => {
+            restore.current = anchor(event.currentTarget)
+            setExpanded(!expanded)
+          }}
+        >
+          {t('quote')} <ChevronDown size="var(--icon-sm)" />
+        </Button>
+      </div>
+      {expanded && (
+        <blockquote lang="en" cite={item.url}>
+          {item.evidence}
+        </blockquote>
+      )}
+    </article>
+  )
 }
 
-function Applications({ items, sources }: { items: readonly Application[], sources: readonly Source[] }) {
+function Applications({ items, sources }: { items: readonly Application[]; sources: readonly Source[] }) {
   const { t } = useTranslation('profile')
   const anchor = useQuoteAnchor()
   const titles = new Map(sources.map(s => [s.url, s.title]))
@@ -94,16 +125,31 @@ function Applications({ items, sources }: { items: readonly Application[], sourc
   for (const item of items) {
     const name = item.product || ''
     const group = byProduct.get(name) ?? []
-    const identity = JSON.stringify([name, item.url, item.component, item.platform, item.purpose, item.tech, item.date, item.evidence])
+    const identity = JSON.stringify([
+      name,
+      item.url,
+      item.component,
+      item.platform,
+      item.purpose,
+      item.tech,
+      item.date,
+      item.evidence,
+    ])
     const occurrence = occurrences.get(identity) ?? 0
     occurrences.set(identity, occurrence + 1)
-    group.push(<ApplicationRow anchor={anchor} key={`${identity}:${occurrence}`} item={item} title={titles.get(item.url)} />)
+    group.push(
+      <ApplicationRow anchor={anchor} key={`${identity}:${occurrence}`} item={item} title={titles.get(item.url)} />,
+    )
     byProduct.set(name, group)
   }
-  return [...byProduct].map(([product, entries]) => <section key={product} className="product-group" aria-label={product || t('productUnspecified')}>
-    <h3>{product || t('productUnspecified')} <small>{entries.length}</small></h3>
-    {entries}
-  </section>)
+  return [...byProduct].map(([product, entries]) => (
+    <section key={product} className="product-group" aria-label={product || t('productUnspecified')}>
+      <h3>
+        {product || t('productUnspecified')} <small>{entries.length}</small>
+      </h3>
+      {entries}
+    </section>
+  ))
 }
 
 export type EvidenceView = 'applications' | 'sources'
@@ -121,8 +167,18 @@ type ProfileEvidenceProps = {
   children: ReactNode
 }
 
-export function ProfileEvidence({ scopedApplications, filteredSources, totalApplications, totalSources,
-  product, tech, view, onViewChange, onClearSelection, children }: ProfileEvidenceProps) {
+export function ProfileEvidence({
+  scopedApplications,
+  filteredSources,
+  totalApplications,
+  totalSources,
+  product,
+  tech,
+  view,
+  onViewChange,
+  onClearSelection,
+  children,
+}: ProfileEvidenceProps) {
   const { t } = useTranslation('profile')
   const panel = useRef<HTMLDivElement>(null)
   const focusTab = useRef(false)
@@ -140,28 +196,62 @@ export function ProfileEvidence({ scopedApplications, filteredSources, totalAppl
   const references = product === null ? filteredSources : filteredSources.filter(s => urls.has(s.url))
   const additional = references.filter(s => !urls.has(s.url))
   const tabs = [
-    { value: 'applications', label: t('applicationsTab', { total: items.length }), reserve: t('applicationsTab', { total: totalApplications }) },
-    { value: 'sources', label: t('sourcesTab', { total: references.length }), reserve: t('sourcesTab', { total: totalSources }) },
+    {
+      value: 'applications',
+      label: t('applicationsTab', { total: items.length }),
+      reserve: t('applicationsTab', { total: totalApplications }),
+    },
+    {
+      value: 'sources',
+      label: t('sourcesTab', { total: references.length }),
+      reserve: t('sourcesTab', { total: totalSources }),
+    },
   ] as const
-  return <div ref={panel} className="profile-evidence">
-    <h2 className="sr-only">{t('stackDetails')}</h2>
-    <span role="status" className="sr-only">{tabs.map(tab => tab.label).join(' · ')}</span>
-    <Tabs aria-label={t('stackDetails')} value={view} onValueChange={onViewChange}
-      options={tabs.map(({ value, label, reserve }) => ({ value, label: <StableLabel reserve={reserve}>{label}</StableLabel> }))} />
-    {tech && <div className="profile-selection">
-      <Chip size="sm" variant="remove" aria-label={t('clearSelection', { tech })} onClick={onClearSelection}>{tech}</Chip>
-      {children}
-    </div>}
-    <div className="profile-results" key={JSON.stringify([product, tech, view])}>
-      {view === 'sources' ? <Sources sources={references} />
-        : items.length ? <>
-          <Applications items={items} sources={references} />
-          {additional.length > 0 && <section className="additional-sources">
-            <h2 className="profile-section">{t('additionalSources')}</h2>
-            <Sources sources={additional} />
-          </section>}
-        </>
-        : <p className="sub">{t('noApplications')} <Button variant="link" onClick={viewSources}>{t('viewSources')}</Button></p>}
+  return (
+    <div ref={panel} className="profile-evidence">
+      <h2 className="sr-only">{t('stackDetails')}</h2>
+      <span role="status" className="sr-only">
+        {tabs.map(tab => tab.label).join(' · ')}
+      </span>
+      <Tabs
+        aria-label={t('stackDetails')}
+        value={view}
+        onValueChange={onViewChange}
+        options={tabs.map(({ value, label, reserve }) => ({
+          value,
+          label: <StableLabel reserve={reserve}>{label}</StableLabel>,
+        }))}
+      />
+      {tech && (
+        <div className="profile-selection">
+          <Chip size="sm" variant="remove" aria-label={t('clearSelection', { tech })} onClick={onClearSelection}>
+            {tech}
+          </Chip>
+          {children}
+        </div>
+      )}
+      <div className="profile-results" key={JSON.stringify([product, tech, view])}>
+        {view === 'sources' ? (
+          <Sources sources={references} />
+        ) : items.length ? (
+          <>
+            <Applications items={items} sources={references} />
+            {additional.length > 0 && (
+              <section className="additional-sources">
+                <h2 className="profile-section">{t('additionalSources')}</h2>
+                <Sources sources={additional} />
+              </section>
+            )}
+          </>
+        ) : (
+          <p className="sub">
+            {t('noApplications')}{' '}
+            <Button variant="link" onClick={viewSources}>
+              {t('viewSources')}
+            </Button>
+          </p>
+        )}
+      </div>
     </div>
-  </div>
+  )
 }

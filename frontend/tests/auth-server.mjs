@@ -1,4 +1,5 @@
 import { once } from 'node:events'
+
 import { createServer } from 'vite'
 
 const [api, auth, cacheDir] = process.argv.slice(2)

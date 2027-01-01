@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+
 import ts from 'typescript'
 
 const rejected = [
@@ -23,7 +25,7 @@ test('UI contracts reject invalid calls at the expected arguments and props', ()
 
   const host = ts.createCompilerHost(options)
   const readFile = host.readFile
-  host.readFile = name => name === file ? lines.join('\n') : readFile(name)
+  host.readFile = name => (resolve(name) === file ? lines.join('\n') : readFile(name))
   const program = ts.createProgram([file], options, host)
   const source = program.getSourceFile(file)
   const actual = ts.getPreEmitDiagnostics(program, source).map(diagnostic => {

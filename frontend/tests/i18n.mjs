@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+
 import { runnerImport } from 'vite'
 
-const { module: { resources, languages, defaultLanguage } } = await runnerImport('./src/i18n/resources.ts', { configFile: false })
+const {
+  module: { resources, languages, defaultLanguage },
+} = await runnerImport('./src/i18n/resources.ts', { configFile: false })
 
 test('The UI and the catalog importer support the same locales', () => {
   const locales = JSON.parse(readFileSync('../research/translations/locales.json', 'utf8'))

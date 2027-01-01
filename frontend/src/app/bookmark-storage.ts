@@ -5,7 +5,7 @@ import { isCompanySlug } from './profile-route'
 
 export type BookmarkTarget = Pick<CompanySummary, 'name' | 'slug'>
 type Entry = string | { slug: string }
-type Local = { guest: Entry[], pending: Record<string, Entry[]> }
+type Local = { guest: Entry[]; pending: Record<string, Entry[]> }
 
 const storage = createLocalStorage('techstack.saved')
 const temporary = new Map<string, boolean>()
@@ -16,7 +16,8 @@ function entries(value: unknown): Entry[] {
   const items: unknown[] = value
   for (const item of items) {
     if (typeof item === 'string' && item) unique.set(`name:${item}`, item)
-    else if (isRecord(item) && typeof item.slug === 'string' && isCompanySlug(item.slug)) unique.set(`slug:${item.slug}`, { slug: item.slug })
+    else if (isRecord(item) && typeof item.slug === 'string' && isCompanySlug(item.slug))
+      unique.set(`slug:${item.slug}`, { slug: item.slug })
   }
   return [...unique.values()]
 }
@@ -28,7 +29,9 @@ export function readLocal(): Local {
     if (!isRecord(value) || !isRecord(value.pending)) return { guest: [], pending: {} }
     const pending = Object.fromEntries(Object.entries(value.pending).map(([id, items]) => [id, entries(items)]))
     return { guest: entries(value.guest), pending }
-  } catch { return { guest: [], pending: {} } }
+  } catch {
+    return { guest: [], pending: {} }
+  }
 }
 
 async function updateLocal<T>(signal: AbortSignal, change: (local: Local) => T, guest = false) {
@@ -37,7 +40,8 @@ async function updateLocal<T>(signal: AbortSignal, change: (local: Local) => T, 
     const local = readLocal()
     const result = change(local)
     const value = Object.keys(local.pending).length ? local : local.guest
-    const written = !memoryOnly && (Array.isArray(value) && !value.length ? storage.remove() : storage.set(JSON.stringify(value)))
+    const written =
+      !memoryOnly && (Array.isArray(value) && !value.length ? storage.remove() : storage.set(JSON.stringify(value)))
     if (!written && !guest) throw new Error('Could not persist bookmark migration')
     return { result, persisted: written }
   }
@@ -67,11 +71,15 @@ export function watchGuest(onChange: (entries: Entry[]) => void) {
 }
 
 export async function setGuest(company: BookmarkTarget, added: boolean, signal: AbortSignal) {
-  const change = await updateLocal(signal, data => {
-    data.guest = data.guest.filter(item => !matchesEntry(item, company))
-    if (added) data.guest.push({ slug: company.slug })
-    return data.guest
-  }, true)
+  const change = await updateLocal(
+    signal,
+    data => {
+      data.guest = data.guest.filter(item => !matchesEntry(item, company))
+      if (added) data.guest.push({ slug: company.slug })
+      return data.guest
+    },
+    true,
+  )
   if (change.persisted) temporary.delete(company.slug)
   else temporary.set(company.slug, added)
   return change
@@ -96,9 +104,12 @@ export async function claim(id: string, includeGuest: boolean, signal: AbortSign
 }
 
 export async function acknowledge(id: string, targets: BookmarkTarget[], signal: AbortSignal) {
-  const names = new Set(targets.map(c => c.name)), slugs = new Set(targets.map(c => c.slug))
+  const names = new Set(targets.map(c => c.name)),
+    slugs = new Set(targets.map(c => c.slug))
   const { result } = await updateLocal(signal, data => {
-    const remaining = (data.pending[id] ?? []).filter(item => typeof item === 'string' ? !names.has(item) : !slugs.has(item.slug))
+    const remaining = (data.pending[id] ?? []).filter(item =>
+      typeof item === 'string' ? !names.has(item) : !slugs.has(item.slug),
+    )
     if (remaining.length) data.pending[id] = remaining
     else delete data.pending[id]
     return remaining

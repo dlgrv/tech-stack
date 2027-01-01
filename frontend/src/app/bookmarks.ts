@@ -1,9 +1,27 @@
 import { useLayoutEffect, useState } from 'react'
-import { deleteBookmark, listBookmarks, mergeBookmarks, putBookmark, type CompanySummary } from '../lib/api/generated/catalog'
+
+import {
+  type CompanySummary,
+  deleteBookmark,
+  listBookmarks,
+  mergeBookmarks,
+  putBookmark,
+} from '../lib/api/generated/catalog'
 import { privateRequest } from '../lib/api/private'
-import { rejectSession, verifiedAccess, type Account, type AuthState } from './auth'
+import { type Account, type AuthState, rejectSession, verifiedAccess } from './auth'
+import {
+  acknowledge,
+  type BookmarkTarget,
+  claim,
+  guestSaved,
+  matches,
+  matchesEntry,
+  readLocal,
+  setGuest,
+  watchGuest,
+  withMigration,
+} from './bookmark-storage'
 import { isCompanySlug } from './profile-route'
-import { acknowledge, claim, guestSaved, matches, matchesEntry, readLocal, setGuest, watchGuest, withMigration, type BookmarkTarget } from './bookmark-storage'
 export type { BookmarkTarget } from './bookmark-storage'
 
 function connect(account: Account | null | undefined, publish: () => void) {
@@ -36,7 +54,10 @@ function connect(account: Account | null | undefined, publish: () => void) {
       signal.throwIfAborted()
       return action()
     })
-    queue = result.then(() => {}, () => {})
+    queue = result.then(
+      () => {},
+      () => {},
+    )
     return result
   }
 
@@ -92,12 +113,15 @@ function connect(account: Account | null | undefined, publish: () => void) {
   }
 
   function start() {
-    if (id === null) return watchGuest(entries => {
-      local = entries
-      publish()
-    })
+    if (id === null)
+      return watchGuest(entries => {
+        local = entries
+        publish()
+      })
     if (!id) return
-    const focus = () => { if (!document.hidden) retry() }
+    const focus = () => {
+      if (!document.hidden) retry()
+    }
     window.addEventListener('focus', focus, { signal })
     document.addEventListener('visibilitychange', focus, { signal })
   }
@@ -140,10 +164,17 @@ function connect(account: Account | null | undefined, publish: () => void) {
 
   const unsubscribe = start()
   return {
-    account, isSaved, setSaved, retry,
+    account,
+    isSaved,
+    setSaved,
+    retry,
     isPending: ({ slug }: Pick<BookmarkTarget, 'slug'>) => pending.has(slug),
-    get loading() { return loading },
-    get error() { return error },
+    get loading() {
+      return loading
+    },
+    get error() {
+      return error
+    },
     catalog(data: CompanySummary[] | undefined) {
       companies = data
       if (id && data && local.length) retry()
@@ -155,7 +186,11 @@ function connect(account: Account | null | undefined, publish: () => void) {
   }
 }
 
-export function useBookmarks(companies: CompanySummary[] | undefined, account: Account | null | undefined, auth: AuthState) {
+export function useBookmarks(
+  companies: CompanySummary[] | undefined,
+  account: Account | null | undefined,
+  auth: AuthState,
+) {
   const [session, setSession] = useState<ReturnType<typeof connect>>()
   const [, render] = useState(0)
   useLayoutEffect(() => {
