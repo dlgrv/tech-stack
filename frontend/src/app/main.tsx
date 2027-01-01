@@ -2,15 +2,16 @@ import '@fontsource-variable/inter'
 import './style.css'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  ActionCard, Button, Chip, ChoiceMenu, Counter, IconButton, Link, Modal, Popover, PopoverButton,
+  ActionCard, Button, Chip, Counter, IconButton, Link, Modal, Popover, PopoverButton,
   PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, ReadOnlyField, SearchField,
-  StableLabel, Tabs, ThemeMenu, Toaster, toast, uiMetrics,
+  StableLabel, Toaster, toast, uiMetrics,
 } from '../ui'
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownUp, ArrowUpRight, Bookmark, Building2, ChevronRight, ExternalLink, Layers, LayoutGrid, Link2, List, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowUpRight, Bookmark, ChevronRight, ExternalLink, Link2, Search } from 'lucide-react'
 import { getGetCompanyQueryOptions, useGetCompany, useListCompanies, type Company, type CompanySummary } from '../lib/api/generated/catalog'
 import { indexCatalog, matches, type CatalogIndex } from './catalog'
+import { HeaderControls, CatalogControls, type CompanySort, type TechnologySort } from './catalog-controls'
 import { byMarketCap, marketCapDate } from './market-cap'
 import { CategoryLabel, knownCategories, Logo } from './labels'
 import { ProfileStack } from './profile-stack'
@@ -20,7 +21,7 @@ import { useAuth, retryAuth } from './auth'
 import { useBookmarks, type BookmarkTarget } from './bookmarks'
 import { companyPath } from './metadata'
 import { usePageHead } from './page-head'
-import { hasStaticCatalog, StaticContent } from './static-content'
+import { staticCompanyCount, StaticContent } from './static-content'
 import { closeProfile, useProfileSlug } from './profile-route'
 import { catalogQuery, profileQuery } from './queries'
 import { LanguageMenu, LanguageProvider, useLanguage } from './language'
@@ -194,28 +195,10 @@ function App() {
   const lang = useLanguage()
   const { t: text } = useTranslation('catalog')
   const { t: accountT } = useTranslation('account')
-  const options = [
-    { value: 'companies', label: text('companies'), icon: <Building2 /> },
-    { value: 'technologies', label: text('technologies'), icon: <Layers /> }
-  ] as const
-  const layouts = [
-    { value: 'grid', label: '', 'aria-label': text('gridView'), icon: <LayoutGrid /> },
-    { value: 'list', label: '', 'aria-label': text('listView'), icon: <List /> }
-  ] as const
-  const byName = { value: 'name', label: text('byName') } as const
-  const companySorts = [
-    { value: 'cap', label: text('marketCap') },
-    { value: 'featured', label: text('featured') },
-    byName,
-    { value: 'technologies', label: text('mostTechnologies') },
-  ] as const
-  const technologySorts = [{ value: 'companies', label: text('mostCompanies') }, byName] as const
-
   const path = usePathname()
   const login = path === '/login' || path === '/login/' || path === '/login.html' || path === '/login/index.html'
   const { data, error, refetch, isPaused } = useListCompanies({ query: { ...catalogQuery, enabled: !login } })
   const pending = !login && !data && !error && !isPaused
-  const placeholders = useCatalogTransition(pending)
   const companies = data ?? emptyCatalog
   const index = useMemo(() => indexCatalog(companies), [companies])
   const { technologies, categories, usersByTech, countSources } = index
@@ -230,14 +213,17 @@ function App() {
   }, [login, auth.status])
   const [onlySaved, setOnlySaved] = useState(false)
   const [query, setQuery] = useState('')
-  const [companySort, setCompanySort] = useState<typeof companySorts[number]['value']>('cap')
-  const [technologySort, setTechnologySort] = useState<typeof technologySorts[number]['value']>('companies')
+  const [companySort, setCompanySort] = useState<CompanySort>('cap')
+  const [technologySort, setTechnologySort] = useState<TechnologySort>('companies')
   const [filters, setFilters] = useState<string[]>([])
   const [menu, setMenu] = useState<'about' | 'filters' | null>(null)
   const slug = useProfileSlug()
   usePageHead(login ? 'login' : slug === null ? data : undefined, slug === null ? '/' : undefined)
   const CatalogHeading = slug === null ? 'h1' : 'div'
   const showCompanies = section === 'companies'
+  const showSnapshot = !data && staticCompanyCount > 0 && path === '/' && slug === null && showCompanies &&
+    !onlySaved && !query && !filters.length && layout === 'grid' && companySort === 'cap'
+  const placeholders = useCatalogTransition(pending && !showSnapshot)
   const [category, setCategory] = useState<string | null>(null)
   const categoryBar = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -304,31 +290,17 @@ function App() {
   if (technologySort === 'companies') techResults.sort((a, b) => b.users.length - a.users.length)
   const count = showCompanies ? results.length : techResults.length
   const revealing = placeholders && count > 0
-  const showSnapshot = !data && !pending && hasStaticCatalog && slug === null && showCompanies && !onlySaved && !query && !filters.length
   const allTitle = showCompanies ? text('allCompanies') : text('allTechnologies')
   const title = category ? localName(category, lang) : onlySaved ? text('savedCompanies') :
     <StableLabel reserve={allTitle}>{query.trim() || filters.length ? text('results') : allTitle}</StableLabel>
-  const sortProps = { className: 'sortbutton', label: text('sort'), compactIcon: <ArrowDownUp /> }
   const savedCount = companies.filter(isSaved).length
   const savedHint = account === null ? text('localBookmarks') : text('accountBookmarks')
-  const savedLabel = savedCount ? text('savedCount', { count: savedCount }) : text('saved')
   return <>
     <header><div className="wrap top">
       <Link href="/" className="wordmark"><Logo name="TechStack" />TechStack</Link>
-      <Tabs className="navtabs" aria-label={text('directory')} options={options} value={onlySaved ? null : section} onValueChange={changeSection} />
-      <div className="tools">
-        <Button className="saved" variant={onlySaved ? 'primary' : 'glass'} collapse="narrow"
-          aria-label={savedLabel} aria-pressed={onlySaved} icon={<Bookmark fill={onlySaved ? 'currentColor' : 'none'} />}
-          onClick={() => { changeSection('companies'); setOnlySaved(!onlySaved) }}>
-          <StableLabel reserve={text('savedCount', { count: 0 })}>{savedLabel}</StableLabel>
-        </Button>
-        <Link external variant="glass-icon" href="https://github.com/dlgrv/tech-stack" aria-label={text('repository')} title={text('viewRepository')}>
-          <Logo name="GitHub" />
-        </Link>
-        <LanguageMenu />
-        <ThemeMenu />
+      <HeaderControls section={section} changeSection={changeSection} onlySaved={onlySaved} savedCount={savedCount} setOnlySaved={setOnlySaved}>
         <AccountMenu auth={auth} showSaved={() => { changeSection('companies'); setOnlySaved(true) }} />
-      </div>
+      </HeaderControls>
     </div></header>
     <main className="wrap">
       <section className="hero">
@@ -342,18 +314,10 @@ function App() {
         </div>
       </section>
       <section ref={catalog} className="catalog" aria-label={text('directoryResults')}>
-        <div className="toolbar"><h2 aria-live="polite">{title} {data && <small><StableLabel reserve={String(showCompanies ? companies.length : technologies.length)}><Counter value={count} follow /></StableLabel></small>}</h2>
-          <div className="controls">
-            {showCompanies && <Button ref={filterButton} disabled={!companies.length} className="filterbutton" collapse="phone" aria-label={text('filters')} icon={<SlidersHorizontal />} onClick={() => setMenu('filters')}>
-              <StableLabel reserve={text('filterCount', { count: 0 })}>
-                {filters.length ? text('filterCount', { count: filters.length }) : text('filters')}
-              </StableLabel>
-            </Button>}
-            {showCompanies
-              ? <ChoiceMenu {...sortProps} options={companySorts} value={companySort} onChange={setCompanySort} />
-              : <ChoiceMenu {...sortProps} options={technologySorts} value={technologySort} onChange={setTechnologySort} />}
-            <Tabs className="layouttabs" aria-label={text('layout')} value={layout} onValueChange={setLayout} options={layouts} />
-          </div>
+        <div className="toolbar"><h2 aria-live="polite">{title} {showSnapshot && <small>{staticCompanyCount}</small>}{data && <small><StableLabel reserve={String(showCompanies ? companies.length : technologies.length)}><Counter value={count} follow /></StableLabel></small>}</h2>
+          <CatalogControls showCompanies={showCompanies} filterButton={filterButton} disabled={!companies.length}
+            filterCount={filters.length} openFilters={() => setMenu('filters')} companySort={companySort} setCompanySort={setCompanySort}
+            technologySort={technologySort} setTechnologySort={setTechnologySort} layout={layout} setLayout={setLayout} />
         </div>
         {!showCompanies && <div ref={categoryBar} className="category-bar" role="group" aria-label={text('filterCategory')}>
           <Chip variant="category" selected={!category} onClick={() => setCategory(null)}>{text('all')}</Chip>
@@ -368,7 +332,7 @@ function App() {
         </div>}
         {unavailable && <RequestState message={auth.message ? accountT(auth.message) : text('syncError')} retry={auth.status === 'error' ? retryAuth : retry} />}
         {onlySaved && loading && !unavailable && <RequestState message={text('bookmarksLoading')} />}
-        <div className={`cards ${layout}`} key={section} aria-busy={pending} aria-label={pending ? text('catalogLoading') : undefined}
+        {showSnapshot ? <StaticContent pending={pending} /> : <div className={`cards ${layout}`} key={section} aria-busy={pending} aria-label={pending ? text('catalogLoading') : undefined}
           data-loading={pending ? (placeholders ? 'shimmer' : 'waiting') : revealing ? 'reveal' : undefined} role="group">
           {pending && <CatalogSkeletons companies={showCompanies} />}
           {showCompanies ? results.map(c => <Card key={c.slug} company={c} select={select} saved={isSaved(c)} disabled={savingDisabled || isPending(c)} toggle={toggleSave} index={index} query={query} filters={filters} />) : techResults.map(({ name, users }) => <ActionCard className="techcard card" key={name} onClick={() => select(name, category)}>
@@ -376,10 +340,9 @@ function App() {
           {revealing && <div className={`cards ${layout} skeleton-overlay`} aria-hidden="true">
             <CatalogSkeletons companies={showCompanies} count={count} />
           </div>}
-        </div>
+        </div>}
         {!data && error && <RequestState message={text('catalogError')} retry={() => refetch()} />}
         {!data && !error && isPaused && <RequestState message={text('offline')} />}
-        {showSnapshot && <StaticContent />}
         {data && !companies.length && <RequestState message={text('noCompanies')} />}
         {!!companies.length && !count && !(onlySaved && savingDisabled) && <div className="empty">{onlySaved && !savedCount ? <><Bookmark /><h3>{text('noBookmarks')}</h3><p>{text('bookmarkHint')}</p></> : <><Search /><h3>{text('noMatches')}</h3><p>{text('searchHint')}</p></>}<Button onClick={reset}>{onlySaved ? text('browse') : text('reset')}</Button></div>}
       </section>

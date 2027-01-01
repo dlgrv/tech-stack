@@ -33,7 +33,12 @@ try {
     }))
     const firstCards = count => cardRects(`.cards > .card:nth-child(-n+${count})`)
     const placeholders = new Map()
-    await page.locator('.cards[aria-busy=true] .skeleton').first().waitFor()
+    // The default grid may already have HTML. A different sort needs live results.
+    await page.locator('.sortbutton').click()
+    await page.locator('[role=menuitem][aria-current=false]').first().click()
+    await page.getByRole('menu').waitFor({ state: 'hidden' })
+    await page.mouse.move(0, 0) // Avoid measuring the card's hover lift after resizing.
+    await page.locator('.cards[data-loading=shimmer] .skeleton').first().waitFor()
     assert.doesNotMatch(await page.locator('main').innerText(), /Loading catalog|Загрузка каталога/)
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 })

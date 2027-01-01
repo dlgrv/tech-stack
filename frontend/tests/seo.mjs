@@ -24,6 +24,8 @@ const sitemap = await read('/sitemap.xml', /^(text|application)\/xml/)
 const companies = JSON.parse(await read('/api/v1/companies', /application\/json/))
 assert.ok(companies.length)
 const paths = companies.map(c => companyPath(c.slug))
+const order = companies.toSorted(byMarketCap)
+const directoryPaths = order.map(c => companyPath(c.slug))
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
 try {
   const app = await browser.newPage({ locale: 'en-US', reducedMotion: 'reduce' })
@@ -65,10 +67,10 @@ try {
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
       assert.deepEqual(schema.mainEntity.itemListElement.map(item => item.url), paths.map(path => siteOrigin + path))
-      // The static directory follows the API; the interactive view defaults to market cap.
-      for (const [links, order] of [[page.locator('main a'), companies], [app.locator('.card a.stretched'), companies.toSorted(byMarketCap)]]) {
+      // Keep the API order in JSON-LD, but show the same default sort before and after mount.
+      for (const links of [page.locator('main a'), app.locator('.card a.stretched')]) {
         const cards = await links.evaluateAll(nodes => nodes.map(a => [a.getAttribute('href'), a.innerText]))
-        assert.deepEqual(cards.map(([href]) => href), order.map(c => companyPath(c.slug)))
+        assert.deepEqual(cards.map(([href]) => href), directoryPaths)
         cards.forEach(([, text], i) => assert.ok(text.includes(order[i].name)))
       }
       continue
@@ -118,7 +120,7 @@ try {
     const schema = JSON.parse(await app.locator('script[type="application/ld+json"]').textContent())
     const links = await app.locator('.snapshot li a:visible').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')))
     if (path === '/') {
-      assert.deepEqual(links, paths)
+      assert.deepEqual(links, directoryPaths)
       assert.equal(schema.mainEntity.itemListElement.length, companies.length)
     } else {
       assert.equal(links.length, companies[0].sourceCount)

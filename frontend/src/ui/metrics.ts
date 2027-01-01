@@ -1,5 +1,7 @@
-const root = getComputedStyle(document.documentElement)
+const root = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement)
 function metric(name: string, unit: 'px' | 'ms' | '' = 'px') {
+  // Server-rendered controls never open their overlays.
+  if (!root) return 0
   const raw = root.getPropertyValue(name).trim()
   const value = Number.parseFloat(raw)
   if (!Number.isFinite(value)) throw new Error(`Invalid UI token: ${name}`)

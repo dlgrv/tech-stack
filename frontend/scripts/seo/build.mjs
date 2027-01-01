@@ -3,7 +3,9 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createInstance } from 'i18next'
 import catalog from '../../src/i18n/locales/en/catalog.json' with { type: 'json' }
 import { companyPath, pageMetadata, siteOrigin } from '../../src/app/metadata.ts'
-import { companyContent, homeContent } from './content.mjs'
+import { byMarketCap } from '../../src/app/market-cap.ts'
+import { runnerImport } from 'vite'
+import { companyContent } from './content.mjs'
 import { escapeHTML } from './html.mjs'
 
 // Build from the same review rules as the database import, not from an API or a running server.
@@ -42,7 +44,8 @@ function publish(data, content) {
 }
 
 copyFileSync('../docs/images/techstack-light.png', 'dist/techstack.png')
-const home = publish(companies, homeContent(companies))
+const { module: { homeContent } } = await runnerImport('./scripts/seo/home.tsx', { configFile: false, esbuild: { jsx: 'automatic' } })
+const home = publish(companies, homeContent(companies.toSorted(byMarketCap)))
 const profiles = companies.map(company => publish(company, companyContent(company)))
 const login = render('<title>Sign in · TechStack</title>\n    <meta data-seo name="robots" content="noindex">', '')
 mkdirSync('dist/login', { recursive: true })

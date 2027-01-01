@@ -8,25 +8,6 @@ function page(content) {
   </div>`
 }
 
-function card({ slug, name, domain, industry, tech, sources }) {
-  const preview = tech.slice(0, 5).map(escapeHTML).join(' · ')
-  return `<li><a class="ui-card" href="${escapeHTML(companyPath(slug))}">
-    <h3>${escapeHTML(name)}</h3>
-    <p class="domain">${escapeHTML(domain)} · ${escapeHTML(industry)}</p>
-    <p class="sample">${preview}${tech.length > 5 ? ` · +${tech.length - 5}` : ''}</p>
-    <p class="cardfoot">${sources.length} ${sources.length === 1 ? 'source' : 'sources'} <span aria-hidden="true">↗</span></p>
-  </a></li>`
-}
-
-export function homeContent(companies) {
-  return page(`<div class="hero"><div class="intro">
-    <h1>Company tech stacks</h1>
-    <p>Explore technologies by company and see the original sources.</p>
-  </div></div>
-  <div class="toolbar"><h2>All companies <small>${companies.length}</small></h2></div>
-  <ul class="cards grid">${companies.map(card).join('')}</ul>`)
-}
-
 function usage({ product, component, platform, purpose, tech }) {
   const scope = [product, component, platform].filter(Boolean).join(' / ')
   return `<p class="usage"><strong>${escapeHTML(scope)}</strong> · ${escapeHTML(tech.join(', '))}<br>${escapeHTML(purpose)}</p>`

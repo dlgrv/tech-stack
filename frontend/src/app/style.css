@@ -72,6 +72,7 @@ small { display:inline-flex; justify-content:center; font-variant-numeric:tabula
 .brandmark [data-logo=Netflix] { border-radius:var(--radius-tile); }
 .card h3, .directory h3, .prose h3, .empty h3, .profile-section, .techcard strong { font-size:var(--font-card); letter-spacing:-.041em; line-height:1.28; font-weight:var(--weight-heading); }
 .domain { display:flex; align-items:center; gap:var(--space-6); color:var(--muted); font-size:var(--font-body); margin-top:var(--space-3); letter-spacing:-.016em; }
+.card .domain { line-height:1.22; }
 .save { position:absolute; top:var(--space-15); right:var(--space-13); }
 .icons { --tile-size:var(--tile-md); display:grid; grid-template-columns:repeat(6,minmax(0,var(--tile-size))); align-items:center; gap:var(--space-8); margin:var(--space-26) 0 var(--space-19); }
 .tile { display:flex; align-items:center; justify-content:center; contain:size; width:100%; aspect-ratio:1; background:#f7f8fa; border-radius:var(--radius-tile); border:var(--stroke) solid #f1f2f4; }
@@ -118,17 +119,18 @@ small { display:inline-flex; justify-content:center; font-variant-numeric:tabula
 .skeleton .cardfoot .skeleton-line { width:7em; }
 .skeleton-icon { width:var(--icon-lg); height:var(--icon-lg); }
 /* Reserve the grid immediately, but don't flash placeholders on a fast response. */
-.cards[data-loading] { position:relative; }
+.cards[data-loading], .snapshot[aria-busy=true] .cards { position:relative; }
 .cards[data-loading=waiting] { visibility:hidden; }
 .cards .skeleton-overlay { display:none; }
 @media (prefers-reduced-motion:no-preference) {
   /* One highlight for the entire grid, not a separate animation per tile. */
-  .cards[data-loading=shimmer]::after {
+  .cards[data-loading=shimmer]::after, .snapshot[aria-busy=true] .cards::after {
     content:''; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / 50%) 50%,transparent 65%) 100% 0 / 300% 100% no-repeat;
     animation:catalog-shimmer 1.8s ease-in-out infinite;
   }
-  .dark .cards[data-loading=shimmer]::after { opacity:.1; }
+  .snapshot[aria-busy=true] .cards::after { animation-delay:150ms; opacity:.45; }
+  .dark .cards[data-loading=shimmer]::after, .dark .snapshot[aria-busy=true] .cards::after { opacity:.1; }
   @keyframes catalog-shimmer { to { background-position:0 0; } }
   .cards .skeleton-overlay {
     display:grid; position:absolute; inset:0 0 auto; pointer-events:none;
@@ -146,6 +148,13 @@ footer.wrap { margin-top:var(--space-55); padding:var(--space-25) 0 var(--space-
 .empty { padding:var(--space-66) 0; display:flex; align-items:center; flex-direction:column; text-align:center; gap:var(--space-12); }
 .empty p, .sub, .prose p { color:var(--muted); font-size:var(--font-copy); line-height:1.55; }
 .empty p { margin-bottom:var(--space-10); }
+/* Keep retry reachable even with a full directory of fallback links. */
+.snapshot + .empty {
+  position:sticky; bottom:var(--space-12); z-index:3; margin:var(--space-16) auto 0; width:fit-content;
+  flex-direction:row; padding:var(--space-12) var(--space-16); background:var(--panel);
+  border:var(--stroke) solid var(--line); border-radius:var(--radius-card); box-shadow:var(--shadow-card-hover);
+}
+.snapshot + .empty p { margin:0; }
 .manual-link { margin-top:var(--space-12); }
 .sheet h1, .sheet > h2 { font-size:var(--font-dialog); font-weight:610; letter-spacing:-.045em; line-height:1.18; }
 .prose h3, .profile-section { margin:var(--space-27) 0 var(--space-14); font-size:var(--font-section); display:flex; gap:var(--space-8); align-items:center; }
