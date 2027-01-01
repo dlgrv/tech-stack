@@ -131,7 +131,7 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
   const [tech, setTech] = useState('')
   const [query, setQuery] = useState('')
   const [view, setView] = useState<'applications' | 'sources'>('applications')
-  const [product, setProduct] = useState<string | null>(null)
+  const [selectedProduct, setProduct] = useState<string | null>(null)
   const allProducts = useRef<HTMLButtonElement>(null)
   const technologies = useRef<HTMLDivElement>(null)
   const stack = new Set(company.tech)
@@ -139,6 +139,21 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
     .filter(a => !a.historical)
     .map(a => ({ ...a, tech: a.tech.filter(name => stack.has(name)) }))
     .filter(a => a.tech.length)
+  // A refresh can remove a selection or the very control that would clear it.
+  const products = [...new Set(applications.map(a => a.product || ''))]
+  const productRemoved = selectedProduct !== null && !products.includes(selectedProduct)
+  const product = productRemoved || products.length < 2 ? null : selectedProduct
+  if (product !== selectedProduct) {
+    setProduct(null)
+    if (productRemoved) {
+      setTech('')
+      setQuery('')
+    }
+  }
+  const scoped = product === null ? applications : applications.filter(a => (a.product || '') === product)
+  const names = product === null ? company.tech : [...new Set(scoped.flatMap(a => a.tech))]
+  if (tech && !names.includes(tech)) setTech('')
+  if (query && (!applications.length || names.length <= shortStack)) setQuery('')
   const jump = tech && <Button variant="link" className="jump" onClick={() => select(tech)}>{t('companiesUsing', { tech })} <ChevronRight size="var(--icon-link)" /></Button>
   const sources = company.sources.filter(s => tech ? s.tech.includes(tech) : s.tech.some(name => stack.has(name)))
   if (!applications.length) return <>
@@ -149,9 +164,6 @@ export function ProfileStack({ company, select }: { company: Company, select: (n
     <Sources sources={sources} />
   </>
 
-  const products = [...new Set(applications.map(a => a.product || ''))]
-  const scoped = product === null ? applications : applications.filter(a => (a.product || '') === product)
-  const names = product === null ? company.tech : [...new Set(scoped.flatMap(a => a.tech))]
   const visible = new Set(names.filter(name => matches(name, query)))
   const changeQuery = (next: string) => {
     setQuery(next)

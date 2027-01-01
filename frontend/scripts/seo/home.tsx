@@ -1,20 +1,24 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ArrowUpRight, Bookmark, User } from 'lucide-react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
-import i18n from 'i18next'
+import i18n, { type ParseKeys } from 'i18next'
 import { HeaderControls, CatalogControls } from '../../src/app/catalog-controls'
 import { LanguageProvider } from '../../src/app/language'
 import { Logo } from '../../src/app/labels'
 import { companyPath } from '../../src/app/metadata'
 import { ActionMenu, SearchField } from '../../src/ui'
 import { languages } from '../../src/i18n'
+import type { Company } from '../../src/lib/api/generated/catalog'
+
+type PreviewProps = { slot: 'header' | 'search' | 'toolbar' }
+type DirectoryCompany = Pick<Company, 'slug' | 'name' | 'domain' | 'industry' | 'tech' | 'sources'>
 
 // Render the actual controls for layout, but only expose working links before mount.
 const noop = () => {}
-function Controls({ slot }) {
+function Controls({ slot }: PreviewProps) {
   const { t } = useTranslation('catalog')
   if (slot === 'header') return <HeaderControls section="companies" changeSection={noop} onlySaved={false} savedCount={0} setOnlySaved={noop}>
-    <ActionMenu label="" icon={<User />} actions={[]} />
+    <ActionMenu label="" icon={<User />} heading={null} actions={[]} />
   </HeaderControls>
   if (slot === 'search') return <SearchField label={t('search')} placeholder={t('searchPlaceholder')} value="" onValueChange={noop} />
   return <CatalogControls showCompanies disabled filterCount={0} openFilters={noop} companySort="cap" setCompanySort={noop}
@@ -22,19 +26,19 @@ function Controls({ slot }) {
 }
 
 const locales = languages.map(lang => i18n.cloneInstance({ lng: lang, initAsync: false }))
-function Preview({ slot }) {
+function Preview({ slot }: PreviewProps) {
   return locales.map(locale => <div key={locale.language} className="preview-controls" lang={locale.language} inert>
     <I18nextProvider i18n={locale}><LanguageProvider><Controls slot={slot} /></LanguageProvider></I18nextProvider>
   </div>)
 }
 
-function label(key, count?) {
+function label(key: ParseKeys<'catalog'>, count?: number) {
   return locales.map(locale => <span key={locale.language} className="preview-label" lang={locale.language}>
     {locale.t(key, { ns: 'catalog', count })}
   </span>)
 }
 
-function Card({ company: { name, domain, industry, tech, sources, slug } }) {
+function Card({ company: { name, domain, industry, tech, sources, slug } }: { company: DirectoryCompany }) {
   return <li><a className="ui-card card" href={companyPath(slug)}>
     <div className="identity"><div className="brandmark"><Logo name={name} /></div>
       <div><h3>{name}</h3><span className="domain">{domain}</span></div>
@@ -49,7 +53,7 @@ function Card({ company: { name, domain, industry, tech, sources, slug } }) {
   </a></li>
 }
 
-export function homeContent(companies) {
+export function homeContent(companies: readonly DirectoryCompany[]) {
   return renderToStaticMarkup(<div className="directory">
     <header className="wrap top">
       <a className="wordmark" href="/"><Logo name="TechStack" />TechStack</a>

@@ -76,9 +76,11 @@ To add a language:
 
 UI SDK’s `createColorScheme` and `usePreference` track the selected theme and the system color scheme. A short script in [`index.html`](index.html) applies the palette before React loads.
 
-`createLocalStorage` keeps guest bookmarks (`techstack.saved`) and theme (`techstack.theme`) in sync across tabs. Guest bookmarks still use the original array of company names. If the browser blocks writes, guest changes last until the page reloads.
+`createLocalStorage` keeps guest bookmarks (`techstack.saved`) and theme (`techstack.theme`) in sync across tabs. [Bookmark storage](src/app/bookmark-storage.ts) stores new entries as `{ slug }` and reads legacy strings as names, so a slug cannot accidentally select another company with that name. If the browser blocks writes, a notice explains that guest changes last only until reload. These temporary edits stay in the guest view of that tab, survive updates from other tabs and do not enter account imports.
 
-On sign-in, [bookmarks](src/app/bookmarks.ts) reserves those names for the verified account in `techstack.saved` before sending anything. While imports are pending, this key holds `{ guest, pending }`, with pending entries grouped by user ID. The catalog maps names to published slugs. A failed import can be retried by its owner; signing out does not expose those names to guests or the next account. The server list stays in memory and is refreshed when the tab regains focus. Changes are confirmed by the API before showing success.
+On sign-in, guest entries are reserved for the verified user in `{ guest, pending }` before any import. Only the owner can retry a reserved import. With Web Locks, tabs serialize the read, merge and acknowledgement per account. Without Web Locks, only actions in the same tab are serialized; simultaneous tabs can repeat an import. If reservation itself fails, nothing is sent and the original guest entries remain unclaimed.
+
+[Bookmark actions](src/app/bookmarks.ts) queue the requested state at click time. A background refresh cannot invert it. The queue waits for `/me` when the session token rotates and is discarded on logout or account change. The server list stays in memory and is refreshed on focus and after re-verification. The API confirms changes before the UI shows success.
 
 ### Components
 
@@ -126,6 +128,6 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 
 From the repository root, `make test-auth-ui` checks sign-in and bookmark synchronization against a [disposable stack](../backend/README.md#oauth-configuration) with a simulated OAuth provider and real GoTrue sessions.
 
-For `npm run test:ui`, set `APP_URL` to test another server, `CSS_ONLY=1` to disable WebGL2, or `REDUCED_MOTION=1` to emulate a preference for reduced motion.
+For `npm run test:ui`, set `APP_URL` to test another loopback server (`127.0.0.1`, `localhost` or `[::1]`), `CSS_ONLY=1` to disable WebGL2, or `REDUCED_MOTION=1` to emulate a preference for reduced motion.
 
 See the [performance audit](audit/README.md) for benchmark results, methodology, and limitations.

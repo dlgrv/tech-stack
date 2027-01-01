@@ -60,6 +60,8 @@ jobs:
           npm run test:seo:routes
       - name: PostgreSQL integration and migration tests
         run: make test-db
+      - name: Auth UI against disposable GoTrue and PostgreSQL
+        run: make test-auth-ui
       - name: Browser tests against a fresh catalog and local API
         shell: bash
         env:
@@ -81,6 +83,7 @@ jobs:
           web=$!
           curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:5178/api/v1/companies -o /dev/null
           npm --prefix frontend run test:ui
+          CSS_ONLY=0 node frontend/tests/ui.mjs --webgl-smoke
           npm --prefix frontend run test:seo
 
       - name: Stage Linux binaries, migrations and reviewed catalog

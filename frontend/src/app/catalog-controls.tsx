@@ -4,11 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { Button, ChoiceMenu, Link, StableLabel, Tabs, ThemeMenu } from '../ui'
 import { LanguageMenu } from './language'
 import { Logo } from './labels'
+import type { CompanySort, TechnologySort } from './catalog-results'
 
 type Section = 'companies' | 'technologies'
 type Layout = 'grid' | 'list'
-export type CompanySort = 'cap' | 'featured' | 'name' | 'technologies'
-export type TechnologySort = 'companies' | 'name'
 
 export function HeaderControls({ section, changeSection, onlySaved, savedCount, setOnlySaved, children }: {
   section: Section, changeSection: (view: Section) => void, onlySaved: boolean, savedCount: number,

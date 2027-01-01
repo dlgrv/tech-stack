@@ -334,7 +334,6 @@ footer.wrap { margin-top:var(--space-55); padding:var(--space-25) 0 var(--space-
 }
 @media(max-width:theme(--bp-compact-layout)) {
   .layouttabs { display:none; }
-  .list .cardfoot { display:none; }
 }
 @media(max-width:theme(--bp-compact-header)) {
   .top { column-gap:var(--space-5); }

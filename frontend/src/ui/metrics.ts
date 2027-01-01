@@ -9,6 +9,7 @@ function metric(name: string, unit: 'px' | 'ms' | '' = 'px') {
 }
 
 export const uiMetrics = {
+  compactLayout: metric('--layout-limit'),
   overlayOffset: metric('--overlay-offset'),
   noticeOffset: metric('--notice-offset'),
   previewBlur: metric('--preview-blur'),

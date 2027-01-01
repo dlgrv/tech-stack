@@ -24,6 +24,7 @@
   "noTechnology": "No technology found",
   "usedBy": "Used by {{companies}}",
   "exploreTechnology": "Explore technology",
+  "bookmarkTemporary": "Bookmark changes will last only until you reload this tab.",
   "updateError": "Could not update bookmarks. Please try again.",
   "savedCompanies": "Saved companies",
   "results": "Results",

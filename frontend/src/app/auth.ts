@@ -17,7 +17,7 @@ export type AuthState =
   | { status: 'error', user?: undefined, message: AuthMessage }
   | { status: 'signed-in', user: Me, message?: undefined }
 
-export type Account = { id: string, token: string }
+export type Account = { id: string }
 type Snapshot = { auth: AuthState, account?: Account | null }
 
 const listeners = new Set<() => void>()
@@ -39,10 +39,35 @@ export function useAuth() {
   return useSyncExternalStore(subscribe, () => snapshot)
 }
 
-function reset() {
+export function isCurrentAccount(owner: Account | null | undefined) {
+  return snapshot.account === owner && (snapshot.auth.status === 'signed-in' || snapshot.auth.status === 'guest')
+}
+
+// A rotation keeps the queue, not the credentials. Only /me can renew the lease.
+export async function verifiedAccess(owner: Account, signal: AbortSignal) {
+  while (snapshot.account === owner && snapshot.auth.status === 'loading') {
+    signal.throwIfAborted()
+    await new Promise<void>(resolve => {
+      const settle = () => {
+        unsubscribe()
+        signal.removeEventListener('abort', settle)
+        resolve()
+      }
+      const unsubscribe = subscribe(settle)
+      signal.addEventListener('abort', settle)
+    })
+  }
+  signal.throwIfAborted()
+  if (!isCurrentAccount(owner) || !currentToken || !request) {
+    throw new DOMException('Account changed', 'AbortError')
+  }
+  return { token: currentToken, verification: request.signal }
+}
+
+function reset(owner?: Account) {
   request?.abort()
   currentToken = undefined
-  publish({ status: 'loading' })
+  publish({ status: 'loading' }, owner)
 }
 
 export function signOut() {
@@ -63,13 +88,14 @@ async function endSession() {
 
 export function rejectSession(token: string) {
   if (currentToken !== token) return
-  reset()
+  reset(snapshot.account ?? undefined)
   void restore(undefined, token)
 }
 
 async function verify(token?: string, message?: AuthMessage) {
   if (token && token === currentToken) return
-  reset()
+  const owner = token ? snapshot.account ?? undefined : undefined
+  reset(owner)
   if (!token) return publish({ status: 'guest', message }, null)
   currentToken = token
   request = new AbortController()
@@ -80,7 +106,7 @@ async function verify(token?: string, message?: AuthMessage) {
     if (!user?.id || ![user.id, user.name, user.email, user.avatarUrl].every(v => typeof v === 'string')) {
       throw new Error('invalidProfile')
     }
-    publish({ status: 'signed-in', user }, { token, id: user.id })
+    publish({ status: 'signed-in', user }, owner?.id === user.id ? owner : { id: user.id })
   } catch (error) {
     if (signal.aborted) return
     if (error instanceof Error && 'status' in error && error.status === 401) return rejectSession(token)

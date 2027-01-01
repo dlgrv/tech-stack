@@ -214,6 +214,85 @@ try {
   await page.getByRole('button', { name: 'Filters', exact: true }).click()
   await dialog.locator('.choices').waitFor()
   assert.equal((await dialog.boundingBox()).width, 590, 'Only company profiles should be wide')
+
+  await page.goto(new URL('/', base).href)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const method of ['button', 'escape', 'outside']) {
+      await page.locator('.card a.stretched').click()
+      await tab('Applications (58)').waitFor()
+      // Opening transitions may not have started when the content first appears.
+      await page.waitForFunction(() => ['[role=dialog]', '[data-slot=dialog-backdrop]'].every(selector => {
+        const node = document.querySelector(selector)
+        return node && !node.hasAttribute('data-starting-style') && getComputedStyle(node).opacity === '1'
+          && node.getAnimations().every(a => a.playState === 'finished')
+      }))
+      // Let one layer finish first, as when a child transition outlasts the dialog.
+      await dialog.evaluate((el, method) => {
+        const bg = document.querySelector('[data-slot=dialog-backdrop]')
+        if (method === 'button') bg.style.transitionDuration = '300ms'
+        if (method === 'escape') el.style.transitionDuration = '300ms'
+        const frames = []
+        window.exitFrames = null
+        function sample() {
+          if (!el.isConnected && !bg.isConnected) {
+            window.exitFrames = frames
+            return
+          }
+          if (frames.length || el.hasAttribute('data-closed')) {
+            frames.push([el, bg].map(node => node.checkVisibility() ? Number(getComputedStyle(node).opacity) : 0))
+          }
+          requestAnimationFrame(sample)
+        }
+        sample()
+      }, method)
+      if (method === 'button') await dialog.locator('.close').click()
+      else if (method === 'escape') await page.keyboard.press('Escape')
+      else await page.mouse.click(4, 4)
+      await page.waitForURL(new URL('/', base).href)
+      const frames = await (await page.waitForFunction(() => window.exitFrames)).jsonValue()
+      await page.locator('.card a.stretched:focus').waitFor()
+      const at = `${width}px ${method}: ${JSON.stringify(frames)}`
+      assert.ok(frames.length, at)
+      // The slow layer can unmount between rAF samples, before we observe its final zero.
+      if (method === 'button') assert.ok(frames.some(([dialog, bg]) => dialog === 0 && bg > 0), at)
+      if (method === 'escape') assert.ok(frames.some(([dialog, bg]) => bg === 0 && dialog > 0), at)
+      for (const [i, frame] of frames.entries()) {
+        if (i) assert.ok(frame.every((value, j) => value <= frames[i - 1][j]), at)
+      }
+    }
+  }
+  let now = Date.now()
+  const refresh = async items => {
+    await page.route('**/api/v1/companies/example', route => route.fulfill({
+      json: { ...summary, sources, applications: items },
+    }), { times: 1 })
+    const refreshed = page.waitForResponse('**/api/v1/companies/example')
+    now += 6 * 60_000
+    await page.clock.setFixedTime(new Date(now))
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })))
+    assert.equal((await refreshed).status(), 200)
+  }
+  // If only the selected product remains, its filter is redundant, not the technology or query.
+  await page.locator('.card a.stretched').click()
+  await button('Product 0').click()
+  await search.fill('Tool 28')
+  await button('Tool 28').click()
+  await refresh([applications[0]])
+  await bar.waitFor({ state: 'detached' })
+  assert.equal(await search.inputValue(), 'Tool 28')
+  assert.equal(await button('Tool 28').getAttribute('aria-pressed'), 'true')
+  await refresh(applications)
+  await bar.waitFor()
+  assert.equal(await button('All products').getAttribute('aria-pressed'), 'true')
+  // A catalog refresh can remove both the selected product and the control to clear it.
+  await button('Product not specified').click()
+  await button('Rust').click()
+  await refresh([applications[0]])
+  await tab('Applications (1)').waitFor()
+  await first.getByText('Task 0.0').waitFor()
+  assert.equal(await dialog.locator('.product-filters, .profile-selection').count(), 0)
   assert.deepEqual(errors, [])
   console.log('Company profile layout, product/technology filters, sources, evidence and mobile navigation passed.')
 } finally {

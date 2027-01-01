@@ -13,10 +13,23 @@ const usersMatching = text => stacks.filter(stack => [...stack].some(name => nam
 const technologies = Object.values(categories).flat().sort()
 const ai = categories['AI & ML'].slice().sort()
 
-const browser = await chromium.launch({ channel: 'chrome' })
+const smoke = process.argv.includes('--webgl-smoke')
+const fallback = process.env.CSS_ONLY === '1'
+const reducedMotion = process.env.REDUCED_MOTION === '1' ? 'reduce' : 'no-preference'
+if (smoke) assert.ok(!fallback && reducedMotion === 'no-preference', 'WebGL smoke requires WebGL and motion')
+
+const browser = await chromium.launch({
+  channel: 'chrome',
+  // Keep the page compositor off SwiftShader; only the WebGL surfaces need it.
+  args: smoke ? ['--use-gl=angle', '--use-angle=swiftshader', '--disable-gpu-compositing'] : [],
+})
 try {
-  const fallback = process.env.CSS_ONLY === '1'
-  const reducedMotion = process.env.REDUCED_MOTION === '1' ? 'reduce' : 'no-preference'
+  await run()
+} finally {
+  await browser.close()
+}
+
+async function run() {
   const context = await browser.newContext({ colorScheme: 'dark', reducedMotion })
   const page = await context.newPage()
   if (fallback) await page.addInitScript(() => {
@@ -32,21 +45,72 @@ try {
     const path = new URL(request.url()).pathname
     if (path.startsWith('/api/')) requests.push(path)
   })
-  page.setDefaultTimeout(4500)
+  page.setDefaultTimeout(smoke ? 45000 : 4500)
   const button = name => page.getByRole('button', { name, exact: true })
   const link = name => page.getByRole('link', { name, exact: true })
   const radio = name => page.getByRole('radio', { name, exact: true })
   const search = page.locator('.search input')
   const count = async n => assert.equal(await page.locator('.card').count(), n)
+  const dialog = page.locator('.glass-window[role=dialog]')
+  const readyActions = async () => {
+    const actions = dialog.locator('.actions button[data-glass-ready]')
+    await actions.nth(2).waitFor()
+    await dialog.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    return actions
+  }
+  const checkFreeze = !fallback && reducedMotion === 'no-preference'
+  const glassFilter = page.locator('.filterbutton[data-glass-ready]')
+  const pointerSweep = async () => {
+    const box = await glassFilter.boundingBox()
+    if (smoke) assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height, 'Filter must stay on screen')
+    await page.mouse.move(box.x, box.y)
+    await page.evaluate(() => { window.filterCopies = 0 })
+    await page.mouse.move(box.x + box.width, box.y + 20, { steps: 20 })
+  }
+  const expectFrozen = async () => {
+    await glassFilter.locator('canvas').first().evaluate(canvas => {
+      const ctx = canvas.getContext('2d')
+      const draw = ctx.drawImage.bind(ctx)
+      ctx.drawImage = (...args) => {
+        window.filterCopies++
+        window.filterSource = args[0]
+        return draw(...args)
+      }
+    })
+    await pointerSweep()
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.equal(await page.evaluate(() => window.filterCopies), 0, 'Filters should not redraw under a modal')
+  }
+  const expectResumed = async () => {
+    await pointerSweep()
+    await page.waitForFunction(() => window.filterCopies > 0)
+  }
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5178/', { waitUntil: 'networkidle' })
+  if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
+  else await glassFilter.waitFor()
+  if (smoke) {
+    // Open the first card so the filter stays in the viewport under the dialog.
+    await page.locator('.card > a.stretched').first().press('Enter')
+    await readyActions()
+    await expectFrozen()
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await expectResumed()
+    const renderer = await page.evaluate(() => {
+      const gl = window.filterSource.getContext('webgl2')
+      return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)
+    })
+    assert.match(renderer, /SwiftShader/i)
+    assert.deepEqual(errors, [])
+    console.log(`WebGL glass ready, frozen and resumed: ${renderer}`)
+    return
+  }
   assert.deepEqual(requests, ['/api/v1/companies'], 'The catalog must not fetch profiles up front')
   assert.equal(await page.locator('footer > span').textContent(), `${stacks.length} companies · ${technologies.length} technologies · ${sources.length} sources`)
   const featured = page.locator('.icons .tile:not(.more)')
   assert.equal(await featured.count(), stacks.reduce((total, stack) => total + Math.min(5, stack.size), 0))
   assert.deepEqual(await featured.evaluateAll(tiles => tiles.filter(tile => !tile.querySelector('img[data-logo]'))
     .map(tile => tile.ariaLabel)), [], 'Every featured technology should have a logo')
-  if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
-  else await page.locator('.filterbutton[data-glass-ready]').waitFor()
   const checkTheme = async (mode, scheme) => {
     await page.waitForFunction(([mode, scheme]) => document.documentElement.dataset.preference === mode && getComputedStyle(document.documentElement).colorScheme === scheme, [mode, scheme])
     const contrast = await page.evaluate(() => {
@@ -269,7 +333,30 @@ try {
   await preview.waitFor({ state: 'hidden' })
   await count(usersOf('PostgreSQL'))
   await page.locator('.filterbutton:focus').waitFor()
-  await button('Remove PostgreSQL filter').click()
+  const showResults = async () => {
+    await dialog.locator('.apply button').last().click()
+    await dialog.waitFor({ state: 'hidden' })
+  }
+  const removeWithKeyboard = async name => {
+    const viewport = page.viewportSize()
+    await page.setViewportSize({ width: 390, height: 568 })
+    const control = button(name)
+    await control.focus()
+    await control.evaluate(el => el.scrollIntoView({ block: 'start' }))
+    const filters = button('Filters')
+    assert.ok(await filters.evaluate(el => el.getBoundingClientRect().bottom < 0))
+    await page.keyboard.press('Enter')
+    await singleRing(filters)
+    const box = await filters.boundingBox()
+    assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height, `${name}: Filters focus off screen at ${box.y}`)
+    await page.setViewportSize(viewport)
+  }
+  await removeWithKeyboard('Remove PostgreSQL filter')
+  await count(stacks.length)
+  await page.keyboard.press('Enter')
+  await button('PostgreSQL').click()
+  await showResults()
+  await removeWithKeyboard('Clear all')
   await count(stacks.length)
   if (!fallback) await page.evaluate(() => {
     const probe = document.createElement('div')
@@ -278,7 +365,6 @@ try {
     document.body.append(probe)
   })
   await openAI.press('Enter')
-  const dialog = page.locator('.glass-window[role=dialog]')
   const checkFilterScroll = async () => {
     const sheet = dialog.locator('.sheet:has(.choices)')
     const overflow = await sheet.evaluate(async el => {
@@ -309,9 +395,7 @@ try {
   assert.equal(schema.url, await canonical.getAttribute('href'))
   assert.equal(schema.about.name, 'OpenAI')
   if (!fallback) {
-    const actions = dialog.locator('.actions button[data-glass-ready]')
-    await actions.nth(2).waitFor()
-    await dialog.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    const actions = await readyActions()
     const pixels = await actions.evaluateAll(buttons => buttons.map(button => {
       const canvas = button.querySelector('canvas')
       const rect = canvas.getBoundingClientRect(), host = button.getBoundingClientRect()
@@ -338,22 +422,7 @@ try {
   assert.equal(await dialog.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)')
   assert.equal(await dialog.locator(':scope > canvas').count(), 0)
   await page.screenshot({ path: 'node_modules/profile.png' })
-  const pointerSweep = async () => {
-    const box = await page.locator('.filterbutton').boundingBox()
-    await page.mouse.move(box.x, box.y)
-    await page.evaluate(() => { window.filterCopies = 0 })
-    await page.mouse.move(box.x + box.width, box.y + 20, { steps: 20 })
-    return page.evaluate(() => window.filterCopies)
-  }
-  const checkFreeze = !fallback && reducedMotion === 'no-preference'
-  if (checkFreeze) {
-    await page.locator('.filterbutton canvas').first().evaluate(canvas => {
-      const ctx = canvas.getContext('2d')
-      const draw = ctx.drawImage.bind(ctx)
-      ctx.drawImage = (...args) => { window.filterCopies++; return draw(...args) }
-    })
-    assert.equal(await pointerSweep(), 0, 'Filters should not redraw under a modal')
-  }
+  if (checkFreeze) await expectFrozen()
   await button('Saved').click()
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI removed from saved' }).waitFor()
   assert.doesNotMatch(await dialog.innerText(), /Historical|Implementation details|первая версия клиентской библиотеки Habitat/i)
@@ -383,7 +452,7 @@ try {
   await page.locator('.filterbutton:focus').waitFor()
   await page.keyboard.press('Tab')
   assert.ok(await button('Sort results').evaluate(el => el === document.activeElement))
-  if (checkFreeze) assert.ok(await pointerSweep() > 0, 'Filters must resume drawing when the modal closes')
+  if (checkFreeze) await expectResumed()
   await button('Filters').click()
   const chipLayout = () => dialog.locator('.choices button').evaluateAll(chips =>
     chips.map(chip => [chip.offsetLeft, chip.offsetTop, chip.offsetWidth, chip.offsetHeight]))
@@ -418,6 +487,11 @@ try {
   await radio('List view').click()
   await page.locator('.cards.list').waitFor()
   assert.ok(await firstCard.evaluate(el => el === document.querySelector('.cards.list .card')))
+  const wide = page.viewportSize()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.cards.grid .icons').first().waitFor()
+  await page.setViewportSize(wide)
+  await page.locator('.cards.list').waitFor()
   await firstCard.dispose()
   await button('Clear all').click()
   await checkTiles()
@@ -442,6 +516,34 @@ try {
   await button('DSPy 1 company').click()
   await count(1)
   assert.equal(await page.locator('.card h3').textContent(), 'Dropbox')
+  await button('Clear all').click()
+  await count(stacks.length)
+  await radio('Technologies').click()
+  await button('Developer tools').click()
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.waitForFunction(() => {
+    const bar = document.querySelector('.category-bar')
+    const item = bar.querySelector('[aria-pressed=true]').getBoundingClientRect()
+    return item.left >= bar.getBoundingClientRect().left - 1 && item.right <= bar.getBoundingClientRect().right + 1
+  })
+  await page.setViewportSize(wide)
+  await page.locator('.techcard').filter({ hasText: 'TypeScript' }).click()
+  const scoped = await hrefs()
+  assert.ok(scoped.length && scoped.length < usersOf('TypeScript'))
+  const typeScript = button('TypeScript')
+  await button('Filters').click()
+  await filterSearch.fill('TypeScript')
+  await typeScript.click()
+  await typeScript.click()
+  await showResults()
+  assert.deepEqual(await hrefs(), scoped)
+  await button('Filters').click()
+  await filterSearch.fill('TypeScript')
+  await dialog.getByRole('button', { name: 'Clear all' }).click()
+  assert.equal(await filterSearch.inputValue(), 'TypeScript')
+  await typeScript.click()
+  await showResults()
+  await count(usersOf('TypeScript'))
   await button('Clear all').click()
   await count(stacks.length)
   await radio('Technologies').click()
@@ -549,8 +651,32 @@ try {
   await button('Saved (1)').waitFor()
   await choose('Dark')
   await checkTheme('dark', 'dark')
+
+  // The last company using TypeScript for Developer tools disappears during the dialog.
+  for (const active of [false, true]) {
+    if (active) await page.reload({ waitUntil: 'networkidle' })
+    await radio('Technologies').click()
+    await button('Developer tools').click()
+    await page.locator('.techcard').filter({ hasText: 'TypeScript' }).click()
+    await button('Filters').click()
+    await filterSearch.fill('TypeScript')
+    if (!active) await typeScript.click()
+    await page.route('**/api/v1/companies', async route => {
+      const companies = await (await route.fetch()).json()
+      await route.fulfill({ json: companies.filter(c => !c.groups['Developer tools']?.includes('TypeScript')) })
+    }, { times: 1 })
+    await page.clock.setFixedTime(new Date(await page.evaluate(() => Date.now()) + 6 * 60_000))
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange', { bubbles: true })))
+    await page.waitForFunction(n => document.querySelectorAll('.card').length === n, active ? 0 : stacks.length - scoped.length)
+    if (active) {
+      assert.equal(await typeScript.getAttribute('aria-description'), 'Developer tools')
+      await typeScript.click()
+    }
+    assert.equal(await typeScript.getAttribute('aria-description'), null)
+    await typeScript.click()
+    await showResults()
+    await count(usersOf('TypeScript') - scoped.length)
+  }
   assert.deepEqual(errors, [])
   console.log('Responsive layout, search, bookmarks, profiles, multi-select filters, sorting and technology navigation passed.')
-} finally {
-  await browser.close()
 }
