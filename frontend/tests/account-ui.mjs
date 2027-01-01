@@ -33,6 +33,8 @@ try {
   await page.goto(new URL('/login/', base).href)
   await page.getByRole('heading', { name: 'Sign in' }).waitFor()
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark')
+  const providerVariant = name => button(`Continue with ${name}`).getAttribute('data-variant')
+  assert.equal(await providerVariant('Google'), await providerVariant('GitHub'))
   for (const provider of ['Google', 'GitHub']) {
     await button(`Continue with ${provider}`).click()
     await page

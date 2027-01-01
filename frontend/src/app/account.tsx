@@ -134,13 +134,7 @@ function ProviderButtons({ message }: { message?: AuthMessage }) {
     <>
       <div className="login-actions">
         {providers.map(({ id, name }) => (
-          <Button
-            key={id}
-            disabled={pending}
-            variant={id === 'github' ? 'primary' : 'glass'}
-            icon={<Logo name={name} />}
-            onClick={() => void start(id)}
-          >
+          <Button key={id} disabled={pending} icon={<Logo name={name} />} onClick={() => void start(id)}>
             {t('provider', { name })}
           </Button>
         ))}

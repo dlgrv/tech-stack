@@ -141,9 +141,6 @@ footer {
   width: var(--icon-trailing);
   height: var(--icon-trailing);
 }
-[data-variant="primary"] [data-logo] {
-  color-scheme: dark;
-}
 .login-status {
   display: grid;
   align-items: center;
