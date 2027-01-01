@@ -162,11 +162,22 @@ const Card = memo(function Card({ company, saved, disabled, toggle, index, query
   </ActionCard>
 })
 
-function CatalogSkeletons({ companies }: { companies: boolean }) {
+// Never delay real results. Only keep the placeholders for a crossfade if they were visible.
+function useCatalogTransition(pending: boolean) {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    if (pending === visible) return
+    const timer = window.setTimeout(() => setVisible(pending), pending ? 150 : 220)
+    return () => window.clearTimeout(timer)
+  }, [pending, visible])
+  return visible
+}
+
+function CatalogSkeletons({ companies, count = 15 }: { companies: boolean, count?: number }) {
   const title = companies ? <h3 className="skeleton-line" /> : <strong className="skeleton-line" />
   const labels = <div>{title}<span className="domain skeleton-line" /></div>
   const logo = <span className="brandmark" />
-  return Array.from({ length: 15 }, (_, i) => companies
+  return Array.from({ length: Math.min(15, count) }, (_, i) => companies
     ? <div key={i} className="ui-card card skeleton" aria-hidden="true">
         <div className="stretched"><div className="identity">{logo}{labels}</div></div>
         <div className="icons">{Array.from({ length: 6 }, (_, j) => <span key={j} className="tile" />)}</div>
@@ -203,6 +214,8 @@ function App() {
   const path = usePathname()
   const login = path === '/login' || path === '/login/' || path === '/login.html' || path === '/login/index.html'
   const { data, error, refetch, isPaused } = useListCompanies({ query: { ...catalogQuery, enabled: !login } })
+  const pending = !login && !data && !error && !isPaused
+  const placeholders = useCatalogTransition(pending)
   const companies = data ?? emptyCatalog
   const index = useMemo(() => indexCatalog(companies), [companies])
   const { technologies, categories, usersByTech, countSources } = index
@@ -290,8 +303,8 @@ function App() {
   })).filter(t => t.users.length && (matches(t.name, query) || t.users.some(c => matches(c.name, query))))
   if (technologySort === 'companies') techResults.sort((a, b) => b.users.length - a.users.length)
   const count = showCompanies ? results.length : techResults.length
-  const showSkeletons = !data && !error && !isPaused
-  const showSnapshot = !data && !showSkeletons && hasStaticCatalog && slug === null && showCompanies && !onlySaved && !query && !filters.length
+  const revealing = placeholders && count > 0
+  const showSnapshot = !data && !pending && hasStaticCatalog && slug === null && showCompanies && !onlySaved && !query && !filters.length
   const allTitle = showCompanies ? text('allCompanies') : text('allTechnologies')
   const title = category ? localName(category, lang) : onlySaved ? text('savedCompanies') :
     <StableLabel reserve={allTitle}>{query.trim() || filters.length ? text('results') : allTitle}</StableLabel>
@@ -344,7 +357,7 @@ function App() {
         </div>
         {!showCompanies && <div ref={categoryBar} className="category-bar" role="group" aria-label={text('filterCategory')}>
           <Chip variant="category" selected={!category} onClick={() => setCategory(null)}>{text('all')}</Chip>
-          {showSkeletons && knownCategories.map(name => <span key={name} className="ui-chip category-skeleton" data-variant="category" aria-hidden="true"><CategoryLabel name={name} /></span>)}
+          {pending && placeholders && knownCategories.map(name => <span key={name} className="ui-chip category-skeleton" data-variant="category" aria-hidden="true"><CategoryLabel name={name} /></span>)}
           {categories.map(name => <Chip key={name} variant="category" selected={category === name} onClick={() => setCategory(category === name ? null : name)}><CategoryLabel name={name} /></Chip>)}
         </div>}
         {filters.length > 0 && <div className="chips tags">
@@ -355,10 +368,14 @@ function App() {
         </div>}
         {unavailable && <RequestState message={auth.message ? accountT(auth.message) : text('syncError')} retry={auth.status === 'error' ? retryAuth : retry} />}
         {onlySaved && loading && !unavailable && <RequestState message={text('bookmarksLoading')} />}
-        <div className={`cards ${layout}`} key={section} aria-busy={showSkeletons} aria-label={showSkeletons ? text('catalogLoading') : undefined} role="group">
-          {showSkeletons && <CatalogSkeletons companies={showCompanies} />}
+        <div className={`cards ${layout}`} key={section} aria-busy={pending} aria-label={pending ? text('catalogLoading') : undefined}
+          data-loading={pending ? (placeholders ? 'shimmer' : 'waiting') : revealing ? 'reveal' : undefined} role="group">
+          {pending && <CatalogSkeletons companies={showCompanies} />}
           {showCompanies ? results.map(c => <Card key={c.slug} company={c} select={select} saved={isSaved(c)} disabled={savingDisabled || isPending(c)} toggle={toggleSave} index={index} query={query} filters={filters} />) : techResults.map(({ name, users }) => <ActionCard className="techcard card" key={name} onClick={() => select(name, category)}>
             <span className="brandmark"><Logo name={name} /></span><span><strong>{name}</strong><span className="domain">{text('companyCount', { count: users.length })}</span></span><ChevronRight size="var(--icon-trailing)" /></ActionCard>)}
+          {revealing && <div className={`cards ${layout} skeleton-overlay`} aria-hidden="true">
+            <CatalogSkeletons companies={showCompanies} count={count} />
+          </div>}
         </div>
         {!data && error && <RequestState message={text('catalogError')} retry={() => refetch()} />}
         {!data && !error && isPaused && <RequestState message={text('offline')} />}

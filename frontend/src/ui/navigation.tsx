@@ -30,11 +30,11 @@ function modified(e: React.PointerEvent | React.KeyboardEvent) {
 export function ActionCard({ label, children, className = '', ...action }: CardActionProps) {
   const labels = useUiLabels()
   const classes = `ui-card ${className}`
-  if (action.href !== undefined) return <article data-glass-in="" className={classes}>
+  if (action.href !== undefined) return <article className={classes}>
     <Button className="stretched" aria-label={label} render={<RouterLink href={action.href} state={action.state} />}
       onPointerDown={e => { if (!modified(e) && e.isPrimary && e.button === 0 && e.pointerType !== 'touch') action.onIntent?.() }}
       onKeyDown={e => { if (!modified(e) && !e.repeat && e.key === 'Enter') action.onIntent?.() }}>{action.identity}</Button>
     {children}
   </article>
-  return <Button data-glass-in="" className={classes} onClick={action.onClick} aria-label={label} pendingAnnouncement={labels.loading}>{children}</Button>
+  return <Button className={classes} onClick={action.onClick} aria-label={label} pendingAnnouncement={labels.loading}>{children}</Button>
 }

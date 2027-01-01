@@ -26,20 +26,40 @@ try {
     const header = () => boxes('.navtabs, .saved, .filterbutton, .sortbutton')
     const loading = await header()
     const widths = [320, 390, 741, 921, 1440]
-    const firstCards = count => boxes(`.cards > .card:nth-child(-n+${count})`)
+    // Use viewport coordinates: the shimmer grid is a positioning context for its overlay.
+    const cardRects = selector => page.locator(selector).evaluateAll(cards => cards.map(card => {
+      const { x, y, width, height } = card.getBoundingClientRect()
+      return [x, y, width, height]
+    }))
+    const firstCards = count => cardRects(`.cards > .card:nth-child(-n+${count})`)
     const placeholders = new Map()
     await page.locator('.cards[aria-busy=true] .skeleton').first().waitFor()
     assert.doesNotMatch(await page.locator('main').innerText(), /Loading catalog|Загрузка каталога/)
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 })
-      const cards = await boxes('.cards > .skeleton:visible')
+      const cards = await cardRects('.cards > .skeleton:visible')
       assert.equal(new Set(cards.map(([, top]) => top)).size, 5, `Skeleton rows: ${lang} ${width}px`)
       placeholders.set(width, cards)
     }
     await page.setViewportSize({ width: 921, height: 800 })
+    // Check a slow response with normal motion and with reduced motion.
+    const animate = lang === 'en'
+    if (animate) await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const grid = page.locator('.cards[role=group]')
+    assert.equal(await grid.evaluate(el => getComputedStyle(el, '::after').animationName), animate ? 'catalog-shimmer' : 'none')
+    await page.evaluate(() => {
+      window.catalogAnimations = []
+      document.querySelector('.cards[role=group]').addEventListener('animationstart', event => window.catalogAnimations.push(event.animationName))
+    })
     catalog.resolve()
     await page.locator('.cards[aria-busy=false] .card a.stretched').first().waitFor()
-    assert.equal(await page.locator('.skeleton').count(), 0)
+    await page.locator('.skeleton').first().waitFor({ state: 'detached' })
+    const effects = await page.evaluate(() => window.catalogAnimations)
+    for (const effect of ['placeholder-out', 'content-in', 'logo-in']) assert.equal(effects.includes(effect), animate, effect)
+    const entrances = await page.locator('.cards > .card').evaluateAll(cards =>
+      cards.map(card => getComputedStyle(card).animationName).filter(name => name !== 'none'))
+    assert.deepEqual(entrances, [], `Cards must replace skeletons without animating: ${lang}`)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.deepEqual(await header(), loading, `Loading catalog: ${lang}`)
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 })

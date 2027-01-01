@@ -82,7 +82,7 @@ On sign-in, [bookmarks](src/app/bookmarks.ts) reserves those names for the verif
 
 ### Components
 
-- **Cards and links:** Company cards use a UI SDK `Button` for the main action and Liquid Glass’s `data-glass-in` for the entrance animation. The `.stretched` Wouter link sits alongside the bookmark and preview controls rather than wrapping them. Links use `Button` with `render={<a ... />}`. Neither cards nor preview triggers need their own canvas.
+- **Cards and links:** Company cards use a UI SDK `Button` for the main action. After 150 ms of waiting, the catalog shows five rows of placeholders with one shared CSS shimmer. Only the contents crossfade when data arrives; card frames stay still. Reduced motion skips both effects. The `.stretched` Wouter link sits alongside the bookmark and preview controls rather than wrapping them. Links use `Button` with `render={<a ... />}`. Neither cards nor preview triggers need their own canvas.
 - **Controls:** Filters, categories, and bookmarks use `Toggle`. Other actions use `Button`, and fields use `Input` and `FieldLabel`. `useShortcut` handles the search shortcuts and `⌘.` to close a dialog. Heading counters use `GlassCounter` without WebGL.
 - **Dialogs:** [`modal.tsx`](src/ui/modal.tsx) uses `GlassDialog` and `GlassDialogClose` with UI SDK’s `DialogContent`. The opaque panel needs no canvas. Glass buttons sample only the contents of the dialog, so the page behind it does not show through.
 - **Previews and notifications:** In [`popover.tsx`](src/ui/popover.tsx), a lightweight UI SDK trigger opens a `GlassCard` with a title, description, and action. Toasts use `gather={false}` to avoid distorting the page.
