@@ -10,6 +10,8 @@ const categoryIcons: Record<string, typeof Monitor> = {
   'Developer tools': CodeXml, 'Media & graphics': Film,
 }
 
+export const knownCategories = Object.keys(categoryIcons)
+
 export function CategoryLabel({ name }: { name: string }) {
   const Icon = Object.hasOwn(categoryIcons, name) ? categoryIcons[name] : Layers
   return <><Icon size="var(--icon-md)" />{localName(name, useLanguage())}</>

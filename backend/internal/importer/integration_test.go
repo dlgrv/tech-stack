@@ -146,7 +146,7 @@ func TestImportPostgres(t *testing.T) {
 			t.Fatalf("replay changed %s: %+v", entity, counts)
 		}
 	}
-	if replay.Changes["companies"].Unchanged != 25 || replay.Changes["usages"].Unchanged != mentions || state() != initial {
+	if replay.Changes["companies"].Unchanged != 34 || replay.Changes["usages"].Unchanged != mentions || state() != initial {
 		t.Fatalf("incomplete replay or changed data: %+v", replay)
 	}
 	// Ranks can have gaps after review. Swap the two Habitat mentions and

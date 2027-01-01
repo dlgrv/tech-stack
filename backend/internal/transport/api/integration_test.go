@@ -113,7 +113,7 @@ func TestCatalogPostgres(t *testing.T) {
 	if err := json.Unmarshal(data, &reviewed); err != nil {
 		t.Fatal(err)
 	}
-	if len(summaries) != 25 || len(summaries) != len(reviewed) || summaries[0].Slug != "openai" {
+	if len(summaries) != 34 || len(summaries) != len(reviewed) || summaries[0].Slug != "openai" {
 		t.Fatalf("incorrect catalog order or size: %v", summaries)
 	}
 	base, err := importer.Load("../../../../frontend/src/app")

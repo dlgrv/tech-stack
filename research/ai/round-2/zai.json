@@ -36,7 +36,7 @@
           "component": "Инференс — передача кеша ключей и значений",
           "platform": null,
           "tech": ["Mooncake Transfer Engine", "Python"],
-          "purpose": "Передавать KV-кеш параллельно с вычислениями. Задачи передачи ставит в очередь отдельный поток Python, для которого команда освободила GIL на время операций DeepEP в C++.",
+          "purpose": "Передавать KV-кеш параллельно с вычислениями. Отдельный поток Python ставит задачи передачи в очередь.",
           "status": "documented",
           "evidence": "allowing the Mooncake Transfer Python thread to advance its tasks promptly."
         }

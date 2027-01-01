@@ -159,7 +159,7 @@
           "component": "Открытый движок ввода-вывода — реализация для NVIDIA",
           "platform": "Linux",
           "tech": ["NVIDIA CUDA", "NVIDIA DOCA GPUNetIO"],
-          "purpose": "Управлять очередями локальных накопителей из ядер CUDA и обращаться к удалённым накопителям через DOCA GPUNetIO.",
+          "purpose": "Управлять очередями локальных накопителей из ядер CUDA и обращаться к удалённым накопителям.",
           "status": "documented",
           "evidence": "CUDA kernels drive local NVMe queues directly or use DOCA GPUNetIO for RoCEv2."
         },

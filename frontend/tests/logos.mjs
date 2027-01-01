@@ -3,17 +3,22 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
 const icons = JSON.parse(readFileSync('src/app/icons.json', 'utf8'))
+const files = [...new Set(Object.values(icons))]
+function image(path) {
+  const type = path.endsWith('.png') ? 'png' : 'svg+xml'
+  return `<img src="data:image/${type};base64,${readFileSync(`public${path}`).toString('base64')}">`
+}
 const size = 64
 const columns = 12
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await browser.newPage({ colorScheme: 'light', viewport: {
-    width: columns * size, height: Math.ceil(Object.keys(icons).length / columns) * size,
+    width: columns * size, height: Math.ceil(files.length / columns) * size,
   } })
   await page.setContent(`<style>${readFileSync('src/ui/tokens.css', 'utf8')}
     body { margin:0; display:grid; grid-template-columns:repeat(${columns},1fr); background:var(--subtle) }
     img { width:${size}px; height:${size}px; object-fit:contain }
-  </style>${Object.values(icons).map(path => `<img src="data:image/svg+xml;base64,${readFileSync(`public${path}`).toString('base64')}">`).join('')}`)
+  </style>${files.map(image).join('')}`)
   await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())))
   for (const theme of ['light', 'dark']) {
     await page.evaluate(theme => { document.documentElement.className = theme }, theme)
@@ -38,8 +43,7 @@ try {
         return count / (size * size)
       })
     }, { data: png.toString('base64'), size })
-    const reviewed = theme === 'light' ? ['Spotify', 'Canva', 'Cloudflare', 'Spring Boot', 'Relay', 'Cloudflare Workers', 'Docker'] : []
-    assert.deepEqual(Object.keys(icons).filter((name, i) => visible[i] < .03 && !reviewed.includes(name)), [],
+    assert.deepEqual(files.filter((file, i) => visible[i] < .03), [],
       `Review low-contrast logos on ${theme} tiles`)
   }
 } finally {

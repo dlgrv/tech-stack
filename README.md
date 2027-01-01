@@ -9,7 +9,7 @@ TechStack is a directory of technologies that companies have publicly documented
 
 For example, select **Rust** and **PostgreSQL** to find companies that use both. Open a profile and select a technology to see the engineering posts, repositories, or technical publications that mention it.
 
-The catalog lists publicly available technologies, including paid services. Each [reviewed use](research/current.json) needs evidence that the company itself uses the technology to build or run a product. Examples for customers, integration guides and supported features alone do not qualify. A company’s own public tool can qualify when another product demonstrably uses it. It excludes known past implementations, protocols, formats, algorithms and private tools. Public evidence is not a live inventory of everything a company runs.
+The catalog lists publicly available technologies, including paid services. Each [reviewed use](research/current.json) needs evidence that the company itself uses the technology to build or run a product. Examples for customers, integration guides and supported features alone do not qualify. A company’s own public tool can qualify when another product demonstrably uses it. It excludes supporting libraries, standard library modules, client SDKs, known past implementations, protocols, formats, algorithms and private tools. Public evidence is not a live inventory of everything a company runs.
 
 ## Project structure
 

@@ -232,7 +232,7 @@
           "platform": null,
           "tech": [
             "Rust",
-            "OpenTelemetry Rust SDK"
+            "OpenTelemetry"
           ],
           "purpose": "Настраивать распределённую трассировку Rust-приложений и распространение контекста между сервисами.",
           "status": "documented",

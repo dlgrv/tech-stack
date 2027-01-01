@@ -42,7 +42,8 @@ try {
   base.searchParams.set('source', 'test')
   const profileUrl = new URL('/company/stable-id/', base).href
   await page.goto(profileUrl + base.search)
-  await page.getByText('Loading catalog…').waitFor()
+  await page.locator('.cards[aria-busy=true] .skeleton[aria-hidden=true]').first().waitFor()
+  assert.doesNotMatch(await page.locator('main').innerText(), /Loading catalog/)
   await dialog.getByText('Loading profile…').waitFor()
   assert.equal(await page.getByText('No matches found').count(), 0)
   profileGate.resolve()
@@ -68,6 +69,7 @@ try {
   await page.waitForURL(base.href)
   listGate.resolve()
   await page.getByText('Could not load the catalog.').waitFor()
+  assert.equal(await page.locator('.cards[aria-busy=true], .skeleton').count(), 0)
   assert.equal(listRequests, 2)
   assert.doesNotMatch(await page.locator('body').innerText(), /private server details/)
   await button('Try again').click()

@@ -8,6 +8,10 @@ export function orderedRoles(names: string[]) {
 }
 
 const aliases = new Map<string, string[]>([
+  ['SpaceX', [
+    'xAI', 'x.ai', 'SpaceXSI', 'SpaceX Super Intelligence', 'Anysphere', 'cursor.com',
+    'Grok Build (Cursor)', 'Grok API', 'Grok Bot', 'Grok Voice', 'Grok 4.8', 'Colossus I', 'Colossus II',
+  ]],
   ['Go', ['golang']],
   ['Kubernetes', ['k8s']],
   ['Node.js', ['nodejs']],

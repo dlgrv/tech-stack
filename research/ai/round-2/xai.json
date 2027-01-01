@@ -3,7 +3,7 @@
   "sources": [
     {
       "url": "https://x.com/elonmusk/status/2103329761690865846",
-      "title": "Elon Musk — состав вычислительных кластеров Colossus 1 и 2",
+      "title": "Elon Musk — Hardware in the Colossus 1 and 2 clusters",
       "date": "2026-09-25",
       "uses": [
         {
@@ -19,7 +19,7 @@
     },
     {
       "url": "https://x.com/elonmusk/status/2136508265571721228",
-      "title": "Elon Musk — обучение модели с 3,6 трлн параметров на 220 тыс. GB300",
+      "title": "Elon Musk — Training a 3.6 trillion parameter model on 220,000 GB300 GPUs",
       "date": "2026-12-25",
       "uses": [
         {
@@ -102,7 +102,7 @@
           "component": "GPU-ядра для обучения и инференса",
           "platform": null,
           "tech": ["NVIDIA CUDA", "CUTLASS", "NVIDIA Nsight"],
-          "purpose": "Разрабатывать и оптимизировать ядра CUDA для матричного умножения и механизма внимания. Команда Compute Infrastructure использует CUTLASS для вычислений и Nsight для анализа производительности.",
+          "purpose": "Разрабатывать ядра CUDA для матричного умножения и механизма внимания и анализировать их производительность в NVIDIA Nsight.",
           "status": "documented",
           "evidence": "CUDA kernels (GeMM, Attention, etc.), using CUTLASS, Tensor Cores, and Nsight for maximum performance"
         }
@@ -110,7 +110,7 @@
     },
     {
       "url": "https://raw.githubusercontent.com/xai-org/xai-sdk-python/v1.21.0/src/xai_sdk/aio/video.py",
-      "title": "xAI Python SDK v1.21.0 — асинхронный клиент Video API",
+      "title": "xAI Python SDK v1.21.0 — Asynchronous Video API client",
       "date": "2026-10-23",
       "uses": [
         {
@@ -135,7 +135,7 @@
     },
     {
       "url": "https://x.com/build/status/2135497703597772862",
-      "title": "Grok Build — как команда разработала приложение для Android",
+      "title": "Grok Build — How the team built its Android app",
       "date": "2026-12-22",
       "uses": [
         {

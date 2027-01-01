@@ -11,7 +11,7 @@
           "component": "Обучение — повторное вычисление активаций",
           "platform": null,
           "tech": ["PyTorch"],
-          "purpose": "Строить граф вычислений с помощью модуля FX и находить минимальный набор операций для восстановления выбранных тензоров перед расчётом градиентов.",
+          "purpose": "Строить граф вычислений в PyTorch и находить минимальный набор операций для восстановления выбранных тензоров перед расчётом градиентов.",
           "status": "documented",
           "evidence": "Our framework leverages TorchFX (Reed et al., 2022) to trace the full computation graph."
         },
@@ -179,7 +179,7 @@
           "component": "Расширение для обмена данными между GPU",
           "platform": null,
           "tech": ["C++", "NVIDIA CUDA", "NCCL"],
-          "purpose": "При установке собирать расширение на C++ и связывать его с библиотеками CUDA и NCCL для организации обмена данными между GPU.",
+          "purpose": "При установке собирать расширение на C++ с поддержкой CUDA для обмена данными между GPU.",
           "status": "documented",
           "evidence": "Installation builds the host C++ extension against the CUDA and NCCL libraries."
         },

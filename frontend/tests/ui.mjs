@@ -8,6 +8,8 @@ const { categories } = research('catalog')
 const sources = Object.values(current).flatMap(company => Object.values(company))
 const stacks = Object.values(current).map(company => new Set(Object.values(company).flatMap(source => Object.values(source).flat())))
 const usersOf = (...names) => stacks.filter(stack => names.every(name => stack.has(name))).length
+// Search is a substring match (e.g. AlloyDB for PostgreSQL); chips are exact.
+const usersMatching = text => stacks.filter(stack => [...stack].some(name => name.includes(text))).length
 const technologies = Object.values(categories).flat().sort()
 const ai = categories['AI & ML'].slice().sort()
 
@@ -39,6 +41,10 @@ try {
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:5178/', { waitUntil: 'networkidle' })
   assert.deepEqual(requests, ['/api/v1/companies'], 'The catalog must not fetch profiles up front')
   assert.equal(await page.locator('footer > span').textContent(), `${stacks.length} companies · ${technologies.length} technologies · ${sources.length} sources`)
+  const featured = page.locator('.icons .tile:not(.more)')
+  assert.equal(await featured.count(), stacks.reduce((total, stack) => total + Math.min(5, stack.size), 0))
+  assert.deepEqual(await featured.evaluateAll(tiles => tiles.filter(tile => !tile.querySelector('img[data-logo]'))
+    .map(tile => tile.ariaLabel)), [], 'Every featured technology should have a logo')
   if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
   else await page.locator('.filterbutton[data-glass-ready]').waitFor()
   const checkTheme = async (mode, scheme) => {
@@ -187,12 +193,10 @@ try {
     assert.ok(Math.max(...footers) - Math.min(...footers) <= 1, `Misaligned card footers at ${width}px`)
     if ([390, 1366].includes(width)) await page.screenshot({ path: `node_modules/preview${width}.png` })
   }
-  await count(25)
+  await count(stacks.length)
   const profileLinks = page.locator('.card > a.stretched[href]')
-  assert.equal(await profileLinks.count(), 25)
-  for (const href of await profileLinks.evaluateAll(nodes => nodes.map(a => a.getAttribute('href')))) {
-    assert.match(href, /^\/company\/[a-z0-9-]+\/$/)
-  }
+  const hrefs = () => profileLinks.evaluateAll(nodes => nodes.map(a => a.getAttribute('href')).sort())
+  assert.deepEqual(await hrefs(), Object.keys(current).map(slug => `/company/${slug}/`).sort())
   const openAI = link('View OpenAI stack')
   assert.equal(await openAI.getAttribute('href'), '/company/openai/')
   const openAIUrl = new URL('/company/openai/', page.url()).href
@@ -207,43 +211,51 @@ try {
   await tab.close()
   assert.equal(page.url(), catalogUrl, 'A modified click must not open the profile in the original tab')
   assert.equal(await page.locator('button button, button a, a button, .card canvas').count(), 0)
-  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), '25')
+  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), String(stacks.length))
   if (reducedMotion === 'reduce') {
     assert.equal(await page.locator('.card').first().evaluate(el => getComputedStyle(el).animationName), 'none')
   }
   await page.keyboard.press('Control+k')
   assert.ok(await search.evaluate(el => el === document.activeElement))
-  for (const removed of ['WebSockets', 'JSONL', 'Rockset', 'Scalding', 'codex-app-server-client']) {
+  for (const [product, slug] of [
+    ['GLM-OCR', 'zai'], ['Cursor', 'spacex'], ['Grok', 'spacex'], ['Claude Cowork', 'anthropic'],
+    ['DeepSeek Recipe', 'deepseek'], ['Kimi Code Desktop', 'moonshot'], ['MiniMax Agent', 'minimax'],
+    ['Qwen Code', 'alibaba'], ['Coze Loop', 'bytedance'], ['Perplexity Hydra', 'perplexity'],
+  ]) {
+    await search.fill(product)
+    assert.deepEqual(await hrefs(), [`/company/${slug}/`], product)
+  }
+  for (const removed of ['asyncio', 'aiosqlite', 'WebSockets', 'JSONL', 'Rockset', 'Scalding', 'codex-app-server-client']) {
     await search.fill(removed)
     await count(0)
   }
   await search.fill('Go')
   await link('View Google stack').waitFor()
   assert.ok(await page.locator('.card').count() > usersOf('Go'))
-  for (const [technology, queries] of [
-    ['Go', ['gol', 'gola', 'golan', 'golang', '  GoLa  ']],
-    ['Kubernetes', ['k8', 'k8s']],
-    ['PostgreSQL', ['postgrés', 'postgres', 'postgresq', 'postgresql']],
-    ['Node.js', ['nodej', 'nodejs']],
-    ['React', ['reactj', 'reactjs', 'react.js']],
+  for (const [expected, queries] of [
+    [usersOf('Go'), ['gol', 'gola', 'golan', 'golang', '  GoLa  ']],
+    [usersOf('Kubernetes'), ['k8', 'k8s']],
+    [usersMatching('PostgreSQL'), ['postgrés', 'postgres', 'postgresq', 'postgresql']],
+    [usersOf('Node.js'), ['nodej', 'nodejs']],
+    [usersOf('React'), ['reactj', 'reactjs', 'react.js']],
   ]) {
     for (const query of queries) {
       await search.fill(query)
-      await count(usersOf(technology))
+      await count(expected)
     }
   }
   await search.fill('PyTorch')
-  await count(usersOf('PyTorch'))
-  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), String(usersOf('PyTorch')))
+  await count(usersMatching('PyTorch'))
+  assert.equal(await page.locator('.toolbar small .sr-only').textContent(), String(usersMatching('PyTorch')))
   await button('Clear search').click()
-  await count(25)
+  await count(stacks.length)
   await button('Save OpenAI').click()
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI saved' }).waitFor()
   await page.reload({ waitUntil: 'networkidle' })
   await button('Saved (1)').click()
   await count(1)
   await radio('Companies').click()
-  await count(25)
+  await count(stacks.length)
   assert.equal(await page.locator('.tile canvas, .tile[data-glass-host]').count(), 0)
   await button('PostgreSQL at OpenAI').hover()
   const preview = page.locator('.tech-preview')
@@ -258,7 +270,7 @@ try {
   await count(usersOf('PostgreSQL'))
   await page.locator('.filterbutton:focus').waitFor()
   await button('Remove PostgreSQL filter').click()
-  await count(25)
+  await count(stacks.length)
   if (!fallback) await page.evaluate(() => {
     const probe = document.createElement('div')
     probe.id = 'backdrop-probe'
@@ -357,7 +369,8 @@ try {
   const codex = Object.values(current.openai).flatMap(source => Object.entries(source)
     .filter(([scope]) => scope.startsWith('Codex / ')).map(([, names]) => names))
   const codexStack = [...new Set(codex.flat())].sort()
-  assert.ok(['Ratatui', 'Rust', 'TypeScript'].every(name => codexStack.includes(name)))
+  assert.ok(['Rust', 'TypeScript'].every(name => codexStack.includes(name)))
+  assert.ok(!codexStack.includes('Ratatui'))
   assert.deepEqual((await dialog.locator('.stack-groups .tech-name').allTextContents()).sort(), codexStack)
   assert.equal(await dialog.locator('.application').count(), codex.length)
   assert.doesNotMatch(await dialog.innerText(), /Historical|Implementation details|JSONL|JSON-RPC|Server-Sent Events|HTTP|codex-app-server-client/i)
@@ -393,7 +406,7 @@ try {
   await filterSearch.fill('k8')
   assert.deepEqual(await dialog.locator('.choices button').allTextContents(), ['Kubernetes'])
   await filterSearch.fill('PostgreSQL')
-  assert.equal(await dialog.locator('.choices button').count(), 1)
+  assert.deepEqual(await dialog.locator('.choices button').allTextContents(), ['AlloyDB for PostgreSQL', 'PostgreSQL'])
   await button('PostgreSQL').click()
   assert.equal(await button('PostgreSQL').getAttribute('aria-pressed'), 'true')
   assert.equal(await dialog.locator('.choices canvas').count(), 0)
@@ -430,7 +443,7 @@ try {
   await count(1)
   assert.equal(await page.locator('.card h3').textContent(), 'Dropbox')
   await button('Clear all').click()
-  await count(25)
+  await count(stacks.length)
   await radio('Technologies').click()
   await button('DB & storage').click()
   await search.fill('Apache Pinot')
@@ -447,7 +460,7 @@ try {
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   await button('Clear all').click()
-  await count(25)
+  await count(stacks.length)
   await radio('Technologies').click()
   await page.locator('.techcard').filter({ hasText: 'Swift' }).first().click()
   await page.waitForFunction(() => {
@@ -501,7 +514,8 @@ try {
   await dialog.waitFor({ state: 'hidden' })
   await page.setViewportSize({ width: 390, height: 800 })
   assert.equal(await search.inputValue(), 'OpenAI')
-  await count(1)
+  // Other companies use OpenAI Whisper and OpenAI Codex.
+  await count(1 + usersMatching('OpenAI'))
   await button('Сохранить OpenAI').click()
   const toastRu = page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI: добавлено в закладки' })
   await toastRu.getByRole('button', { name: 'Закрыть', exact: true }).waitFor()

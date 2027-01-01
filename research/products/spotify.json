@@ -89,7 +89,7 @@
       "title": "Our AI agents broke our rules 83% of the time. This is the reason why.",
       "date": "2026-12-10",
       "uses": [
-        {"product":null,"component":"Общая кодовая база Android","platform":"Android","tech":["Kotlin","Kotlin Coroutines","RxJava"],"purpose":"Переносить асинхронную обработку с RxJava на корутины Kotlin по модулям; на дату публикации миграция ещё шла.","status":"documented","evidence":"our Android codebase is in the middle of moving from RxJava to Kotlin coroutines"}
+        {"product":null,"component":"Общая кодовая база Android","platform":"Android","tech":["Kotlin","Kotlin Coroutines","RxJava"],"purpose":"Поэтапно переносить асинхронную обработку на Kotlin. На дату публикации переход ещё шёл.","status":"documented","evidence":"our Android codebase is in the middle of moving from RxJava to Kotlin coroutines"}
       ]
     }
   ],

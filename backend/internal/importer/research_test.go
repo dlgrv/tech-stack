@@ -60,7 +60,7 @@ func TestResearchSnapshot(t *testing.T) {
 			years++
 		}
 	}
-	if len(companies) != 25 || len(technologies) != 196 || len(dates) != 166 || years != 0 || len(episodes) != 379 || history != 0 {
+	if len(companies) != 34 || len(technologies) != 305 || len(dates) != 322 || years != 0 || len(episodes) != 665 || history != 0 {
 		t.Fatalf("companies=%d tech=%d sources=%d year-only=%d research mentions=%d historical=%d", len(companies), len(technologies), len(dates), years, len(episodes), history)
 	}
 }

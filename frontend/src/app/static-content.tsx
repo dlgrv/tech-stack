@@ -7,6 +7,7 @@ const directory = document.querySelector('#root > .directory')
 const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')?.href
 const cards = directory?.querySelector('ul.cards')
 const profile = directory?.querySelector('main > article')
+export const hasStaticCatalog = canonical === siteOrigin + '/' && !!cards
 
 export function StaticContent({ slug }: { slug?: string }) {
   const container = useRef<HTMLDivElement>(null)

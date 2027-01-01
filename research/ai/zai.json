@@ -20,7 +20,7 @@
           "component": "Выбор токенов для разреженного внимания при обучении",
           "platform": null,
           "tech": ["PyTorch"],
-          "purpose": "Выбирать позиции с наибольшими оценками в индексаторе DSA с помощью torch.topk, чтобы стабилизировать обучение с подкреплением.",
+          "purpose": "Выбирать в индексаторе DSA позиции с наибольшими оценками, чтобы стабилизировать обучение с подкреплением.",
           "status": "documented",
           "evidence": "we use torch.topk as the default top-k operator in the DSA Indexer"
         },
@@ -88,7 +88,7 @@
           "component": "Открытое приложение — хранилище заданий по умолчанию",
           "platform": "Backend",
           "tech": ["SQLite", "aiosqlite"],
-          "purpose": "Сохранять сведения о заданиях в локальной базе tasks.db и обращаться к ней асинхронно через aiosqlite.",
+          "purpose": "Асинхронно сохранять сведения о заданиях в локальной базе SQLite (tasks.db).",
           "status": "documented",
           "evidence": "DATABASE_URL=sqlite+aiosqlite:///./tasks.db"
         }
@@ -136,7 +136,7 @@
           "component": "Phone Agent — снимки экрана",
           "platform": "iOS",
           "tech": ["WebDriverAgent", "libimobiledevice"],
-          "purpose": "Получать снимок экрана через WebDriverAgent, а при неудаче пробовать утилиту idevicescreenshot из libimobiledevice, если она установлена.",
+          "purpose": "Получать снимок экрана через WebDriverAgent, а при сбое использовать резервную утилиту, если она установлена.",
           "status": "documented",
           "evidence": "Tries WebDriverAgent first, falls back to idevicescreenshot if available."
         }
@@ -161,7 +161,7 @@
           "component": "Общие компоненты интерфейса",
           "platform": null,
           "tech": ["React", "Zustand"],
-          "purpose": "Реализовать общие компоненты и хуки интерфейса в React и управлять их состоянием через Zustand в пакете packages/ui.",
+          "purpose": "Создавать общие компоненты интерфейса в React и управлять их состоянием.",
           "status": "documented",
           "evidence": "共享 React 组件、hooks 与 Zustand 状态"
         }
@@ -177,7 +177,7 @@
           "component": "Локальное хранилище сеансов агента",
           "platform": "CLI",
           "tech": ["Node.js", "SQLite"],
-          "purpose": "Создавать и читать сеансы агента в локальной базе SQLite через встроенный модуль node:sqlite.",
+          "purpose": "Создавать и читать сеансы агента в локальной базе SQLite из Node.js.",
           "status": "documented",
           "evidence": "import { DatabaseSync } from \"node:sqlite\";"
         }

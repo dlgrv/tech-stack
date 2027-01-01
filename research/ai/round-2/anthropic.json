@@ -101,7 +101,7 @@
     },
     {
       "url": "https://raw.githubusercontent.com/electron/electron/v43.0.0/docs/why-electron.md",
-      "title": "Why Electron — документация Electron v43.0.0",
+      "title": "Why Electron — Electron v43.0.0 documentation",
       "date": null,
       "uses": [
         {

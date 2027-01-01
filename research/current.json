@@ -21,18 +21,339 @@
         "MySQL"
       ]
     },
-    "https://airbnb.tech/opensource/horizoncalendar/": {
-      "Airbnb Homes / Календарь доступности жилья / iOS": [
-        "HorizonCalendar"
-      ]
-    },
     "https://airbnb.tech/mobile/understanding-and-improving-swiftui-performance/": {
       "Airbnb / Прокрутка главного экрана поиска / iOS": [
         "Swift"
       ],
       "Airbnb / Статический анализ экранов SwiftUI / iOS": [
-        "SwiftLint",
-        "SwiftSyntax"
+        "SwiftLint"
+      ]
+    }
+  },
+  "alibaba": {
+    "https://arxiv.org/html/2511.21631v2": {
+      "Qwen / Qwen3-VL — распределённое предобучение": [
+        "Megatron-LM"
+      ],
+      "Qwen / Qwen3-VL — локальный запуск и оценка производительности": [
+        "vLLM",
+        "SGLang"
+      ]
+    },
+    "https://arxiv.org/html/2508.02324v1": {
+      "Qwen / Qwen-Image — распределённое обучение": [
+        "Megatron-LM"
+      ]
+    },
+    "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/packages/harness/cli/src/ink/components/App.tsx": {
+      "Qwen Code / Терминальный интерфейс — корневой компонент / CLI": [
+        "TypeScript",
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/QwenLM/qwen-code/desktop-v0.35.0/packages/desktop/src-tauri/src/main.rs": {
+      "Qwen Code / Настольный клиент — запуск и управление главным окном / Desktop": [
+        "Rust",
+        "Tauri"
+      ]
+    },
+    "https://arxiv.org/html/2503.20314v2": {
+      "Wan / Wan 2.1 — кодировщик положения камеры": [
+        "PyTorch"
+      ],
+      "Wan / Wan 2.1 — экспериментальная генерация видео в реальном времени": [
+        "NVIDIA TensorRT"
+      ]
+    },
+    "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/wan/text2video.py": {
+      "Wan / Wan 2.2 — открытая реализация генерации видео по тексту": [
+        "Python",
+        "PyTorch",
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://blog.qoder.com/zh/qoder-cloud-agents-serverless-harness": {
+      "Qoder / Cloud Agents — очереди задач": [
+        "RocketMQ"
+      ],
+      "Qoder / Cloud Agents — защита от повторного выполнения команд": [
+        "Redis"
+      ],
+      "Qoder / Cloud Agents — резервный пул песочниц": [
+        "Kubernetes"
+      ]
+    },
+    "https://blog.qoder.com/zh/qoder-v1-mega-rewrite": {
+      "Qoder / Qoder 1.0 — серверная часть среды разработки": [
+        "Go"
+      ]
+    },
+    "https://www.cncf.io/case-studies/qwen/": {
+      "Qwen / Qwen App — распределение нагрузки между кластерами": [
+        "Kubernetes",
+        "Karmada"
+      ],
+      "Qwen / Qwen App — пакетный инференс на прерываемых GPU": [
+        "Karmada"
+      ]
+    },
+    "https://arxiv.org/html/2609.33848v2": {
+      "Qwen / QwenGyre — обучение агентов Qwen 3.6 122B и Qwen 3.8 2.4T": [
+        "Megatron-LM",
+        "SGLang"
+      ]
+    },
+    "https://arxiv.org/html/2606.12370v1": {
+      "Qwen / Bebop — эксперименты с ускорением обучения с подкреплением": [
+        "verl",
+        "SGLang"
+      ]
+    },
+    "https://blog.qoder.com/zh/qoder-cloud-agents-serverless-sandbox": {
+      "Qoder / Cloud Agents — среды исполнения облачных агентов": [
+        "Alibaba Cloud Agent Sandbox"
+      ]
+    },
+    "https://blog.qoder.com/zh/qoder-desktop-sandbox": {
+      "Qoder / IDE — изоляция терминальных команд агента / Linux": [
+        "bubblewrap"
+      ],
+      "Qoder / IDE — изоляция терминальных команд агента / Windows": [
+        "Rust"
+      ]
+    },
+    "https://arxiv.org/html/2606.25041v3": {
+      "Wan / Wan-Streamer v0.1 — потоковый аудиовизуальный инференс": [
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/wan/modules/animate/preprocess/pose2d.py": {
+      "Wan / Wan 2.2 Animate — определение позы в открытой реализации": [
+        "ONNX Runtime"
+      ]
+    }
+  },
+  "anthropic": {
+    "https://www.anthropic.com/research/migrating-api-to-rust": {
+      "Claude API / Messages API — обработка запросов": [
+        "Rust"
+      ]
+    },
+    "https://www.anthropic.com/research/how-we-contain-claude": {
+      "Claude / claude.ai — выполнение кода в чате": [
+        "gVisor"
+      ]
+    },
+    "https://www.anthropic.com/research/desktop-extensions": {
+      "Claude Desktop / Встроенная среда выполнения расширений": [
+        "Node.js"
+      ]
+    },
+    "https://bun.com/blog/bun-v1.5": {
+      "Claude Code / Сборка исполняемого файла / CLI": [
+        "Bun"
+      ]
+    },
+    "https://code.claude.com/docs/en/sandbox-setup": {
+      "Claude Code / Песочница для команд Bash / Linux": [
+        "bubblewrap",
+        "socat"
+      ]
+    },
+    "https://code.claude.com/docs/en/desktop-linux": {
+      "Claude Cowork / Локальная виртуальная машина в Claude Desktop / Linux": [
+        "QEMU",
+        "KVM"
+      ]
+    },
+    "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues": {
+      "Claude / Вычислительная инфраструктура инференса": [
+        "AWS Trainium",
+        "NVIDIA GPU",
+        "Google TPU"
+      ]
+    },
+    "https://www.anthropic.com/research/infrastructure-noise": {
+      "Оценка агентов программирования — Terminal-Bench 2.0": [
+        "Google Kubernetes Engine",
+        "Kubernetes"
+      ]
+    },
+    "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/": {
+      "Claude Code / Ядро приложения / CLI": [
+        "TypeScript"
+      ]
+    },
+    "https://x.com/trq212/status/2014051501786931427": {
+      "Claude Code / Отрисовка терминального интерфейса / CLI": [
+        "React"
+      ]
+    },
+    "https://github.com/anthropics/claude-code/blob/61e218495f78cdec575191107a6e0478d56b6d37/CHANGELOG.md": {
+      "Claude Code / Оптимизация отрисовки в нативных сборках / CLI": [
+        "React Compiler"
+      ],
+      "Claude Code / Поиск через Bash в нативных сборках / macOS, Linux": [
+        "bfs",
+        "ugrep"
+      ],
+      "Claude Code / Локальный поиск Grep и Glob / Windows": [
+        "ripgrep"
+      ]
+    },
+    "https://x.com/bcherny/status/2017742757666902374": {
+      "Claude Code / Анализ метрик командой разработки": [
+        "BigQuery"
+      ]
+    },
+    "https://raw.githubusercontent.com/electron/electron/v43.0.0/docs/why-electron.md": {
+      "Claude Desktop / Оболочка настольного приложения": [
+        "Electron"
+      ]
+    },
+    "https://job-boards.greenhouse.io/anthropic/jobs/5134895008": {
+      "Claude API / Базы данных платформы разработчиков": [
+        "AlloyDB for PostgreSQL",
+        "Firestore",
+        "Spanner"
+      ],
+      "Claude API / Облачная инфраструктура платформы разработчиков": [
+        "Google Cloud",
+        "AWS",
+        "Microsoft Azure",
+        "Kubernetes"
+      ],
+      "Claude API / Мониторинг сервисов платформы разработчиков": [
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ]
+    },
+    "https://job-boards.greenhouse.io/anthropic/jobs/5114768008": {
+      "Внутренняя платформа обработки и анализа данных": [
+        "BigQuery",
+        "Bigtable",
+        "Apache Airflow",
+        "dbt",
+        "Apache Spark"
+      ],
+      "Объектное хранилище платформы данных": [
+        "Google Cloud Storage",
+        "Amazon S3"
+      ]
+    },
+    "https://aws.amazon.com/blogs/containers/amazon-eks-enables-ultra-scale-ai-ml-workloads-with-support-for-100k-nodes-per-cluster/": {
+      "Claude / Управление вычислительными кластерами в AWS": [
+        "Amazon EKS",
+        "Kubernetes"
+      ],
+      "Claude / Подготовка данных в кластерах Amazon EKS": [
+        "AWS Graviton"
+      ]
+    }
+  },
+  "bytedance": {
+    "https://www.cloudwego.io/zh/docs/eino/overview/eino_open_source/": {
+      "Doubao / Прикладные сервисы на базе языковых моделей": [
+        "Eino"
+      ],
+      "Coze / Прикладные сервисы на базе языковых моделей": [
+        "Eino"
+      ]
+    },
+    "https://arxiv.org/html/2506.09113v2": {
+      "Seedance / Seedance 1.0 — предварительное обучение видеомодели": [
+        "PyTorch",
+        "NVIDIA CUDA"
+      ],
+      "Seedance / Seedance 1.0 — управление памятью при дообучении": [
+        "PyTorch"
+      ]
+    },
+    "https://arxiv.org/html/2509.20427v3": {
+      "Seedream / Seedream 4.0 — предварительное обучение модели генерации изображений": [
+        "PyTorch",
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://docs.trae.ai/ide/changelog": {
+      "TRAE / Ядро редактора кода / Desktop": [
+        "Visual Studio Code"
+      ]
+    },
+    "https://raw.githubusercontent.com/coze-dev/coze-studio/v0.5.1/README.md": {
+      "Coze Studio / Серверная часть открытой версии": [
+        "Go"
+      ],
+      "Coze Studio / Интерфейс открытой версии / Web": [
+        "React",
+        "TypeScript"
+      ],
+      "Coze Studio / Открытая версия — визуальный редактор процессов / Web": [
+        "FlowGram"
+      ],
+      "Coze Studio / Открытая версия — выполнение агентов и рабочих процессов": [
+        "Eino"
+      ]
+    },
+    "https://raw.githubusercontent.com/coze-dev/coze-studio/v0.5.1/backend/application/application.go": {
+      "Coze Studio / Открытая версия — контрольные точки рабочих процессов": [
+        "Redis"
+      ],
+      "Coze Studio / Открытая версия — контрольные точки отдельного агента": [
+        "Redis"
+      ]
+    },
+    "https://arxiv.org/html/2508.19559v1": {
+      "Seed Serving Platform / Кластеры для обслуживания запросов к языковым моделям": [
+        "Kubernetes"
+      ]
+    },
+    "https://arxiv.org/html/2509.16293v4": {
+      "Диагностика сбоев GPU при обучении языковых моделей": [
+        "NVIDIA Extended Utility Diagnostics (EUD)"
+      ]
+    },
+    "https://seed.bytedance.com/zh/special/doubao_1_5_pro": {
+      "Doubao / Doubao-1.5-pro — обучение с подкреплением": [
+        "verl"
+      ]
+    },
+    "https://docs.trae.ai/ide/troubleshoot-performance-issues": {
+      "TRAE / Отрисовка окна IDE / macOS": [
+        "Chromium",
+        "Skia"
+      ]
+    },
+    "https://developer.volcengine.com/articles/7617679692593954859": {
+      "Coze / Китайская платформа 扣子编程 — среды выполнения сгенерированных приложений и агентов": [
+        "Volcengine Supabase"
+      ]
+    },
+    "https://blog.vllm.ai/2025/02/21/aibrix-release.html": {
+      "Управление развёртыванием сервисов инференса языковых моделей": [
+        "AIBrix"
+      ]
+    },
+    "https://arxiv.org/html/2504.13914v3": {
+      "Seed1.5-Thinking / Потоковая генерация ответов для обучения с подкреплением": [
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://seed.bytedance.com/en/blog/bytedance-seed-open-sources-veomni-unlocking-any-modality-model-training": {
+      "UI-TARS / UI-TARS-1.5 — обучение на длинных мультимодальных последовательностях": [
+        "VeOmni"
+      ]
+    },
+    "https://raw.githubusercontent.com/coze-dev/coze-loop/v1.5.1/backend/modules/observability/infra/repo/ck/spans.go": {
+      "Coze Loop / Открытая версия — хранение трассировок выполнения агентов": [
+        "ClickHouse"
+      ]
+    },
+    "https://raw.githubusercontent.com/coze-dev/coze-loop/v1.5.1/backend/modules/data/infra/repo/dataset/mysql/version_dao.go": {
+      "Coze Loop / Открытая версия — согласованное чтение версий наборов данных": [
+        "Redis",
+        "MySQL"
       ]
     }
   },
@@ -54,8 +375,7 @@
       "Canva / Веб-интерфейс редактора / Web": [
         "React",
         "TypeScript",
-        "JavaScript",
-        "MobX"
+        "JavaScript"
       ]
     }
   },
@@ -100,9 +420,6 @@
     "https://www.datadoghq.com/blog/engineering/rust-timeseries-engine/": {
       "Datadog Metrics / RTDB: движок Monocle / Backend": [
         "Rust"
-      ],
-      "Datadog Metrics / Monocle: выполнение задач / Backend": [
-        "Tokio"
       ]
     },
     "https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions/": {
@@ -119,24 +436,117 @@
     "https://www.datadoghq.com/blog/engineering/rust-tracing-opentelemetry/": {
       "Datadog APM / Библиотека трассировки dd-trace-rs": [
         "Rust",
-        "OpenTelemetry Rust SDK"
-      ]
-    },
-    "https://docs.datadoghq.com/session_replay/": {
-      "Datadog RUM / Session Replay — запись в браузере / Web": [
-        "rrweb"
+        "OpenTelemetry"
       ]
     },
     "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/memory/memory_nix.go": {
       "Datadog Agent / Встроенная проверка memory — память и подкачка / Linux": [
-        "Go",
-        "gopsutil"
+        "Go"
       ]
     },
     "https://raw.githubusercontent.com/DataDog/datadog-agent/f76d09adcdd9193ac702b707a41cf1d00d52609a/pkg/collector/corechecks/system/cpu/cpu/cpu.go": {
       "Datadog Agent / Встроенная проверка cpu / Linux": [
-        "Go",
-        "gopsutil"
+        "Go"
+      ]
+    }
+  },
+  "deepseek": {
+    "https://arxiv.org/html/2606.19348v1": {
+      "DeepSeek-V4 / Обучение — повторное вычисление активаций": [
+        "PyTorch"
+      ],
+      "DeepSeek-V4 / Вычислительные ядра для обучения и инференса": [
+        "TileLang"
+      ],
+      "DeepSeek-V4 / Компиляция ядер TileLang — проверка индексов": [
+        "Z3"
+      ]
+    },
+    "https://api-docs.deepseek.com/news/news261214": {
+      "DeepSeek / Обработка запросов в веб-версии, приложении и API": [
+        "DeepSeek-V4.1-Flash-1214"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/DeepInfer/5393484725695547dbe5e84f28688ea5b11ea762/README.md": {
+      "DeepSeek / Промышленные сервисы инференса": [
+        "DeepInfer"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/DeepEP/091d508330867de3e77c00c2c1afda14bb6e1219/README.md": {
+      "DeepEP / Расширение для обмена данными между GPU": [
+        "C++",
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/09e7d8e7edfb12b84042526bff814844b2c1dbbf/README.md": {
+      "DeepGEMM / Ядра матричных операций и вычислений MoE": [
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://cdn.deepseek.com/policies/en-US/cookies-policy.html": {
+      "DeepSeek / Защита веб-чата и платформы разработчиков / Web": [
+        "AWS WAF"
+      ]
+    },
+    "https://cdn.deepseek.com/policies/ko-KR/deepseek-privacy-policy.html": {
+      "Проверка пользователей и блокировка ботов": [
+        "hCaptcha"
+      ],
+      "Сетевая защита сервисов": [
+        "Cloudflare"
+      ]
+    },
+    "https://flashduty.com/zh/now/blog/deepseek-statuspage-migration": {
+      "Публичная страница состояния сервисов / Web": [
+        "Flashduty Statuspage"
+      ]
+    },
+    "https://api-docs.deepseek.com/": {
+      "DeepSeek API / Сайт документации для разработчиков / Web": [
+        "Docusaurus"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/DeepInfer/fb8c0ad63f1abbe96f2a1da5a09170839694d119/doc/inference_deployment_qa.md": {
+      "DeepSeek-V4.1-Flash / Хранение KV-кэша при обслуживании запросов": [
+        "3FS"
+      ],
+      "DeepSeek Recipe / Подготовка запросов и разбор ответов модели": [
+        "Rust"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/a90ba792364ca7d306da154b4b7648d90d964b7b/docs/subsystems/web-client.md": {
+      "DeepSeek Harness / Запуск плагинов веб-клиента / Web": [
+        "Cordis"
+      ],
+      "DeepSeek Harness / Отрисовка интерфейса веб-клиента / Web": [
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/fc76fa5e1d644b386039eb59bf3f8c394f4219c7/apps/desktop/README.md": {
+      "DeepSeek Harness / Оболочка настольного клиента / Desktop": [
+        "Electron"
+      ],
+      "DeepSeek Harness / Установка пакетов из приложения / Desktop": [
+        "pnpm"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/7882a9eb449cfc343789d8af4bc45a49d8e3596f/packages/session-search/session-search-sqlite/README.md": {
+      "DeepSeek Harness / Поисковый индекс истории сеансов": [
+        "SQLite"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/d6042ca0d7f947f40c27c4b9eb2d606451e48e7a/packages/experimental/speech-to-text-sensevoice/README.md": {
+      "DeepSeek Harness / Голосовой ввод — экспериментальный локальный модуль": [
+        "SenseVoiceSmall",
+        "Silero VAD"
+      ],
+      "DeepSeek Harness / Голосовой ввод — среда исполнения локальных моделей": [
+        "ONNX Runtime"
+      ]
+    },
+    "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/1f7dc5f48f0bf1c1830003100531103a1f8a3538/packages/experimental/speech-to-text-deepseek/README.md": {
+      "DeepSeek Harness / Голосовой ввод — экспериментальный облачный модуль": [
+        "DeepSeek ASR API"
       ]
     }
   },
@@ -151,9 +561,6 @@
       ],
       "Очередь индексации сообщений / Server": [
         "Google Cloud Pub/Sub"
-      ],
-      "Маршрутизатор индексации / Server": [
-        "Tokio"
       ]
     },
     "https://discord.com/blog/modern-image-formats-at-discord-supporting-webp-and-avif": {
@@ -163,18 +570,8 @@
       "Discord Desktop / Отображение вложений / Desktop": [
         "React"
       ],
-      "Discord Mobile / Декодирование анимированных изображений / iOS": [
-        "libwebp",
-        "SDWebImageWebPCoder"
-      ],
       "Media Proxy / Server": [
-        "Rust",
-        "Lilliput"
-      ],
-      "Media Proxy: обработка AVIF / Server": [
-        "libyuv",
-        "libaom",
-        "libavif"
+        "Rust"
       ]
     },
     "https://discord.com/blog/discord-patch-notes-december-14-2026": {
@@ -224,8 +621,7 @@
         "gpt-oss-120b"
       ],
       "Dropbox Dash / Поиск — настройка модели оценки": [
-        "DSPy",
-        "GEPA"
+        "DSPy"
       ]
     },
     "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience": {
@@ -237,9 +633,6 @@
       ]
     },
     "https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash": {
-      "Dropbox Dash / Ранжирование результатов поиска / Backend": [
-        "XGBoost"
-      ],
       "Dropbox Dash / Настройка автоматической оценки релевантности / Backend": [
         "DSPy"
       ]
@@ -261,7 +654,6 @@
         "WGSL"
       ],
       "Нативная сборка рендерера / x64/arm64": [
-        "Dawn",
         "WebGPU"
       ]
     },
@@ -300,9 +692,6 @@
     "https://raw.githubusercontent.com/cli/cli/trunk/docs/project-layout.md": {
       "GitHub CLI / Исполняемый файл gh": [
         "Go"
-      ],
-      "GitHub CLI / Диспетчер команд gh": [
-        "Cobra"
       ]
     },
     "https://docs.github.com/en/codespaces/about-codespaces/deep-dive": {
@@ -419,8 +808,7 @@
     },
     "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/mobile/ui/viewmodel/MobileIconViewModel.kt": {
       "Android / SystemUI / MobileIconViewModel": [
-        "Kotlin",
-        "Kotlin Coroutines"
+        "Kotlin"
       ]
     },
     "https://cloud.google.com/blog/products/databases/spanner-wins-the-2025-acm-sigmod-systems-award": {
@@ -485,9 +873,7 @@
         "TypeScript"
       ],
       "Общий фронтенд / Web": [
-        "React",
-        "MobX",
-        "StyleX"
+        "React"
       ],
       "Общий бэкенд / Backend": [
         "Node.js",
@@ -544,8 +930,7 @@
     },
     "https://www.linkedin.com/blog/engineering/infrastructure/fishdb-a-generic-retrieval-engine-for-scaling-linkedins-feed": {
       "LinkedIn Feed / Инвертированный индекс FishDB / Backend": [
-        "Rust",
-        "DashMap"
+        "Rust"
       ]
     }
   },
@@ -566,8 +951,7 @@
     },
     "https://developer.android.com/static/events/dev-summit/talks/lessons-from-whatsapps-wear-os-journey.txt": {
       "WhatsApp / Список сообщений / Wear OS": [
-        "Jetpack Compose",
-        "Material 3"
+        "Jetpack Compose"
       ]
     },
     "https://arxiv.org/html/2512.05314v1": {
@@ -679,8 +1063,7 @@
     },
     "https://support.microsoft.com/en-us/excel/python/python-in-excel-dataframes": {
       "Excel / Python in Excel": [
-        "Python",
-        "pandas"
+        "Python"
       ]
     },
     "https://code.visualstudio.com/updates/v1_102": {
@@ -701,14 +1084,251 @@
     },
     "https://github.com/microsoft/fluentui-contrib/blob/main/packages/react-chat/README.md": {
       "Teams / Интерфейс чата": [
-        "React",
-        "Fluent UI",
-        "@fluentui-contrib/react-chat"
+        "React"
       ]
     },
     "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/overview-new-outlook-windows": {
       "Outlook / Новый Outlook — оболочка приложения / Windows": [
         "Microsoft Edge WebView2"
+      ]
+    }
+  },
+  "minimax": {
+    "https://agent.minimax.io/activity/max-claw": {
+      "MiniMax Agent / MaxClaw — облачная среда агента": [
+        "OpenClaw"
+      ],
+      "MiniMax Agent / MaxClaw — выполнение многошаговых задач": [
+        "MiniMax M2.7"
+      ]
+    },
+    "https://code.minimax.io/docs/code/get-started/model-pairing.md": {
+      "MiniMax Code / Автоматический выбор модели для субагентов": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash"
+      ]
+    },
+    "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/v0.9.4/README.md": {
+      "MiniMax Code / run_code — изолированное выполнение сценариев / CLI": [
+        "JavaScript",
+        "QuickJS",
+        "WebAssembly"
+      ],
+      "MiniMax Code / Bunny — хранение состояния задач / CLI": [
+        "SQLite"
+      ],
+      "MiniMax Code / run_script — автоматизация браузера / CLI": [
+        "Google Chrome"
+      ]
+    },
+    "https://hailuoai.video/tool-pages-html/minimax-h3": {
+      "Hailuo AI / Генерация видео со стереозвуком / Web": [
+        "MiniMax H3"
+      ]
+    },
+    "https://www.minimax.io/news/minimax-speech-28": {
+      "MiniMax Audio / Синтез речи по тексту со звуковыми метками / Web": [
+        "MiniMax Speech 2.8"
+      ],
+      "MiniMax Audio / Клонирование голоса по записи / Web": [
+        "MiniMax Speech 2.8"
+      ]
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601956_c.pdf": {
+      "Облачные ресурсы для разработки моделей и работы API": [
+        "Alibaba Cloud"
+      ]
+    },
+    "https://www.minimax.io/blog/mflashkv-open": {
+      "MiniMax M4 / Подгрузка блоков KV-кэша при декодировании": [
+        "MFlashKV"
+      ]
+    },
+    "https://raw.githubusercontent.com/MiniMax-AI/MFlashKV/2f06a7af613936d6bca4c1caaaa4749320497598/README.md": {
+      "MFlashKV / Открытый движок ввода-вывода — реализация для NVIDIA / Linux": [
+        "NVIDIA CUDA"
+      ],
+      "MFlashKV / Открытый движок ввода-вывода — реализация для AMD / Linux": [
+        "HIP"
+      ]
+    },
+    "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf": {
+      "MiniMax M4 / Диагностика зависаний при распределённом обучении": [
+        "py-spy",
+        "PyTorch Flight Recorder"
+      ],
+      "MiniMax M4 / Перезапуск обучения после сбоя": [
+        "C++",
+        "Triton"
+      ],
+      "MiniMax M4 / Сервисы с состоянием в среде обучения агентов AFlow": [
+        "Redis"
+      ],
+      "MiniMax M4 / Обучение работе в разных средах программирования": [
+        "Claude Code",
+        "OpenAI Codex",
+        "OpenCode"
+      ]
+    },
+    "https://www.alibabacloud.com/blog/602784": {
+      "Загрузка данных в единое аналитическое хранилище": [
+        "Alibaba Cloud DataWorks",
+        "Hologres"
+      ],
+      "Потоковая обработка данных для аналитики": [
+        "Apache Kafka",
+        "Apache Flink"
+      ],
+      "Поиск по оперативным данным": [
+        "Elasticsearch"
+      ],
+      "Холодный слой аналитического хранилища": [
+        "Alibaba Cloud Object Storage Service",
+        "MaxCompute"
+      ],
+      "Распределённая подготовка данных для обучения моделей": [
+        "MaxCompute",
+        "MaxFrame"
+      ],
+      "Пакетная классификация текстов": [
+        "fastText",
+        "MaxCompute"
+      ]
+    },
+    "https://code.minimax.io/docs/changelog.md": {
+      "MiniMax Agent / MaxHermes — облачный помощник / Web": [
+        "Hermes Agent"
+      ]
+    },
+    "https://code.minimax.io/docs/miniapp/learn/architecture.md": {
+      "MiniMax Code / Управление локальными процессами Mini Apps / Desktop": [
+        "Node.js"
+      ]
+    },
+    "https://code.minimax.io/docs/code/desktop/chrome-extension.md": {
+      "MiniMax Code / Управление вкладками через расширение браузера / Desktop": [
+        "Google Chrome"
+      ]
+    },
+    "https://hailuoai.video/tools/nano-banana-2": {
+      "Hailuo AI / Создание изображений в режиме Nano Banana 2 / Web": [
+        "Gemini 3.1 Flash Image"
+      ]
+    },
+    "https://hailuoai.video/llms.txt": {
+      "Hailuo AI / Создание видео по тексту в режиме Hailuo 2.3 / Web": [
+        "MiniMax Hailuo 2.3"
+      ]
+    },
+    "https://x.com/MiniMax__AI/status/2132779897022206190": {
+      "Обслуживание запросов подписчиков к сторонней модели": [
+        "DeepSeek-V4.1-Flash-1214"
+      ]
+    }
+  },
+  "moonshot": {
+    "https://www.kimi.com/en/help/new-user-guide/agentic-chat": {
+      "Kimi / Чат — анализ и визуализация данных / Web": [
+        "IPython",
+        "Python"
+      ]
+    },
+    "https://www.kimi.com/en/blog/mooncake": {
+      "Kimi / Серверный инференс — распределённый кеш внимания": [
+        "Mooncake"
+      ]
+    },
+    "https://www.kimi.com/news/kimi-k3-open-source": {
+      "Kimi K3 / Дообучение агентов — изоляция заданий": [
+        "AgentENV"
+      ]
+    },
+    "https://arxiv.org/html/2607.24653v1": {
+      "Kimi K3 / Обучение с подкреплением — проверка вычислительных ядер GPU": [
+        "PyTorch"
+      ]
+    },
+    "https://arxiv.org/html/2612.35218v1": {
+      "AgentENV / Обучение и оценка агентов Kimi K3 и K3.1 — виртуализация": [
+        "Firecracker"
+      ],
+      "AgentENV / Реализация платформы изолированных сред": [
+        "Rust"
+      ],
+      "AgentENV / Шлюз и планировщик изолированных сред": [
+        "Go"
+      ]
+    },
+    "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/CONTRIBUTING.md": {
+      "Kimi Code CLI / Реализация терминального клиента / CLI": [
+        "TypeScript"
+      ]
+    },
+    "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/README.md": {
+      "Kimi Code CLI / Выполнение команд оболочки / Windows": [
+        "Git Bash"
+      ]
+    },
+    "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/docs/en/configuration/config-files.md": {
+      "Kimi Code CLI / Локальный индекс сеансов / CLI": [
+        "SQLite",
+        "Node.js"
+      ]
+    },
+    "https://www.alibabacloud.com/blog/deep-dive-how-kimis-ai-agent-runs-on-alibaba-cloud_602942": {
+      "Kimi / Облачные агенты — масштабирование кластера": [
+        "Kubernetes",
+        "Alibaba Cloud Container Service for Kubernetes"
+      ],
+      "Kimi / Deep Research и OK Computer — изоляция заданий": [
+        "Alibaba Cloud Agent Sandbox"
+      ],
+      "Kimi / Поиск и память облачных агентов": [
+        "Alibaba Cloud Lindorm"
+      ]
+    },
+    "https://www.aliyun.com/customer-stories/internet-and-info-tech-2025-moonshot": {
+      "Подготовка обучающих данных — распределённая обработка": [
+        "Ray",
+        "Apache Spark",
+        "Alibaba Cloud Container Service for Kubernetes"
+      ],
+      "Подготовка обучающих данных — вычислительные ресурсы Spark": [
+        "Alibaba Cloud Elastic Compute Service",
+        "Alibaba Cloud Container Compute Service"
+      ],
+      "Подготовка обучающих данных — объектное хранилище": [
+        "Alibaba Cloud Object Storage Service"
+      ],
+      "Подготовка обучающих данных — метрики и журналы заданий": [
+        "Prometheus",
+        "Alibaba Cloud Simple Log Service"
+      ]
+    },
+    "https://www.kimi.com/en/resources/kimi-work-introduction": {
+      "Kimi Work / Локальный анализ данных / Desktop": [
+        "Python"
+      ]
+    },
+    "https://www.kimi.com/en/help/membership/membership-pricing": {
+      "Kimi Claw / Облачное выполнение заданий": [
+        "OpenClaw"
+      ]
+    },
+    "https://www.kimi.com/en/help/kimi-claw/android-user-guide": {
+      "Kimi Claw / Локальный агент для автоматизации приложений / Android": [
+        "OpenClaw"
+      ]
+    },
+    "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/main/window/main-window.ts": {
+      "Kimi Code Desktop / Главное окно приложения / Desktop": [
+        "Electron",
+        "TypeScript"
+      ]
+    },
+    "https://raw.githubusercontent.com/MoonshotAI/kimi-code/e5169a94aaa857c4c0267cef7597ba9b494e8586/apps/desktop/src/renderer/main.ts": {
+      "Kimi Code Desktop / Графический интерфейс клиента / Desktop": [
+        "Vue.js"
       ]
     }
   },
@@ -893,23 +1513,128 @@
     "https://raw.githubusercontent.com/openai/codex/rust-v0.83.0/codex-rs/README.md": {
       "Codex / Codex CLI / CLI": [
         "Rust"
-      ],
-      "Codex / Полноэкранный интерфейс Codex CLI / CLI": [
-        "Ratatui"
       ]
     },
     "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt": {
       "ChatGPT / Анализ данных — выполнение кода": [
         "Python",
         "Jupyter"
-      ],
-      "ChatGPT / Анализ данных — интерактивные таблицы": [
-        "pandas"
       ]
     },
     "https://raw.githubusercontent.com/openai/gpt-oss/main/README.md": {
       "gpt-oss / Эталонная реализация": [
         "PyTorch"
+      ]
+    }
+  },
+  "perplexity": {
+    "https://www.perplexity.ai/hub/blog/improving-perplexity-search-api": {
+      "Perplexity Search API / Обработка запроса и формирование выдачи": [
+        "Rust"
+      ],
+      "Perplexity Search API / Подготовка веб-страниц к индексации": [
+        "Rust"
+      ]
+    },
+    "https://www.perplexity.ai/hub/blog/cobbledb": {
+      "Perplexity Search / CobbleDB — ядро хранилища страниц": [
+        "Rust"
+      ],
+      "Perplexity Search / CobbleDB — чтение на узлах хранения": [
+        "RocksDB"
+      ],
+      "Perplexity Search / Pillar — долговременное хранение документов": [
+        "YTsaurus"
+      ]
+    },
+    "https://www.perplexity.ai/help-center/comet/en/articles/11583798-what-is-comet-s-browser-engine": {
+      "Comet / Основа браузера": [
+        "Chromium"
+      ]
+    },
+    "https://www.perplexity.ai/hub/blog/how-we-engineer-safer-agents": {
+      "Comet / Проверка содержимого страниц для ассистента": [
+        "BrowseSafe"
+      ],
+      "Perplexity Computer / SPACE — изоляция облачных задач": [
+        "Firecracker"
+      ]
+    },
+    "https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster": {
+      "Perplexity / Отображение истории сеанса при потоковой выдаче / Web": [
+        "React"
+      ]
+    },
+    "https://www.perplexity.ai/hub/blog/perplexity-computer-now-runs-fully-local-on-mac": {
+      "Perplexity Computer / Локальное выполнение задач на Mac с Apple silicon / macOS": [
+        "Qwen 3.6"
+      ]
+    },
+    "https://www.perplexity.ai/hub/blog/cutedsl-at-perplexity": {
+      "Perplexity / ROSE — вычислительные ядра для инференса": [
+        "CuTeDSL",
+        "Triton",
+        "NVIDIA CUDA"
+      ]
+    },
+    "https://arxiv.org/html/2612.35149v1": {
+      "Perplexity Hydra / Базовая модель для обучения агентов": [
+        "GLM-5.3-Flash"
+      ],
+      "Perplexity Hydra / Изолированное выполнение кода исследовательских агентов": [
+        "JavaScript",
+        "QuickJS"
+      ]
+    },
+    "https://x.com/cifilter/status/2034366667711557914": {
+      "Comet / Приветственные экраны при первом запуске / iOS": [
+        "SwiftUI"
+      ]
+    },
+    "https://blog.gingerbeardman.com/2025/08/21/wormhole-for-perplexity-comet/": {
+      "Comet / Встроенная игра Wormhole": [
+        "JavaScript",
+        "LittleJS"
+      ]
+    },
+    "https://www.threads.com/@perplexity/post/Dc4VZK1EqBP": {
+      "Ivy — подготовка запросов к моделям": [
+        "Rust"
+      ],
+      "Tulip — планировщик инференса": [
+        "Rust"
+      ],
+      "ROSE — управление вычислениями модели": [
+        "Python"
+      ]
+    },
+    "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/": {
+      "Perplexity Portable Computer / Изоляция действий локального агента / Windows": [
+        "NVIDIA OpenShell"
+      ],
+      "Perplexity Search / Выбор модели для поисковой задачи": [
+        "Nemotron 3.5 Super VL",
+        "Nemotron 3 Ultra"
+      ],
+      "Облачный инференс для поиска, веб-индекса и API": [
+        "NVIDIA Dynamo"
+      ]
+    },
+    "https://github.com/perplexityai/SPACE/blob/130db61fb9f5bdb3b8398c32f5047a10e873da73/docs/architecture.md": {
+      "SPACE / Хранение состояния изолированных сред": [
+        "PostgreSQL"
+      ]
+    },
+    "https://github.com/perplexityai/SPACE/blob/7add305c9d068e20e210eb7c6f90a8894d2c1e21/docs/observability.md": {
+      "SPACE / Экспорт метрик и трассировок": [
+        "Rust",
+        "Go"
+      ]
+    },
+    "https://github.com/perplexityai/pplx-garden/blob/1ed972ed3f0bd5616c997c9507c25616c63394fc/README.md": {
+      "Lily / Открытый сервер локального инференса для Apple silicon / macOS": [
+        "Rust",
+        "Metal"
       ]
     }
   },
@@ -920,9 +1645,6 @@
       ]
     },
     "https://opensource.pinterest.com/": {
-      "Pinterest / Изображения / iOS": [
-        "PINRemoteImage"
-      ],
       "Развёртывание сервисов": [
         "Teletraan"
       ]
@@ -995,9 +1717,6 @@
       ],
       "Admin / Загрузка страниц / Web": [
         "Remix"
-      ],
-      "Admin / Предзагрузка данных / Web": [
-        "Apollo Client"
       ]
     },
     "https://shopify.engineering/rust": {
@@ -1020,11 +1739,7 @@
     },
     "https://shopify.engineering/upgrading-checkout-blocks-app-to-polaris-web-components": {
       "Checkout Blocks / Пять расширений интерфейса Checkout / Web": [
-        "Preact",
-        "Polaris Web Components"
-      ],
-      "Checkout Blocks / Передача изменений интерфейса / Web": [
-        "remote-dom"
+        "Preact"
       ],
       "Checkout Blocks / Общая библиотека расширений / Web": [
         "TypeScript"
@@ -1110,17 +1825,252 @@
       ]
     }
   },
+  "spacex": {
+    "https://x.com/elonmusk/status/2120088070443655190": {
+      "Grok / Grok 4.8 — Обучение с подкреплением и инференс": [
+        "C",
+        "C++"
+      ]
+    },
+    "https://job-boards.greenhouse.io/spacex/jobs/8946307002": {
+      "Grok / Grok Voice — Распределённое обучение речевых моделей": [
+        "JAX",
+        "PyTorch"
+      ]
+    },
+    "https://docs.grok.com/grok-bot/security/bot-computers": {
+      "Grok / Grok Bot — Облачный компьютер пользователя": [
+        "Firecracker",
+        "Debian",
+        "Linux"
+      ]
+    },
+    "https://docs.grok.com/grok-bot/single-tenant.md": {
+      "Grok / Grok Bot — Выделенное окружение организации": [
+        "AWS",
+        "Amazon VPC"
+      ]
+    },
+    "https://x.com/build/status/2135497703597772862": {
+      "Grok Build (Cursor) / Grok Build — Разработка мобильного клиента / Android": [
+        "Grok Build Projects"
+      ]
+    },
+    "https://docs.grok.com/build/agents-window/agent/security/run-modes.md": {
+      "Grok Build (Cursor) / Grok Build — Agents Window — проверка вызовов инструментов / Desktop": [
+        "Gemini 3.5 Flash Lite",
+        "Claude Haiku 4.5"
+      ]
+    },
+    "https://docs.grok.com/build/agents-window/cloud-agent/macos.md": {
+      "Grok Build (Cursor) / Grok Build — Cloud Agents — виртуальные машины для разработки под платформы Apple / macOS": [
+        "macOS",
+        "Xcode",
+        "iOS Simulator"
+      ]
+    },
+    "https://docs.grok.com/build/agents-window/cloud-agent/windows.md": {
+      "Grok Build (Cursor) / Grok Build — Cloud Agents — среда исполнения команд / Windows": [
+        "Windows Server",
+        "PowerShell"
+      ]
+    },
+    "https://cursor.com/blog/app-stability": {
+      "Grok Build (Cursor) / Cursor — IDE — многопроцессная архитектура / Desktop": [
+        "Visual Studio Code",
+        "Electron"
+      ],
+      "Grok Build (Cursor) / Cursor — IDE — выполнение кода в процессах рендеринга / Desktop": [
+        "V8"
+      ],
+      "Grok Build (Cursor) / Cursor — IDE — диагностика сбоев / Desktop": [
+        "Statsig"
+      ]
+    },
+    "https://cursor.com/blog/fast-regex-search": {
+      "Grok Build (Cursor) / Cursor — Instant Grep — синхронизация локального индекса / Desktop": [
+        "Git"
+      ]
+    },
+    "https://cursor.com/blog/agent-sandboxing": {
+      "Grok Build (Cursor) / Cursor — Локальный агент — изоляция команд терминала / macOS": [
+        "Seatbelt"
+      ],
+      "Grok Build (Cursor) / Cursor — Локальный агент — изоляция команд терминала / Linux": [
+        "Landlock",
+        "seccomp"
+      ]
+    },
+    "https://cursor.com/blog/cloud-agent-lessons": {
+      "Grok Build (Cursor) / Cursor — Cloud Agents — управление выполнением задач": [
+        "Temporal"
+      ]
+    },
+    "https://cursor.com/blog/cloud-agent-environment": {
+      "Grok Build (Cursor) / Cursor — Cloud Agents — среда разработки монорепозитория Cursor": [
+        "Linux"
+      ]
+    },
+    "https://cursor.com/blog/building-bugbot": {
+      "Grok Build (Cursor) / Cursor — Bugbot — доступ к репозиторию при проверке кода": [
+        "Rust",
+        "Git"
+      ]
+    },
+    "https://cursor.com/blog/security-agents": {
+      "Grok Build (Cursor) / Cursor — Развёртывание агентов безопасности в инфраструктуре Cursor": [
+        "Terraform"
+      ]
+    },
+    "https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/22": {
+      "Grok Build (Cursor) / Cursor — Поиск агента по коду без локального индекса / Desktop": [
+        "ripgrep"
+      ]
+    },
+    "https://forum.cursor.com/t/cursor-is-using-231-gb-on-my-mac-i-guess-ive-been-building-an-operating-system-without-knowing-it/165602/7": {
+      "Grok Build (Cursor) / Cursor — IDE — локальная история чатов и сеансов агента / macOS": [
+        "SQLite"
+      ]
+    },
+    "https://arxiv.org/html/2603.24477v2": {
+      "Grok Build (Cursor) / Cursor — Composer 2 — асинхронное обучение с подкреплением": [
+        "Ray",
+        "PyTorch"
+      ],
+      "Grok Build (Cursor) / Cursor — Composer 2 — изоляция учебных сред с репозиториями": [
+        "Firecracker"
+      ],
+      "Grok Build (Cursor) / Cursor — Composer 2 — передача обновлений весов в ходе обучения": [
+        "Amazon S3"
+      ]
+    },
+    "https://cursor.com/blog/composer-2-5": {
+      "Grok Build (Cursor) / Cursor — Composer 2.5 — исходные веса для обучения": [
+        "Kimi K2.5"
+      ]
+    },
+    "https://github.com/cursor/mixture-of-kittens/blob/8f90b740693b60832e09eef7ce0d33c389c44b86/README.md": {
+      "Grok Build (Cursor) / Cursor — Composer — вычисления и обмен данными в слое экспертов": [
+        "NVIDIA CUDA"
+      ],
+      "Grok Build (Cursor) / Cursor — Composer — буферы обмена между графическими процессорами": [
+        "PyTorch"
+      ]
+    },
+    "https://sequoiacap.com/podcast/how-cursor-trained-composer-on-fireworks-distributed-infrastructure-for-high-performance-rl": {
+      "Grok Build (Cursor) / Cursor — Composer — синхронизация весов при обучении по обратной связи": [
+        "Fireworks AI"
+      ]
+    },
+    "https://stripe.com/customers/cursor": {
+      "Grok Build (Cursor) / Cursor — Защита бесплатного лимита при регистрации": [
+        "Stripe"
+      ],
+      "Anysphere — Финансовая аналитика — загрузка данных биллинга": [
+        "Stripe"
+      ]
+    },
+    "https://docs.grok.com/developers/tools/code-execution": {
+      "Grok API / Выполнение кода — изолированная среда": [
+        "Python"
+      ]
+    },
+    "https://raw.githubusercontent.com/xai-org/xai-sdk-ts/v0.2.17/src/client.ts": {
+      "Grok API / TypeScript SDK — инициализация клиента": [
+        "TypeScript"
+      ]
+    },
+    "https://raw.githubusercontent.com/xai-org/xai-sdk-python/v1.21.0/src/xai_sdk/aio/video.py": {
+      "Grok API / Python SDK — ожидание результата генерации видео": [
+        "Python"
+      ],
+      "Grok API / Python SDK — трассировка запросов Video API": [
+        "OpenTelemetry"
+      ]
+    },
+    "https://x.ai/news/anthropic-compute-partnership": {
+      "Colossus / Colossus I — Вычислительные узлы кластера": [
+        "NVIDIA H100",
+        "NVIDIA H200",
+        "NVIDIA GB200"
+      ]
+    },
+    "https://job-boards.greenhouse.io/spacex/jobs/8966030002": {
+      "Colossus / Операционная система сетевой инфраструктуры": [
+        "Linux"
+      ]
+    },
+    "https://x.com/elonmusk/status/2103329761690865846": {
+      "Colossus / Colossus II — Вычислительные узлы второго кластера": [
+        "NVIDIA GB200",
+        "NVIDIA GB300"
+      ]
+    },
+    "https://x.com/elonmusk/status/2136508265571721228": {
+      "xAI — Распределённое обучение модели с 3,6 трлн параметров": [
+        "NVIDIA GB300",
+        "C",
+        "C++"
+      ]
+    },
+    "https://job-boards.greenhouse.io/spacex/jobs/8966709002": {
+      "xAI — Вычислительная платформа — управление ресурсами": [
+        "Kubernetes"
+      ],
+      "xAI — Сетевая инфраструктура — управление трафиком": [
+        "Envoy"
+      ]
+    },
+    "https://job-boards.greenhouse.io/spacex/jobs/8946346002": {
+      "xAI — Платформа данных — передача событий": [
+        "Apache Kafka"
+      ],
+      "xAI — Платформа данных — распределённое хранение": [
+        "HDFS"
+      ],
+      "xAI — Платформа данных — обработка и анализ": [
+        "Apache Spark",
+        "Apache Flink",
+        "Trino"
+      ]
+    },
+    "https://job-boards.greenhouse.io/spacex/jobs/8946226002": {
+      "xAI — GPU-ядра для обучения и инференса": [
+        "NVIDIA CUDA",
+        "NVIDIA Nsight"
+      ]
+    },
+    "https://www.warpstream.com/blog/the-future-of-coding-how-cursor-and-warpstream-power-ai-productivity": {
+      "Anysphere — Потоковая передача данных — очередь событий": [
+        "WarpStream"
+      ],
+      "Anysphere — Потоковая передача данных — хранение событий": [
+        "Amazon S3"
+      ]
+    },
+    "https://cursor.com/blog/automations": {
+      "Anysphere — Дежурства — автоматический разбор инцидентов": [
+        "PagerDuty",
+        "Datadog"
+      ]
+    },
+    "https://cursor.com/blog/canvas": {
+      "Anysphere — Расследование сбоев — интерактивная панель диагностики": [
+        "Datadog",
+        "Databricks",
+        "Sentry"
+      ]
+    }
+  },
   "spotify": {
     "https://portal.spotify.com/blog/agents-broke-our-rules": {
       "Общая кодовая база Android / Android": [
-        "Kotlin",
-        "Kotlin Coroutines"
+        "Kotlin"
       ]
     },
     "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4": {
       "Конвейеры обработки данных": [
         "Scala",
-        "Scio",
         "SQL",
         "dbt"
       ]
@@ -1289,9 +2239,6 @@
       ],
       "Vercel Sandbox / Хранение снимков диска": [
         "Amazon S3"
-      ],
-      "Vercel Sandbox / Восстановление снимков": [
-        "AWS SDK for Go"
       ]
     },
     "https://vercel.com/blog/introducing-the-new-v0-api": {
@@ -1303,16 +2250,6 @@
       "v0 / Мобильный клиент / iOS": [
         "React Native",
         "Expo"
-      ],
-      "v0 / Чат / iOS": [
-        "React Native Reanimated"
-      ],
-      "v0 / Клавиатура чата / iOS": [
-        "React Native Keyboard Controller"
-      ],
-      "v0 / Контекстные меню / iOS": [
-        "Zeego",
-        "react-native-ios-context-menu"
       ]
     },
     "https://nextjs.org/docs/architecture/nextjs-compiler": {
@@ -1330,19 +2267,10 @@
         "Lightning CSS"
       ]
     },
-    "https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans": {
-      "Turborepo / Анализ репозитория перед запуском задач": [
-        "gix-index"
-      ]
-    },
     "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/src/bin/next.ts": {
       "Next.js / Диспетчер команд next": [
         "TypeScript",
-        "Node.js",
-        "Commander.js"
-      ],
-      "Next.js / Проверка версии Node.js при запуске CLI": [
-        "semver"
+        "Node.js"
       ]
     },
     "https://raw.githubusercontent.com/vercel/next.js/canary/turbo.json": {
@@ -1353,6 +2281,130 @@
     "https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/package.json": {
       "Next.js / Среда выполнения интерфейсов": [
         "React"
+      ]
+    }
+  },
+  "zai": {
+    "https://arxiv.org/html/2602.15763v2": {
+      "GLM-5 / Инфраструктура обучения с подкреплением": [
+        "slime"
+      ],
+      "GLM-5 / Выбор токенов для разреженного внимания при обучении": [
+        "PyTorch"
+      ],
+      "GLM-5 / Адаптация движков инференса / Huawei Ascend Atlas": [
+        "vLLM-Ascend",
+        "SGLang"
+      ],
+      "GLM-5 / Оценка сгенерированных веб-приложений — сборка": [
+        "Docker"
+      ],
+      "GLM-5 / Оценка сгенерированных веб-приложений — проверка интерфейса / Web": [
+        "Playwright"
+      ]
+    },
+    "https://arxiv.org/html/2603.10910v2": {
+      "GLM-OCR / Анализ структуры страницы": [
+        "PP-DocLayoutV3"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/GLM-OCR/0288f96bb9e78cb439883eaa725eeae90bd177c5/apps/backend/README.md": {
+      "GLM-OCR / Открытое приложение — обработка заданий распознавания / Backend": [
+        "FastAPI"
+      ],
+      "GLM-OCR / Открытое приложение — хранилище заданий по умолчанию / Backend": [
+        "SQLite"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/adb/device.py": {
+      "Open-AutoGLM / Phone Agent — управление касаниями / Android": [
+        "Android Debug Bridge (ADB)"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/hdc/device.py": {
+      "Open-AutoGLM / Phone Agent — управление касаниями / HarmonyOS": [
+        "HarmonyOS Device Connector (HDC)"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/Open-AutoGLM/86f55382982fb054e8fc98ca80609dff8a2cdc3c/phone_agent/xctest/screenshot.py": {
+      "Open-AutoGLM / Phone Agent — снимки экрана / iOS": [
+        "WebDriverAgent"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/ZCode/82a618d43999f50b22115cfba5d602ec2c6b9e8b/README.md": {
+      "ZCode / Настольное приложение / Desktop": [
+        "Electron"
+      ],
+      "ZCode / Общие компоненты интерфейса": [
+        "React"
+      ]
+    },
+    "https://raw.githubusercontent.com/zai-org/ZCode/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/adapters/src/storage/session-store/sqlite-session-store.ts": {
+      "ZCode / Локальное хранилище сеансов агента / CLI": [
+        "Node.js",
+        "SQLite"
+      ]
+    },
+    "https://z.ai/blog/glm-5.3-flash": {
+      "GLM-5.3-Flash / Движок промышленного инференса": [
+        "SGLang"
+      ]
+    },
+    "https://z.ai/blog/glm-built-its-inference-infrastructure": {
+      "GLM-5.3-Flash / Инференс — передача кеша ключей и значений": [
+        "Python"
+      ]
+    },
+    "https://chatglm.cn/legal/thirdPartySdkList": {
+      "智谱清言 (ChatGLM) / Просмотр встроенных веб-страниц / Mobile": [
+        "Chromium"
+      ],
+      "智谱清言 (ChatGLM) / Мониторинг производительности клиента / Mobile": [
+        "Volcengine APMPlus"
+      ],
+      "智谱清言 (ChatGLM) / Загрузка и хранение пользовательских файлов / Desktop, Web": [
+        "Alibaba Cloud Object Storage Service"
+      ]
+    },
+    "https://autoclaw.z.ai/cn/blog/news/autoclaw-product-introduction": {
+      "AutoClaw / Локальная среда выполнения агента / Desktop": [
+        "OpenClaw"
+      ]
+    },
+    "https://z.ai/blog/glm-5.3": {
+      "GLM-5.3 / Обучение с подкреплением — обновление весов и генерация траекторий": [
+        "slime",
+        "Megatron-LM",
+        "SGLang"
+      ],
+      "GLM-5.3 / Оценка агентов — Agent’s Last Exam / CLI": [
+        "Docker"
+      ]
+    },
+    "https://z.ai/blog/glm-5.2": {
+      "GLM-5.2 / Дообучение — параллельная дистилляция": [
+        "slime"
+      ]
+    },
+    "https://z.ai/blog/glm-image": {
+      "GLM-Image / Обучение авторегрессионной части модели / Huawei Ascend Atlas 800T A2": [
+        "MindSpore"
+      ],
+      "GLM-Image / Подготовка конвейера обучения генерации изображений": [
+        "MindSpeed-LLM"
+      ]
+    },
+    "https://arxiv.org/html/2512.14291v1": {
+      "GLM-TTS / Подготовка обучающего аудио — отделение речи от фона": [
+        "Mel-Band RoFormer"
+      ],
+      "GLM-TTS / Фильтрация обучающих записей на английском языке": [
+        "OpenAI Whisper",
+        "Reverb ASR"
+      ],
+      "GLM-TTS / Фильтрация обучающих записей на китайском языке": [
+        "Paraformer",
+        "SenseVoice"
       ]
     }
   }

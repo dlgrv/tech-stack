@@ -15,6 +15,7 @@ type researchCatalog struct {
 		Slug     string `json:"slug"`
 		Domain   string `json:"domain"`
 		Industry string `json:"industry"`
+		Research string `json:"research"`
 	} `json:"companies"`
 	Aliases    map[string]string   `json:"aliases"`
 	Categories map[string][]string `json:"categories"`
@@ -22,9 +23,74 @@ type researchCatalog struct {
 }
 
 type researchFile struct {
-	Company string           `json:"company"`
-	Gaps    []string         `json:"gaps"` // open questions, never evidence
-	Sources []researchSource `json:"sources"`
+	Company string              `json:"company"`
+	Gaps    []string            `json:"gaps"` // open questions, never evidence
+	Sources []researchSource    `json:"sources"`
+	Search  []map[string]string `json:"search"` // discovery logs, never evidence
+	Leads   []map[string]string `json:"leads"`
+}
+
+// Research is filed under the original teams. Group product variants for display
+// without attributing a Cursor implementation to Grok Build or vice versa.
+func spaceXScope(team, product, component string) (string, string, error) {
+	var group string
+	switch product {
+	case "":
+		return "", team + " — " + component, nil
+	case "Grok API", "Colossus":
+		return product, component, nil
+	case "Grok 4.8", "Grok Voice", "Grok Bot":
+		group = "Grok"
+	case "Grok Build", "Cursor":
+		group = "Grok Build (Cursor)"
+	case "Colossus I", "Colossus II":
+		group = "Colossus"
+	default:
+		return "", "", fmt.Errorf("unreviewed SpaceX product %q", product)
+	}
+	return group, product + " — " + component, nil
+}
+
+func researchSources(dir, collection string, c Row) ([]researchSource, error) {
+	type origin struct{ slug, name string }
+	origins := []origin{{c.Company, c.Name}}
+	sets := []string{"products", "supplement"}
+	switch collection {
+	case "":
+	case "ai":
+		sets = []string{"ai", "ai/round-2"}
+		if c.Company == "spacex" {
+			origins = []origin{{"xai", "xAI"}, {"anysphere", "Anysphere"}}
+		}
+	default:
+		return nil, fmt.Errorf("%s: unknown research collection %q", c.Company, collection)
+	}
+	var sources []researchSource
+	for _, team := range origins {
+		for _, set := range sets {
+			var data researchFile
+			if err := readJSON(filepath.Join(dir, set, team.slug+".json"), &data); err != nil {
+				return nil, err
+			}
+			if data.Company != team.name || len(data.Sources) == 0 {
+				return nil, fmt.Errorf("%s/%s: missing or mismatched company", set, team.slug)
+			}
+			for _, src := range data.Sources {
+				if c.Company == "spacex" {
+					for i := range src.Uses {
+						u := &src.Uses[i]
+						product, component, err := spaceXScope(team.name, u.Product, u.Component)
+						if err != nil {
+							return nil, err
+						}
+						u.Product, u.Component = product, component
+					}
+				}
+				sources = append(sources, src)
+			}
+		}
+	}
+	return sources, nil
 }
 
 type researchSource struct {
@@ -173,16 +239,9 @@ func LoadResearch(base []Row, dir string) ([]Row, error) {
 		if len(featured) == 0 {
 			return nil, fmt.Errorf("%s: no highlights", id)
 		}
-		var sources []researchSource
-		for _, set := range []string{"products", "supplement"} {
-			var data researchFile
-			if err := readJSON(filepath.Join(dir, set, id+".json"), &data); err != nil {
-				return nil, err
-			}
-			if data.Company != c.Name || len(data.Sources) == 0 {
-				return nil, fmt.Errorf("%s/%s: missing or mismatched company", set, id)
-			}
-			sources = append(sources, data.Sources...)
+		sources, err := researchSources(dir, cfg.Companies[c.Name].Research, c)
+		if err != nil {
+			return nil, err
 		}
 		for _, src := range append(sources, additional[id]...) {
 			_, duplicate := dates[src.URL]

@@ -24,7 +24,7 @@ for (const [company, docs] of Object.entries(reviewed)) {
       for (const name of tech) {
         names.add(name)
         technologies.add(name)
-        mentions.push([company, url, scope.replace(/ \/ iOS, Android$/, ' / Android, iOS'), name])
+        mentions.push([company, url, scope.replace(/ \/ iOS, Android$/, ' / Android, iOS').replace(/ \/ macOS, Linux$/, ' / Linux, macOS'), name])
       }
     }
     for (const name of technologies) sources.push([company, url, name])

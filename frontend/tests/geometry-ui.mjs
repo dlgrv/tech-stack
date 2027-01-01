@@ -25,10 +25,28 @@ try {
     await page.evaluate(() => document.fonts.ready)
     const header = () => boxes('.navtabs, .saved, .filterbutton, .sortbutton')
     const loading = await header()
+    const widths = [320, 390, 741, 921, 1440]
+    const firstCards = count => boxes(`.cards > .card:nth-child(-n+${count})`)
+    const placeholders = new Map()
+    await page.locator('.cards[aria-busy=true] .skeleton').first().waitFor()
+    assert.doesNotMatch(await page.locator('main').innerText(), /Loading catalog|Загрузка каталога/)
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 800 })
+      const cards = await boxes('.cards > .skeleton:visible')
+      assert.equal(new Set(cards.map(([, top]) => top)).size, 5, `Skeleton rows: ${lang} ${width}px`)
+      placeholders.set(width, cards)
+    }
+    await page.setViewportSize({ width: 921, height: 800 })
     catalog.resolve()
-    await page.locator('.card').first().waitFor()
+    await page.locator('.cards[aria-busy=false] .card a.stretched').first().waitFor()
+    assert.equal(await page.locator('.skeleton').count(), 0)
     assert.deepEqual(await header(), loading, `Loading catalog: ${lang}`)
-    for (const width of [320, 390, 741, 921, 1440]) {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 800 })
+      const expected = placeholders.get(width)
+      assert.deepEqual(await firstCards(expected.length), expected, `Skeleton geometry: ${lang} ${width}px`)
+    }
+    for (const width of widths) {
       const at = `${lang} ${width}px`
       await page.setViewportSize({ width, height: 800 })
       const tools = await boxes('.tools > *')

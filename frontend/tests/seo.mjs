@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { companyPath, siteOrigin } from '../src/app/metadata.ts'
+import { byMarketCap } from '../src/app/market-cap.ts'
 
 // Run against preview or a deployed release. Only request public, same-origin paths.
 const base = new URL(process.env.APP_URL || 'http://127.0.0.1:5178/')
@@ -64,10 +65,11 @@ try {
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
       assert.deepEqual(schema.mainEntity.itemListElement.map(item => item.url), paths.map(path => siteOrigin + path))
-      for (const links of [page.locator('main a'), app.locator('.card a.stretched')]) {
+      // The static directory follows the API; the interactive view defaults to market cap.
+      for (const [links, order] of [[page.locator('main a'), companies], [app.locator('.card a.stretched'), companies.toSorted(byMarketCap)]]) {
         const cards = await links.evaluateAll(nodes => nodes.map(a => [a.getAttribute('href'), a.innerText]))
-        assert.deepEqual(cards.map(([href]) => href), paths)
-        cards.forEach(([, text], i) => assert.ok(text.includes(companies[i].name)))
+        assert.deepEqual(cards.map(([href]) => href), order.map(c => companyPath(c.slug)))
+        cards.forEach(([, text], i) => assert.ok(text.includes(order[i].name)))
       }
       continue
     }

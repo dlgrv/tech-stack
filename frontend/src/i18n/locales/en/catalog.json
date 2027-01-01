@@ -3,6 +3,8 @@
   "technologies": "Technologies",
   "gridView": "Grid view",
   "listView": "List view",
+  "marketCap": "Market cap",
+  "marketCapDetails": "The default order uses market capitalization in USD as of {{date}} (CompaniesMarketCap). Google represents Alphabet. Companies without a separate listing follow in featured order. Private valuations are excluded.",
   "featured": "Featured",
   "byName": "Name A–Z",
   "mostTechnologies": "Most technologies",

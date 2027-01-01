@@ -293,7 +293,7 @@
           "component": "Python in Excel",
           "platform": null,
           "tech": ["Python", "pandas"],
-          "purpose": "Представлять двумерные диапазоны ячеек объектами pandas DataFrame по умолчанию при расчётах на Python.",
+          "purpose": "По умолчанию представлять двумерные диапазоны ячеек в виде таблиц при расчётах на Python.",
           "status": "documented",
           "evidence": "Python in Excel uses a DataFrame as the default object for two-dimensional ranges."
         }

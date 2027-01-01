@@ -84,7 +84,7 @@
           "component": "Конвейеры обработки данных",
           "product": null,
           "platform": null,
-          "purpose": "Описывать преобразования наборов данных на Scala с помощью Scio или на SQL в BigQuery Runner и dbt.",
+          "purpose": "Описывать преобразования наборов данных на Scala или на SQL в BigQuery Runner и dbt.",
           "tech": [
             "Scala",
             "Scio",

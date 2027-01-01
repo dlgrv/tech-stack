@@ -159,7 +159,7 @@
           "component": "Открытая версия — хранение трассировок выполнения агентов",
           "platform": null,
           "tech": ["ClickHouse", "GORM"],
-          "purpose": "Записывать в ClickHouse через GORM пакет данных об отдельных операциях в трассировке и повторять запись при ошибках.",
+          "purpose": "Записывать в ClickHouse пакет данных об отдельных операциях в трассировке и повторять запись при ошибках.",
           "status": "documented",
           "evidence": "if err := db.Table(param.Table).Create(spans).Error; err != nil {"
         }

@@ -15,7 +15,7 @@
             "Fluent UI",
             "@fluentui-contrib/react-chat"
           ],
-          "purpose": "Отображать переписку в Teams с помощью компонента чата на базе Fluent UI для React.",
+          "purpose": "Отображать переписку в Teams с помощью компонента чата на React.",
           "status": "documented",
           "evidence": "Chat component powered by Fluent UI and used in Microsoft Teams."
         }
