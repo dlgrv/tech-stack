@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { ArrowUpRight, Bookmark, ChevronRight } from 'lucide-react'
-import { memo, type ReactNode, useEffect, useState } from 'react'
+import { memo, type ReactNode, type RefObject, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { type CompanySummary, getGetCompanyQueryOptions } from '../lib/api/generated/catalog'
@@ -208,7 +208,9 @@ export const TechnologyCard = memo(function TechnologyCard({
   )
 })
 
-export function useCatalogTransition(pending: boolean, section: string) {
+const revealAnimations = new Set(['placeholder-out', 'content-in', 'logo-in'])
+
+export function useCatalogTransition(pending: boolean, section: string, catalog: RefObject<HTMLElement | null>) {
   const [visibleFor, setVisibleFor] = useState<string | null>(null)
   const visible = visibleFor === section
   if (visibleFor !== null && !visible) setVisibleFor(null)
@@ -222,16 +224,31 @@ export function useCatalogTransition(pending: boolean, section: string) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     reduced.addEventListener('change', finish)
     let timer: number
-    const frame = requestAnimationFrame(() => {
+    let frame = requestAnimationFrame(() => {
       if (reduced.matches) return finish()
-      timer = window.setTimeout(finish, uiMetrics.catalogRevealHold)
+      timer = window.setTimeout(() => {
+        frame = requestAnimationFrame(checkReveal)
+      }, uiMetrics.catalogRevealHold)
     })
+    function checkReveal() {
+      const grid = catalog.current?.querySelector('.cards[data-loading=reveal]')
+      const running = grid
+        ?.getAnimations({ subtree: true })
+        .some(
+          animation =>
+            animation instanceof CSSAnimation &&
+            revealAnimations.has(animation.animationName) &&
+            animation.playState === 'running',
+        )
+      if (running) frame = requestAnimationFrame(checkReveal)
+      else finish()
+    }
     return () => {
       reduced.removeEventListener('change', finish)
       cancelAnimationFrame(frame)
       window.clearTimeout(timer)
     }
-  }, [pending, section, visible])
+  }, [catalog, pending, section, visible])
   return visible
 }
 

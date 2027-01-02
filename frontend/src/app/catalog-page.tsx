@@ -140,7 +140,7 @@ export function CatalogPage() {
     !filters.length &&
     layout === 'grid' &&
     companySort === 'cap'
-  const placeholders = useCatalogTransition(pending && !showSnapshot, section)
+  const placeholders = useCatalogTransition(pending && !showSnapshot, section, catalog)
   if (login) return <LoginPage auth={auth} />
   const results = showCompanies
     ? companyResults(companies, {
