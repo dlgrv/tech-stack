@@ -4,6 +4,7 @@ import { isRecord } from '../lib/record'
 
 const pathPrefix = '/company/'
 const legacyPrefix = '#company/'
+const maxCompanySlugLength = 96
 
 export function useProfileSlug() {
   return useLocationProperty(() => {
@@ -14,7 +15,7 @@ export function useProfileSlug() {
 }
 
 export function isCompanySlug(slug: string) {
-  return slug.length <= 96 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
+  return slug.length <= maxCompanySlugLength && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
 }
 
 export function closeProfile() {

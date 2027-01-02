@@ -5,6 +5,8 @@ import test from 'node:test'
 
 import ts from 'typescript'
 
+import { readUiMetrics, uiMetrics } from '../src/ui/metrics.ts'
+
 const extensions = ['.tsx', '.ts', '.jsx', '.js', '.mjs', '.mts', '.cjs', '.cts']
 const kit = ts.sys.readDirectory('src/ui', extensions)
 const app = ts.sys.readDirectory('src', extensions, ['ui', 'vendor'])
@@ -96,4 +98,77 @@ test('Application views use the UI Kit for interactive controls', () => {
     )
     if (tag === 'a' || controls.has(tag) || interactive) return `Use a UI Kit component instead of <${tag}>`
   })
+})
+
+test('Shared spacing follows the grid and matches its pixel labels', () => {
+  const tokens = readFileSync('src/ui/tokens.css', 'utf8')
+  for (const [, label, value] of tokens.matchAll(/--space-(\d+):\s*([^;]+);/g)) {
+    const size = Number(label)
+    assert.equal(value, `${size}px`)
+    assert.ok(size > 0 && size % (size <= 16 ? 2 : 4) === 0, `Off-grid spacing: --space-${label}`)
+  }
+})
+
+test('Styles and components reference declared CSS properties or runtime inputs', () => {
+  const styles = ts.sys.readDirectory('src', ['.css'], ['vendor'])
+  const declared = new Set(['--available-height', '--tile-slots', '--quote-space'])
+  for (const file of styles) {
+    for (const [, name] of readFileSync(file, 'utf8').matchAll(/(--[\w-]+)\s*:/g)) declared.add(name)
+  }
+  const missing = new Set()
+  for (const file of [...styles, ...kit, ...app, ...seo]) {
+    const references = /(?:var|theme)\(\s*(--[\w-]+)|metric\(['"](--[\w-]+)/g
+    for (const [, css, metric] of readFileSync(file, 'utf8').matchAll(references)) {
+      const name = css ?? metric
+      if (!declared.has(name)) missing.add(`${file}: ${name}`)
+    }
+  }
+  assert.deepEqual([...missing], [])
+})
+
+function metrics(overrides = {}) {
+  const tokens = {
+    '--layout-limit': '405px',
+    '--overlay-offset': ' 8.5px ',
+    '--notice-offset': '24px',
+    '--preview-blur': '14px',
+    '--preview-glass-tint': '.9',
+    '--preview-open-delay': '.11s',
+    '--preview-close-delay': '100ms',
+    '--catalog-shimmer-delay': '150ms',
+    '--catalog-placeholder-duration': '120ms',
+    '--catalog-content-duration': '160ms',
+    '--catalog-logo-duration': '.2s',
+    '--catalog-reveal-buffer': '20ms',
+    '--notice-duration': '2.3s',
+    ...overrides,
+  }
+  return readUiMetrics({ getPropertyValue: name => tokens[name] ?? '' })
+}
+
+test('UI metrics keep SSR inert and distinguish lengths, times and unitless values', () => {
+  assert.ok(Object.values(uiMetrics).every(value => value === 0))
+  const values = metrics()
+  assert.equal(values.overlayOffset, 8.5)
+  assert.equal(values.previewGlassTint, 0.9)
+  assert.equal(values.previewOpenDelay, 110)
+  assert.equal(values.previewCloseDelay, 100)
+  assert.equal(values.catalogShimmerDelay, 150)
+  assert.equal(values.noticeDuration, 2300)
+  assert.throws(() => metrics({ '--catalog-logo-duration': '-.1s' }), /Invalid UI token: --catalog-logo-duration/)
+  assert.throws(() => metrics({ '--catalog-reveal-buffer': '-50ms' }), /Invalid UI token: --catalog-reveal-buffer/)
+  for (const raw of ['', '1', '1rem', '2ms', '8px extra', 'calc(8px)', '1e999px']) {
+    assert.throws(() => metrics({ '--overlay-offset': raw }), /Invalid UI token: --overlay-offset/)
+  }
+  assert.throws(() => metrics({ '--preview-glass-tint': '90%' }), /Invalid UI token: --preview-glass-tint/)
+  assert.throws(() => metrics({ '--notice-duration': '100px' }), /Invalid UI token: --notice-duration/)
+})
+
+test('Catalog reveal covers the longest fade plus the configured buffer', () => {
+  assert.equal(metrics().catalogRevealHold, 220)
+  assert.equal(metrics({ '--catalog-placeholder-duration': '.3s' }).catalogRevealHold, 320)
+  assert.equal(
+    metrics({ '--catalog-content-duration': '250ms', '--catalog-reveal-buffer': '5ms' }).catalogRevealHold,
+    255,
+  )
 })

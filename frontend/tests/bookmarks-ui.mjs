@@ -144,6 +144,20 @@ for (const initiallySaved of [true, false]) {
   })
 }
 
+test('Removing a bookmark keeps keyboard focus until the next card is ready', async t => {
+  const { page, hold, writes } = await fixture(t, { saved: ['demo', 'sample'] })
+  await page.goto(base.href)
+  await page.getByRole('button', { name: 'Saved (2)' }).press('Enter')
+  const pending = hold('/demo')
+  await save(page).press('Enter')
+  await pending.started
+  await page.locator('.save[aria-disabled=true]:focus-visible').waitFor()
+  await page.keyboard.press('Enter')
+  pending.release()
+  await save(page, 'Sample').and(page.locator(':focus-visible')).waitFor()
+  assert.deepEqual(writes, [['DELETE', 'demo', 'alice']])
+})
+
 test('Two tabs migrate the same legacy guest entry only once', async t => {
   const { page, writes, slugs, hold } = await fixture(t, { local: ['Demo'] })
   const first = hold('/merge')
@@ -327,7 +341,7 @@ test('Switching accounts preserves a link notice that replaced a bookmark notice
   const action = name => dialog.getByRole('button', { name, exact: true })
   await action('Save').click()
   await notice(page).getByText('Demo saved').waitFor()
-  await action('Saved').waitFor()
+  await action('Saved — Remove from bookmarks').waitFor()
   await action('Copy link').click()
   await notice(page).getByText('Link copied').waitFor()
   const bookmarks = page.waitForResponse(

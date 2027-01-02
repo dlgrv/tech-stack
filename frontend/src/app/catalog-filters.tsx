@@ -1,10 +1,10 @@
-import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
+import { type RefObject, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button, Chip, Modal, SearchField, StableLabel } from '../ui'
 import { type CatalogIndex, matches } from './catalog'
 import type { TechFilter } from './catalog-results'
-import { CategoryLabel, knownCategories, Logo } from './labels'
+import { CategoryLabel, knownCategories, Logo, TechnologySearchStatus } from './labels'
 import { useLanguage } from './language'
 import { localName } from './text'
 
@@ -20,32 +20,13 @@ export function CategoryBar({
   loading: boolean
 }) {
   const { t: text } = useTranslation('catalog')
-  const lang = useLanguage()
-  const categoryBar = useRef<HTMLDivElement>(null)
   const allCategories = useRef<HTMLButtonElement>(null)
-  const selectedCategory = useRef<HTMLButtonElement>(null)
   const toggleCategory = (name: string) => {
-    if (category === name) allCategories.current?.focus({ preventScroll: true })
+    if (category === name) allCategories.current?.focus()
     setCategory(category === name ? null : name)
   }
-  useLayoutEffect(() => {
-    const bar = categoryBar.current
-    const active = category ? selectedCategory.current : allCategories.current
-    if (!bar || !active) return
-    const reveal = () => {
-      const item = active.getBoundingClientRect(),
-        viewport = bar.getBoundingClientRect()
-      if (item.left < viewport.left || item.right > viewport.right) {
-        bar.scrollLeft += (item.left + item.right - viewport.left - viewport.right) / 2
-      }
-    }
-    reveal()
-    const observer = new ResizeObserver(reveal)
-    observer.observe(bar)
-    return () => observer.disconnect()
-  }, [lang, category, categories])
   return (
-    <div ref={categoryBar} className="category-bar" role="group" aria-label={text('filterCategory')}>
+    <div className="category-bar" role="group" aria-label={text('filterCategory')}>
       <Chip ref={allCategories} variant="category" selected={!category} onClick={() => setCategory(null)}>
         {text('all')}
       </Chip>
@@ -56,13 +37,7 @@ export function CategoryBar({
           </span>
         ))}
       {categories.map(name => (
-        <Chip
-          key={name}
-          ref={category === name ? selectedCategory : undefined}
-          variant="category"
-          selected={category === name}
-          onClick={() => toggleCategory(name)}
-        >
+        <Chip key={name} variant="category" selected={category === name} onClick={() => toggleCategory(name)}>
           <CategoryLabel name={name} />
         </Chip>
       ))}
@@ -89,21 +64,23 @@ export function ActiveFilters({
   const restoreFocus = (detail: number) => filterButton.current?.focus({ preventScroll: detail > 0 })
   return (
     <div className="chips tags">
-      {filters.map(filter => (
-        <Chip
-          key={filter.tech}
-          variant="remove"
-          aria-label={text('removeFilter', { tech: filter.tech })}
-          onClick={event => {
-            restoreFocus(event.detail)
-            toggleFilter(filter)
-          }}
-        >
-          <Logo name={filter.tech} />
-          {filter.tech}
-          {filter.category && ` · ${localName(filter.category, lang)}`}
-        </Chip>
-      ))}
+      {filters.map(filter => {
+        const label = filter.category ? `${filter.tech} · ${localName(filter.category, lang)}` : filter.tech
+        return (
+          <Chip
+            key={filter.tech}
+            variant="remove"
+            aria-label={text('removeFilter', { tech: label })}
+            onClick={event => {
+              restoreFocus(event.detail)
+              toggleFilter(filter)
+            }}
+          >
+            <Logo name={filter.tech} />
+            {label}
+          </Chip>
+        )
+      })}
       <Button
         variant="ghost"
         onClick={event => {
@@ -170,7 +147,7 @@ export function FilterDialog({
             </Chip>
           )
         })}
-        {!choices.length && <p>{text('noTechnology')}</p>}
+        <TechnologySearchStatus count={choices.length} searching={!!filterQuery.trim()} />
       </div>
       <div className="apply">
         <Button

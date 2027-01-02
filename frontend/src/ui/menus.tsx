@@ -9,6 +9,7 @@ import {
 } from '../vendor/liquid-glass/glass-dropdown-menu'
 import { StableLabel, useUiLabels } from './labels'
 import { uiMetrics } from './metrics'
+import { keepOverlayFocus } from './overlay-focus'
 
 type Choice<T extends string> = { value: T; label: string; icon?: ReactElement; lang?: string }
 type ChoiceMenuProps<T extends string> = {
@@ -41,8 +42,8 @@ export function ChoiceMenu<T extends string>({
     >
       <GlassDropdownMenuTrigger
         className={`ui-control ${className} shadow-sm backdrop-blur-md`}
-        aria-label={label}
-        title={`${label}: ${selected.label}`}
+        aria-label={compactIcon ? `${selected.label} — ${label}` : label}
+        title={compactIcon ? undefined : `${label}: ${selected.label}`}
         data-size="md"
         data-collapse={compactIcon ? 'phone' : 'always'}
       >
@@ -58,11 +59,17 @@ export function ChoiceMenu<T extends string>({
           selected.icon
         )}
       </GlassDropdownMenuTrigger>
-      <GlassDropdownMenuContent className="ui-menu" align="end" sideOffset={uiMetrics.overlayOffset}>
+      <GlassDropdownMenuContent
+        ref={keepOverlayFocus}
+        className="ui-menu"
+        align="end"
+        sideOffset={uiMetrics.overlayOffset}
+      >
         {options.map(option => (
           <GlassDropdownMenuItem
             key={option.value}
             value={option.value}
+            label={option.label}
             lang={option.lang}
             aria-current={option === selected}
           >
@@ -97,7 +104,12 @@ export function ActionMenu({ label, icon, heading, actions, className = '' }: Ac
       >
         {icon}
       </GlassDropdownMenuTrigger>
-      <GlassDropdownMenuContent className={`ui-menu ${className}`} align="end" sideOffset={uiMetrics.overlayOffset}>
+      <GlassDropdownMenuContent
+        ref={keepOverlayFocus}
+        className={`ui-menu ${className}`}
+        align="end"
+        sideOffset={uiMetrics.overlayOffset}
+      >
         <div data-glass-item="" className="ui-menu-heading">
           {heading}
         </div>

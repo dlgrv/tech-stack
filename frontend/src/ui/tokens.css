@@ -16,22 +16,16 @@
 }
 
 :root {
-  --dark-page: #101114;
-  --dark-text: #f3f4f6;
-  --dark-panel: #1b1c21;
-  --dark-line: #32343b;
-  --dark-muted: #a6a9b4;
-  --dark-secondary: #c0c3cd;
-  --dark-accent: #a5c2ff;
-  --layout-limit: var(--bp-compact-layout);
   color-scheme: light;
+  --white: #fff;
+  --dark-subtle: #262626;
   --text: #17181b;
-  --page: #fff;
-  --panel: #fff;
-  --muted: #72757e;
+  --page: var(--white);
+  --panel: var(--white);
+  --muted: #6e717a;
   --line: #e6e7eb;
   --primary: #18181b;
-  --on-primary: #fff;
+  --on-primary: var(--white);
   --accent: #3656a8;
   --focus: #4871d5;
   --secondary: #5d626c;
@@ -40,84 +34,91 @@
   --selected: #f1f5ff;
   --selected-line: #b9c9f0;
   --field-bg: #ffffff70;
-  --field-line: var(--line);
+  --field-line: #808594;
+  --chip-line: var(--line);
   --chip-selected-line: var(--accent);
+  --counter-bg: #f3f4f6;
+  --intro-text: #696b73;
+  --source-text: #61636d;
+  --stack-icon: var(--field-line);
+  --tile-text: #60636e;
+  --tile-line: #f1f2f4;
+  --tile-active-line: #cdd1db;
+  --card-arrow-hover: #15161a;
+  --card-hover-line: #d6d8e1;
+  --tabs-bg: #f4f4f6;
+  --dialog-backdrop: rgb(0 0 0 / 20%);
+  --avatar-bg: color-mix(in srgb, currentColor 8%, transparent);
+  --catalog-shimmer: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgb(255 255 255 / 50%) 50%,
+      transparent 65%
+    )
+    100% 0 / 300% 100% no-repeat;
+  --catalog-shimmer-opacity: 1;
+  --snapshot-shimmer-opacity: 0.45;
 
-  --space-1: 1px;
+  --shadow-card: 0 2px 5px #15193104, 0 1px 2px #15193102;
+  --shadow-card-hover: 0 8px 23px #1519310a, 0 1px 3px #15193105;
+  --shadow-dialog: 0 28px 70px rgb(0 0 0 / 0.16);
+  --shadow-tabs: inset 0 1px 3px #161c3210, inset 0 0 0 1px #1d253005;
+  --shadow-highlight: 0 1px 4px #161c321f, 0 0 1px #161c3214;
+
   --space-2: 2px;
-  --space-3: 3px;
   --space-4: 4px;
-  --space-5: 5px;
   --space-6: 6px;
-  --space-7: 7px;
   --space-8: 8px;
-  --space-9: 9px;
   --space-10: 10px;
-  --space-11: 11px;
   --space-12: 12px;
-  --space-13: 13px;
   --space-14: 14px;
-  --space-15: 15px;
   --space-16: 16px;
-  --space-17: 17px;
-  --space-18: 18px;
-  --space-19: 19px;
   --space-20: 20px;
-  --space-21: 21px;
-  --space-22: 22px;
-  --space-23: 23px;
   --space-24: 24px;
-  --space-25: 25px;
-  --space-26: 26px;
-  --space-27: 27px;
   --space-28: 28px;
-  --space-30: 30px;
   --space-32: 32px;
-  --space-34: 34px;
-  --space-35: 35px;
-  --space-36: 36px;
-  --space-38: 38px;
-  --space-39: 39px;
   --space-40: 40px;
-  --space-42: 42px;
-  --space-44: 44px;
-  --space-52: 52px;
-  --space-55: 55px;
-  --space-66: 66px;
 
   --stroke: 1px;
   --focus-width: 2px;
   --focus-offset: 3px;
+  --focus-clearance: calc(var(--focus-width) + var(--focus-offset));
+  --icon-stroke: 1.8;
   --search-focus-stroke: 2.5;
+  --disabled-opacity: 0.4;
+
+  --radius-tag: 6px;
+  --radius-counter: 8px;
+  --radius-tile: 11px;
+  --radius-md: 12px;
+  --radius-field: 16px;
+  --radius-card: 21px;
+  --radius-preview: 24px;
+  --radius-dialog: 32px;
+  --radius-pill: 99px;
+
   --control-sm: 32px;
-  --control-md: 40px;
+  --control-action: 34px;
   --control-compact: 36px;
+  --control-md: 40px;
   --control-touch: 44px;
   --control-login: 52px;
-  --control-action: 34px;
   --control-size: var(--control-md);
-  --control-pad: var(--space-17);
+  --control-pad: var(--space-16);
   --control-font: var(--font-body);
-  --chip-padding: var(--space-8) var(--space-11);
-  --chip-padding-sm: var(--space-6) var(--space-9);
-  --chip-gap: var(--space-7);
-  --radius-md: 12px;
+
+  --chip-padding: var(--space-8) var(--space-12);
+  --chip-padding-sm: var(--space-6) var(--space-8);
+  --chip-gap: var(--space-8);
   --chip-radius: var(--radius-md);
   --chip-radius-sm: 10px;
   --saved-extra-digits: 1ch;
   --filter-extra-digits: 2ch;
-  --counter-padding: var(--space-3) var(--space-7);
-  --counter-padding-sm: var(--space-2) var(--space-5);
-  --radius-counter: 8px;
+  --counter-padding: 3px var(--space-6);
+  --counter-padding-sm: var(--space-2) var(--space-4);
   --key-height: 24px;
   --citation-height: 28px;
-  --radius-tag: 6px;
-  --radius-field: 16px;
-  --radius-pill: 99px;
-  --radius-card: 21px;
-  --radius-tile: 11px;
-  --radius-preview: 24px;
-  --radius-dialog: 32px;
+
   --icon-xs: 12px;
   --icon-sm: 14px;
   --icon-link: 15px;
@@ -129,78 +130,174 @@
 
   --font-family-ui: "Inter Variable", sans-serif;
   --tracking-base: -0.02em;
+  --tracking-control: -0.018em;
+  --tracking-search: -0.014em;
+  --tracking-wordmark: -0.058em;
+  --tracking-language: 0.015em;
+  --tracking-hero: -0.055em;
+  --tracking-intro: -0.024em;
+  --tracking-toolbar: -0.043em;
+  --tracking-label: -0.025em;
+  --tracking-card: -0.041em;
+  --tracking-domain: -0.016em;
+  --tracking-preview: -0.03em;
+  --tracking-dialog: -0.045em;
+  --tracking-product: -0.035em;
+  --tracking-research: -0.04em;
+  --leading-hero: 1.12;
+  --leading-dialog: 1.18;
+  --leading-domain: 1.22;
+  --leading-card: 1.28;
+  --leading-application: 1.4;
   --leading-compact: 1.45;
   --leading-body: 1.5;
   --leading-copy: 1.55;
+  --weight-card-meta: 460;
+  --weight-chip: 480;
+  --weight-key: 500;
+  --weight-category: 520;
+  --weight-control: 530;
+  --weight-counter: 550;
+  --weight-emphasis: 560;
   --weight-strong: 600;
   --weight-title: 610;
-  --font-caption: 12px;
-  --font-small: 13px;
-  --font-body: 14px;
-  --font-copy: 15px;
-  --font-input: 15.5px;
-  --font-base: 16px;
-  --font-lead: 17px;
-  --font-section: 18px;
-  --font-heading-sm: 19px;
-  --font-card: 20px;
-  --font-wordmark: 21px;
-  --font-heading: 23px;
-  --font-dialog: 27px;
-  --font-hero: clamp(32px, 3.3vw, 42px);
-  --font-login: clamp(32px, 5vw, 42px);
-  --font-hero-sm: clamp(29px, 5vw, 36px);
-  --font-hero-xs: clamp(26px, 7.4vw, 32px);
+  --weight-heading: 620;
+  --weight-hero: 625;
+  --weight-language: 650;
+  --weight-wordmark: 700;
+  --font-caption: 0.75rem;
+  --font-small: 0.8125rem;
+  --font-body: 0.875rem;
+  --font-copy: 0.9375rem;
+  --font-input: 0.96875rem;
+  --font-base: 1rem;
+  --font-lead: 1.0625rem;
+  --font-section: 1.125rem;
+  --font-heading-sm: 1.1875rem;
+  --font-card: 1.25rem;
+  --font-wordmark: 1.3125rem;
+  --font-heading: 1.4375rem;
+  --font-dialog: 1.6875rem;
+  --font-scale: 1;
+  --font-hero: clamp(2rem, 3.3vw * var(--font-scale), 2.625rem);
+  --font-login: clamp(2rem, 5vw * var(--font-scale), 2.625rem);
+  --font-hero-sm: clamp(1.8125rem, 5vw * var(--font-scale), 2.25rem);
+  --font-hero-xs: clamp(1.625rem, 7.4vw * var(--font-scale), 2rem);
 
   --control-color-duration: 180ms;
+  --control-press-duration: 150ms;
+  --control-press-scale: 0.97;
+  --icon-press-scale: 0.86;
+  --tile-line-duration: 160ms;
   --card-surface-duration: 220ms;
+  --card-lift-duration: 240ms;
+  --card-arrow-duration: 200ms;
+  --card-lift: 2px;
+  --login-lift: 6px;
+  --login-enter-duration: 320ms;
+  --login-actions-delay: 70ms;
   --dialog-fade: 100ms;
+  --dialog-scale-duration: 260ms;
+  --dialog-start-scale: 0.92;
+  --dialog-end-scale: 0.97;
+  --dialog-enter-ease: linear(
+    0,
+    0.094,
+    0.303,
+    0.54,
+    0.752,
+    0.914,
+    1.02,
+    1.076,
+    1.094,
+    1.089,
+    1.07,
+    1.048,
+    1.027,
+    1.011,
+    1,
+    0.993,
+    0.991,
+    0.991,
+    0.993,
+    0.995,
+    1
+  );
   --dialog-exit-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --catalog-shimmer-delay: 150ms;
-  --catalog-reveal-hold: 220ms;
+  --catalog-shimmer-duration: 1800ms;
+  --catalog-placeholder-duration: 120ms;
+  --catalog-content-duration: 160ms;
   --catalog-logo-duration: 200ms;
+  --catalog-reveal-buffer: 20ms;
   --catalog-logo-blur: 2px;
-  --overlay-offset: var(--space-8);
-  --notice-offset: var(--space-24);
-  --preview-blur: 14px;
-  --preview-glass-tint: 0.72;
+
+  --popover-fade: 90ms;
+  --popover-scale-duration: 120ms;
+  --popover-exit-duration: 80ms;
+  --popover-start-scale: 0.96;
   --preview-open-delay: 110ms;
   --preview-close-delay: 100ms;
+  --preview-tint-duration: 150ms;
   --notice-duration: 2300ms;
 
   --dialog-width: min(590px, 94vw);
-  --profile-width: min(1060px, 94vw);
   --dialog-height: 89dvh;
   --dialog-gutter: var(--space-24);
   --dialog-blur: 10px;
+  --dialog-padding: 35px;
+  --dialog-padding-sm: var(--space-24) var(--space-20);
+  --dialog-title-clearance: 36px;
+  --section-margin: 27px 0 var(--space-14);
   --close-size: 38px;
   --close-blur: 14px;
   --close-inset: var(--space-20);
   --close-row-margin: var(--space-12) var(--space-16) 0;
-  --dialog-padding: var(--space-35);
-  --dialog-padding-sm: var(--space-25) var(--space-20);
+
+  --profile-width: min(1060px, 94vw);
   --profile-padding: var(--space-28) var(--space-32);
-  --profile-close-clearance: var(--space-52);
+  --profile-close-clearance: 52px;
   --profile-column: 39%;
   --profile-products-limit: 116px;
   --profile-tech-limit: 28dvh;
-  --profile-stack-gap: var(--space-22);
+  --profile-stack-gap: var(--space-24);
   --profile-group-gap: var(--space-32);
   --profile-row-gap: var(--space-24);
-  --profile-sticky-clearance: var(--space-42);
-  --profile-quote-preview: var(--space-25);
+  --profile-sticky-clearance: 42px;
+  --profile-quote-preview: var(--space-24);
   --role-column: 149px;
+
   --choices-height: 40dvh;
   --choices-min: 96px;
   --apply-inset: var(--space-20);
+  --overlay-offset: var(--space-8);
   --menu-gutter: var(--space-16);
+  --menu-padding: 0.375rem;
+  --menu-min-width: 11rem;
   --account-width: 18rem;
-  --preview-width: 254px;
+  --notice-offset: var(--space-24);
   --notice-width: 272px;
 
+  --preview-width: 254px;
+  --preview-min-width: 15rem;
+  --preview-padding: var(--space-16);
+  --preview-gap: var(--space-12);
+  --preview-blur: 14px;
+  --preview-glass-tint: 0.9;
+  --preview-normal: 23%;
+  --preview-hover: 27%;
+  --preview-pressed: 19%;
+  --preview-meta-opacity: 0.72;
+  --preview-copy-opacity: 0.76;
+
+  --layout-limit: var(--bp-compact-layout);
   --page-width: min(1120px, 88%);
   --page-tablet: 91%;
   --page-phone: 90%;
+  --hero-padding: 38px 0 42px;
+  --hero-padding-sm: 30px 0 34px;
+  --footer-offset: 55px;
+  --empty-padding: 66px;
   --search-width: min(43%, 470px);
   --header-height: 80px;
   --header-compact: 72px;
@@ -213,59 +310,86 @@
   --brand-tech: 35px;
   --brand-preview: 32px;
   --avatar-size: 36px;
+
+  --card-padding: var(--space-24) var(--space-24) var(--space-16);
   --tile-md: 38px;
   --tile-sm: 36px;
-  --list-footer: 153px;
+  --tile-row-margin: var(--space-24) 0 var(--space-20);
+  --list-save-clearance: 66px;
+  --list-label-width: 11em;
+  --list-label-width-sm: 9em;
+  --list-footer: max(153px, var(--list-label-width));
+  --list-tiles-tablet: 34%;
+  --list-tiles-phone: 40%;
+
+  --skeleton-title-width: 5em;
+  --skeleton-domain-width: 6em;
+  --skeleton-footer-width: 7em;
+  --skeleton-line-height: 0.68em;
+
   --login-width: 22rem;
   --login-mark: 96px;
   --login-compact: 64px;
-
-  --shadow-card: 0 2px 5px #15193104, 0 1px 2px #15193102;
-  --shadow-card-hover: 0 8px 23px #1519310a, 0 1px 3px #15193105;
-  --shadow-dialog: 0 28px 70px rgb(0 0 0 / 0.16);
-  --shadow-tabs: inset 0 1px 3px #161c3210, inset 0 0 0 1px #1d253005;
-  --shadow-highlight: 0 1px 4px #161c321f, 0 0 1px #161c3214;
-  --tabs-bg: #f4f4f6;
-  --card-hover-line: #d6d8e1;
-  --preview-normal: 23%;
-  --preview-hover: 27%;
-  --preview-pressed: 19%;
-  --card-lift: 2px;
-  --login-lift: 6px;
-  --weight-control: 530;
-  --weight-chip: 480;
-  --weight-category: 520;
-  --weight-counter: 550;
-  --weight-emphasis: 560;
-  --weight-heading: 620;
+}
+@supports (opacity: calc(1rem / 16px)) {
+  :root {
+    --font-scale: calc(1rem / 16px);
+  }
 }
 @utility dark-palette {
-  --text: var(--dark-text);
-  --panel: var(--dark-panel);
-  --line: var(--dark-line);
-  --muted: var(--dark-muted);
-  --secondary: var(--dark-secondary);
-  --accent: var(--dark-accent);
+  accent-color: var(--text);
+  --text: #f5f5f5;
+  --page: #111;
+  --panel: #1b1b1b;
+  --line: #2e2e2e;
+  --muted: #a0a0a0;
+  --secondary: #d0d0d0;
+  --accent: var(--text);
+  --counter-bg: var(--subtle);
+  --intro-text: var(--secondary);
+  --source-text: var(--secondary);
+  --stack-icon: var(--muted);
+  --tile-text: var(--secondary);
+  --tile-line: var(--line);
+  --tile-active-line: var(--field-line);
+  --card-arrow-hover: var(--white);
+  --dialog-line: #ffffff14;
+  --catalog-shimmer-opacity: 0.1;
+  --snapshot-shimmer-opacity: var(--catalog-shimmer-opacity);
+  --hover: color-mix(in srgb, var(--text) 7%, var(--subtle));
+  --chip-selected-line: var(--selected-line);
+  --selected-line: var(--muted);
+  --quote-line: var(--field-line);
+  --field-bg: var(--subtle);
+  --field-line: #7d7d7d;
+  --chip-line: #3a3a3a;
+  --primary: var(--text);
+  --on-primary: var(--page);
+  --selected: color-mix(in srgb, var(--text) 12%, var(--subtle));
+  --focus: var(--accent);
+
+  --shadow-card: none;
+  --shadow-card-hover: 0 8px 24px #0003;
+  --shadow-tabs: inset 0 0 0 1px #ffffff0b;
+  --shadow-highlight: 0 1px 4px #0003;
+  --tabs-bg: #1f1f1f;
+  --tabs-highlight: #6e6e6e;
+  --card-hover-line: #505050;
+
+  ::selection {
+    background: var(--text);
+    color: var(--page);
+  }
 }
 :root.dark {
   color-scheme: dark;
+  --subtle: var(--dark-subtle);
   @apply dark-palette;
-  --page: var(--dark-page);
-  --subtle: #25272e;
-  --hover: #30333c;
-  --chip-selected-line: var(--selected-line);
-  --selected-line: #7493cd;
-  --quote-line: #47649c;
-  --field-bg: var(--subtle);
-  --field-line: #707482;
-  --chip-line: #3a3d46;
-  --primary: #3f3f46;
-  --selected: #223251;
-  --focus: var(--accent);
-
-  --shadow-card-hover: 0 8px 24px #0003;
-  --shadow-tabs: inset 0 0 0 1px #ffffff0b;
-  --tabs-bg: #22242a;
-  --tabs-highlight: #6b6f78;
-  --card-hover-line: #494c56;
+}
+@media (prefers-color-scheme: dark) and (scripting: none) {
+  :root {
+    color-scheme: dark;
+    --subtle: var(--dark-subtle);
+    @apply dark-palette;
+  }
 }

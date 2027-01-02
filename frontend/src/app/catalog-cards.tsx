@@ -15,9 +15,11 @@ import {
   PopoverTitle,
   uiMetrics,
 } from '../ui'
+import { keepFocus } from '../ui/core'
 import { type CatalogIndex, matches } from './catalog'
 import type { BookmarkAction } from './catalog-feedback'
 import type { TechFilter } from './catalog-results'
+import { TileRow } from './catalog-tiles'
 import { Logo } from './labels'
 import { useLanguage } from './language'
 import { companyPath } from './metadata'
@@ -25,23 +27,52 @@ import { profileQuery } from './queries'
 import { localName } from './text'
 
 const previewCompanies = 3
-const visibleTech = 5
 const maxSkeletons = 15
 
 type TechSelection = { select: (name: string) => void }
 
-const TechTile = memo(function TechTile({
-  company,
-  name,
-  matched,
-  select,
-  index,
-}: TechSelection & { company: CompanySummary; name: string; matched: boolean; index: CatalogIndex }) {
+type PreviewProps = TechSelection & { company: CompanySummary; name: string; index: CatalogIndex }
+
+function TechPreview({ company, name, index, select }: PreviewProps) {
   const { t: text } = useTranslation('catalog')
   const lang = useLanguage()
   const { categories, usersByTech } = index
   const roles = categories.filter(role => company.groups[role]?.includes(name))
   const users = usersByTech.get(name) ?? []
+  return (
+    <>
+      <div className="preview-heading">
+        <Logo name={name} />
+        <div>
+          <PopoverTitle>{name}</PopoverTitle>
+          <span>{roles.map(role => localName(role, lang)).join(' · ')}</span>
+        </div>
+      </div>
+      <PopoverDescription>
+        {text(users.length > previewCompanies ? 'usedByMore' : 'usedBy', {
+          companies: users
+            .slice(0, previewCompanies)
+            .map(c => c.name)
+            .join(', '),
+          count: users.length - previewCompanies,
+        })}
+      </PopoverDescription>
+      <PopoverClose onClick={() => select(name)}>
+        {text('exploreTechnology')} <ArrowUpRight />
+      </PopoverClose>
+    </>
+  )
+}
+
+const TechTile = memo(function TechTile({
+  company,
+  name,
+  index,
+  select,
+  matched,
+  lazy,
+}: PreviewProps & { matched: boolean; lazy: boolean }) {
+  const { t: text } = useTranslation('catalog')
   return (
     <Popover openOnHover delay={uiMetrics.previewOpenDelay} closeDelay={uiMetrics.previewCloseDelay}>
       <PopoverButton
@@ -49,37 +80,37 @@ const TechTile = memo(function TechTile({
         data-match={matched}
         aria-label={text('atCompany', { name, company: company.name })}
       >
-        <Logo name={name} />
+        <Logo name={name} lazy={lazy} />
       </PopoverButton>
       <PopoverContent className="tech-preview">
-        <div className="preview-heading">
-          <Logo name={name} />
-          <div>
-            <PopoverTitle>{name}</PopoverTitle>
-            <span>{roles.map(role => localName(role, lang)).join(' · ')}</span>
-          </div>
-        </div>
-        <PopoverDescription>
-          {text(users.length > previewCompanies ? 'usedByMore' : 'usedBy', {
-            companies: users
-              .slice(0, previewCompanies)
-              .map(c => c.name)
-              .join(', '),
-            count: users.length - previewCompanies,
-          })}
-        </PopoverDescription>
-        <PopoverClose onClick={() => select(name)}>
-          {text('exploreTechnology')} <ArrowUpRight />
-        </PopoverClose>
+        <TechPreview company={company} name={name} index={index} select={select} />
       </PopoverContent>
     </Popover>
   )
 })
 
+function recoverBookmark(button: HTMLButtonElement | null) {
+  if (!button) return
+  return () => {
+    if (!button.matches(':focus')) return
+    const card = button.closest('.card')
+    const catalog = card?.closest('.catalog')
+    const adjacent = card?.nextElementSibling ?? card?.previousElementSibling
+    keepFocus(
+      () =>
+        adjacent?.querySelector<HTMLElement>('.save') ??
+        catalog?.querySelector<HTMLElement>('.empty button') ??
+        undefined,
+    )
+  }
+}
+
 export const CompanyCard = memo(function CompanyCard({
   company,
   saved,
+  lazy,
   disabled,
+  pending,
   toggle,
   index,
   query,
@@ -88,6 +119,7 @@ export const CompanyCard = memo(function CompanyCard({
 }: TechSelection &
   BookmarkAction & {
     company: CompanySummary
+    lazy: boolean
     index: CatalogIndex
     query: string
     filters: readonly TechFilter[]
@@ -101,11 +133,10 @@ export const CompanyCard = memo(function CompanyCard({
   const identity = (
     <div className="identity">
       <div className="brandmark">
-        <Logo name={company.name} />
+        <Logo name={company.name} lazy={lazy} />
       </div>
       <div>
-        <h3>{company.name}</h3>
-        <span className="domain">{company.domain}</span>
+        <h3>{company.name}</h3> <span className="domain">{company.domain}</span>
       </div>
     </div>
   )
@@ -116,30 +147,32 @@ export const CompanyCard = memo(function CompanyCard({
       state={{ fromCatalog: true }}
       onIntent={prefetch}
       identity={identity}
-      label={text('viewStack', { company: company.name })}
+      label={text('viewStack', { company: company.name, domain: company.domain })}
     >
       <IconButton
         className="save"
         label={text('saveCompany', { company: company.name })}
         aria-pressed={saved}
-        disabled={disabled}
+        disabled={disabled || pending}
+        focusableWhenDisabled={pending}
+        ref={recoverBookmark}
         onClick={() => toggle(company, !saved)}
       >
         <Bookmark fill={saved ? 'currentColor' : 'none'} />
       </IconButton>
-      <div className="icons">
-        {tech.slice(0, visibleTech).map(name => (
+      <TileRow tech={tech}>
+        {name => (
           <TechTile
             index={index}
             key={name}
             name={name}
             company={company}
             matched={!!highlighted(name)}
+            lazy={lazy}
             select={select}
           />
-        ))}
-        {tech.length > visibleTech && <span className="tile more">+{tech.length - visibleTech}</span>}
-      </div>
+        )}
+      </TileRow>
       <div className="cardfoot">
         <span>{text('technologyCount', { count: tech.length })}</span>
         <ArrowUpRight size="var(--icon-lg)" />
@@ -151,18 +184,20 @@ export const CompanyCard = memo(function CompanyCard({
 export const TechnologyCard = memo(function TechnologyCard({
   name,
   countLabel,
+  lazy,
   category,
   select,
 }: {
   name: string
   countLabel: string
+  lazy: boolean
   category: string | null
   select: (name: string, category: string | null) => void
 }) {
   return (
     <ActionCard className="techcard card" onClick={() => select(name, category)}>
       <span className="brandmark">
-        <Logo name={name} />
+        <Logo name={name} lazy={lazy} />
       </span>
       <span>
         <strong>{name}</strong>
@@ -172,16 +207,31 @@ export const TechnologyCard = memo(function TechnologyCard({
     </ActionCard>
   )
 })
-export function useCatalogTransition(pending: boolean) {
-  const [visible, setVisible] = useState(false)
+
+export function useCatalogTransition(pending: boolean, section: string) {
+  const [visibleFor, setVisibleFor] = useState<string | null>(null)
+  const visible = visibleFor === section
+  if (visibleFor !== null && !visible) setVisibleFor(null)
   useEffect(() => {
     if (pending === visible) return
-    const timer = window.setTimeout(
-      () => setVisible(pending),
-      pending ? uiMetrics.catalogShimmerDelay : uiMetrics.catalogRevealHold,
-    )
-    return () => window.clearTimeout(timer)
-  }, [pending, visible])
+    if (pending) {
+      const timer = window.setTimeout(() => setVisibleFor(section), uiMetrics.catalogShimmerDelay)
+      return () => window.clearTimeout(timer)
+    }
+    const finish = () => setVisibleFor(null)
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    reduced.addEventListener('change', finish)
+    let timer: number
+    const frame = requestAnimationFrame(() => {
+      if (reduced.matches) return finish()
+      timer = window.setTimeout(finish, uiMetrics.catalogRevealHold)
+    })
+    return () => {
+      reduced.removeEventListener('change', finish)
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [pending, section, visible])
   return visible
 }
 
@@ -203,11 +253,7 @@ function CatalogSkeletons({ companies, count = maxSkeletons }: { companies: bool
             {labels}
           </div>
         </div>
-        <div className="icons">
-          {Array.from({ length: visibleTech + 1 }, (_, j) => (
-            <span key={j} className="tile" />
-          ))}
-        </div>
+        <TileRow />
         <div className="cardfoot">
           <span className="skeleton-line" />
           <span className="skeleton-icon" />

@@ -53,10 +53,17 @@
 -        const glanced = over > 0 ? glanceOf(around.canvas) : null
 -        if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
 +        const mounting = !same && hostOf(v)?.closest('[role="dialog"], [role="alertdialog"]')
-+        const glanced = !mounting && over > 0 ? glanceOf(around.canvas) : null
++        const glanced = !reduced.matches && !mounting && over > 0 ? glanceOf(around.canvas) : null
 +        if (same && glanced && (!a.glance || unlike(glanced, a.glance)) && mixerOf()) {
            begun = true
            a.since = now
+@@ -4298,5 +4310,5 @@
+       if (a.since) {
+         fresh = false
+-        const t = (now - a.since) / a.over
++        const t = reduced.matches ? 1 : (now - a.since) / a.over
+         share = t >= 1 ? 1 : a.even ? t : 0.5 - 0.5 * Math.cos(Math.PI * t)
+         if (t < 1) turning.add(v)
 @@ -4615,5 +4627,5 @@
        strips.clear = layer()
        strips.face = layer()
@@ -64,6 +71,13 @@
 +      around = layer(true)
        glance = document.createElement('canvas')
        glanceCtx = glance.getContext('2d', { willReadFrequently: true })
+@@ -4667,5 +4679,5 @@
+     const target = pointer.active && !still ? 1 : 0
+     const before = pointer.mix
+-    pointer.mix += (target - pointer.mix) * Math.min(1, dt * 6)
++    pointer.mix = still ? 0 : before + (target - before) * Math.min(1, dt * 6)
+     if (Math.abs(pointer.mix - target) < 0.002) pointer.mix = target
+     const relight = pointer.moved || pointer.mix !== before
 @@ -4707,9 +4719,13 @@
        if (moving || glowing) running = busy = true
        const melts = melting && v.button === true
@@ -79,14 +93,35 @@
 +      if (melts && v.visible !== shownButtons.has(v)) regroup = true
        if (!v.visible) continue
        const again = v.repaint === true
-@@ -5106,4 +5122,6 @@
+@@ -4795,4 +4811,5 @@
+   const invalidateAll = () => {
+     for (const v of views) v.dirty = true
+     wake()
+   }
++  reduced.addEventListener('change', invalidateAll)
+@@ -4856,5 +4873,6 @@
+       pointer.x = e.clientX
+       pointer.y = e.clientY
+       pointer.active = true
++      if (reduced.matches) return
+       pointer.moved = true
+       wake()
+@@ -4864,5 +4882,6 @@
+   document.documentElement.addEventListener('pointerleave', () => {
+     pointer.active = false
++    if (reduced.matches) return
+     pointer.moved = true
+     wake()
+   })
+@@ -5106,4 +5125,7 @@
      if (dead) return
      dead = true
++    reduced.removeEventListener('change', invalidateAll)
 +    inertObserver.disconnect()
 +    frozen.clear()
      canRead = null
      for (const { v } of placed) delete (v.canvas as GlassCanvas).settle
-@@ -5146,4 +5164,5 @@
+@@ -5146,4 +5168,5 @@
        delete (v.canvas as GlassCanvas).shows
        views.delete(v)
 +      frozen.delete(v)

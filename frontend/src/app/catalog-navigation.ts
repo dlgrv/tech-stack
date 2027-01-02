@@ -1,12 +1,20 @@
 import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { uiMetrics } from '../ui'
+import { keepFocus } from '../ui/core'
 import { type TechFilter, toggleTechFilter } from './catalog-results'
 
 const compactLayout = matchMedia(`(max-width: ${uiMetrics.compactLayout}px)`)
 function subscribeLayout(onChange: () => void) {
-  compactLayout.addEventListener('change', onChange)
-  return () => compactLayout.removeEventListener('change', onChange)
+  const update = () => {
+    if (compactLayout.matches) {
+      const tabs = document.activeElement?.closest('.layouttabs')
+      tabs?.closest('.controls')?.querySelector<HTMLElement>('.sortbutton')?.focus()
+    }
+    onChange()
+  }
+  compactLayout.addEventListener('change', update)
+  return () => compactLayout.removeEventListener('change', update)
 }
 
 export function useCatalogNavigation(slug: string | null, categories: readonly string[] | undefined) {
@@ -44,6 +52,15 @@ export function useCatalogNavigation(slug: string | null, categories: readonly s
   const filterButton = useRef<HTMLButtonElement>(null)
   const revealResults = useRef(false)
   useLayoutEffect(() => {
+    if (slug !== null || revealResults.current) return
+    const frame = requestAnimationFrame(() => {
+      const active = document.activeElement
+      if (active?.matches('.wordmark:focus-visible, .stretched:focus-visible'))
+        active.scrollIntoView({ block: 'nearest' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [slug])
+  useLayoutEffect(() => {
     if (!revealResults.current || slug !== null) return
     const frame = requestAnimationFrame(() => {
       revealResults.current = false
@@ -77,7 +94,12 @@ export function useCatalogNavigation(slug: string | null, categories: readonly s
     setCategory,
     menu,
     setMenu,
-    reset,
+    reset: () => {
+      reset()
+      keepFocus(
+        () => catalog.current?.querySelector<HTMLElement>('.cards a.stretched, .cards button.techcard') ?? undefined,
+      )
+    },
     select,
     catalog,
     filterButton,

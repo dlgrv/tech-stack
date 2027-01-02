@@ -1,0 +1,14 @@
+--- a/glass-counter.tsx
++++ b/glass-counter.tsx
+@@ -354,4 +354,11 @@
+     const tick = () => {
++      if (reduced?.matches) {
++        for (const c of cols) {
++          rest(c, c.digit)
++          c.done = true
++        }
++        return
++      }
+       const t = performance.now()
+       let running = false
+       for (const c of cols) if (step(c, t, o)) running = true

@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import { GlassButton } from '../vendor/liquid-glass/glass-button'
 import { GlassCard } from '../vendor/liquid-glass/glass-card'
 import { uiMetrics } from './metrics'
+import { keepOverlayFocus } from './overlay-focus'
 
 export {
   GlassPopoverDescription as PopoverDescription,
@@ -23,9 +24,10 @@ export function PopoverContent({
   children,
   className = '',
   ...props
-}: Omit<ComponentProps<typeof Content>, 'render' | 'className'> & { className?: string }) {
+}: Omit<ComponentProps<typeof Content>, 'render' | 'className' | 'ref'> & { className?: string }) {
   return (
     <Content
+      ref={keepOverlayFocus}
       sideOffset={uiMetrics.overlayOffset}
       data-glass-skip=""
       render={
@@ -38,7 +40,11 @@ export function PopoverContent({
       }
       {...props}
     >
-      {children}
+      {state => (
+        <div className="ui-popover-scroll">
+          <div className="ui-popover-body">{typeof children === 'function' ? children(state) : children}</div>
+        </div>
+      )}
     </Content>
   )
 }

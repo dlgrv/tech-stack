@@ -1,10 +1,33 @@
 # TechStack performance audit
 
+## Catalog startup and rendering (34 companies)
+
+Compared with `cb53033`, the static directory and React now leave the first three cards at the browser default and mark later logos `loading="lazy"`. Liquid Glass measures font bounds without requesting extended Latin just for its sample. Technology previews calculate their contents on open. With the current data, the [development probe](probes.mjs) counted 169 triggers and zero preview renders on load, then one preview render on hover.
+
+Local production builds, headless Chrome 159, English, DPR 2, three fresh processes per build and configuration. Values are medians. The mobile probe used touch emulation at 390 × 844, not a physical phone. It sampled 850 ms after the catalog links and fonts were ready. The desktop benchmark used 1440 × 900, a 1,100 ms wait and alternating builds (AB, BA, AB).
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Mobile icon resource entries before scrolling | 90 | 38 |
+| Mobile encoded bodies, WebGL / CSS only, kB | 665 / 583 | 482 / 482 |
+| Mobile WebGL, first interactive catalog link in DOM, ms | 152 | 126 |
+| Mobile WebGL, local LCP, ms | 140 | 120 |
+| Desktop WebGL, first interactive catalog link in DOM, ms | 172 | 159 |
+| Desktop WebGL, main-thread work across 14 scenarios, ms | 1,620 | 1,658 |
+| All JS assets, gzip level 9, bytes | 341,600 | 341,683 |
+| Lighthouse mobile performance score | 84 | 84 |
+| Lighthouse simulated LCP, s | 4.48 | 4.54 |
+| Lighthouse CLS | 0 | 0 |
+
+Encoded bodies sum `encodedBodySize` across navigation and resource entries, not network traffic. Browsers choose how far ahead to fetch. In a separate mobile WebGL check, scrolling 600 px down and back increased icon entries from 38 to 49. The longest rAF interval was 16.8 ms on both builds, although main-thread work in the mobile scroll scenario rose from 72 to 91 ms. Desktop totals overlapped (1,574–1,624 vs. 1,505–1,668 ms). These runs show less upfront loading, not faster interactions. Local paint and Event Timing samples are not field Core Web Vitals.
+
+For a separate scaling check we repeated the 34 records with unique slugs, intercepted the catalog response and measured time to all card links in the DOM, not paint. At 1,000 cards with WebGL disabled, deferring previews alone reduced the median from 463 to 435 ms and sampled V8 heap from 172 to 156 MiB (three runs per variant, no forced GC). At 5,000 cards a single run took 1.57 s and sampled process-tree RSS reached 2.6 GiB, so we stopped before mounting 10,000. With 10,000 synthetic records in Node 22 without React or DOM, indexing took 2.5 ms and searching companies for `react` took 10.5 ms (seven-run medians). Limit mounted cards before scaling to thousands.
+
 ## UI SDK controls and Wouter navigation
 
 We compared the production build that already used upstream Liquid Glass with the build that added UI SDK controls, GlassCounter, and Wouter. Each build ran three times in separate headless Chrome 159 processes with WebGL2 at 1440 × 900 CSS pixels and a device pixel ratio (DPR) of 2.
 
-Run `REPS=1 OUT=sdk-after1 node audit/bench.mjs prod` for a single pass. Set `BENCH_DIST=/path/to/saved/dist` to test a saved build. Results in execution order: [before 1](sdk-before1.json), [after 1](sdk-after1.json), [after 2](sdk-after2.json), [before 2](sdk-before2.json), [before 3](sdk-before3.json), [after 3](sdk-after3.json).
+Historical results in execution order: [before 1](sdk-before1.json), [after 1](sdk-after1.json), [after 2](sdk-after2.json), [before 2](sdk-before2.json), [before 3](sdk-before3.json), [after 3](sdk-after3.json).
 
 | Metric | Before | After |
 | --- | ---: | ---: |
@@ -21,7 +44,7 @@ Run `REPS=1 OUT=sdk-after1 node audit/bench.mjs prod` for a single pass. Set `BE
 
 Timings are medians. Action rows report main-thread work during each observation window (`TaskDuration`), not response latency. Total work per run ranged from 821 to 978 ms before and 920 to 1005 ms after, so the data does not establish a speedup. FCP was higher in all three new runs.
 
-The DOM grew from 510 to 537 elements. The number of glass surfaces ready at load stayed at five. Cards and preview triggers have no dedicated canvases. [React counters in development](probes-sdk.json) recorded no `Card` or `TechTile` calls and no DOM card replacements when opening a profile, switching between grid and list, or typing in the filters. Run `node audit/probes.mjs --optimized` to repeat the check.
+The DOM grew from 510 to 537 elements. The number of glass surfaces ready at load stayed at five. Cards and preview triggers have no dedicated canvases. [React counters in development](probes-sdk.json) recorded no `Card` or `TechTile` calls and no DOM card replacements when opening a profile, switching between grid and list, or typing in the filters. See the [current development probe instructions](#reproduce-the-measurements) to repeat the check.
 
 ## Earlier migration to upstream Liquid Glass
 
@@ -29,7 +52,7 @@ Both builds in this comparison predate the UI SDK and Wouter changes above. The 
 
 `src/app` uses `src/ui`. The upstream modules live in `src/vendor/liquid-glass` and local engine changes in `patches/liquid-glass`. See the [pinned version and patch descriptions](../README.md). The migration omitted `halfBackdrop` because nothing used it anymore.
 
-Each production build ran three times in separate headless Chrome 159 processes with WebGL2 at 1440 × 900 and DPR 2. To test a saved build, run `BENCH_DIST=/path/to/saved/dist REPS=1 OUT=paired-old1 node audit/bench.mjs prod`. Without `BENCH_DIST`, the benchmark uses the current `dist`. Raw results in execution order: [old1](paired-old1.json), [new1](paired-new1.json), [new2](paired-new2.json), [old2](paired-old2.json), [old3](paired-old3.json), [new3](paired-new3.json).
+Each production build ran three times in separate headless Chrome 159 processes with WebGL2 at 1440 × 900 and DPR 2. Raw results in execution order: [old1](paired-old1.json), [new1](paired-new1.json), [new2](paired-new2.json), [old2](paired-old2.json), [old3](paired-old3.json), [new3](paired-new3.json).
 
 | Metric, median (ms) | Before | After |
 | --- | ---: | ---: |
@@ -127,16 +150,20 @@ Playwright intercepted Vite responses to add temporary counters without editing 
 
 ## Reproduce the measurements
 
-Run the commands below from `frontend/` with dependencies and Google Chrome installed. Build the production app first with `npm run build`. For development measurements, also run Vite at `127.0.0.1:5178`. The benchmark starts and stops a separate Vite preview server. Use a fresh Chrome process for each run:
+Run from `frontend/` with Google Chrome, dependencies and the API serving the current catalog on port 8080. Build with `npm run build`. For the dev checks, start `npm run dev -- --host 127.0.0.1 --port 5178 --strictPort` in another terminal. The commands below run the desktop scenarios and React counters, not the separate mobile and scaling experiments. Use one mode and `REPS=1` per invocation for a fresh Chrome process:
 
 ```sh
+out=$(mktemp -d) || exit 1
 for i in 1 2 3; do
-  for mode in prod dev prod-css; do
-    REPS=1 OUT=repeat-$mode-$i node audit/bench.mjs "$mode" || exit 1
+  for mode in prod prod-css; do
+    REPS=1 OUT="$out/$mode-$i" node audit/bench.mjs "$mode" || exit 1
   done
+  APP_URL=http://127.0.0.1:5178/ REPS=1 OUT="$out/dev-$i" node audit/bench.mjs dev || exit 1
 done
-node audit/probes.mjs --optimized
+APP_URL=http://127.0.0.1:5178/ OUT="$out/probes" node audit/probes.mjs
 ```
+
+Production modes start a temporary Vite preview of `dist` or `BENCH_DIST=/path/to/saved/dist`. Alternatively, supply `APP_URL` for an existing server with its own API. Dev modes require `APP_URL`. `OUT` is optional; relative paths resolve under `audit/`, and existing JSON files are never overwritten. The load sample ends before interaction. `catalogReady` marks a React link in a non-busy catalog, not time to first input. A missing event sample is not a zero-millisecond interaction.
 
 [comparison.json](comparison.json) contains nine complete baseline runs. Chrome closed during the third mode of the original series. Only the completed production and development runs from that process were retained. The other seven runs used separate processes. [aggregate.mjs](aggregate.mjs) combines those runs and excludes preliminary, partial, and verification passes from the medians.
 

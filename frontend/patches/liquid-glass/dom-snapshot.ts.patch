@@ -1,5 +1,12 @@
 --- a/dom-snapshot.ts
 +++ b/dom-snapshot.ts
+@@ -554,5 +554,5 @@
+     ctx.font = font
+     if ('letterSpacing' in ctx) ctx.letterSpacing = spacing === 'normal' ? '0px' : spacing
+-    const metrics = ctx.measureText('Hgİş')
++    const metrics = ctx.measureText('Hg')
+     face = { font, spacing, ascent: metrics.fontBoundingBoxAscent, descent: metrics.fontBoundingBoxDescent, space: ctx.measureText(' ').width }
+   }
 @@ -1009,5 +1009,5 @@
          const inline = (element as HTMLElement).style as CSSStyleDeclaration | undefined
          found.loose =

@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next'
 import type { Company, CompanySummary } from '../lib/api/generated/catalog'
 
 export const siteOrigin = 'https://techstack.dlgrv.com'
+const descriptionTechLimit = 3
 
 export function companyPath(slug: string) {
   return `/company/${slug}/`
@@ -17,7 +18,7 @@ export function pageMetadata(t: TFunction<'catalog'>, language: string, data: Di
   const description = company
     ? t('profileDescription', {
         company: company.name,
-        technologies: new Intl.ListFormat(language).format(company.tech.slice(0, 3)),
+        technologies: new Intl.ListFormat(language).format(company.tech.slice(0, descriptionTechLimit)),
       })
     : t('pageDescription')
   const site = { '@type': 'WebSite', '@id': siteOrigin + '/#website', name: 'TechStack', url: siteOrigin + '/' }

@@ -78,6 +78,14 @@ To add a language:
 2. Register the same tag in [locales.json](../research/translations/locales.json) and translate [catalog data](../research/translations/). Keep purpose keys (`company/purpose`, optionally `/tech_key`), component keys (`company/component_key`) and editorial note URLs stable. Leave `shared` names as-is. Derived notes use the translated components.
 3. Run `npm test` in `frontend` to check message keys, interpolation variables, plurals and locale agreement. From the repository root, run `make dry-run-import` before `make import-catalog`. The API returns additional fields under `translations[locale]`; missing or shared fields fall back to their English base individually. No schema change is needed for a new locale.
 
+### Design tokens
+
+Keep breakpoints, palettes, spacing, typography, motion and component sizes in [tokens.css](src/ui/tokens.css). Use `var()` in styles and `theme()` in media queries. For JavaScript consumers, expose a scalar through [uiMetrics](src/ui/metrics.ts) with the expected unit. The dark palette applies to both the interactive app and the static directory without JavaScript.
+
+Use a 4px spacing grid, with 2px steps up to 16px for compact controls. Prefer the nearest existing step. Keep exceptional optical adjustments on the component token, not in the shared scale. Use `--focus-clearance` to reserve space for the focus ring in scrollable panels.
+
+`npm run quality` checks literal design values with Stylelint and ESLint. Keep layout math, runtime measurements and logo proportions local. Name nonvisual limits and timeouts in the module that owns the behavior rather than putting them in CSS. `npm test` checks references to custom properties and the CSS-to-JavaScript unit contract.
+
 ### Themes and bookmarks
 
 UI SDK’s `createColorScheme` and `usePreference` track the selected theme and the system color scheme. A short script in [`index.html`](index.html) applies the palette before React loads.
@@ -103,8 +111,10 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 
 | Patch | Purpose |
 | --- | --- |
-| [`engine.ts.patch`](patches/liquid-glass/engine.ts.patch) | Pause redraws of glass inside `inert` regions and refresh them when they become active. Reduce the cost of reading reflections and drawing the first dialog frame. |
-| [`dom-snapshot.ts.patch`](patches/liquid-glass/dom-snapshot.ts.patch) | Allow snapshot reuse after CSS animations finish. |
+| [`engine.ts.patch`](patches/liquid-glass/engine.ts.patch) | Pause redraws inside `inert` regions and refresh them when they become active. Reduce reflection and dialog setup costs. Under reduced motion, skip reflection fades and pointer tracking redraws, including when the preference changes. |
+| [`glass-counter.tsx.patch`](patches/liquid-glass/glass-counter.tsx.patch) | Finish an in-progress roll on the next frame when the user enables reduced motion. |
+| [`glass-lens.tsx.patch`](patches/liquid-glass/glass-lens.tsx.patch) | Recheck the motion preference before a delayed press starts the highlight animation. |
+| [`dom-snapshot.ts.patch`](patches/liquid-glass/dom-snapshot.ts.patch) | Allow snapshot reuse after CSS animations finish. Measure font bounds with a Latin sample so the probe alone cannot trigger an extended Latin font download. |
 | [`glass-layer.tsx.patch`](patches/liquid-glass/glass-layer.tsx.patch) | Ignore unrelated scroll events and excluded layers. Unless `backdrop` is explicit, limit refraction and reflections to the nearest `[data-glass-scope]`, falling back to the page. |
 | [`glass-popup.tsx.patch`](patches/liquid-glass/glass-popup.tsx.patch) | Respond to theme changes, ignore unrelated scrolling, and close menus in `quick` mode without replaying every animation frame in reverse. |
 | [`glass-toast.tsx.patch`](patches/liquid-glass/glass-toast.tsx.patch) | Use the current UI language for the accessible name of each toast’s close button. |
@@ -133,6 +143,8 @@ The [Vite plugin](vite.config.ts) applies [local patches](patches/liquid-glass/)
 | `npm run test:ui` | Tests Google Chrome against Vite and the Go API loaded with the current snapshot, then checks delayed, failed and malformed responses using intercepted requests. Default URL: `http://127.0.0.1:5178/`. |
 
 From the repository root, `make test-auth-ui` checks sign-in and bookmark synchronization against a [disposable stack](../backend/README.md#oauth-configuration) with a simulated OAuth provider and real GoTrue sessions.
+
+The UI suite checks English and Russian layouts at 320 CSS pixels, with 200% text and with custom text spacing. It also exercises both motion preferences and switching to reduced motion while the result counter is rolling.
 
 For `npm run test:ui`, set `APP_URL` to test another loopback server (`127.0.0.1`, `localhost` or `[::1]`), `CSS_ONLY=1` to disable WebGL2, or `REDUCED_MOTION=1` to emulate a preference for reduced motion.
 

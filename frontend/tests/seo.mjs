@@ -74,7 +74,7 @@ try {
     assert.equal(await page.locator('h1').count(), 1)
     await app.goto(new URL(path, base).href)
     await app
-      .locator(path === '/' ? '.card a.stretched' : '.profile-heading h1')
+      .locator(path === '/' ? '.cards[aria-busy=false] > article.card > a.stretched' : '.profile-heading h1')
       .first()
       .waitFor()
     assert.equal(await app.locator('h1').count(), 1, path)
@@ -82,8 +82,28 @@ try {
     assert.equal(await app.title(), schema.name)
     assert.deepEqual(JSON.parse(await app.locator('script[type="application/ld+json"]').textContent()), schema)
     if (path === '/') {
-      await page.emulateMedia({ colorScheme: 'dark' })
-      await app.emulateMedia({ colorScheme: 'dark' })
+      for (const view of [page, app]) {
+        const cards = view.locator('.cards .card:not(.skeleton)')
+        const loading = await cards.evaluateAll(nodes =>
+          nodes.map(card => [...card.querySelectorAll('img')].map(img => img.loading)),
+        )
+        assert.equal(loading.length, order.length)
+        loading.forEach((images, i) => {
+          const lazy = i >= 3
+          assert.ok(images.length && images.every(mode => (mode === 'lazy') === lazy), order[i].slug)
+        })
+        await cards.last().scrollIntoViewIfNeeded()
+        await cards.last().evaluate(card => Promise.all([...card.querySelectorAll('img')].map(img => img.decode())))
+        await view.evaluate(() => window.scrollTo(0, 0))
+      }
+      const technologies = await page
+        .locator('.cards .icons')
+        .evaluateAll(rows => rows.map(row => [...row.querySelectorAll('.tile[title]')].map(tile => tile.title)))
+      assert.equal(technologies.length, order.length)
+      technologies.forEach((items, i) => {
+        assert.deepEqual(items, order[i].tech.slice(0, items.length))
+        assert.ok(guide.includes(`](${siteOrigin}${directoryPaths[i]}): ${items.join(', ')}.\n`), directoryPaths[i])
+      })
       const palette = node => {
         const style = getComputedStyle(node)
         return [
@@ -93,9 +113,25 @@ try {
           ...['--panel', '--line', '--muted', '--secondary', '--accent'].map(name => style.getPropertyValue(name)),
         ]
       }
-      const fallback = await page.locator('.directory').evaluate(palette)
-      assert.equal(fallback[0], 'dark')
-      assert.deepEqual(fallback, await app.locator('html.dark').evaluate(palette))
+      const cardColors = node => {
+        const style = getComputedStyle(node)
+        return [style.backgroundColor, style.borderColor, style.color]
+      }
+      const backgrounds = new Map()
+      for (const colorScheme of ['light', 'dark']) {
+        await page.emulateMedia({ colorScheme })
+        await app.emulateMedia({ colorScheme })
+        const fallback = await page.locator('html').evaluate(palette)
+        assert.equal(fallback[0], colorScheme)
+        const root = app.locator(colorScheme === 'dark' ? 'html.dark' : 'html:not(.dark)')
+        assert.deepEqual(fallback, await root.evaluate(palette))
+        for (const selector of ['.tile:not(.more)', '.tile.more', '.toolbar small']) {
+          const colors = await page.locator(selector).first().evaluate(cardColors)
+          assert.deepEqual(colors, await app.locator(selector).first().evaluate(cardColors), selector)
+          assert.notEqual(colors[0], backgrounds.get(selector), selector)
+          backgrounds.set(selector, colors[0])
+        }
+      }
       const controls = page.locator('button, input, select, textarea, [role=button], [role=radio], [role=searchbox]')
       assert.ok(await controls.evaluateAll(nodes => nodes.length > 0 && nodes.every(node => node.closest('[inert]'))))
       const home = page.locator('header a[href="/"]')

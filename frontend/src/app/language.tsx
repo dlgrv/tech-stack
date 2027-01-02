@@ -19,25 +19,28 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return <UiLabelsProvider labels={resources[lang].ui}>{children}</UiLabelsProvider>
 }
 
+const languageCode = (lang: string) => lang.split('-')[0].toUpperCase()
+
 const options = languages.map(lang => ({
   value: lang,
   lang,
   label: resources[lang].common.nativeName,
   icon: (
-    <span aria-hidden="true" className="language-code" lang={lang}>
-      {lang.split('-')[0].toUpperCase()}
+    <span className="language-code" lang={lang}>
+      {languageCode(lang)}
     </span>
   ),
 }))
 
 export function LanguageMenu() {
   const { t } = useTranslation('common')
+  const lang = useLanguage()
   return (
     <ChoiceMenu
       className="language"
-      label={t('language')}
+      label={`${languageCode(lang)} — ${t('language')}`}
       options={options}
-      value={useLanguage()}
+      value={lang}
       onChange={changeLanguage}
     />
   )

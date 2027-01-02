@@ -2,7 +2,31 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { runnerImport } from 'vite'
+
+test('Technology rows reserve one counter slot in cards and skeletons', async () => {
+  const {
+    module: { TileRow, visibleTech },
+  } = await runnerImport('./src/app/catalog-tiles.tsx', { configFile: false, esbuild: { jsx: 'automatic' } })
+  const slots = visibleTech + 1
+  const skeleton = renderToStaticMarkup(createElement(TileRow))
+  assert.ok(skeleton.includes(`--tile-slots:${slots}`))
+  assert.equal(skeleton.match(/class="tile"/g)?.length, slots)
+  for (const length of [0, visibleTech - 1, visibleTech, visibleTech + 1, visibleTech + 2]) {
+    const extra = Math.max(0, length - visibleTech)
+    const tech = Array.from({ length }, (_, i) => `Tech ${i}`)
+    const tile = name => createElement('span', { key: name, className: 'tile' }, name)
+    const row = renderToStaticMarkup(createElement(TileRow, { tech }, tile))
+    assert.ok(row.includes(`--tile-slots:${slots}`))
+    assert.deepEqual(
+      Array.from(row.matchAll(/class="tile">([^<]+)/g), match => match[1]),
+      tech.slice(0, visibleTech),
+    )
+    assert.equal(row.match(/class="tile more">([^<]+)/)?.[1], extra ? `+${extra}` : undefined)
+  }
+})
 
 test('Market cap ranks listed companies first and keeps the remaining order', async () => {
   const {

@@ -39,6 +39,7 @@ applications[0].translations.ru.component = { invalid: true }
 applications[1].translations.ru.purpose = '   '
 applications[3].translations = { ru: { component: '', purpose: ['invalid'] } }
 sources[0].translations.ru.note = { invalid: true }
+sources[1].title = '개인정보 처리방침'
 sources[1].translations.en = { note: 'Do not override the base copy' }
 sources[2].translations.ru.note = '   '
 sources[3].translations = { ru: null }
@@ -78,6 +79,21 @@ try {
 
   await page.goto(new URL('/company/example/', base).href)
   await tab('Applications (58)').waitFor()
+  const checkFocusWrap = async () => {
+    const last = dialog.locator('.additional-sources a').last()
+    await button('Close').press('Shift+Tab')
+    await last.and(page.locator(':focus-visible')).waitFor()
+    assert.ok(
+      await last.evaluate(el => {
+        const rect = el.getBoundingClientRect()
+        return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+      }),
+      'Reverse tabbing from Close must reveal the last source',
+    )
+    await page.keyboard.press('Tab')
+    await button('Close').and(page.locator(':focus')).waitFor()
+  }
+  await checkFocusWrap()
   const frame = await dialog.boundingBox()
   assert.equal(frame.width, 1060)
   const backdrop = page.locator('[data-slot=dialog-backdrop]')
@@ -118,7 +134,8 @@ try {
   await first.getByRole('button', { name: 'Quote' }).click()
   await first.getByText('Evidence 0.0').waitFor()
   assert.equal(await first.locator('blockquote').evaluate(el => getComputedStyle(el).borderLeftStyle), 'solid')
-  assert.equal(await first.locator('a').getAttribute('href'), sources[0].url)
+  const citation = first.getByRole('link', { name: 'example.org — Source 0', exact: true })
+  assert.equal(await citation.getAttribute('href'), sources[0].url)
   const lastQuote = dialog.locator('.citation button').last()
   const list = dialog.locator('.profile-results')
   await list.evaluate(el => {
@@ -186,18 +203,21 @@ try {
   await button('Rust').click()
   await first.getByRole('button', { name: 'Quote' }).click()
   await first.getByText('Evidence 1.0').waitFor()
-  await chooseLanguage('Language', 'Русский', 'ru')
+  await chooseLanguage('EN — Language', 'RU Русский', 'ru')
   assert.equal(await button('Продукт не указан').getAttribute('aria-pressed'), 'true')
   assert.equal(await button('Rust').getAttribute('aria-pressed'), 'true')
   assert.equal(await first.locator('h4[lang=ru]').innerText(), 'Модуль 0')
   assert.equal(await first.locator('p[lang=ru]').innerText(), 'Задача 1.0')
+  const source = first.getByRole('link', { name: `example.org — ${sources[1].title}`, exact: true })
+  assert.equal(await source.innerText(), 'example.org')
+  assert.equal(await source.getAttribute('lang'), null)
   assert.equal(await first.locator('blockquote[lang=en]').innerText(), 'Evidence 1.0')
   const second = dialog.locator('.application').nth(1)
   assert.equal(await second.locator('h4[lang=en]').innerText(), 'Module 1')
   assert.equal(await second.locator('p[lang=en]').innerText(), 'Task 1.1')
   await tab('Источники (1)').click()
   assert.equal(await dialog.locator('.source p[lang=ru]').innerText(), 'Описание компонента')
-  await chooseLanguage('Язык', 'English', 'en')
+  await chooseLanguage('RU — Язык', 'EN English', 'en')
   assert.equal(await dialog.locator('.source p').innerText(), 'Component description')
   await tab('Sources (1)').click()
   assert.equal(await dialog.locator('.source').getAttribute('href'), sources[1].url)
@@ -213,16 +233,27 @@ try {
   assert.equal(await search.inputValue(), '')
   await tab('Sources (30)').waitFor()
   await search.fill('Tool 27')
-  await chooseLanguage('Language', 'Русский', 'ru')
+  const searchStatus = await dialog.locator('.stack-groups').getByRole('status').elementHandle()
+  assert.equal(await searchStatus.textContent(), '1 technology')
+  await search.fill('missing-tool')
+  assert.equal(await searchStatus.textContent(), 'No technology found')
+  assert.ok(await search.evaluate(el => el.matches(':focus')))
+  await chooseLanguage('EN — Language', 'RU Русский', 'ru')
   await tab('Источники (30)').waitFor()
-  assert.equal(await dialog.getByRole('searchbox', { name: 'Найти технологию' }).inputValue(), 'Tool 27')
+  const ruSearch = dialog.getByRole('searchbox', { name: 'Найти технологию' })
+  assert.equal(await ruSearch.inputValue(), 'missing-tool')
+  assert.equal(await searchStatus.textContent(), 'Технологии не найдены')
+  await ruSearch.fill('Tool 27')
+  assert.equal(await searchStatus.textContent(), '1 технология')
+  assert.ok(await ruSearch.evaluate(el => el.matches(':focus')))
+  await searchStatus.dispose()
   assert.deepEqual(await dialog.locator('.source p[lang=en]').allTextContents(), Array(5).fill('Component description'))
   await tab('Применение (58)').click()
   assert.equal(await first.locator('h4[lang=en]').innerText(), 'Module 0')
   assert.equal(await first.locator('p[lang=ru]').innerText(), 'Задача 0.0')
   assert.equal(await second.locator('h4[lang=ru]').innerText(), 'Модуль 1')
   assert.equal(await second.locator('p[lang=en]').innerText(), 'Task 0.1')
-  await chooseLanguage('Язык', 'English', 'en')
+  await chooseLanguage('RU — Язык', 'EN English', 'en')
   await tab('Applications (58)').click()
   assert.equal(await search.inputValue(), 'Tool 27')
   await search.press('Enter')
@@ -248,6 +279,7 @@ try {
     'The close button must never cover the scrolling profile',
   )
   const sheet = dialog.locator('.sheet')
+  await checkFocusWrap()
   const mobileQuote = list.locator('.application').last().locator('blockquote')
   await lastQuote.click()
   await mobileQuote.waitFor()
@@ -288,7 +320,7 @@ try {
   await dialog.waitFor({ state: 'hidden' })
   await page.getByRole('button', { name: `Remove ${long} filter` }).waitFor()
   await page.setViewportSize({ width: 1280, height: 720 })
-  await page.getByRole('button', { name: 'Filters', exact: true }).click()
+  await page.getByRole('button', { name: 'Filters (1)', exact: true }).click()
   await dialog.locator('.choices').waitFor()
   assert.equal((await dialog.boundingBox()).width, 590, 'Only company profiles should be wide')
 

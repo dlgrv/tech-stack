@@ -1,0 +1,9 @@
+--- a/glass-lens.tsx
++++ b/glass-lens.tsx
+@@ -580,5 +580,5 @@
+     const appear = () => {
+       holdTimer = 0
+-      if (!pressed || active || !target || !view.visible) return
++      if (reduced.matches || !pressed || active || !target || !view.visible) return
+       const all = options()
+       if (!all.length) return

@@ -53,7 +53,7 @@ function publish(data, content) {
 
 copyFileSync('../docs/images/techstack-light.png', 'dist/techstack.png')
 const {
-  module: { homeContent },
+  module: { homeContent, visibleTech },
 } = await runnerImport('./scripts/seo/home.tsx', { configFile: false, esbuild: { jsx: 'automatic' } })
 const directory = companies.toSorted(byMarketCap)
 const home = publish(directory, homeContent(directory))
@@ -95,7 +95,7 @@ Profiles pair technologies with sources. A use may apply to one product or compo
 
 ## Company profiles
 
-${companies.map(c => `- [${c.name} tech stack](${siteOrigin}${companyPath(c.slug)}): ${c.tech.slice(0, 5).join(', ')}.`).join('\n')}
+${companies.map(c => `- [${c.name} tech stack](${siteOrigin}${companyPath(c.slug)}): ${c.tech.slice(0, visibleTech).join(', ')}.`).join('\n')}
 `,
 )
 console.log(`Published the catalog and ${profiles.length} profiles with sources, sitemap and crawler files.`)

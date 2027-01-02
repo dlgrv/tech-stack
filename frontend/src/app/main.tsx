@@ -7,13 +7,19 @@ import { createRoot } from 'react-dom/client'
 import { CatalogPage } from './catalog-page'
 import { LanguageProvider } from './language'
 
+const minuteMs = 60_000
+const queryFreshnessMs = 5 * minuteMs
+const unusedQueryRetentionMs = 15 * minuteMs
+const retryDelayMs = 500
+const maxRetries = 1
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60_000,
-      gcTime: 15 * 60_000,
-      retry: (failures, error) => failures < 1 && (!('status' in error) || Number(error.status) >= 500),
-      retryDelay: 500,
+      staleTime: queryFreshnessMs,
+      gcTime: unusedQueryRetentionMs,
+      retry: (failures, error) => failures < maxRetries && (!('status' in error) || Number(error.status) >= 500),
+      retryDelay: retryDelayMs,
     },
   },
 })

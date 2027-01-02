@@ -1,7 +1,6 @@
 {
   "technologies": "Технологии",
   "findTechnology": "Найти технологию",
-  "noTechnologyFound": "Технологии не найдены",
   "companiesUsing": "Все компании, использующие {{tech}}",
   "clearSelection": "Снять выделение {{tech}}",
   "filterByProduct": "Фильтр по продукту",

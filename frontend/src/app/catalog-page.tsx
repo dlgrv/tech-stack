@@ -15,7 +15,7 @@ import { RequestState, useBookmarkAction } from './catalog-feedback'
 import { ActiveFilters, CategoryBar, FilterDialog } from './catalog-filters'
 import { useCatalogNavigation } from './catalog-navigation'
 import { companyResults, type CompanySort, technologyResults, type TechnologySort } from './catalog-results'
-import { Logo } from './labels'
+import { eagerCards, Logo } from './labels'
 import { useLanguage } from './language'
 import { marketCapDate } from './market-cap'
 import { usePageHead } from './page-head'
@@ -33,7 +33,7 @@ function AboutDialog({ close }: { close: () => void }) {
   const { t: text } = useTranslation('catalog')
   const lang = useLanguage()
   return (
-    <Modal label={text('aboutTitle')} close={close}>
+    <Modal label={text('aboutTitle')} readingLabel={text('aboutData')} close={close}>
       <h2>{text('aboutTitle')}</h2>
       <div className="prose">
         <p>{text('aboutIntro')}</p>
@@ -140,7 +140,7 @@ export function CatalogPage() {
     !filters.length &&
     layout === 'grid' &&
     companySort === 'cap'
-  const placeholders = useCatalogTransition(pending && !showSnapshot)
+  const placeholders = useCatalogTransition(pending && !showSnapshot, section)
   if (login) return <LoginPage auth={auth} />
   const results = showCompanies
     ? companyResults(companies, {
@@ -168,10 +168,12 @@ export function CatalogPage() {
     <>
       <header>
         <div className="wrap top">
-          <Link href="/" className="wordmark">
-            <Logo name="TechStack" />
-            TechStack
-          </Link>
+          <div>
+            <Link href="/" className="wordmark">
+              <Logo name="TechStack" />
+              TechStack
+            </Link>
+          </div>
           <HeaderControls
             section={section}
             changeSection={changeSection}
@@ -203,7 +205,7 @@ export function CatalogPage() {
         </section>
         <section ref={catalog} className="catalog" aria-label={text('directoryResults')}>
           <div className="toolbar">
-            <h2 aria-live="polite">
+            <h2 aria-live="polite" aria-atomic="true">
               {title} {showSnapshot && <small>{staticCompanyCount}</small>}
               {data && (
                 <small>
@@ -262,23 +264,26 @@ export function CatalogPage() {
               count={count}
             >
               {showCompanies
-                ? results.map(c => (
+                ? results.map((c, i) => (
                     <CompanyCard
                       key={c.slug}
                       company={c}
+                      lazy={i >= eagerCards}
                       select={select}
                       saved={isSaved(c)}
-                      disabled={savingDisabled || isPending(c)}
+                      disabled={savingDisabled}
+                      pending={isPending(c)}
                       toggle={toggleSave}
                       index={index}
                       query={query}
                       filters={filters}
                     />
                   ))
-                : techResults.map(({ name, users }) => (
+                : techResults.map(({ name, users }, i) => (
                     <TechnologyCard
                       key={name}
                       name={name}
+                      lazy={i >= eagerCards}
                       category={category}
                       countLabel={text('companyCount', { count: users.length })}
                       select={select}
@@ -311,7 +316,8 @@ export function CatalogPage() {
           key={slug}
           slug={slug}
           isSaved={isSaved}
-          disabled={savingDisabled || isPending({ slug })}
+          disabled={savingDisabled}
+          pending={isPending({ slug })}
           toggle={toggleSave}
           select={t => {
             closeProfile()

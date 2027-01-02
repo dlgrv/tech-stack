@@ -35,6 +35,7 @@ export function HeaderControls({
     <>
       <Tabs
         className="navtabs"
+        responsive
         aria-label={text('directory')}
         options={options}
         value={onlySaved ? null : section}
@@ -108,6 +109,7 @@ export function CatalogControls({
   ] as const
   const technologySorts = [{ value: 'companies', label: text('mostCompanies') }, byName] as const
 
+  const filterLabel = filterCount ? text('filterCount', { count: filterCount }) : text('filters')
   const sortProps = { className: 'sortbutton', label: text('sort'), compactIcon: <ArrowDownUp /> }
   return (
     <div className="controls">
@@ -115,15 +117,14 @@ export function CatalogControls({
         <Button
           ref={filterButton}
           disabled={disabled}
+          focusableWhenDisabled
           className="filterbutton"
           collapse="phone"
-          aria-label={text('filters')}
+          aria-label={filterLabel}
           icon={<SlidersHorizontal />}
           onClick={openFilters}
         >
-          <StableLabel reserve={text('filterCount', { count: 0 })}>
-            {filterCount ? text('filterCount', { count: filterCount }) : text('filters')}
-          </StableLabel>
+          <StableLabel reserve={text('filterCount', { count: 0 })}>{filterLabel}</StableLabel>
         </Button>
       )}
       {showCompanies ? (

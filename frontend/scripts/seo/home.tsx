@@ -4,12 +4,15 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 
 import { CatalogControls, HeaderControls } from '../../src/app/catalog-controls'
-import { Logo } from '../../src/app/labels'
+import { TileRow, visibleTech } from '../../src/app/catalog-tiles'
+import { eagerCards, Logo } from '../../src/app/labels'
 import { LanguageProvider } from '../../src/app/language'
 import { companyPath } from '../../src/app/metadata'
 import { languages } from '../../src/i18n'
 import type { Company } from '../../src/lib/api/generated/catalog'
 import { ActionMenu, SearchField } from '../../src/ui'
+
+export { visibleTech }
 
 type PreviewProps = { slot: 'header' | 'search' | 'toolbar' }
 type DirectoryCompany = Pick<Company, 'slug' | 'name' | 'domain' | 'industry' | 'tech' | 'sources'>
@@ -61,13 +64,19 @@ function label(key: ParseKeys<'catalog'>, count?: number) {
   ))
 }
 
-function Card({ company: { name, domain, industry, tech, sources, slug } }: { company: DirectoryCompany }) {
+function Card({
+  company: { name, domain, industry, tech, sources, slug },
+  lazy,
+}: {
+  company: DirectoryCompany
+  lazy: boolean
+}) {
   return (
     <li>
       <a className="ui-card card" href={companyPath(slug)}>
         <div className="identity">
           <div className="brandmark">
-            <Logo name={name} />
+            <Logo name={name} lazy={lazy} />
           </div>
           <div>
             <h3>{name}</h3>
@@ -77,20 +86,19 @@ function Card({ company: { name, domain, industry, tech, sources, slug } }: { co
         <span className="save ui-action ui-icon" data-size="md" aria-hidden>
           <Bookmark />
         </span>
-        <div className="icons">
-          {tech.slice(0, 5).map(item => (
+        <TileRow tech={tech}>
+          {item => (
             <span className="tile" key={item} title={item}>
-              <Logo name={item} alt={item} />
+              <Logo name={item} alt={item} lazy={lazy} />
             </span>
-          ))}
-          {tech.length > 5 && <span className="tile more">+{tech.length - 5}</span>}
-        </div>
+          )}
+        </TileRow>
         <div className="cardfoot">
           {label('technologyCount', tech.length)}
           <ArrowUpRight size="var(--icon-lg)" />
         </div>
         <span className="directory-detail">
-          {industry} · {tech.slice(0, 5).join(' · ')} · {label('sourceCount', sources.length)}
+          {industry} · {tech.slice(0, visibleTech).join(' · ')} · {label('sourceCount', sources.length)}
         </span>
       </a>
     </li>
@@ -101,10 +109,12 @@ export function homeContent(companies: readonly DirectoryCompany[]) {
   return renderToStaticMarkup(
     <div className="directory">
       <header className="wrap top">
-        <a className="wordmark" href="/">
-          <Logo name="TechStack" />
-          TechStack
-        </a>
+        <div>
+          <a className="wordmark" href="/">
+            <Logo name="TechStack" />
+            TechStack
+          </a>
+        </div>
         <Preview slot="header" />
       </header>
       <main className="wrap">
@@ -124,8 +134,8 @@ export function homeContent(companies: readonly DirectoryCompany[]) {
           <Preview slot="toolbar" />
         </div>
         <ul className="cards grid">
-          {companies.map(company => (
-            <Card key={company.slug} company={company} />
+          {companies.map((company, i) => (
+            <Card key={company.slug} company={company} lazy={i >= eagerCards} />
           ))}
         </ul>
       </main>

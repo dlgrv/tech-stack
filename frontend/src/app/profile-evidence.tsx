@@ -73,6 +73,7 @@ function ApplicationRow({
   const lang = useLanguage()
   const { t } = useTranslation('profile')
   const { component, purpose } = item.translations?.[lang] ?? {}
+  const hostname = new URL(item.url).hostname
   const [expanded, setExpanded] = useState(false)
   const restore = useRef<(() => void) | undefined>(undefined)
   useLayoutEffect(() => {
@@ -88,8 +89,8 @@ function ApplicationRow({
       <div className="application-tech">{item.tech.join(' · ')}</div>
       <p lang={purpose ? lang : 'en'}>{purpose ?? item.purpose}</p>
       <div className="citation">
-        <Link href={item.url} external title={title} aria-label={title}>
-          {new URL(item.url).hostname} <ArrowUpRight size="var(--icon-sm)" />
+        <Link href={item.url} external aria-label={title ? `${hostname} — ${title}` : undefined}>
+          <span title={title}>{hostname}</span> <ArrowUpRight size="var(--icon-sm)" />
         </Link>
         {item.date && (
           <time dateTime={item.date} title={t('publicationDate')}>

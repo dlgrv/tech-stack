@@ -64,16 +64,21 @@ try {
     )
     await page.evaluate(() => {
       window.catalogAnimations = []
-      document
-        .querySelector('.cards[role=group]')
-        .addEventListener('animationstart', event => window.catalogAnimations.push(event.animationName))
+      const grid = document.querySelector('.cards[role=group]')
+      for (const type of ['animationstart', 'animationend', 'animationcancel']) {
+        grid.addEventListener(type, event => window.catalogAnimations.push(`${type}:${event.animationName}`))
+      }
     })
     catalog.resolve()
     await page.locator('.cards[aria-busy=false] .card a.stretched').first().waitFor()
     await page.locator('.skeleton').first().waitFor({ state: 'detached' })
     const effects = await page.evaluate(() => window.catalogAnimations)
-    for (const effect of ['placeholder-out', 'content-in', 'logo-in'])
-      assert.equal(effects.includes(effect), animate, effect)
+    for (const effect of ['placeholder-out', 'content-in', 'logo-in']) {
+      const starts = effects.filter(event => event === `animationstart:${effect}`).length
+      assert.equal(starts > 0, animate, effect)
+      assert.equal(effects.filter(event => event === `animationend:${effect}`).length, starts, effect)
+      assert.ok(!effects.includes(`animationcancel:${effect}`), effect)
+    }
     const entrances = await page
       .locator('.cards > .card')
       .evaluateAll(cards => cards.map(card => getComputedStyle(card).animationName).filter(name => name !== 'none'))
@@ -107,7 +112,7 @@ try {
       await page.locator('.choices').waitFor({ state: 'hidden' })
       assert.deepEqual(await toolbar(), before, `Applying filter: ${at}`)
       await page.locator('.chips .ui-chip').click()
-      await page.locator('.card .stretched[aria-label*="OpenAI"]').click({ position: { x: 30, y: 30 } })
+      await page.getByRole('link', { name: /^OpenAI openai\.com — / }).click({ position: { x: 30, y: 30 } })
       await page.locator('.profile-evidence').waitFor()
       const actions = await boxes('.actions button')
       const emptyLabel = await saved.getAttribute('aria-label')

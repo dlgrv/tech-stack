@@ -71,9 +71,10 @@ try {
   await dialog.getByRole('button', { name: 'Язык' }).click()
   await page.getByRole('menuitem', { name: 'English' }).click()
   assert.equal(profileRequests, 2, 'Switching languages must not retry a failed request')
-  await button('Try again').click()
+  await button('Try again').press('Enter')
   await dialog.getByText('First source').waitFor()
-  await dialog.getByRole('button', { name: 'Saved', exact: true }).waitFor()
+  await dialog.locator('.close:focus-visible').waitFor()
+  await dialog.getByRole('button', { name: 'Saved — Remove from bookmarks', exact: true }).waitFor()
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', {
       value: {
@@ -87,15 +88,17 @@ try {
   assert.equal(await page.evaluate(() => window.copiedUrl), profileUrl)
   await dialog.getByRole('button', { name: 'Close', exact: true }).click()
   await page.waitForURL(base.href)
+  await page.locator('.wordmark:focus').waitFor()
   listGate.resolve()
   await page.getByText('Could not load the catalog.').waitFor()
   assert.equal(await page.locator('.cards[aria-busy=true], .skeleton').count(), 0)
   assert.equal(listRequests, 2)
   assert.doesNotMatch(await page.locator('body').innerText(), /private server details/)
-  await button('Try again').click()
+  await button('Try again').press('Enter')
   await button('Saved (1)').waitFor()
+  await page.locator('.controls button:focus-visible').waitFor()
   await page.locator('.search input').fill('k8s')
-  const card = page.getByRole('link', { name: 'View Example stack' })
+  const card = page.getByRole('link', { name: 'Example example.org — View stack', exact: true })
   await card.click()
   await page.waitForURL(profileUrl)
   await dialog.getByText('First source').waitFor()
@@ -103,7 +106,41 @@ try {
   await page.goBack()
   await dialog.waitFor({ state: 'hidden' })
   assert.equal(page.url(), base.href)
+  await card.and(page.locator(':focus')).waitFor()
   assert.equal(await page.locator('.search input').inputValue(), 'k8s')
+  await card.press('Enter')
+  await dialog.getByText('First source').waitFor()
+  await page.reload()
+  await dialog.locator('.close:focus').waitFor()
+  await page.keyboard.press('Escape')
+  await page.waitForURL(base.href)
+  await page.locator('.wordmark:focus-visible').waitFor()
+  const delayed = Promise.withResolvers()
+  await page.route(
+    `**${api}`,
+    async route => {
+      await delayed.promise
+      await route.fulfill({ json: [summary] })
+    },
+    { times: 1 },
+  )
+  await page.goto(profileUrl)
+  await button('Kubernetes').press('Enter')
+  await button('All companies using Kubernetes').press('Enter')
+  const disabledFilter = page.locator('.filterbutton:focus-visible[aria-disabled=true]')
+  await disabledFilter.waitFor()
+  assert.deepEqual(
+    await disabledFilter.evaluate(async el => {
+      await Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished))
+      return [el, ...el.querySelectorAll(':scope > :is(svg, span)')].map(node => getComputedStyle(node).opacity)
+    }),
+    ['1', '0.4', '0.4'],
+  )
+  await button('Remove Kubernetes filter').press('Enter')
+  await button('Filters').and(page.locator(':focus-visible')).waitFor()
+  delayed.resolve()
+  await card.waitFor()
+  await button('Filters').and(page.locator(':focus-visible')).waitFor()
   await page.goto(new URL('/company/missing/', base).href)
   await dialog.getByText('Company not found').waitFor()
   assert.equal(missingRequests, 1)

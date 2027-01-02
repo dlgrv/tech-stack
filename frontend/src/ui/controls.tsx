@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { GlassButton } from '../vendor/liquid-glass/glass-button'
 import { useUiLabels } from './labels'
 
-type NativeButton = ComponentProps<'button'>
+type NativeButton = ComponentProps<'button'> & Pick<ComponentProps<typeof SdkButton>, 'focusableWhenDisabled'>
 type ActionProps = Omit<NativeButton, 'onClick'> & { onClick?: React.MouseEventHandler<HTMLElement> }
 type ButtonProps = ActionProps & {
   size?: 'sm' | 'md'
@@ -19,7 +19,7 @@ type ButtonProps = ActionProps & {
 function Action({ 'aria-pressed': pressed, type = 'button', value, ...props }: ActionProps) {
   const labels = useUiLabels()
   if (typeof pressed === 'boolean' && type === 'button' && value === undefined) {
-    return <Toggle {...props} pressed={pressed} />
+    return <Toggle {...props} pressed={pressed} onClick={props.disabled ? undefined : props.onClick} />
   }
   return <SdkButton {...props} type={type} value={value} aria-pressed={pressed} pendingAnnouncement={labels.loading} />
 }

@@ -7,6 +7,10 @@
   min-height: 0;
   padding: 0;
 }
+.snapshot[aria-busy="true"] .card :is(.domain, .more, .cardfoot) {
+  position: relative;
+  z-index: 1;
+}
 .directory.snapshot .research {
   grid-template-columns: 1fr;
 }
@@ -52,7 +56,6 @@ html:lang(ru) :is(.preview-controls, .preview-label)[lang="en"] {
   }
   .directory .intro p {
     margin-top: var(--space-8);
-    color: var(--secondary);
   }
   .directory-detail {
     display: block;
@@ -81,14 +84,14 @@ html:lang(ru) :is(.preview-controls, .preview-label)[lang="en"] {
 .directory .research h2 {
   font-size: var(--font-card);
   font-weight: var(--weight-heading);
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-research);
 }
 .directory .research h3 {
   font-size: var(--font-lead);
-  letter-spacing: -0.025em;
+  letter-spacing: var(--tracking-label);
 }
 .directory .research li {
-  padding: var(--space-18) 0;
+  padding: var(--space-16) 0;
 }
 .directory .research li + li {
   border-top: var(--stroke) solid var(--line);
@@ -104,23 +107,10 @@ html:lang(ru) :is(.preview-controls, .preview-label)[lang="en"] {
 }
 .directory :is(p, h3) a {
   color: var(--accent);
-}
-.directory :is(p, h3) a:hover {
   text-decoration: underline;
 }
 @media (width > theme(--bp-profile)) {
   .directory .research {
     grid-template-columns: var(--profile-column) minmax(0, 1fr);
-  }
-}
-@media (prefers-color-scheme: dark) and (scripting: none) {
-  .directory {
-    color-scheme: dark;
-    @apply dark-palette;
-    background: var(--dark-page);
-    color: var(--text);
-  }
-  .directory small {
-    background: var(--panel);
   }
 }

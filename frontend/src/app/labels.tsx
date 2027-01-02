@@ -10,6 +10,7 @@ import {
   Server,
   Workflow,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import icons from './icons.json'
 import { useLanguage } from './language'
@@ -40,12 +41,50 @@ export function CategoryLabel({ name }: { name: string }) {
   )
 }
 
-export function Logo({ name, alt = '', className }: { name: string; alt?: string; className?: string }) {
+export function TechnologySearchStatus({
+  count,
+  searching,
+  className,
+}: {
+  count: number
+  searching: boolean
+  className?: string
+}) {
+  const { t } = useTranslation('catalog')
+  return (
+    <output className={count ? 'sr-only' : className}>
+      {!count ? t('noTechnology') : searching ? t('technologyCount', { count }) : null}
+    </output>
+  )
+}
+
+export const eagerCards = 3
+
+export function Logo({
+  name,
+  alt = '',
+  className,
+  lazy,
+}: {
+  name: string
+  alt?: string
+  className?: string
+  lazy?: boolean
+}) {
   if (!Object.hasOwn(iconPaths, name))
     return (
       <span className="initial" aria-hidden>
         {name[0]}
       </span>
     )
-  return <img data-logo={name} className={className} src={iconPaths[name]} alt={alt} draggable={false} />
+  return (
+    <img
+      data-logo={name}
+      className={className}
+      loading={lazy ? 'lazy' : undefined}
+      src={iconPaths[name]}
+      alt={alt}
+      draggable={false}
+    />
+  )
 }

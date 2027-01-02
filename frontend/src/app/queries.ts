@@ -1,6 +1,7 @@
 import type { QueryFunctionContext } from '@tanstack/react-query'
 
 import { languages } from '../i18n'
+import { withDeadline } from '../lib/api/deadline'
 import {
   type Application,
   type CompanySummary,
@@ -12,7 +13,7 @@ import { isRecord } from '../lib/record'
 import { isCompanySlug } from './profile-route'
 
 function request(signal: AbortSignal) {
-  return { signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]) }
+  return { signal: withDeadline(signal) }
 }
 
 const text = (s: unknown) => typeof s === 'string' && s.length > 0

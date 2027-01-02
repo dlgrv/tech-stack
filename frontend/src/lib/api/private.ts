@@ -1,7 +1,8 @@
+import { withDeadline } from './deadline'
+
 export function authRequest(signal?: AbortSignal | null): RequestInit {
-  const timeout = AbortSignal.timeout(10_000)
   return {
-    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    signal: withDeadline(signal),
     cache: 'no-store',
     redirect: 'error',
   }

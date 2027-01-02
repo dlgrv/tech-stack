@@ -60,6 +60,7 @@ export function SearchField({
   return (
     <GlassInput
       {...props}
+      type="search"
       className={`ui-search w-full ${className}`}
       size="lg"
       start={<Search />}

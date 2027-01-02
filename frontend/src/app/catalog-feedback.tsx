@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button, toast } from '../ui'
+import { keepFocus } from '../ui/core'
 import { type Account, type AuthState, isCurrentAccount } from './auth'
 import type { BookmarkTarget, useBookmarks } from './bookmarks'
 
@@ -29,6 +30,7 @@ export function notifyLinkCopied() {
 export type BookmarkAction = {
   saved: boolean
   disabled: boolean
+  pending: boolean
   toggle: (company: BookmarkTarget, added: boolean) => void
 }
 
@@ -59,12 +61,25 @@ export function useBookmarkAction(
   return useCallback((company: BookmarkTarget, added: boolean) => void save(company, added), [save])
 }
 
+function recoverRetry(button: HTMLButtonElement | null) {
+  if (!button) return
+  return () => {
+    if (!button.matches(':focus')) return
+    const scope = button.closest('[role=dialog], .catalog')
+    keepFocus(() => scope?.querySelector<HTMLElement>('.close, .controls button:not(:disabled)') ?? undefined)
+  }
+}
+
 export function RequestState({ message, retry }: { message: string; retry?: () => void }) {
   const { t: text } = useTranslation('catalog')
   return (
     <div className="empty">
       <p role={retry ? 'alert' : 'status'}>{message}</p>
-      {retry && <Button onClick={retry}>{text('retry')}</Button>}
+      {retry && (
+        <Button ref={recoverRetry} onClick={retry}>
+          {text('retry')}
+        </Button>
+      )}
     </div>
   )
 }

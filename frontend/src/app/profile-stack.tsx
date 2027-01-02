@@ -5,15 +5,12 @@ import { useTranslation } from 'react-i18next'
 import type { Company } from '../lib/api/generated/catalog'
 import { Button, Chip, Counter, SearchField, StableLabel } from '../ui'
 import { matches, orderedRoles } from './catalog'
-import { CategoryLabel, Logo } from './labels'
+import { CategoryLabel, Logo, TechnologySearchStatus } from './labels'
 import { useLanguage } from './language'
 import { type EvidenceView, ProfileEvidence, Sources } from './profile-evidence'
 import { localName } from './text'
 
 const shortStack = 6
-function revealProduct(event: React.FocusEvent<HTMLButtonElement>) {
-  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-}
 function useStackFocus(target: RefObject<HTMLButtonElement | null>) {
   const restore = useRef(false)
   return useCallback(
@@ -34,18 +31,19 @@ function useStackFocus(target: RefObject<HTMLButtonElement | null>) {
 function TechnologyGroups({
   groups,
   visible,
+  searching = false,
   tech,
   toggle,
   focusTarget,
 }: {
   groups: Company['groups']
   visible: Set<string>
+  searching?: boolean
   tech: string
   toggle: (name: string) => void
   focusTarget: Ref<HTMLButtonElement>
 }) {
   const lang = useLanguage()
-  const { t } = useTranslation('profile')
   const sections =
     visible.size <= shortStack
       ? [{ category: null, entries: [...visible] }]
@@ -84,7 +82,7 @@ function TechnologyGroups({
           </section>
         )
       })}
-      {!visible.size && <p className="sub">{t('noTechnologyFound')}</p>}
+      <TechnologySearchStatus className="sub" count={visible.size} searching={searching} />
     </div>
   )
 }
@@ -105,7 +103,8 @@ export function ProfileStack({ company, select }: { company: Company; select: (n
     .filter(a => a.tech.length)
   const products = [...new Set(applications.map(a => a.product || ''))]
   const productRemoved = selectedProduct !== null && !products.includes(selectedProduct)
-  const product = productRemoved || products.length < 2 ? null : selectedProduct
+  const hasMultipleProducts = products.length > 1
+  const product = productRemoved || !hasMultipleProducts ? null : selectedProduct
   if (product !== selectedProduct) {
     setProduct(null)
     if (productRemoved) {
@@ -140,7 +139,7 @@ export function ProfileStack({ company, select }: { company: Company; select: (n
           toggle={setTech}
         />
         {jump}
-        <h2 className="profile-section">
+        <h2 className="profile-section" aria-live="polite" aria-atomic="true">
           {t('sources')}{' '}
           <small>
             <StableLabel reserve={String(company.sources.length)}>
@@ -169,10 +168,9 @@ export function ProfileStack({ company, select }: { company: Company; select: (n
   }
   return (
     <div ref={stackFocus} className="profile-research">
-      {products.length > 1 && (
+      {hasMultipleProducts && (
         <div className="product-filters" role="group" aria-label={t('filterByProduct')}>
           <Chip
-            onFocus={revealProduct}
             ref={allProducts}
             size="sm"
             variant="category"
@@ -183,7 +181,6 @@ export function ProfileStack({ company, select }: { company: Company; select: (n
           </Chip>
           {products.map(name => (
             <Chip
-              onFocus={revealProduct}
               key={name}
               size="sm"
               variant="category"
@@ -221,6 +218,7 @@ export function ProfileStack({ company, select }: { company: Company; select: (n
             groups={company.groups}
             focusTarget={focusTarget}
             visible={visible}
+            searching={!!query.trim()}
             tech={tech}
             toggle={setTech}
           />

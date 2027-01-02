@@ -31,7 +31,7 @@ try {
 }
 
 async function run() {
-  const context = await browser.newContext({ colorScheme: 'dark', reducedMotion })
+  const context = await browser.newContext({ colorScheme: 'dark', reducedMotion, locale: 'en-US' })
   const page = await context.newPage()
   if (fallback)
     await page.addInitScript(() => {
@@ -43,15 +43,17 @@ async function run() {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   const requests = []
+  const fonts = []
   page.on('request', request => {
     const path = new URL(request.url()).pathname
+    if (request.resourceType() === 'font') fonts.push(path)
     if (path.startsWith('/api/')) requests.push(path)
   })
   page.setDefaultTimeout(smoke ? 45000 : 4500)
   const button = name => page.getByRole('button', { name, exact: true })
   const link = name => page.getByRole('link', { name, exact: true })
   const radio = name => page.getByRole('radio', { name, exact: true })
-  const search = page.locator('.search input')
+  const search = page.locator('.search').getByRole('searchbox')
   const count = async n => assert.equal(await page.locator('.card').count(), n)
   const dialog = page.locator('.glass-window[role=dialog]')
   const readyActions = async () => {
@@ -96,6 +98,13 @@ async function run() {
   if (fallback) assert.equal(await page.locator('[data-glass-ready]').count(), 0)
   else await glassFilter.waitFor()
   if (smoke) {
+    const loaded = await page.evaluate(async () => {
+      await document.fonts.ready
+      return [...document.fonts].some(face => face.family === 'Inter Variable' && face.status === 'loaded')
+    })
+    assert.ok(loaded, 'Inter must load for the English catalog')
+    assert.ok(fonts.some(url => url.includes('inter-latin-wght')))
+    assert.ok(!fonts.some(url => url.includes('inter-latin-ext-')))
     await page.locator('.card > a.stretched').first().press('Enter')
     await readyActions()
     await expectFrozen()
@@ -117,9 +126,11 @@ async function run() {
     `${stacks.length} companies · ${technologies.length} technologies · ${sources.length} sources`,
   )
   const featured = page.locator('.icons .tile:not(.more)')
+  const slots = await featured.first().evaluate(el => Number(getComputedStyle(el).getPropertyValue('--tile-slots')))
+  assert.ok(Number.isInteger(slots) && slots > 1)
   assert.equal(
     await featured.count(),
-    stacks.reduce((total, stack) => total + Math.min(5, stack.size), 0),
+    stacks.reduce((total, stack) => total + Math.min(slots - 1, stack.size), 0),
   )
   assert.deepEqual(
     await featured.evaluateAll(tiles =>
@@ -249,12 +260,37 @@ async function run() {
   await checkTheme('dark', 'dark')
   await page.reload({ waitUntil: 'networkidle' })
   await checkTheme('dark', 'dark')
-  await button('About the data').click()
+  await page.setViewportSize({ width: 320, height: 400 })
+  const about = button('About the data')
+  await about.press('Enter')
   const panel = page.locator('.glass-window')
   await panel.waitFor()
-  assert.equal(await panel.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 28, 33)')
+  assert.equal(await panel.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 27, 27)')
+  const reading = panel.getByRole('region', { name: 'About the data' })
+  await reading.and(page.locator(':focus-visible')).waitFor()
+  const background = await page.evaluate(() => scrollY)
+  const scrollReading = async key => {
+    await reading.evaluate(el => {
+      el.addEventListener('scrollend', () => el.toggleAttribute('data-scrolled', true), { once: true })
+      el.removeAttribute('data-scrolled')
+    })
+    await page.keyboard.press(key)
+    await panel.locator('.sheet[data-scrolled]').waitFor()
+    return reading.evaluate(el => el.scrollTop)
+  }
+  const bottom = await reading.evaluate(el => el.scrollHeight - el.clientHeight)
+  const partial = await scrollReading('PageDown')
+  assert.ok(partial > 0 && partial < bottom)
+  assert.ok(Math.abs((await scrollReading('End')) - bottom) <= 1)
+  assert.equal(await scrollReading('Home'), 0)
+  assert.equal(await page.evaluate(() => scrollY), background)
+  await page.keyboard.press('Tab')
+  await panel.locator('.close:focus').waitFor()
+  await page.keyboard.press('Shift+Tab')
+  await reading.and(page.locator(':focus')).waitFor()
   await page.keyboard.press('Escape')
   await panel.waitFor({ state: 'hidden' })
+  await about.and(page.locator(':focus')).waitFor()
   await choose('Light')
   await page.emulateMedia({ colorScheme: 'dark' })
   await checkTheme('light', 'light')
@@ -323,8 +359,9 @@ async function run() {
       .map(slug => `/company/${slug}/`)
       .sort(),
   )
-  const openAI = link('View OpenAI stack')
+  const openAI = link('OpenAI openai.com — View stack')
   assert.equal(await openAI.getAttribute('href'), '/company/openai/')
+  assert.equal(await openAI.textContent(), 'OpenAI openai.com')
   const openAIUrl = new URL('/company/openai/', page.url()).href
   const catalogUrl = page.url()
   const [tab] = await Promise.all([
@@ -376,8 +413,14 @@ async function run() {
     await search.fill(removed)
     await count(0)
   }
+  const resetEmpty = async target => {
+    await button('Clear search & filters').press('Enter')
+    await target.and(page.locator(':focus-visible')).waitFor()
+    assert.equal(await search.inputValue(), '')
+  }
+  await resetEmpty(profileLinks.first())
   await search.fill('Go')
-  await link('View Google stack').waitFor()
+  await link('Google google.com — View stack').waitFor()
   assert.ok((await page.locator('.card').count()) > usersOf('Go'))
   for (const [expected, queries] of [
     [usersOf('Go'), ['gol', 'gola', 'golan', 'golang', '  GoLa  ']],
@@ -396,8 +439,19 @@ async function run() {
   assert.equal(await page.locator('.toolbar small .sr-only').textContent(), String(usersMatching('PyTorch')))
   await button('Clear search').click()
   await count(stacks.length)
-  await button('Save OpenAI').click()
+  const bookmark = button('Save OpenAI')
+  await bookmark.press('Enter')
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI saved' }).waitFor()
+  await bookmark.and(page.locator(':focus-visible')).waitFor()
+  await button('Saved (1)').press('Enter')
+  await count(1)
+  await bookmark.press('Enter')
+  const browse = button('Browse companies')
+  await browse.and(page.locator(':focus-visible')).waitFor()
+  await page.keyboard.press('Enter')
+  await profileLinks.first().and(page.locator(':focus-visible')).waitFor()
+  await bookmark.click()
+  await button('Saved (1)').waitFor()
   await page.reload({ waitUntil: 'networkidle' })
   await button('Saved (1)').click()
   await count(1)
@@ -412,6 +466,11 @@ async function run() {
   assert.equal(await explore.getAttribute('data-glass-host'), '')
   assert.equal(await preview.locator('button').count(), 1)
   if (!fallback) await explore.locator('canvas').first().waitFor()
+  const previewOverflow = await preview.locator('.ui-popover-scroll').evaluate(async el => {
+    await Promise.all(el.parentElement.getAnimations().map(animation => animation.finished))
+    return [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight]
+  })
+  assert.deepEqual(previewOverflow, [0, 0], 'Hover preview must fit without scrollbars')
   await explore.click()
   await preview.waitFor({ state: 'hidden' })
   await count(usersOf('PostgreSQL'))
@@ -426,9 +485,9 @@ async function run() {
     const control = button(name)
     await control.focus()
     await control.evaluate(el => el.scrollIntoView({ block: 'start' }))
-    const filters = button('Filters')
-    assert.ok(await filters.evaluate(el => el.getBoundingClientRect().bottom < 0))
+    assert.ok(await button('Filters (1)').evaluate(el => el.getBoundingClientRect().bottom < 0))
     await page.keyboard.press('Enter')
+    const filters = button('Filters')
     await singleRing(filters)
     const box = await filters.boundingBox()
     assert.ok(
@@ -520,7 +579,10 @@ async function run() {
   assert.equal(await dialog.locator(':scope > canvas').count(), 0)
   await page.screenshot({ path: 'node_modules/profile.png' })
   if (checkFreeze) await expectFrozen()
-  await button('Saved').click()
+  const removeBookmark = button('Saved — Remove from bookmarks')
+  assert.equal(await removeBookmark.innerText(), 'Saved')
+  await removeBookmark.press('Enter')
+  await button('Save').and(page.locator(':focus-visible')).waitFor()
   await page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI removed from saved' }).waitFor()
   assert.doesNotMatch(
     await dialog.innerText(),
@@ -557,9 +619,9 @@ async function run() {
   await count(usersOf('Rust'))
   await page.locator('.filterbutton:focus').waitFor()
   await page.keyboard.press('Tab')
-  assert.ok(await button('Sort results').evaluate(el => el === document.activeElement))
+  assert.ok(await button('Market cap — Sort results').evaluate(el => el === document.activeElement))
   if (checkFreeze) await expectResumed()
-  await button('Filters').click()
+  await button('Filters (1)').click()
   const chipLayout = () =>
     dialog
       .locator('.choices button')
@@ -574,6 +636,20 @@ async function run() {
   await filterSearch.focus()
   await page.keyboard.press('Control+k')
   assert.ok(await filterSearch.evaluate(el => el === document.activeElement))
+  const checkFilterStatus = async (input, empty, single) => {
+    const status = await dialog.locator('.choices').getByRole('status').elementHandle()
+    assert.equal(await status.textContent(), '')
+    await input.fill('no-such-tech-xyz')
+    assert.equal(await status.textContent(), empty)
+    assert.ok(await input.evaluate(el => el.matches(':focus')))
+    await input.fill('k8')
+    assert.equal(await status.textContent(), single)
+    await page.keyboard.press('Escape')
+    assert.equal(await status.textContent(), '')
+    assert.ok(await input.evaluate(el => el.matches(':focus')))
+    await status.dispose()
+  }
+  await checkFilterStatus(filterSearch, 'No technology found', '1 technology')
   await filterSearch.fill('go')
   await button('Go').waitFor()
   await button('Google Cloud').waitFor()
@@ -591,25 +667,28 @@ async function run() {
   assert.ok(matches > 0)
   await button(`Show ${matches} ${matches === 1 ? 'company' : 'companies'}`).click()
   await count(matches)
+  await button('Filters (2)').waitFor()
   const firstCard = await page.locator('.card').first().elementHandle()
-  await radio('List view').click()
+  await radio('List view').press('Space')
   await page.locator('.cards.list').waitFor()
   assert.ok(await firstCard.evaluate(el => el === document.querySelector('.cards.list .card')))
   const wide = page.viewportSize()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator('.cards.grid .icons').first().waitFor()
+  await page.locator('.sortbutton:focus-visible').waitFor()
   await page.setViewportSize(wide)
   await page.locator('.cards.list').waitFor()
   await firstCard.dispose()
   await button('Clear all').click()
   await checkTiles()
-  await openMenu('Sort results')
+  await openMenu('Market cap — Sort results')
   await page.keyboard.press('Escape')
   await expectClosed()
-  assert.ok(await button('Sort results').evaluate(el => el === document.activeElement))
-  await openMenu('Sort results')
+  assert.ok(await button('Market cap — Sort results').evaluate(el => el === document.activeElement))
+  await openMenu('Market cap — Sort results')
   await page.getByRole('menuitem', { name: 'Name A–Z' }).click()
   await expectClosed()
+  await button('Name A–Z — Sort results').waitFor()
   assert.equal(await page.locator('.card h3').first().textContent(), 'Airbnb')
   await radio('Technologies').click()
   const checkDirectory = async expected =>
@@ -641,19 +720,57 @@ async function run() {
     await button('All').evaluate(el => el === document.activeElement),
     'Clearing a category must keep keyboard focus visible',
   )
+  await page.setViewportSize({ width: 320, height: 568 })
+  const categoryButtons = page.locator('.category-bar button')
+  const lastCategory = (await categoryButtons.count()) - 1
+  for (const direction of [1, -1]) {
+    if (direction === -1) {
+      await page.setViewportSize(wide)
+      await page.waitForFunction(() => document.querySelector('.category-bar').scrollLeft === 0)
+      await page.setViewportSize({ width: 320, height: 568 })
+      await page.waitForFunction(() => {
+        const bar = document.querySelector('.category-bar')
+        const focused = bar.querySelector('button:last-child:focus-visible')
+        return focused && focused.getBoundingClientRect().right <= bar.getBoundingClientRect().right - 4
+      })
+    }
+    let i = direction === 1 ? 0 : lastCategory
+    while (i + direction >= 0 && i + direction <= lastCategory) {
+      i += direction
+      await page.keyboard.press(direction === 1 ? 'Tab' : 'Shift+Tab')
+      assert.ok(
+        await categoryButtons.nth(i).evaluate(el => {
+          const item = el.getBoundingClientRect()
+          const bar = el.parentElement.getBoundingClientRect()
+          const style = getComputedStyle(el)
+          const inset = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset) - 1
+          return (
+            el.matches(':focus-visible') &&
+            style.outlineStyle === 'solid' &&
+            parseFloat(style.outlineWidth) > 0 &&
+            item.left >= bar.left + inset &&
+            item.right <= bar.right - inset
+          )
+        }),
+        `Category ${i} must have visible keyboard focus`,
+      )
+    }
+  }
+  assert.equal(await button('All').getAttribute('aria-pressed'), 'true')
   await button('Developer tools').press('Space')
   await page.setViewportSize(wide)
   await page.locator('.techcard').filter({ hasText: 'TypeScript' }).click()
   const scoped = await hrefs()
+  assert.equal(await button('Remove TypeScript · Developer tools filter').innerText(), 'TypeScript · Developer tools')
   assert.ok(scoped.length && scoped.length < usersOf('TypeScript'))
   const typeScript = button('TypeScript')
-  await button('Filters').click()
+  await button('Filters (1)').click()
   await filterSearch.fill('TypeScript')
   await typeScript.click()
   await typeScript.click()
   await showResults()
   assert.deepEqual(await hrefs(), scoped)
-  await button('Filters').click()
+  await button('Filters (1)').click()
   assert.equal(await filterSearch.inputValue(), '')
   assert.equal(await typeScript.getAttribute('aria-pressed'), 'true')
   await filterSearch.fill('TypeScript')
@@ -665,17 +782,19 @@ async function run() {
   await button('Clear all').click()
   await count(stacks.length)
   await radio('Technologies').click()
+  await search.fill('no-such-tech-xyz')
+  await resetEmpty(page.locator('.techcard').first())
   await button('DB & storage').click()
   await search.fill('Apache Pinot')
   await count(1)
   await page.locator('.techcard').click()
   await count(1)
   await page.setViewportSize({ width: 390, height: 800 })
-  await link('View Stripe stack').click({ position: { x: 38, y: 38 } })
+  await link('Stripe stripe.com — View stack').click({ position: { x: 38, y: 38 } })
   await dialog.waitFor()
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
-  await button('Filters').click()
+  await button('Filters (1)').click()
   await checkFilterScroll()
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
@@ -731,32 +850,62 @@ async function run() {
   await other.close()
 
   await search.fill('OpenAI')
-  await openMenu('Language')
-  const russian = page.getByRole('menuitem', { name: 'Русский', exact: true })
+  await button('EN — Language').press('ArrowDown')
+  const english = page.getByRole('menuitem', { name: 'EN English', exact: true })
+  const russian = page.getByRole('menuitem', { name: 'RU Русский', exact: true })
   assert.equal(await russian.getAttribute('lang'), 'ru')
-  await russian.click()
+  const focus = page.locator(':focus')
+  await english.and(focus).dispatchEvent('keydown', { key: 'р', code: 'KeyH', bubbles: true, cancelable: true })
+  await russian.and(focus).waitFor()
+  await page.keyboard.press('Enter')
   await page.locator('html[lang=ru]').waitFor()
   await page.setViewportSize({ width: 320, height: 568 })
   await page.locator('.filterbutton').click()
   await checkFilterScroll()
+  await checkFilterStatus(
+    dialog.getByRole('searchbox', { name: 'Найти технологию' }),
+    'Технологии не найдены',
+    '1 технология',
+  )
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   await page.setViewportSize({ width: 390, height: 800 })
   assert.equal(await search.inputValue(), 'OpenAI')
+  assert.equal(await search.getAttribute('placeholder'), `${await search.getAttribute('aria-label')}…`)
   await count(1 + usersMatching('OpenAI'))
   await button('Сохранить OpenAI').click()
   const toastRu = page.locator('[data-glass-toast]').filter({ hasText: 'OpenAI: добавлено в закладки' })
   await toastRu.getByRole('button', { name: 'Закрыть', exact: true }).waitFor()
   await page.reload({ waitUntil: 'networkidle' })
-  await link('Посмотреть стек OpenAI').click({ position: { x: 38, y: 38 } })
+  await link('OpenAI openai.com — Посмотреть стек').click({ position: { x: 38, y: 38 } })
   await dialog.locator('.application p[lang=ru]').first().waitFor()
   assert.match(await dialog.locator('.application p').first().innerText(), /[а-яё]/i)
   assert.equal(await page.title(), 'Стек OpenAI | TechStack')
+  assert.equal(await button('Сохранено — Убрать из закладок').innerText(), 'Сохранено')
   await dialog.getByRole('button', { name: 'Закрыть', exact: true }).click()
   await dialog.waitFor({ state: 'hidden' })
-  await openMenu('Язык')
-  await page.getByRole('menuitem', { name: 'English', exact: true }).click()
+  await openMenu('RU — Язык')
+  await english.click()
   await page.locator('html[lang=en]').waitFor()
+
+  const returnUrl = page.url()
+  const bottomCard = page.locator('.card > a.stretched').last()
+  await bottomCard.focus()
+  assert.ok(await page.evaluate(() => scrollY > innerHeight))
+  await page.keyboard.press('Enter')
+  await dialog.locator('.close:focus').waitFor()
+  await page.reload({ waitUntil: 'networkidle' })
+  await dialog.locator('.close:focus').waitFor()
+  await page.keyboard.press('Escape')
+  await page.waitForURL(returnUrl)
+  await page.waitForFunction(() => {
+    const link = document.querySelector('.wordmark:focus-visible')
+    if (!link) return false
+    const rect = link.getBoundingClientRect()
+    const style = getComputedStyle(link)
+    const inset = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+    return rect.top >= inset && rect.bottom <= innerHeight - inset
+  })
 
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
@@ -768,10 +917,19 @@ async function run() {
   })
   await page.goto(`${base.href}#company/openai`, { waitUntil: 'networkidle' })
   await dialog.waitFor()
-  await button('Copy link').click()
+  const unavailable = page
+    .getByRole('status')
+    .filter({ hasText: 'Couldn’t copy the link. Copy it from the next field.' })
+  await button('Copy link').press('Enter')
+  await unavailable.waitFor()
+  await page.keyboard.press('Enter')
+  await unavailable.waitFor({ state: 'hidden' })
+  await unavailable.waitFor()
   const manual = page.getByLabel('Copy this link', { exact: true })
   assert.equal(await manual.inputValue(), openAIUrl)
-  await manual.focus()
+  await button('Copy link').and(focus).waitFor()
+  await page.keyboard.press('Tab')
+  await manual.and(focus).waitFor()
   assert.ok(await manual.evaluate(el => el.readOnly && el.selectionStart === 0 && el.selectionEnd === el.value.length))
   await page.keyboard.press('Meta+.')
   await dialog.waitFor({ state: 'hidden' })
@@ -786,7 +944,7 @@ async function run() {
     await radio('Technologies').click()
     await button('Developer tools').click()
     await page.locator('.techcard').filter({ hasText: 'TypeScript' }).click()
-    await button('Filters').click()
+    await button('Filters (1)').click()
     await filterSearch.fill('TypeScript')
     if (!active) await typeScript.click()
     await page.route(

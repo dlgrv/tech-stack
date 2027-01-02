@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { type Company, useGetCompany } from '../lib/api/generated/catalog'
 import { Button, Link, Modal, ReadOnlyField, StableLabel } from '../ui'
+import { announce } from '../ui/core'
 import type { BookmarkTarget } from './bookmarks'
 import { type BookmarkAction, notifyLinkCopied, RequestState } from './catalog-feedback'
 import { Logo } from './labels'
@@ -15,10 +16,13 @@ import { ProfileStack } from './profile-stack'
 import { profileQuery } from './queries'
 import { StaticContent } from './static-content'
 
+const retryCooldownMs = 1000
+
 export function Profile({
   slug,
   isSaved,
   disabled,
+  pending,
   toggle,
   select,
 }: {
@@ -26,14 +30,16 @@ export function Profile({
   select: (name: string) => void
   isSaved: (company: BookmarkTarget) => boolean
   disabled: boolean
+  pending: boolean
   toggle: BookmarkAction['toggle']
 }) {
   const { t: text } = useTranslation('catalog')
+  const [finalFocus] = useState(() => (document.activeElement === document.body ? '.wordmark' : undefined))
   const query = profileQuery(slug)
   const { data, error, isPaused, refetch } = useGetCompany(slug, {
     query: {
       ...query,
-      retryOnMount: ({ state }) => Date.now() - state.errorUpdatedAt >= 1000,
+      retryOnMount: ({ state }) => Date.now() - state.errorUpdatedAt >= retryCooldownMs,
     },
   })
   const missing = !query.enabled || error?.status === 404 || error?.status === 400
@@ -41,6 +47,7 @@ export function Profile({
   return (
     <Modal
       label={data && !missing ? text('profileTitle', { company: data.name }) : text('profile')}
+      finalFocus={finalFocus}
       close={closeProfile}
     >
       <div className="company-profile">
@@ -48,7 +55,14 @@ export function Profile({
         {missing ? (
           <RequestState message={text('notFound')} />
         ) : data ? (
-          <ProfileDetails company={data} saved={isSaved(data)} disabled={disabled} toggle={toggle} select={select} />
+          <ProfileDetails
+            company={data}
+            saved={isSaved(data)}
+            disabled={disabled}
+            pending={pending}
+            toggle={toggle}
+            select={select}
+          />
         ) : error ? (
           <RequestState message={text('profileError')} retry={() => void refetch()} />
         ) : (
@@ -65,6 +79,7 @@ function ProfileDetails({
   toggle,
   saved,
   disabled,
+  pending,
   select,
 }: BookmarkAction & {
   company: Company
@@ -80,6 +95,7 @@ function ProfileDetails({
       notifyLinkCopied()
     } catch {
       setManualLink(url)
+      announce(text('copyUnavailable'))
     }
   }
   return (
@@ -101,7 +117,9 @@ function ProfileDetails({
           <Button
             size="sm"
             icon={<Bookmark fill={saved ? 'currentColor' : 'none'} />}
-            disabled={disabled}
+            aria-label={saved ? `${text('saveState')} — ${text('removeBookmark')}` : undefined}
+            disabled={disabled || pending}
+            focusableWhenDisabled={pending}
             onClick={() => toggle(company, !saved)}
           >
             <StableLabel reserve={[text('save'), text('saveState')]}>

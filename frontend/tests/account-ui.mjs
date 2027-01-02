@@ -42,16 +42,16 @@ try {
       .filter({ hasText: `${provider} sign-in is not configured.` })
       .waitFor()
   }
-  await button('Language').click()
-  await item('Русский').click()
+  await button('EN — Language').click()
+  await item('RU Русский').click()
   await page.getByRole('status').filter({ hasText: 'Вход через GitHub не настроен.' }).waitFor()
   await button('Войти через Google').waitFor()
   assert.equal(await page.title(), 'Войти · TechStack')
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex')
   assert.equal(await page.locator('link[rel=canonical]').count(), 0)
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
-  await button('Язык').click()
-  await item('English').click()
+  await button('RU — Язык').click()
+  await item('EN English').click()
   await page.getByRole('status').filter({ hasText: 'GitHub sign-in is not configured.' }).waitFor()
   assert.ok(
     requests.length > 0 && requests.every(request => request === `GET ${settings.href}`),

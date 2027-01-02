@@ -1,7 +1,6 @@
 {
   "technologies": "Technologies",
   "findTechnology": "Find a technology",
-  "noTechnologyFound": "No technology found",
   "companiesUsing": "All companies using {{tech}}",
   "clearSelection": "Clear {{tech}} selection",
   "filterByProduct": "Filter by product",

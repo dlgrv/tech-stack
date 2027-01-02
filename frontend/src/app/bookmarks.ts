@@ -24,6 +24,8 @@ import {
 import { isCompanySlug } from './profile-route'
 export type { BookmarkTarget } from './bookmark-storage'
 
+const mergeBatchSize = 500
+
 function connect(account: Account | null | undefined, publish: () => void) {
   const id = account && account.id
   const controller = new AbortController()
@@ -74,8 +76,8 @@ function connect(account: Account | null | undefined, publish: () => void) {
     const slugs = targets.map(c => c.slug)
     let response
     if (!slugs.length) response = await send(listBookmarks)
-    for (let i = 0; i < slugs.length; i += 500) {
-      response = await send(options => mergeBookmarks({ slugs: slugs.slice(i, i + 500) }, options))
+    for (let i = 0; i < slugs.length; i += mergeBatchSize) {
+      response = await send(options => mergeBookmarks({ slugs: slugs.slice(i, i + mergeBatchSize) }, options))
       signal.throwIfAborted()
     }
     signal.throwIfAborted()

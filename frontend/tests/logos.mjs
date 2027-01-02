@@ -25,11 +25,15 @@ try {
     img { width:${size}px; height:${size}px; object-fit:contain }
   </style>${files.map(image).join('')}`)
   await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())))
+  const backgrounds = new Set()
   for (const theme of ['light', 'dark']) {
     await page.evaluate(theme => {
       document.documentElement.className = theme
     }, theme)
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), theme)
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    assert.ok(!backgrounds.has(background), `Expected a distinct ${theme} tile background`)
+    backgrounds.add(background)
     const png = await page.screenshot()
     const visible = await page.evaluate(
       async ({ data, size }) => {
